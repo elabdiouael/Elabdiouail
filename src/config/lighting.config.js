@@ -28,7 +28,7 @@ export const LIGHTING_CONFIG = {
 
   fill: {
     /** Warm interior bounce (sunlit travertine + oak), not a cool overcast sky. */
-    hemisphereIntensity: 0.32,
+    hemisphereIntensity: 0.4,
     hemisphereSky: '#ffeedd',
     hemisphereGround: '#c9a77c',
   },

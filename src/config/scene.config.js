@@ -11,7 +11,7 @@ export const SCENE_CONFIG = {
   fog: { color: '#efe2cf', density: 0.006 },
 
   colors: {
-    plaster: '#f1ece3',
+    plaster: '#f6e9d6',
     concrete: '#d2b893',
     charcoal: '#3a332d',
     floorStone: '#cfbc9c',
