@@ -1,5 +1,6 @@
 'use client';
 
+import { LightingToggle } from '@/ui/HUD/LightingToggle';
 import { QualityToggle } from '@/ui/HUD/QualityToggle';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
@@ -76,6 +77,7 @@ export function PauseMenu() {
         </div>
 
         <QualityToggle />
+        <LightingToggle />
 
         <div className={styles.switchRow}>
           <button type="button" className={styles.switchBtn} aria-pressed={showPerf} onClick={togglePerf}>

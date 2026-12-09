@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from 'react';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { tierIncluded } from '@/config/quality.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
@@ -26,13 +27,14 @@ function Panel({ pos, normal, size, intensity, color }) {
 export function PortalLights() {
   const { portalTier } = useQualityPreset();
   const { portals } = LIGHTING_CONFIG;
+  const scale = useBakedScale('portals');
   ensureRectAreaUniforms();
   return (
     <group>
       {portals.panels
         .filter((p) => tierIncluded(portalTier, p.tier))
         .map(({ key, ...panel }) => (
-          <Panel key={key} {...panel} color={portals.color} />
+          <Panel key={key} {...panel} intensity={panel.intensity * scale} color={portals.color} />
         ))}
     </group>
   );

@@ -4,10 +4,9 @@ import { useEffect, useMemo } from 'react';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
-import { addBox, QuadBuilder } from '@/scene/architecture/geometry/QuadBuilder';
+import { bakeTag, SHELL_NAMES } from '@/baking/bakeRegistry';
+import { buildFloor, FLOOR_SLAB_DEPTH as SLAB_DEPTH } from '@/scene/architecture/geometry/buildFloor';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
-
-const SLAB_DEPTH = 0.3;
 
 /**
  * Single continuous honed-stone floor at y = 0 (no coplanar overlaps): large-format
@@ -16,14 +15,7 @@ const SLAB_DEPTH = 0.3;
 export function FloorSlab() {
   const { bounds, wallThickness: T } = MUSEUM;
   const { floor } = SCENE_CONFIG.materials;
-  const half = T / 2;
-  const geometry = useMemo(() => {
-    const b = new QuadBuilder();
-    addBox([bounds.minX - half, -SLAB_DEPTH, bounds.minZ - half], [bounds.maxX + half, 0, bounds.maxZ + half], (f) =>
-      f === 'py' ? b : null
-    );
-    return b.build();
-  }, [bounds, half]);
+  const geometry = useMemo(() => buildFloor(), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   const joints = useMemo(
@@ -35,7 +27,7 @@ export function FloorSlab() {
   const d = bounds.maxZ - bounds.minZ + T;
   return (
     <group>
-      <mesh geometry={geometry} receiveShadow matrixAutoUpdate={false}>
+      <mesh name={SHELL_NAMES.floor} userData={bakeTag('floors')} geometry={geometry} receiveShadow matrixAutoUpdate={false}>
         <SurfaceMaterial finish="stone" joints={joints} gi />
       </mesh>
       <RigidBody type="fixed" colliders={false}>

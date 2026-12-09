@@ -86,28 +86,28 @@
     "plantTall": {
       "id": "potted_plant_02",
       "path": "/assets/models/potted_plant_02.glb",
-      "sizeKb": 665,
+      "sizeKb": 441,
       "license": "CC0",
       "source": "https://polyhaven.com/a/potted_plant_02"
     },
     "plantBushy": {
       "id": "pachira_aquatica_01",
       "path": "/assets/models/pachira_aquatica_01.glb",
-      "sizeKb": 722,
+      "sizeKb": 505,
       "license": "CC0",
       "source": "https://polyhaven.com/a/pachira_aquatica_01"
     },
     "plantCalathea": {
       "id": "calathea_orbifolia_01",
       "path": "/assets/models/calathea_orbifolia_01.glb",
-      "sizeKb": 219,
+      "sizeKb": 203,
       "license": "CC0",
       "source": "https://polyhaven.com/a/calathea_orbifolia_01"
     },
     "bust": {
       "id": "marble_bust_01",
       "path": "/assets/models/marble_bust_01.glb",
-      "sizeKb": 297,
+      "sizeKb": 271,
       "license": "CC0",
       "source": "https://polyhaven.com/a/marble_bust_01"
     },
@@ -128,14 +128,14 @@
     "books": {
       "id": "book_encyclopedia_set_01",
       "path": "/assets/models/book_encyclopedia_set_01.glb",
-      "sizeKb": 354,
+      "sizeKb": 282,
       "license": "CC0",
       "source": "https://polyhaven.com/a/book_encyclopedia_set_01"
     },
     "deskLamp": {
       "id": "desk_lamp_arm_01",
       "path": "/assets/models/desk_lamp_arm_01.glb",
-      "sizeKb": 415,
+      "sizeKb": 376,
       "license": "CC0",
       "source": "https://polyhaven.com/a/desk_lamp_arm_01"
     }

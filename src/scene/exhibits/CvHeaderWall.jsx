@@ -40,7 +40,7 @@ export function CvHeaderWall() {
         <meshBasicMaterial color={p.halo.color} map={getSoftRectGlowTexture(128)} transparent opacity={p.halo.opacity}
           blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh name="shell_cv_feature_panel" userData={{ bakeGroup: 'architecture_accents' }}
+      <mesh name="cv_feature_panel"
         position={[0, panelY, -signGap - p.depth / 2]} castShadow receiveShadow>
         <boxGeometry args={[panelW, panelH, p.depth]} />
         <SurfaceMaterial finish="stone" color={p.color} roughness={0.62} />

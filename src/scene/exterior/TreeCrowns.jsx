@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ATMOSPHERE } from '@/config/atmosphere.config';
 import { MUSEUM } from '@/config/museum.config';
 import { windifyMaterial } from '@/scene/atmosphere/windSway';
@@ -11,7 +12,12 @@ const rand = (i, s) => fract(Math.sin(i * 127.1 + s * 311.7) * 43758.5453);
 
 /** Lumpy low-poly crown: an icosphere with deterministic radial noise (soft leafy silhouette). */
 function crownGeometry() {
-  const g = new THREE.IcosahedronGeometry(1, 2);
+  const ico = new THREE.IcosahedronGeometry(1, 2);
+  ico.deleteAttribute('normal');
+  ico.deleteAttribute('uv');
+  // Weld the icosphere so the displaced crown shades smooth instead of faceted.
+  const g = mergeVertices(ico);
+  ico.dispose();
   const p = g.attributes.position;
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i += 1) {

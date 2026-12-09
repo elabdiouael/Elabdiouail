@@ -15,12 +15,25 @@ export const GI_CONFIG = {
     planeEpsilon: [0.006, 0.03], // a fragment ignores the plane it lies on
   },
 
+  /**
+   * Blender Cycles bake (scripts/bake_lightmaps.py). Unit factors convert the
+   * real-time rig (three.js intensities) into Cycles watts / W·m⁻².
+   */
+  bake: {
+    resolution: 2048,
+    samples: 128,
+    units: { sun: 1.1, area: 18, spot: 160, point: 55, led: 6 },
+    sky: { airDensity: 1.0, dustDensity: 1.2, ozoneDensity: 1.0, strength: 0.35 },
+    spot: { angleDeg: 38, blend: 0.65, color: '#ffd2a1' }, // ~3000K gallery heads
+    led: { color: '#ffc98e', height: 0.04 }, // ~2700K toe-kick strips
+  },
+
   /** Baked GI (Blender Cycles → lightmaps on uv1). */
   baked: {
     manifestUrl: '/assets/baked/bake-manifest.json',
     lightMapIntensity: 1.25,
     /** Real-time fills scaled down when the baked lightmap supplies indirect light. */
-    fillScale: { hemisphere: 0.25, portals: 0.35, environment: 0.75 },
+    fillScale: { hemisphere: 0.25, portals: 0.35, environment: 0.75, sun: 0.45 },
     /** Presets whose N8AO is switched off in baked mode (Cycles already has the AO). */
     disableAOOn: ['high', 'performance'],
   },

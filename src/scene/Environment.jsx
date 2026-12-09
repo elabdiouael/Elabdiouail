@@ -1,6 +1,7 @@
 'use client';
 
 import { Environment as DreiEnvironment } from '@react-three/drei';
+import { useBakedScale } from '@/baking/useBakedScale';
 import { ASSETS_CONFIG } from '@/config/assets.config';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
@@ -13,6 +14,7 @@ import { SCENE_CONFIG } from '@/config/scene.config';
 export function Environment() {
   const { fog } = SCENE_CONFIG;
   const { environment: env } = LIGHTING_CONFIG;
+  const scale = useBakedScale('environment');
 
   return (
     <>
@@ -20,7 +22,7 @@ export function Environment() {
       <DreiEnvironment
         files={ASSETS_CONFIG.hdri}
         background={false}
-        environmentIntensity={env.intensity}
+        environmentIntensity={env.intensity * scale}
         environmentRotation={[0, env.rotationY, 0]}
       />
     </>

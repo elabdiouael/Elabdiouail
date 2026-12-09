@@ -80,7 +80,7 @@ export const SCENE_CONFIG = {
    */
   cvHeader: {
     w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
-    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#3a332d', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
+    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#5b4f43', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
   /** Floating framed plaques: 0.03 m off the wall on pin-standoffs, soft drop shadow. */

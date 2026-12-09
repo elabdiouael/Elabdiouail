@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "fetch-assets": "node scripts/fetch-museum-assets.mjs"
+    "fetch-assets": "node scripts/fetch-museum-assets.mjs",
+    "bake:lightmaps": "node scripts/run-lightmap-bake.mjs",
+    "export:shell": "node scripts/export-museum-shell.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

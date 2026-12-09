@@ -43,13 +43,13 @@ const MODELS = [
   { slot: 'armChair', candidates: ['modern_arm_chair_01', 'ArmChair_01'] },
   { slot: 'coffeeTable', candidates: ['modern_coffee_table_01', 'modern_coffee_table_02'] },
   // `simplify` = target triangle ratio (heavy scans are decimated for the FPS budget).
-  { slot: 'plantTall', candidates: ['potted_plant_02', 'potted_plant_01'], simplify: 0.3 },
-  { slot: 'plantBushy', candidates: ['pachira_aquatica_01', 'potted_plant_01'], simplify: 0.3 },
-  { slot: 'plantCalathea', candidates: ['calathea_orbifolia_01', 'anthurium_botany_01'] },
+  { slot: 'plantTall', candidates: ['potted_plant_02', 'potted_plant_01'], simplify: 0.14, simplifyError: 0.01 },
+  { slot: 'plantBushy', candidates: ['pachira_aquatica_01', 'potted_plant_01'], simplify: 0.18 },
+  { slot: 'plantCalathea', candidates: ['calathea_orbifolia_01', 'anthurium_botany_01'], simplify: 0.6 },
   { slot: 'bust', candidates: ['marble_bust_01', 'concrete_cat_statue'], simplify: 0.4 },
   { slot: 'vaseA', candidates: ['ceramic_vase_03', 'ceramic_vase_01'] },
   { slot: 'vaseB', candidates: ['ceramic_vase_04', 'ceramic_vase_02'] },
-  { slot: 'books', candidates: ['decorative_book_set_01', 'book_encyclopedia_set_01'] },
+  { slot: 'books', candidates: ['decorative_book_set_01', 'book_encyclopedia_set_01'], simplify: 0.3 },
   { slot: 'deskLamp', candidates: ['desk_lamp_arm_01', 'modern_ceiling_lamp_01'], simplify: 0.4 },
 ];
 
@@ -116,10 +116,10 @@ async function fetchTextures(manifest) {
   }
 }
 
-function optimizeModel(srcGltf, destGlb, simplify) {
+function optimizeModel(srcGltf, destGlb, simplify, simplifyError = 0.004) {
   if (SKIP_OPTIMIZE) return;
   const simplifyArgs = simplify
-    ? ['--simplify', 'true', '--simplify-ratio', String(simplify), '--simplify-error', '0.004']
+    ? ['--simplify', 'true', '--simplify-ratio', String(simplify), '--simplify-error', String(simplifyError)]
     : ['--simplify', 'false'];
   execFileSync(
     'npx',
@@ -156,7 +156,7 @@ async function fetchModels(manifest) {
         await download(inc.url, join(workDir, relPath), inc.md5);
       }
       mkdirSync(dirname(dest), { recursive: true });
-      optimizeModel(srcGltf, dest, model.simplify);
+      optimizeModel(srcGltf, dest, model.simplify, model.simplifyError);
     }
     const sizeKb = existsSync(dest) ? Math.round(statSync(dest).size / 1024) : 0;
     console.log(`[model] ${model.slot} ${chosen} -> ${rel} (${sizeKb} KB)`);

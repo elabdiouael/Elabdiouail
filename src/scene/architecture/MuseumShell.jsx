@@ -2,10 +2,13 @@
 
 import { useEffect, useMemo } from 'react';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
+import { bakeTag, SHELL_NAMES } from '@/baking/bakeRegistry';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { buildCeilings } from '@/scene/architecture/geometry/buildCeilings';
 import { buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+
+const WC = bakeTag('walls_ceilings');
 
 /** Painted ceiling: damped IBL (down-facing normals would sample the HDRI ground) + faint bounce. */
 function CeilingMaterial({ color, bounce }) {
@@ -47,17 +50,17 @@ export function MuseumShell() {
   return (
     <group>
       {Object.entries(shell.finishes).map(([finish, geometry]) => (
-        <mesh key={finish} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
+        <mesh key={finish} name={SHELL_NAMES.wall(finish)} userData={WC} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
           <SurfaceMaterial finish={finish} gi />
         </mesh>
       ))}
-      <mesh geometry={shell.reveal} receiveShadow matrixAutoUpdate={false}>
+      <mesh name={SHELL_NAMES.reveal} userData={WC} geometry={shell.reveal} receiveShadow matrixAutoUpdate={false}>
         <meshStandardMaterial color={colors.reveal} roughness={0.9} />
       </mesh>
-      <mesh geometry={ceilings.light} castShadow receiveShadow matrixAutoUpdate={false}>
+      <mesh name={SHELL_NAMES.ceiling('light')} userData={WC} geometry={ceilings.light} castShadow receiveShadow matrixAutoUpdate={false}>
         <CeilingMaterial color={colors.ceiling} bounce={materials.ceiling.bounce} />
       </mesh>
-      <mesh geometry={ceilings.dark} castShadow receiveShadow matrixAutoUpdate={false}>
+      <mesh name={SHELL_NAMES.ceiling('dark')} userData={WC} geometry={ceilings.dark} castShadow receiveShadow matrixAutoUpdate={false}>
         <CeilingMaterial color={colors.ceilingDark} bounce={materials.ceiling.bounceDark} />
       </mesh>
 

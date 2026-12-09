@@ -13,6 +13,7 @@
 - **Client-only 3D:** `Experience` is loaded via `next/dynamic` with `{ ssr: false }` inside a `'use client'` boundary. The HUD is standard React DOM rendered outside `<Canvas>`.
 - **Zustand subscriptions:** Components subscribe via granular selectors (`useGameStore((s) => s.focusedId)`). Inside `useFrame`, always read state via `useGameStore.getState()`, never via reactive subscription.
 - **Single raycast & single active video:** `useFocusRaycast` performs one center-camera raycast against registered exhibit meshes on a throttled interval, updating `focusedId` only when changed. `videoExhibitManager` plays only the nearest screens in front of the camera (capped per quality preset) and swaps to `VideoTexture` only after a frame has decoded.
+- **Bakeable shell:** static architecture meshes carry a deterministic `name` and `userData.bakeGroup` (`src/baking/bakeRegistry.js`); dynamic, transparent or emissive objects never do. After changing walls, floors, monoliths or lights, re-run `npm run bake:lightmaps` (the app falls back to the procedural Architectural GI when no bake exists).
 - **Accessibility & SEO:** Project content is rendered in real semantic HTML (`ProjectsList`) accessible via "Classic view" and as a fallback when WebGL is unavailable. Respect `prefers-reduced-motion` across CSS transitions and Guided Tour camera cuts.
 
 <!-- >>> AI_CONTEXT_MAP_RULE >>> -->

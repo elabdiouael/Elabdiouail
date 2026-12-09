@@ -11,8 +11,11 @@ import {
   Vignette,
 } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
+import { GI_CONFIG } from '@/config/gi.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
+import { useGameStore } from '@/store/useGameStore';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 /**
  * Half-res N8AO → selective Bloom → SMAA → AgX tone mapping → filmic grade
@@ -25,10 +28,14 @@ import { useQualityPreset } from '@/hooks/useQualityPreset';
 export function PostProcessing() {
   const { postprocessing: pp } = SCENE_CONFIG;
   const quality = useQualityPreset();
+  const presetKey = useGameStore((s) => s.quality);
+  const baked = useLightingStore(selectBakedActive);
+  // Cycles already ray-traced the AO into the lightmaps: skip N8AO on lighter presets.
+  const aoOn = quality.ao && !(baked && GI_CONFIG.baked.disableAOOn.includes(presetKey));
 
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      {quality.ao ? (
+      {aoOn ? (
         <N8AO
           halfRes={quality.aoHalfRes}
           aoSamples={quality.aoSamples}

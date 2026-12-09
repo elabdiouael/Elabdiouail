@@ -3,6 +3,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { fitDirectionalShadow } from '@/utils/fitDirectionalShadow';
@@ -11,6 +12,7 @@ import { fitDirectionalShadow } from '@/utils/fitDirectionalShadow';
 export function SunLight() {
   const { sun } = LIGHTING_CONFIG;
   const quality = useQualityPreset();
+  const bakedScale = useBakedScale('sun');
   const lightRef = useRef(null);
   const invalidate = useThree((s) => s.invalidate);
 
@@ -38,7 +40,7 @@ export function SunLight() {
     <directionalLight
       ref={lightRef}
       position={position}
-      intensity={sun.intensity}
+      intensity={sun.intensity * bakedScale}
       color={sun.color}
       castShadow
       shadow-bias={sun.shadowBias}

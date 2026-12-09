@@ -9,6 +9,7 @@ import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { QUALITY_CONFIG } from '@/config/quality.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { BakedLighting } from '@/baking/BakedLighting';
 import { useFocusRaycast } from '@/hooks/useFocusRaycast';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { preloadArchvizModels } from '@/scene/assets/useArchvizModel';
@@ -96,6 +97,7 @@ export default function Experience() {
           <Player bodyRef={playerBodyRef} />
         </Physics>
         <AtmosphereLayer />
+        <BakedLighting />
 
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />

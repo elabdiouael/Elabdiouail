@@ -3,9 +3,12 @@
 import { useMemo } from 'react';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
+import { bakeTag } from '@/baking/bakeRegistry';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { WorldBox } from '@/scene/architecture/WorldBox';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+
+const ACCENT = bakeTag('architecture_accents');
 
 /**
  * Desk / monolith / plinth body that never reads as a pasted box: recessed charcoal
@@ -32,7 +35,7 @@ export function GroundedMonolith({ w, h, d, capFinish = 'oak', capColor, cap = t
         <meshBasicMaterial color={led} toneMapped={false} />
       </mesh>
       <WorldBox name={name} args={[w, bodyH, d]} position={[0, g.toeHeight + bodyH / 2, 0]} tile={1} castShadow receiveShadow
-        userData={{ bakeGroup: 'architecture_accents' }}>
+        userData={ACCENT}>
         {children}
       </WorldBox>
       {cap && (

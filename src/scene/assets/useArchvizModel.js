@@ -5,10 +5,35 @@ import { useGLTF } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
+import { batchByMaterial } from '@/utils/batchByMaterial';
 import { disposeObject3D } from '@/utils/disposeObject3D';
 import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
 
 const refCounts = new Map();
+/** gltf.scene → Map(slot → batched template) so every placement shares merged geometry. */
+const batchCache = new WeakMap();
+
+function batchedTemplate(gltf, slot, def) {
+  let bySlot = batchCache.get(gltf.scene);
+  if (!bySlot) {
+    bySlot = new Map();
+    batchCache.set(gltf.scene, bySlot);
+  }
+  if (!bySlot.has(slot)) {
+    const picked = new THREE.Group();
+    picked.name = `archviz-${slot}`;
+    gltf.scene.children.forEach((child) => {
+      if (!def.nodes || def.nodes.includes(child.name)) picked.add(child.clone(true));
+    });
+    bySlot.set(slot, batchByMaterial(picked));
+  }
+  return bySlot.get(slot);
+}
+
+function disposeBatches(scene) {
+  batchCache.get(scene)?.forEach(({ geometries }) => geometries.forEach((g) => g.dispose()));
+  batchCache.delete(scene);
+}
 const DISPOSE_GRACE_MS = 1500;
 
 function retain(path) {
@@ -21,6 +46,7 @@ function release(path, scene) {
   setTimeout(() => {
     if ((refCounts.get(path) || 0) > 0) return;
     refCounts.delete(path);
+    disposeBatches(scene);
     disposeObject3D(scene);
     useGLTF.clear(path);
   }, DISPOSE_GRACE_MS);
@@ -28,7 +54,8 @@ function release(path, scene) {
 
 /**
  * Loads a Draco/WebP-optimized Poly Haven model by slot, keeps only the listed
- * variant nodes, and returns a normalized, grounded clone ready for <primitive>.
+ * variant nodes, merges meshes per material (static batching) and returns a
+ * normalized, grounded clone ready for <primitive>.
  */
 export function useArchvizModel(slot, { height, surfaceY = 0, envMapIntensity } = {}) {
   const def = ASSETS_CONFIG.models[slot];
@@ -36,11 +63,8 @@ export function useArchvizModel(slot, { height, surfaceY = 0, envMapIntensity } 
   const maxAnisotropy = useThree((s) => s.gl.capabilities.getMaxAnisotropy());
 
   const object = useMemo(() => {
-    const root = new THREE.Group();
-    root.name = `archviz-${slot}`;
-    gltf.scene.children.forEach((child) => {
-      if (!def.nodes || def.nodes.includes(child.name)) root.add(child.clone(true));
-    });
+    // Clone the batched template (shares merged geometry + materials, own transforms).
+    const root = batchedTemplate(gltf, slot, def).root.clone(true);
     return normalizeAndGroundModel(root, height, surfaceY, {
       envMapIntensity: envMapIntensity ?? ASSETS_CONFIG.modelEnvMapIntensity,
       anisotropy: Math.min(8, maxAnisotropy),

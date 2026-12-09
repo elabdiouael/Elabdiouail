@@ -51,7 +51,8 @@ How playback works:
 Adding a project = adding one object to `PROJECT_EXHIBITS`. It automatically
 gets a screen, plaque, track spotlight, focus target, tour stop, theater modal
 and a card in the classic view. The lounge's west wall (`loungeWest`,
-`side` 1, `along` ≈ −3.2) is still free for a 7th screen.
+`side` 1, `along` ≈ −4.8, clear of the oak-slat vignette) is still free for a
+7th screen.
 
 ## 4. Real 3D assets (already downloaded)
 
@@ -67,10 +68,39 @@ IDs listed at the top of `scripts/fetch-museum-assets.mjs`, verifies every file,
 optimizes heavy `.glb` files with `npx @gltf-transform/cli` (Draco + WebP
 ≤ 1024 px) and writes `public/assets/asset-manifest.json`.
 
-## 5. Tuning
+## 5. Baked global illumination (optional, needs Blender 4.x)
+
+The museum ships with a real-time **Architectural GI** shader (crevice and
+corner occlusion + warm floor bounce, zero extra render passes). For true
+multi-bounce ray-traced light, bake lightmaps with Blender Cycles:
+
+```bash
+npm run bake:lightmaps
+```
+
+Pass options after `--`, e.g. `npm run bake:lightmaps -- --samples=256`
+(64 = quick preview, 128 = default, 256 = final). The command:
+
+1. exports the static shell + light rig (`scripts/export-museum-shell.mjs`
+   → `/tmp/museum-shell-raw.glb`, `/tmp/bake-lights.json`),
+2. runs `blender --background --python scripts/bake_lightmaps.py` (Cycles,
+   GPU if available, OIDN denoise, one 2048² lightmap per bake group),
+3. checks `public/assets/baked/` (`museum-shell-baked.glb`, `lightmaps/*`,
+   `bake-manifest.json`).
+
+Reload the app: the Esc menu gets a **Lighting: Baked GI / Real-Time** switch.
+Without Blender the command prints install instructions and exits; the app keeps
+the real-time GI. If Blender is installed somewhere unusual, set `BLENDER_PATH`.
+Re-bake after changing the floorplan, walls or lights. Bake tuning (light unit
+factors, lightmap intensity, which fills dim in baked mode) is in
+`src/config/gi.config.js`. In dev, `window.__exportMuseumToGLB()` downloads the
+same export from the browser.
+
+## 6. Tuning
 
 All numbers live in `src/config/`: floorplan (`museum.config.js`), lights
 (`lighting.config.js`), materials and post-processing (`scene.config.js`),
 quality presets (`quality.config.js`), furniture (`furniture.config.js`),
-sky/wind/sound (`atmosphere.config.js`), movement (`player.config.js`) and
+sky/wind/sound (`atmosphere.config.js`), GI and lightmap bake (`gi.config.js`),
+auto doors (`doors.config.js`), movement (`player.config.js`) and
 keys/video proximity (`interaction.config.js`).

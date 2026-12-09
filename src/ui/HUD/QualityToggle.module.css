@@ -54,3 +54,10 @@
     transition: none;
   }
 }
+
+/* Second row (Lighting) sits right under Graphics without a second divider. */
+.compact {
+  margin-top: var(--space-3);
+  padding-top: 0;
+  border-top: none;
+}

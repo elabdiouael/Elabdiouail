@@ -1,0 +1,1 @@
+{ "status": "not-baked", "version": 1, "note": "Run `npm run bake:lightmaps` (needs Blender 4.x) to generate baked GI." }

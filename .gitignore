@@ -46,3 +46,6 @@ next-env.d.ts
 *.context.md
 # <<< AI_CONTEXT_MAP_IGNORE <<<
 .asset-cache/
+
+# python bytecode (lightmap bake scripts)
+__pycache__/
