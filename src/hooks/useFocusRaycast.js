@@ -1,0 +1,73 @@
+'use client';
+
+import { useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { INTERACTION_CONFIG } from '@/config/interaction.config';
+import { useGameStore } from '@/store/useGameStore';
+
+const exhibitMeshRegistry = new Map();
+const CENTER_NDC = new THREE.Vector2(0, 0);
+
+export function registerExhibitMesh(id, mesh) {
+  if (!id || !mesh) return;
+  mesh.userData.exhibitId = id;
+  exhibitMeshRegistry.set(id, mesh);
+}
+
+export function unregisterExhibitMesh(id, mesh) {
+  if (!id) return;
+  const current = exhibitMeshRegistry.get(id);
+  if (!mesh || current === mesh) {
+    exhibitMeshRegistry.delete(id);
+  }
+}
+
+export function useFocusRaycast() {
+  const { camera } = useThree();
+  const raycasterRef = useRef(null);
+  const targetsBufferRef = useRef([]);
+  const elapsedMsRef = useRef(0);
+
+  useFrame((_, delta) => {
+    const state = useGameStore.getState();
+    if (state.phase !== 'explore' || state.isClassicView) {
+      return;
+    }
+
+    elapsedMsRef.current += delta * 1000;
+    if (elapsedMsRef.current < INTERACTION_CONFIG.raycastIntervalMs) {
+      return;
+    }
+    elapsedMsRef.current = 0;
+
+    const targets = targetsBufferRef.current;
+    targets.length = 0;
+    exhibitMeshRegistry.forEach((mesh) => {
+      if (mesh && mesh.parent) {
+        targets.push(mesh);
+      }
+    });
+
+    if (targets.length === 0) {
+      state.setFocused(null);
+      return;
+    }
+
+    if (!raycasterRef.current) {
+      raycasterRef.current = new THREE.Raycaster();
+    }
+    const raycaster = raycasterRef.current;
+    raycaster.far = INTERACTION_CONFIG.focusDistance;
+    raycaster.setFromCamera(CENTER_NDC, camera);
+
+    const hits = raycaster.intersectObjects(targets, false);
+    const closest = hits[0];
+    const nextId =
+      closest && closest.distance <= INTERACTION_CONFIG.focusDistance
+        ? closest.object.userData.exhibitId || null
+        : null;
+
+    state.setFocused(nextId);
+  });
+}
