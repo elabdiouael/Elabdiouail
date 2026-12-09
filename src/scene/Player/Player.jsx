@@ -6,6 +6,7 @@ import { CapsuleCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
+import { readViewPreset } from '@/lib/viewPreset';
 import { useGameStore } from '@/store/useGameStore';
 
 const WORLD_FORWARD = new THREE.Vector3(0, 0, -1);
@@ -20,15 +21,7 @@ export function Player({ bodyRef }) {
   const moveVecRef = useRef(new THREE.Vector3());
   const smoothVelRef = useRef({ x: 0, z: 0 });
 
-  const initialPreset =
-    typeof window !== 'undefined'
-      ? {
-          sedari: [3.9, 0.88, 8.6],
-          hall: [2.85, 0.88, 9.65],
-          desk: [0.0, 0.88, 2.35],
-        }[new URLSearchParams(window.location.search).get('view')] ||
-        PLAYER_CONFIG.spawnPosition
-      : PLAYER_CONFIG.spawnPosition;
+  const initialPreset = readViewPreset()?.pos || PLAYER_CONFIG.spawnPosition;
 
   useFrame((_, delta) => {
     const body = bodyRef.current;

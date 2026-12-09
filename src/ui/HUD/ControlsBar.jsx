@@ -1,0 +1,59 @@
+'use client';
+
+import { useGameStore } from '@/store/useGameStore';
+import styles from './ControlsBar.module.css';
+
+export function ControlsBar({ isTouch }) {
+  const phase = useGameStore((s) => s.phase);
+  const isPointerLocked = useGameStore((s) => s.isPointerLocked);
+  const isClassicView = useGameStore((s) => s.isClassicView);
+  const startTour = useGameStore((s) => s.startTour);
+  const openClassicView = useGameStore((s) => s.openClassicView);
+
+  if (isClassicView || (phase !== 'explore' && phase !== 'tour')) {
+    return null;
+  }
+
+  const hintText =
+    phase === 'tour'
+      ? '← / → navigate exhibits · E inspect · Esc exit tour'
+      : isPointerLocked
+        ? 'WASD move · Shift sprint · Mouse look · E / Click inspect · T tour · F stats · M sound · Esc menu'
+        : 'Click the museum for mouse look · WASD move · E inspect · T tour · Esc menu';
+
+  const showClickableButtons = !isPointerLocked || phase === 'tour';
+
+  return (
+    <div className={styles.bar} role="region" aria-label="Gallery controls">
+      {!isTouch && <span className={styles.hints}>{hintText}</span>}
+
+      {showClickableButtons && (
+        <>
+          {!isTouch && <span className={styles.divider} aria-hidden="true" />}
+
+          {phase === 'explore' && (
+            <button
+              type="button"
+              id="btn-hud-guided-tour"
+              className={styles.actionBtn}
+              onClick={() => startTour(0)}
+              aria-label="Switch to guided tour mode"
+            >
+              Guided Tour
+            </button>
+          )}
+
+          <button
+            type="button"
+            id="btn-hud-classic-view"
+            className={styles.classicBtn}
+            onClick={openClassicView}
+            aria-label="Open classic HTML portfolio list"
+          >
+            Classic view
+          </button>
+        </>
+      )}
+    </div>
+  );
+}

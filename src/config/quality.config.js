@@ -1,44 +1,71 @@
 /**
  * Graphics presets toggled from the Esc menu (persisted in localStorage).
- * Ultra targets high-end desktop GPUs; Balanced keeps mid-range laptops fluid.
+ * `portalTier` gates RectAreaLight panels tagged ultra / high / performance.
  */
 export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
     maxDpr: 1.5,
-    shadowMapSize: 4096,
+    shadowMapSize: 2048,
     shadowRadius: 3,
+    ao: true,
     aoHalfRes: true,
     aoSamples: 12,
     aoDenoiseSamples: 6,
-    windowPortalLights: true,
-    allWindowPortals: true,
-    dustCount: 700,
-    practicalSpots: true,
+    bloom: true,
+    grain: true,
+    portalTier: 'ultra',
+    dustCount: 120,
+    maxPlayingVideos: 2,
   },
-  balanced: {
-    label: 'Balanced',
-    maxDpr: 1,
+  high: {
+    label: 'High',
+    maxDpr: 1.2,
     shadowMapSize: 2048,
     shadowRadius: 2,
+    ao: true,
     aoHalfRes: true,
     aoSamples: 8,
     aoDenoiseSamples: 4,
-    windowPortalLights: true,
-    allWindowPortals: false,
-    dustCount: 350,
-    practicalSpots: false,
+    bloom: true,
+    grain: true,
+    portalTier: 'high',
+    dustCount: 120,
+    maxPlayingVideos: 2,
+  },
+  performance: {
+    label: 'Performance',
+    maxDpr: 1,
+    shadowMapSize: 1024,
+    shadowRadius: 1.5,
+    ao: false,
+    aoHalfRes: true,
+    aoSamples: 6,
+    aoDenoiseSamples: 2,
+    bloom: false,
+    grain: false,
+    portalTier: 'performance',
+    dustCount: 60,
+    maxPlayingVideos: 1,
   },
 };
 
+/** Ordering used to decide which tiered features a preset includes. */
+export const QUALITY_TIERS = ['performance', 'high', 'ultra'];
+
 export const QUALITY_CONFIG = {
-  defaultPreset: 'ultra',
-  storageKey: 'gallery-quality-preset',
+  defaultPreset: 'high',
+  storageKey: 'museum-quality-preset',
   /** PerformanceMonitor decline floor regardless of preset. */
   degradedDpr: 1,
   /**
-   * The villa is static, so the sun shadow map is rendered only for a few frames
+   * The museum is static, so the sun shadow map is rendered only for a few frames
    * after the scene (or a quality change) is ready instead of every frame.
    */
   shadowBakeFrames: 3,
 };
+
+/** True when `featureTier` is included by the active preset's tier. */
+export function tierIncluded(presetTier, featureTier) {
+  return QUALITY_TIERS.indexOf(presetTier) >= QUALITY_TIERS.indexOf(featureTier);
+}

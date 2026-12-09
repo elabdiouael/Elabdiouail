@@ -1,10 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { SceneErrorBoundary } from '@/components/Fallback/SceneErrorBoundary';
-import { ProjectsList } from '@/components/Fallback/ProjectsList';
-import { HUD } from '@/components/HUD/HUD';
-import { StartScreen } from '@/components/StartScreen/StartScreen';
+import { SceneErrorBoundary } from '@/ui/Fallback/SceneErrorBoundary';
+import { ProjectsList } from '@/ui/Fallback/ProjectsList';
+import { HUD } from '@/ui/HUD/HUD';
+import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './page.module.css';

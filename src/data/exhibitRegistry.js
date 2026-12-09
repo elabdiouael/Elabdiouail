@@ -1,0 +1,58 @@
+import { SCENE_CONFIG } from '@/config/scene.config';
+import { PROFILE, SKILL_PILLARS, TIMELINE } from '@/data/cv';
+import { PROJECT_EXHIBITS } from '@/data/exhibits';
+import { wallMount } from '@/data/placements';
+
+const { cvHeader, timeline, skills, reception } = SCENE_CONFIG;
+
+/**
+ * Every inspectable exhibit (focus raycast targets, tour stops, modals).
+ * kind: 'about' | 'cvHeader' | 'timeline' | 'skills' | 'project'
+ */
+export const ABOUT_EXHIBIT = {
+  id: 'reception',
+  kind: 'about',
+  title: PROFILE.name,
+  subtitle: PROFILE.title,
+  position: [reception.position[0], reception.h * 0.75, reception.position[2]],
+  rotation: [0, 0, 0],
+};
+
+export const CV_HEADER_EXHIBIT = {
+  id: 'cv-header',
+  kind: 'cvHeader',
+  title: 'About & Career',
+  subtitle: PROFILE.title,
+  ...wallMount('northA', -12, 1, cvHeader.centerY, cvHeader.standoff),
+};
+
+const TIMELINE_SPACING = 3.3;
+export const TIMELINE_EXHIBITS = TIMELINE.map((entry, i) => ({
+  ...entry,
+  kind: 'timeline',
+  title: entry.role,
+  subtitle: `${entry.org} · ${entry.period}`,
+  // Left → right for a visitor facing the west wall = +Z → -Z.
+  ...wallMount('west', ((TIMELINE.length - 1) / 2 - i) * TIMELINE_SPACING, 1, timeline.centerY, timeline.standoff),
+}));
+
+export const SKILLS_EXHIBIT = {
+  id: 'skills',
+  kind: 'skills',
+  title: 'Skills & Architecture',
+  subtitle: SKILL_PILLARS.map((p) => p.label).join(' · '),
+  position: [skills.position[0], skills.h, skills.position[2]],
+  rotation: [0, Math.PI / 2, 0],
+};
+
+export const PROJECTS = PROJECT_EXHIBITS.map((p) => ({ ...p, kind: 'project' }));
+
+/** Guided tour order: welcome → biography → career → skills → projects. */
+export const TOUR_STOPS = [ABOUT_EXHIBIT, CV_HEADER_EXHIBIT, TIMELINE_EXHIBITS[0], TIMELINE_EXHIBITS[TIMELINE_EXHIBITS.length - 1], SKILLS_EXHIBIT, ...PROJECTS];
+
+const ALL = [ABOUT_EXHIBIT, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT, ...PROJECTS];
+const BY_ID = new Map(ALL.map((e) => [e.id, e]));
+
+export function getExhibitById(id) {
+  return (id && BY_ID.get(id)) || null;
+}

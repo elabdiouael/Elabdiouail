@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { getExhibitById } from '@/data/projects';
 import { useGameStore } from '@/store/useGameStore';
 
 const INITIAL_INPUT = {
@@ -16,18 +15,6 @@ const INITIAL_INPUT = {
 
 function matchesKey(code, list) {
   return Array.isArray(list) && list.includes(code);
-}
-
-export function openFocusedExhibitLink() {
-  const { focusedId, isClassicView, phase } = useGameStore.getState();
-  if (isClassicView || (phase !== 'explore' && phase !== 'tour')) return false;
-  if (!focusedId) return false;
-
-  const exhibit = getExhibitById(focusedId);
-  if (!exhibit || !exhibit.liveUrl) return false;
-
-  window.open(exhibit.liveUrl, '_blank', 'noopener,noreferrer');
-  return true;
 }
 
 export function useKeyboardControls() {
@@ -51,11 +38,22 @@ export function useKeyboardControls() {
     };
 
     const onKeyDown = (event) => {
+      const { code } = event;
+      const store = useGameStore.getState();
+
+      if (store.phase === 'inspect') {
+        // Modals own the keyboard (video scrubbing, focus trap); only Esc closes them.
+        if (matchesKey(code, keys.pause) && !event.repeat) store.closeInspect();
+        return;
+      }
+
       const targetTag = event.target?.tagName;
       if (targetTag === 'INPUT' || targetTag === 'TEXTAREA') return;
 
-      const { code } = event;
-      const store = useGameStore.getState();
+      if (!event.repeat && !store.isClassicView) {
+        if (matchesKey(code, keys.perfToggle)) store.togglePerf();
+        if (matchesKey(code, keys.soundToggle)) store.toggleSound();
+      }
 
       if (store.phase === 'tour' && !store.isClassicView && !event.repeat) {
         if (matchesKey(code, keys.tourNext)) {
@@ -75,7 +73,8 @@ export function useKeyboardControls() {
       if (event.repeat) return;
 
       if (matchesKey(code, keys.interact)) {
-        openFocusedExhibitLink();
+        const canInspect = !store.isClassicView && (store.phase === 'explore' || store.phase === 'tour');
+        if (canInspect && store.focusedId) store.openInspect(store.focusedId);
         return;
       }
 

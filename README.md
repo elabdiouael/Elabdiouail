@@ -1,40 +1,35 @@
-# The Gallery — Walkable 3D Architectural Portfolio
+# Interactive Tech & Engineering Museum — 3D CV & Portfolio
 
-An explorable first-person 3D daylight art gallery built with **Next.js App Router**, **React Three Fiber**, **Rapier Physics**, **Zustand**, and **pure CSS Modules**.
+A walkable, photoreal contemporary museum built with **Next.js App Router**, **React Three Fiber**, **Rapier**, **Zustand** and **pure CSS Modules**. Visitors cross a sunlit travertine atrium, read the CV and career timeline in Wing A, watch project demos on museum-grade video walls in Wing B, and rest in a courtyard lounge behind floor-to-ceiling glazing.
 
-Visitors walk freely inside a minimal architectural exhibition hall where engineering projects hang as framed works. Walking close to and looking at a frame activates its accent glow, ramps up its gallery spotlight, lazily streams its motion demo video onto the canvas surface, and slides in an editorial placard HUD.
+**Personalize it in 2 minutes:** see [`PORTFOLIO_SETUP.md`](./PORTFOLIO_SETUP.md) (drop `cv.pdf` and your MP4s, edit `src/data/cv.js` and `src/data/exhibits.js`).
 
-## Features
+## Floorplan (real meters, 1.65 m eye height)
 
-- **First-Person Explore Mode:** Rapier `CapsuleCollider` body with yaw-relative `WASD` / Arrow movement, `Shift` sprint, `Space` jump, pointer-lock mouse look, and `Esc` pause menu.
-- **Curated Guided Tour Mode:** Frame-rate-independent damped camera transitions (`THREE.MathUtils.damp`) across all wall exhibits plus the center curator desk, with seamless bidirectional Explore ↔ Tour camera/body handoff.
-- **Single Center-Camera Focus Raycast & Global Single Video:** Throttled O(N) registry raycast (`useFocusRaycast`) and lazy HTML5 `VideoTexture` lifecycle (`useExhibitVideo`) swapping only after `canplay` with delayed disposal on unfocus.
-- **Accessibility, Fallbacks & SEO:**
-  - Server-prerendered semantic HTML catalogue (`ProjectsList`) always present for search engines and accessible anytime via **Classic view** or automatically when WebGL is unavailable.
-  - Touch device detection promoting **Quick Tour** without requiring pointer lock.
-  - Full `prefers-reduced-motion` support (instant tour camera cuts & instant CSS transitions).
+| Zone | Contents |
+|---|---|
+| Atrium (7.2 m high) | Recessed skylight with sunbeams and dust motes, reception plinth with name + "Start Guided Tour (T)", sculpture plinths |
+| Wing A — About & Career | Typographic CV header on pin standoffs, 6 backlit timeline plaques, illuminated skills pedestal, armchairs |
+| Wing B — Project Cinema | 6 stations: 2.4 × 1.35 m screens on concrete or oak-slat walls, track spotlight, angled plaque, leather benches |
+| Lounge | Oak slat soffit, scanned sofa/chairs/plants, glazing onto a sunlit courtyard with swaying olive trees |
 
-## Tech Stack
+## Controls
 
-- `next` (App Router, JavaScript `.js` / `.jsx`)
-- `react`, `react-dom`
-- `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`
-- `zustand`
-- Pure CSS Variables (`src/app/globals.css`) + CSS Modules (`*.module.css`)
+`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance presets).
 
-## Customization
+## Rendering & performance design
 
-- **Add or edit projects:** Edit `src/data/projects.js` (`PROJECTS` and `ABOUT_EXHIBIT`). Adding a project object automatically mounts its 3D frame, spotlight, raycast target, Guided Tour stop, HUD overlay, and Classic HTML card.
-- **Tune dimensions, palette, lighting, physics, or keybindings:**
-  - `src/config/scene.config.js`
-  - `src/config/player.config.js`
-  - `src/config/interaction.config.js`
+- **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
+- **Track spotlights, portal RectAreaLights and IBL** cast no shadows; grounding comes from half-res N8AO plus baked contact-shadow decals.
+- **No transmission:** glass is a transparent clearcoat material, so the scene is never rendered twice.
+- **Instancing & merging:** walls/ceilings are 4 merged meshes; slats, mullions, track fixtures and contact shadows are one `InstancedMesh` each. about 125 draw calls measured during the tour.
+- **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show an animated canvas preview.
+- **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → contrast curve → film grain → vignette.
+- **Presets:** pixel ratio 1.5 / 1.2 / 1.0, AO and bloom off on Performance.
 
-## Photoreal ArchViz Pipeline
+## Code map
 
-- **Real CC0 assets (Poly Haven):** `npm run assets:fetch` runs `scripts/fetch-archviz-assets.mjs`. It queries the live API, downloads a 2K daylight HDRI, scanned PBR sets (oak floor 2K, plaster, limestone, walnut, linen, exterior plaster, terracotta) and 12 models, checks md5s, optimizes models with `gltf-transform` (Draco + WebP ≤1024px), and writes `public/assets/asset-manifest.json`. The Draco decoder is served locally from `public/draco/`.
-- **Modules:** `src/scene/{assets,materials,lighting,architecture,props,exterior,postprocessing}` plus `src/utils` (`normalizeAndGroundModel`, `boxProjectUVs`, `fitDirectionalShadow`, `disposeObject3D`).
-- **Config:** `src/config/assets.config.js`, `lighting.config.js`, `quality.config.js` (Ultra/Balanced presets, toggled in the Esc menu).
+`src/scene/{architecture,materials,lighting,exhibits,furniture,atmosphere,postprocessing,assets,core,Player}`, data in `src/data`, UI in `src/ui`, every tunable in `src/config`. Real CC0 assets from Poly Haven live in `public/assets` (`npm run fetch-assets` re-downloads them via `scripts/fetch-museum-assets.mjs`).
 
 ## Development
 

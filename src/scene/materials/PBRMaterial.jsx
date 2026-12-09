@@ -3,28 +3,34 @@
 import { useCallback, useMemo } from 'react';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
+import { injectStoneJoints } from '@/scene/materials/stoneJointsChunk';
 import { usePBRTextureSet } from '@/scene/materials/usePBRTextureSet';
 
 /**
  * Drop-in material backed by a real scanned Poly Haven PBR set.
- * <mesh><PBRMaterial slot="floorOak" color="#c49a6c" /></mesh>
+ * <mesh><PBRMaterial slot="concrete" tile={3.2} color="#b9b2a6" /></mesh>
+ * - `tile` = meters per texture repeat for meshes with UVs in meters (shell builders);
+ *   `repeat` sets an explicit repeat for meshes with 0..1 UVs.
  * - Slots with `albedoMean` are albedo-normalized: `color` is the true mean albedo.
- * - `useAlbedo={false}` keeps only normal + ARM detail (e.g. dyed fabric scans).
+ * - `joints` = { size:[x,z], width, darken, variation } adds world-space stone joints.
  * - `physical` switches to MeshPhysicalMaterial (sheen / clearcoat props pass through).
  */
 export function PBRMaterial({
   slot,
-  repeat = [1, 1],
+  tile,
+  repeat,
   physical = false,
   useAlbedo = true,
   normalScale = 1,
   aoMapIntensity = 0.85,
   roughness = 1,
   metalness = 0,
+  joints = null,
   materialRef,
   ...rest
 }) {
-  const tex = usePBRTextureSet(slot, repeat[0], repeat[1]);
+  const [rx, ry] = repeat || (tile ? [1 / tile, 1 / tile] : [1, 1]);
+  const tex = usePBRTextureSet(slot, rx, ry);
   const mean = useAlbedo ? ASSETS_CONFIG.textures[slot].albedoMean : null;
   const meanInv = useMemo(
     () => (mean ? new THREE.Vector3(1 / mean[0], 1 / mean[1], 1 / mean[2]) : null),
@@ -33,15 +39,18 @@ export function PBRMaterial({
 
   const onBeforeCompile = useCallback(
     (shader) => {
-      if (!meanInv) return;
-      shader.uniforms.uAlbedoMeanInv = { value: meanInv };
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform vec3 uAlbedoMeanInv;')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= uAlbedoMeanInv;');
+      if (meanInv) {
+        shader.uniforms.uAlbedoMeanInv = { value: meanInv };
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nuniform vec3 uAlbedoMeanInv;')
+          .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= uAlbedoMeanInv;');
+      }
+      if (joints) injectStoneJoints(shader, joints);
     },
-    [meanInv]
+    [meanInv, joints]
   );
 
+  const cacheKey = `pbr-${meanInv ? 'n' : 'r'}-${joints ? 'j' : 'p'}`;
   const shared = {
     ref: materialRef,
     map: useAlbedo ? tex.map : null,
@@ -53,7 +62,7 @@ export function PBRMaterial({
     roughness,
     metalness,
     onBeforeCompile,
-    customProgramCacheKey: meanInv ? () => 'pbr-albedo-normalized' : undefined,
+    customProgramCacheKey: () => cacheKey,
     ...rest,
   };
   return physical ? <meshPhysicalMaterial {...shared} /> : <meshStandardMaterial {...shared} />;

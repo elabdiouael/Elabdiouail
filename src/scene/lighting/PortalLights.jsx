@@ -1,0 +1,39 @@
+'use client';
+
+import { useLayoutEffect, useRef } from 'react';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { LIGHTING_CONFIG } from '@/config/lighting.config';
+import { tierIncluded } from '@/config/quality.config';
+import { useQualityPreset } from '@/hooks/useQualityPreset';
+
+let uniformsReady = false;
+function ensureRectAreaUniforms() {
+  if (uniformsReady) return;
+  RectAreaLightUniformsLib.init();
+  uniformsReady = true;
+}
+
+function Panel({ pos, normal, size, intensity, color }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    // RectAreaLight emits along its local -Z: aim it into the room.
+    ref.current?.lookAt(pos[0] + normal[0], pos[1] + normal[1], pos[2] + normal[2]);
+  }, [pos, normal]);
+  return <rectAreaLight ref={ref} position={pos} width={size[0]} height={size[1]} intensity={intensity} color={color} />;
+}
+
+/** Soft ~6200K sky-bounce panels at the skylight, glazing and entrance (tiered by preset). */
+export function PortalLights() {
+  const { portalTier } = useQualityPreset();
+  const { portals } = LIGHTING_CONFIG;
+  ensureRectAreaUniforms();
+  return (
+    <group>
+      {portals.panels
+        .filter((p) => tierIncluded(portalTier, p.tier))
+        .map(({ key, ...panel }) => (
+          <Panel key={key} {...panel} color={portals.color} />
+        ))}
+    </group>
+  );
+}

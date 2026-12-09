@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { QUALITY_CONFIG, QUALITY_PRESETS } from '@/config/quality.config';
-import { TOUR_STOPS } from '@/data/projects';
+import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 
 function readStoredQuality() {
@@ -22,6 +22,11 @@ export const useGameStore = create((set, get) => ({
   tourIndex: 0,
   isPointerLocked: false,
   isClassicView: false,
+  /** Exhibit whose theater / CV modal is open (phase 'inspect'). */
+  inspectId: null,
+  phaseBeforeInspect: 'explore',
+  showPerf: false,
+  soundOn: false,
 
   enterExplore: () =>
     set({
@@ -111,6 +116,24 @@ export const useGameStore = create((set, get) => ({
     }
     set({ quality: preset });
   },
+
+  openInspect: (id) => {
+    const { phase, inspectId } = get();
+    if (!id || inspectId === id) return;
+    const from = phase === 'inspect' ? get().phaseBeforeInspect : phase;
+    // Switch phase BEFORE releasing pointer lock so the unlock doesn't open the pause menu.
+    set({ phase: 'inspect', inspectId: id, phaseBeforeInspect: from === 'tour' ? 'tour' : 'explore' });
+    releaseGalleryPointerLock();
+  },
+
+  closeInspect: () => {
+    const { phaseBeforeInspect, inspectId } = get();
+    if (!inspectId) return;
+    set({ phase: phaseBeforeInspect, inspectId: null });
+  },
+
+  togglePerf: () => set((s) => ({ showPerf: !s.showPerf })),
+  toggleSound: () => set((s) => ({ soundOn: !s.soundOn })),
 
   setSceneReady: (ready) => {
     if (get().sceneReady === ready) return;

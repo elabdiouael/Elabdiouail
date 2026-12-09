@@ -13,16 +13,16 @@ import { useFocusRaycast } from '@/hooks/useFocusRaycast';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { preloadArchvizModels } from '@/scene/assets/useArchvizModel';
 import { Environment } from '@/scene/Environment';
-import { ExhibitsManager } from '@/scene/Exhibits/ExhibitsManager';
-import { CourtyardExterior } from '@/scene/exterior/CourtyardExterior';
+import { AtmosphereLayer } from '@/scene/AtmosphereLayer';
 import { LightingRig } from '@/scene/lighting/LightingRig';
 import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
+import { MuseumScene } from '@/scene/MuseumScene';
+import { PerfProbe } from '@/scene/core/PerfProbe';
 import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
-import { GalleryRoom } from '@/scene/Room/GalleryRoom';
 
 // Start streaming HDRI-independent assets immediately so the loader reports real progress.
 preloadPBRTextures();
@@ -77,7 +77,7 @@ export default function Experience() {
         powerPreference: 'high-performance',
         preserveDrawingBuffer: isSnapMode,
         outputColorSpace: THREE.SRGBColorSpace,
-        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMapping: THREE.AgXToneMapping,
         toneMappingExposure: LIGHTING_CONFIG.renderer.exposure,
       }}
       onCreated={({ gl }) => {
@@ -92,17 +92,17 @@ export default function Experience() {
       <Suspense fallback={null}>
         <Environment />
         <Physics gravity={PLAYER_CONFIG.gravity}>
-          <GalleryRoom />
-          <ExhibitsManager />
+          <MuseumScene />
           <Player bodyRef={playerBodyRef} />
         </Physics>
-        <CourtyardExterior />
+        <AtmosphereLayer />
 
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />
         <PostProcessing />
         <StaticShadowBaker />
         <SceneWarmup />
+        <PerfProbe />
         {isSnapMode && <SnapSettleController />}
       </Suspense>
     </Canvas>

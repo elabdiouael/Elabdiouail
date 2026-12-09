@@ -1,83 +1,63 @@
 {
-  "generatedAt": "2026-12-09T13:52:53.656Z",
+  "generatedAt": "2026-12-09T14:28:19.698Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
-      "id": "bellapais_abbey_ruins",
-      "path": "/assets/hdri/bellapais_abbey_ruins_2k.hdr",
+      "id": "kloofendal_43d_clear",
+      "path": "/assets/hdri/kloofendal_43d_clear_2k.hdr",
       "license": "CC0",
-      "source": "https://polyhaven.com/a/bellapais_abbey_ruins"
+      "source": "https://polyhaven.com/a/kloofendal_43d_clear"
     }
   },
   "textures": {
-    "floorOak": {
-      "id": "wood_floor",
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/wood_floor",
-      "maps": {
-        "diff": "/assets/textures/wood_floor/wood_floor_diff_2k.jpg",
-        "nor_gl": "/assets/textures/wood_floor/wood_floor_nor_gl_2k.jpg",
-        "arm": "/assets/textures/wood_floor/wood_floor_arm_2k.jpg"
-      }
-    },
-    "tadelakt": {
-      "id": "plastered_wall",
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/plastered_wall",
-      "maps": {
-        "diff": "/assets/textures/plastered_wall/plastered_wall_diff_1k.jpg",
-        "nor_gl": "/assets/textures/plastered_wall/plastered_wall_nor_gl_1k.jpg",
-        "arm": "/assets/textures/plastered_wall/plastered_wall_arm_1k.jpg"
-      }
-    },
-    "limestone": {
+    "floorStone": {
       "id": "marble_01",
       "license": "CC0",
       "source": "https://polyhaven.com/a/marble_01",
       "maps": {
-        "diff": "/assets/textures/marble_01/marble_01_diff_1k.jpg",
-        "nor_gl": "/assets/textures/marble_01/marble_01_nor_gl_1k.jpg",
-        "arm": "/assets/textures/marble_01/marble_01_arm_1k.jpg"
+        "diff": "/assets/textures/marble_01/marble_01_diff_2k.jpg",
+        "nor_gl": "/assets/textures/marble_01/marble_01_nor_gl_2k.jpg",
+        "arm": "/assets/textures/marble_01/marble_01_arm_2k.jpg"
       }
     },
-    "cedar": {
-      "id": "european_walnut_veneer_04",
+    "concrete": {
+      "id": "concrete_wall_008",
       "license": "CC0",
-      "source": "https://polyhaven.com/a/european_walnut_veneer_04",
+      "source": "https://polyhaven.com/a/concrete_wall_008",
       "maps": {
-        "diff": "/assets/textures/european_walnut_veneer_04/european_walnut_veneer_04_diff_1k.jpg",
-        "nor_gl": "/assets/textures/european_walnut_veneer_04/european_walnut_veneer_04_nor_gl_1k.jpg",
-        "arm": "/assets/textures/european_walnut_veneer_04/european_walnut_veneer_04_arm_1k.jpg"
+        "diff": "/assets/textures/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+        "nor_gl": "/assets/textures/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+        "arm": "/assets/textures/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
       }
     },
-    "linen": {
-      "id": "rough_linen",
+    "plaster": {
+      "id": "white_plaster_02",
       "license": "CC0",
-      "source": "https://polyhaven.com/a/rough_linen",
+      "source": "https://polyhaven.com/a/white_plaster_02",
       "maps": {
-        "diff": "/assets/textures/rough_linen/rough_linen_diff_1k.jpg",
-        "nor_gl": "/assets/textures/rough_linen/rough_linen_nor_gl_1k.jpg",
-        "arm": "/assets/textures/rough_linen/rough_linen_arm_1k.jpg"
+        "diff": "/assets/textures/white_plaster_02/white_plaster_02_diff_1k.jpg",
+        "nor_gl": "/assets/textures/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+        "arm": "/assets/textures/white_plaster_02/white_plaster_02_arm_1k.jpg"
       }
     },
-    "exteriorPlaster": {
-      "id": "patterned_clay_plaster",
+    "oak": {
+      "id": "oak_veneer_01",
       "license": "CC0",
-      "source": "https://polyhaven.com/a/patterned_clay_plaster",
+      "source": "https://polyhaven.com/a/oak_veneer_01",
       "maps": {
-        "diff": "/assets/textures/patterned_clay_plaster/patterned_clay_plaster_diff_1k.jpg",
-        "nor_gl": "/assets/textures/patterned_clay_plaster/patterned_clay_plaster_nor_gl_1k.jpg",
-        "arm": "/assets/textures/patterned_clay_plaster/patterned_clay_plaster_arm_1k.jpg"
+        "diff": "/assets/textures/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+        "nor_gl": "/assets/textures/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+        "arm": "/assets/textures/oak_veneer_01/oak_veneer_01_arm_1k.jpg"
       }
     },
-    "patioTiles": {
-      "id": "terracotta_floor_tiles",
+    "leather": {
+      "id": "brown_leather",
       "license": "CC0",
-      "source": "https://polyhaven.com/a/terracotta_floor_tiles",
+      "source": "https://polyhaven.com/a/brown_leather",
       "maps": {
-        "diff": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_diff_1k.jpg",
-        "nor_gl": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_nor_gl_1k.jpg",
-        "arm": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_arm_1k.jpg"
+        "diff": "/assets/textures/brown_leather/brown_leather_diff_1k.jpg",
+        "nor_gl": "/assets/textures/brown_leather/brown_leather_nor_gl_1k.jpg",
+        "arm": "/assets/textures/brown_leather/brown_leather_arm_1k.jpg"
       }
     },
     "grass": {
@@ -92,6 +72,34 @@
     }
   },
   "models": {
+    "loungeChair": {
+      "id": "mid_century_lounge_chair",
+      "path": "/assets/models/mid_century_lounge_chair.glb",
+      "sizeKb": 265,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/mid_century_lounge_chair"
+    },
+    "armChair": {
+      "id": "modern_arm_chair_01",
+      "path": "/assets/models/modern_arm_chair_01.glb",
+      "sizeKb": 281,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/modern_arm_chair_01"
+    },
+    "sofa": {
+      "id": "sofa_03",
+      "path": "/assets/models/sofa_03.glb",
+      "sizeKb": 265,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/sofa_03"
+    },
+    "coffeeTable": {
+      "id": "modern_coffee_table_01",
+      "path": "/assets/models/modern_coffee_table_01.glb",
+      "sizeKb": 144,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/modern_coffee_table_01"
+    },
     "plantTall": {
       "id": "potted_plant_02",
       "path": "/assets/models/potted_plant_02.glb",
@@ -106,26 +114,33 @@
       "license": "CC0",
       "source": "https://polyhaven.com/a/pachira_aquatica_01"
     },
-    "plantSmall": {
-      "id": "potted_plant_04",
-      "path": "/assets/models/potted_plant_04.glb",
-      "sizeKb": 367,
+    "plantCalathea": {
+      "id": "calathea_orbifolia_01",
+      "path": "/assets/models/calathea_orbifolia_01.glb",
+      "sizeKb": 219,
       "license": "CC0",
-      "source": "https://polyhaven.com/a/potted_plant_04"
+      "source": "https://polyhaven.com/a/calathea_orbifolia_01"
     },
-    "vaseAntique": {
-      "id": "antique_ceramic_vase_01",
-      "path": "/assets/models/antique_ceramic_vase_01.glb",
-      "sizeKb": 145,
+    "bust": {
+      "id": "marble_bust_01",
+      "path": "/assets/models/marble_bust_01.glb",
+      "sizeKb": 297,
       "license": "CC0",
-      "source": "https://polyhaven.com/a/antique_ceramic_vase_01"
+      "source": "https://polyhaven.com/a/marble_bust_01"
     },
-    "vaseCeramic": {
-      "id": "ceramic_vase_02",
-      "path": "/assets/models/ceramic_vase_02.glb",
-      "sizeKb": 240,
+    "vaseA": {
+      "id": "ceramic_vase_03",
+      "path": "/assets/models/ceramic_vase_03.glb",
+      "sizeKb": 259,
       "license": "CC0",
-      "source": "https://polyhaven.com/a/ceramic_vase_02"
+      "source": "https://polyhaven.com/a/ceramic_vase_03"
+    },
+    "vaseB": {
+      "id": "ceramic_vase_04",
+      "path": "/assets/models/ceramic_vase_04.glb",
+      "sizeKb": 158,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/ceramic_vase_04"
     },
     "books": {
       "id": "book_encyclopedia_set_01",
@@ -134,33 +149,12 @@
       "license": "CC0",
       "source": "https://polyhaven.com/a/book_encyclopedia_set_01"
     },
-    "teaSet": {
-      "id": "tea_set_01",
-      "path": "/assets/models/tea_set_01.glb",
-      "sizeKb": 290,
+    "deskLamp": {
+      "id": "desk_lamp_arm_01",
+      "path": "/assets/models/desk_lamp_arm_01.glb",
+      "sizeKb": 415,
       "license": "CC0",
-      "source": "https://polyhaven.com/a/tea_set_01"
-    },
-    "brassVase": {
-      "id": "brass_vase_01",
-      "path": "/assets/models/brass_vase_01.glb",
-      "sizeKb": 170,
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/brass_vase_01"
-    },
-    "pillows": {
-      "id": "throw_pillows_01",
-      "path": "/assets/models/throw_pillows_01.glb",
-      "sizeKb": 853,
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/throw_pillows_01"
-    },
-    "lantern": {
-      "id": "Lantern_01",
-      "path": "/assets/models/Lantern_01.glb",
-      "sizeKb": 368,
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/Lantern_01"
+      "source": "https://polyhaven.com/a/desk_lamp_arm_01"
     },
     "shrub": {
       "id": "shrub_02",
@@ -168,13 +162,6 @@
       "sizeKb": 278,
       "license": "CC0",
       "source": "https://polyhaven.com/a/shrub_02"
-    },
-    "jug": {
-      "id": "jug_01",
-      "path": "/assets/models/jug_01.glb",
-      "sizeKb": 105,
-      "license": "CC0",
-      "source": "https://polyhaven.com/a/jug_01"
     }
   }
 }

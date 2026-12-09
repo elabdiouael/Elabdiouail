@@ -1,22 +1,18 @@
 'use client';
 
-import { DustMotes } from '@/scene/lighting/DustMotes';
-import { PracticalLights } from '@/scene/lighting/PracticalLights';
+import { PortalLights } from '@/scene/lighting/PortalLights';
 import { SkyFill } from '@/scene/lighting/SkyFill';
 import { SunLight } from '@/scene/lighting/SunLight';
-import { VolumetricSunbeams } from '@/scene/lighting/VolumetricSunbeams';
-import { WindowPortalLights } from '@/scene/lighting/WindowPortalLights';
+import { TrackLighting } from '@/scene/lighting/TrackLighting';
 
-/** Complete archviz lighting: IBL fill + sun + window portals + practicals + atmosphere. */
+/** Museum light rig: IBL fill + one baked-shadow sun + sky portals + warm track spots. */
 export function LightingRig() {
   return (
     <>
       <SkyFill />
       <SunLight />
-      <WindowPortalLights />
-      <PracticalLights />
-      <VolumetricSunbeams />
-      <DustMotes />
+      <PortalLights />
+      <TrackLighting />
     </>
   );
 }

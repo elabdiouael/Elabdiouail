@@ -7,25 +7,21 @@ import { SCENE_CONFIG } from '@/config/scene.config';
 
 /**
  * Real 2K Poly Haven daylight HDRI (RGBELoader → PMREMGenerator via drei) used
- * both as physically-grounded IBL and as the synchronized sky backdrop, plus
- * soft atmospheric FogExp2 haze over the courtyard.
+ * ONLY as image-based lighting. The visible backdrop is the crisp procedural
+ * SkyDome, so views through the glazing never show a blurry stretched HDRI.
  */
 export function Environment() {
-  const { colors, fog } = SCENE_CONFIG;
+  const { fog } = SCENE_CONFIG;
   const { environment: env } = LIGHTING_CONFIG;
-  const rotation = [0, env.rotationY, 0];
 
   return (
     <>
-      <fogExp2 attach="fog" args={[colors.fog, fog.density]} />
+      <fogExp2 attach="fog" args={[fog.color, fog.density]} />
       <DreiEnvironment
         files={ASSETS_CONFIG.hdri}
-        background
+        background={false}
         environmentIntensity={env.intensity}
-        backgroundIntensity={env.backgroundIntensity}
-        backgroundBlurriness={env.backgroundBlurriness}
-        environmentRotation={rotation}
-        backgroundRotation={rotation}
+        environmentRotation={[0, env.rotationY, 0]}
       />
     </>
   );

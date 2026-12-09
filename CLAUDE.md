@@ -5,14 +5,14 @@
 2. **Styling: pure CSS + CSS Modules (`*.module.css`) only.** Never install or use Tailwind, styled-components, or any CSS-in-JS. Global tokens live as CSS variables in `src/app/globals.css`.
 3. **Clean architecture: one responsibility per file.** Every 3D object, controller, hook, and UI piece lives in its own file. No monolithic components (soft limit ~150 lines per file; split if a file grows past that).
 4. **No magic numbers in components.** Every tunable value (room size, player speed, jump, focus distance, lerp speeds, colors, light intensities) lives in `src/config/*.js` so the whole experience can be tweaked from one place.
-5. **Data-driven.** Adding a project = adding one object in `src/data/projects.js`. No code changes elsewhere.
-6. **Visual direction:** bright, minimal, architectural gallery. About 70% warm off-white walls, light polished concrete or light oak floor, soft daylight from a skylight. Accents: royal/deep blue (`#1E3A8A`-ish) and emerald (`#047857`-ish) for glows, UI highlights, and the focus state. **No dark/neon "gamer" look.**
+5. **Data-driven.** Adding a project = adding one object in `src/data/exhibits.js`; CV content lives in `src/data/cv.js`. No code changes elsewhere.
+6. **Visual direction:** bright, minimal, contemporary museum. Matte white plaster and warm architectural concrete walls, honed travertine floor, oak slats, soft daylight from a skylight. Accents: royal/deep blue (`#1E3A8A`-ish) and emerald (`#047857`-ish) for glows, UI highlights, and the focus state. **No dark/neon "gamer" look.**
 7. **Strict stack:** Do not add dependencies beyond `next`, `react`, `react-dom`, `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, and `zustand` without explicit approval.
 
 ## Architecture & Performance Conventions
 - **Client-only 3D:** `Experience` is loaded via `next/dynamic` with `{ ssr: false }` inside a `'use client'` boundary. The HUD is standard React DOM rendered outside `<Canvas>`.
 - **Zustand subscriptions:** Components subscribe via granular selectors (`useGameStore((s) => s.focusedId)`). Inside `useFrame`, always read state via `useGameStore.getState()`, never via reactive subscription.
-- **Single raycast & single active video:** `useFocusRaycast` performs one center-camera raycast against registered exhibit meshes on a throttled interval, updating `focusedId` only when changed. `useExhibitVideo` ensures at most one HTML5 video element plays globally and swaps to `VideoTexture` only after `canplay` fires.
+- **Single raycast & single active video:** `useFocusRaycast` performs one center-camera raycast against registered exhibit meshes on a throttled interval, updating `focusedId` only when changed. `videoExhibitManager` plays only the nearest screens in front of the camera (capped per quality preset) and swaps to `VideoTexture` only after a frame has decoded.
 - **Accessibility & SEO:** Project content is rendered in real semantic HTML (`ProjectsList`) accessible via "Classic view" and as a fallback when WebGL is unavailable. Respect `prefers-reduced-motion` across CSS transitions and Guided Tour camera cuts.
 
 <!-- >>> AI_CONTEXT_MAP_RULE >>> -->

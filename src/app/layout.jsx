@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from 'next/font/google';
-import { ABOUT_EXHIBIT } from '@/data/projects';
+import { PROFILE } from '@/data/cv';
 import './globals.css';
 
 const geistSans = Geist({
@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: `The Gallery — ${ABOUT_EXHIBIT.title} | 3D Architectural Portfolio`,
+  title: `${PROFILE.name} — Interactive Engineering Museum | 3D Portfolio`,
   description:
-    'Walkable first-person 3D architectural art gallery showcasing full-stack web engineering, interactive WebGL systems, and developer tooling.',
+    'Walk through a photoreal contemporary museum: career timeline, CV and video exhibits of full-stack and real-time 3D engineering projects.',
   keywords: [
     '3D Portfolio',
     'Full-Stack Developer',
@@ -25,19 +25,19 @@ export const metadata = {
     'React Three Fiber',
     'Three.js',
     'WebGL',
-    ABOUT_EXHIBIT.title,
+    PROFILE.name,
   ],
-  authors: [{ name: ABOUT_EXHIBIT.title }],
+  authors: [{ name: PROFILE.name }],
   openGraph: {
-    title: `The Gallery — ${ABOUT_EXHIBIT.title}`,
+    title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:
-      'Step inside a daylight architectural gallery where full-stack engineering projects hang as interactive framed works.',
+      'Step inside a sunlit travertine-and-concrete museum where engineering projects play on museum-grade video walls.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `The Gallery — ${ABOUT_EXHIBIT.title}`,
+    title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:
       'Explorable first-person 3D portfolio built with Next.js App Router and React Three Fiber.',
   },

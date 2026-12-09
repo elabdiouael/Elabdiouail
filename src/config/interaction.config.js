@@ -1,5 +1,5 @@
 export const INTERACTION_CONFIG = {
-  focusDistance: 6.0,
+  focusDistance: 6.5,
   raycastIntervalMs: 100,
 
   frameEmissiveIdle: 0.0,
@@ -7,19 +7,26 @@ export const INTERACTION_CONFIG = {
   emissiveLerpSpeed: 7.5,
   spotlightLerpSpeed: 6.5,
 
-  videoReleaseDelayMs: 650,
-
-  tour: {
-    wallViewingDistance: 3.15,
-    wallCameraHeightOffset: -0.38,
-    deskViewingOffset: [0, 0.58, 2.55],
-    positionDampLambda: 3.8,
-    targetDampLambda: 5.0,
+  /** Smart proximity playback for wall screens (protects FPS / decoder budget). */
+  video: {
+    playDistance: 11,
+    /** Camera forward · direction-to-screen must exceed this to count as "facing". */
+    facingDot: 0.1,
+    checkIntervalMs: 250,
+    /** Paths probed once with HEAD; a missing file keeps the animated canvas preview. */
+    probeTimeoutMs: 4000,
   },
 
-  placeholderTexture: {
-    width: 1024,
-    height: 612,
+  cv: {
+    pdfUrl: '/cv/cv.pdf',
+  },
+
+  tour: {
+    positionDampLambda: 3.6,
+    targetDampLambda: 4.8,
+    /** Viewing distance from each exhibit kind's focus point, along its facing normal. */
+    viewDistance: { project: 3.8, timeline: 2.6, cvHeader: 6.2, skills: 2.9, about: 3.4 },
+    cameraHeight: 1.65,
   },
 
   keys: {
@@ -34,5 +41,7 @@ export const INTERACTION_CONFIG = {
     pause: ['Escape'],
     tourPrev: ['ArrowLeft'],
     tourNext: ['ArrowRight'],
+    perfToggle: ['KeyF'],
+    soundToggle: ['KeyM'],
   },
 };

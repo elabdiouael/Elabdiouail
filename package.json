@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "assets:fetch": "NODE_USE_ENV_PROXY=1 node scripts/fetch-archviz-assets.mjs"
+    "fetch-assets": "node scripts/fetch-museum-assets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
