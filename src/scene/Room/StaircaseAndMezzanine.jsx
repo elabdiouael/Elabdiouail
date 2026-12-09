@@ -4,16 +4,17 @@ import { useEffect, useMemo, useRef } from 'react';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { SCENE_CONFIG } from '@/config/scene.config';
-import {
-  getFabricPBR,
-  getKilimPBR,
-  getTadelaktPBR,
-  getWoodPBR,
-} from '@/lib/createPBRMaterials';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { getKilimPBR, getTadelaktPBR } from '@/lib/createPBRMaterials';
+import { RecessedCanLight } from '@/scene/architecture/RecessedCanLight';
+import { PBRMaterial } from '@/scene/materials/PBRMaterial';
+import { UpholsteryMaterial } from '@/scene/materials/UpholsteryMaterial';
 import { createFloorPoufGeometry } from '@/lib/createSculptedGeometries';
 
-const SHARED_POST_GEO = new THREE.BoxGeometry(0.048, 1, 0.048);
-const SHARED_ROD_GEO = new THREE.CylinderGeometry(0.013, 0.013, 1, 10);
+const { railing: RAIL } = SCENE_CONFIG;
+const SHARED_POST_GEO = new THREE.BoxGeometry(RAIL.postSize, 1, RAIL.postSize);
+const SHARED_ROD_GEO = new THREE.CylinderGeometry(RAIL.rodRadius, RAIL.rodRadius, 1, 14);
+const SHARED_PLATE_GEO = new THREE.BoxGeometry(RAIL.plateSize, RAIL.plateThickness, RAIL.plateSize);
 
 function HorizontalIronRailing({ length, height, postCount = 5, ironMat }) {
   const rodLevels = [0.18, 0.34, 0.5, 0.66, 0.82];
@@ -29,6 +30,18 @@ function HorizontalIronRailing({ length, height, postCount = 5, ironMat }) {
           geometry={SHARED_POST_GEO}
           material={ironMat}
           castShadow
+        />
+      ))}
+
+      {/* Baluster base mounting plates bolted to the slab */}
+      {Array.from({ length: postCount }, (_, idx) => (
+        <mesh
+          key={`plate-${idx}`}
+          position={[-length / 2 + idx * step, RAIL.plateThickness / 2, 0]}
+          geometry={SHARED_PLATE_GEO}
+          material={ironMat}
+          castShadow
+          receiveShadow
         />
       ))}
 
@@ -107,9 +120,7 @@ function SlopedStairRailing({ x, startZ, endZ, startY, endY, height, ironMat }) 
 
 export function StaircaseAndMezzanine() {
   const { mezzanine, room, colors, materials } = SCENE_CONFIG;
-  const oakPBR = useMemo(() => getWoodPBR(3, 3, false), []);
   const tadelaktPBR = useMemo(() => getTadelaktPBR(1, 3), []);
-  const fabricPBR = useMemo(() => getFabricPBR(8, 8), []);
   const kilimPBR = useMemo(() => getKilimPBR(), []);
 
   const ironMat = useMemo(
@@ -170,8 +181,13 @@ export function StaircaseAndMezzanine() {
 
   const treadInstRef = useRef(null);
   const sharedTreadGeo = useMemo(
-    () => new THREE.BoxGeometry(stairWidth, 0.075, stepDepth + 0.045),
+    () => new RoundedBoxGeometry(stairWidth, RAIL.treadThickness, stepDepth + 0.045, 3, RAIL.treadBevel),
     [stairWidth, stepDepth]
+  );
+  const bracketInstRef = useRef(null);
+  const sharedBracketGeo = useMemo(
+    () => new THREE.BoxGeometry(RAIL.bracketWidth, RAIL.bracketHeight, stepDepth * 0.7),
+    [stepDepth]
   );
 
   useEffect(() => {
@@ -186,15 +202,32 @@ export function StaircaseAndMezzanine() {
       inst.setMatrixAt(idx, dummy.matrix);
     }
     inst.instanceMatrix.needsUpdate = true;
+
+    // Steel carriage brackets: one per tread on each stringer
+    const brackets = bracketInstRef.current;
+    if (!brackets) return;
+    let b = 0;
+    for (let idx = 0; idx < stepCount; idx += 1) {
+      const y = (idx + 1) * stepRise - 0.035 - RAIL.treadThickness / 2 - RAIL.bracketHeight / 2;
+      const z = stairStartZ - (idx + 0.5) * stepDepth;
+      [-RAIL.stringerOffset, RAIL.stringerOffset].forEach((ox) => {
+        dummy.position.set(stairCenterX + ox, y, z);
+        dummy.updateMatrix();
+        brackets.setMatrixAt(b, dummy.matrix);
+        b += 1;
+      });
+    }
+    brackets.instanceMatrix.needsUpdate = true;
   }, [stepCount, stepRise, stepDepth, stairStartZ, stairCenterX]);
 
   useEffect(() => {
     return () => {
       ironMat.dispose();
       sharedTreadGeo.dispose();
+      sharedBracketGeo.dispose();
       poufGeo.dispose();
     };
-  }, [ironMat, sharedTreadGeo, poufGeo]);
+  }, [ironMat, sharedTreadGeo, sharedBracketGeo, poufGeo]);
 
   return (
     <group>
@@ -239,7 +272,7 @@ export function StaircaseAndMezzanine() {
       </RigidBody>
 
       {/* Twin Charcoal-Bronze Structural Steel Stair Stringer Beams */}
-      {[-0.55, 0.55].map((offsetX) => (
+      {[-RAIL.stringerOffset, RAIL.stringerOffset].map((offsetX) => (
         <mesh
           key={offsetX}
           position={[stairCenterX + offsetX, floorY / 2 - 0.11, rampMidZ]}
@@ -252,20 +285,10 @@ export function StaircaseAndMezzanine() {
       ))}
 
       {/* 16 Instanced Floating White-Oak Stair Treads (1 Draw Call!) */}
-      <instancedMesh
-        ref={treadInstRef}
-        args={[sharedTreadGeo, null, stepCount]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial
-          map={oakPBR.map || null}
-          normalMap={oakPBR.normalMap || null}
-          normalScale={[0.5, 0.5]}
-          roughnessMap={oakPBR.roughnessMap || null}
-          roughness={1.0}
-        />
+      <instancedMesh ref={treadInstRef} args={[sharedTreadGeo, null, stepCount]} castShadow receiveShadow>
+        <PBRMaterial slot="floorOak" color={colors.floorOakAlbedo} repeat={[0.6, 0.15]} roughness={0.8} />
       </instancedMesh>
+      <instancedMesh ref={bracketInstRef} args={[sharedBracketGeo, ironMat, stepCount * 2]} castShadow />
 
       {/* Properly Aligned Z-Axis Inclined Wrought-Iron Staircase Railing */}
       <SlopedStairRailing
@@ -298,12 +321,7 @@ export function StaircaseAndMezzanine() {
       </mesh>
       <mesh position={[deckCX, floorY + 0.008, deckCZ]} receiveShadow>
         <boxGeometry args={[deckW - 0.04, 0.016, deckD - 0.04]} />
-        <meshStandardMaterial
-          map={oakPBR.map || null}
-          normalMap={oakPBR.normalMap || null}
-          roughnessMap={oakPBR.roughnessMap || null}
-          roughness={1.0}
-        />
+        <PBRMaterial slot="floorOak" color={colors.floorOakAlbedo} repeat={[3, 2]} roughness={0.85} />
       </mesh>
 
       <mesh position={[landCX, slabCenterY, landCZ]} receiveShadow>
@@ -312,12 +330,7 @@ export function StaircaseAndMezzanine() {
       </mesh>
       <mesh position={[landCX, floorY + 0.008, landCZ]} receiveShadow>
         <boxGeometry args={[landW - 0.04, 0.016, landD - 0.04]} />
-        <meshStandardMaterial
-          map={oakPBR.map || null}
-          normalMap={oakPBR.normalMap || null}
-          roughnessMap={oakPBR.roughnessMap || null}
-          roughness={1.0}
-        />
+        <PBRMaterial slot="floorOak" color={colors.floorOakAlbedo} repeat={[3, 2]} roughness={0.85} />
       </mesh>
 
       {/* Mezzanine South Overlook Horizontal Wrought-Iron Railing */}
@@ -345,27 +358,13 @@ export function StaircaseAndMezzanine() {
 
       {/* Recessed Warm LED Soffit Downlights Under Mezzanine */}
       {[-1.2, 1.4, 4.0].map((lx) => (
-        <mesh key={lx} position={[lx, floorY - slabThickness - 0.006, -8.6]}>
-          <cylinderGeometry args={[0.075, 0.075, 0.01, 14]} />
-          <meshStandardMaterial
-            color="#fff9eb"
-            emissive="#ffe0a8"
-            emissiveIntensity={2.4}
-          />
-        </mesh>
+        <RecessedCanLight key={lx} position={[lx, floorY - slabThickness, -8.6]} />
       ))}
 
       {/* Upstairs Mezzanine Daybed & Sculpted Kilim Floor Pouf */}
       <mesh position={[2.6, floorY + 0.21, -10.85]} castShadow receiveShadow>
         <boxGeometry args={[2.3, 0.38, 0.86]} />
-        <meshPhysicalMaterial
-          map={fabricPBR.map || null}
-          normalMap={fabricPBR.normalMap || null}
-          color="#ebe2d3"
-          roughness={0.86}
-          sheen={0.8}
-          sheenRoughness={0.6}
-        />
+        <UpholsteryMaterial color={colors.upholsterySeat} repeat={[4, 1.5]} />
       </mesh>
       <mesh
         geometry={poufGeo}

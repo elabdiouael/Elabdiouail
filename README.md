@@ -30,6 +30,12 @@ Visitors walk freely inside a minimal architectural exhibition hall where engine
   - `src/config/player.config.js`
   - `src/config/interaction.config.js`
 
+## Photoreal ArchViz Pipeline
+
+- **Real CC0 assets (Poly Haven):** `npm run assets:fetch` runs `scripts/fetch-archviz-assets.mjs`. It queries the live API, downloads a 2K daylight HDRI, scanned PBR sets (oak floor 2K, plaster, limestone, walnut, linen, exterior plaster, terracotta) and 12 models, checks md5s, optimizes models with `gltf-transform` (Draco + WebP ≤1024px), and writes `public/assets/asset-manifest.json`. The Draco decoder is served locally from `public/draco/`.
+- **Modules:** `src/scene/{assets,materials,lighting,architecture,props,exterior,postprocessing}` plus `src/utils` (`normalizeAndGroundModel`, `boxProjectUVs`, `fitDirectionalShadow`, `disposeObject3D`).
+- **Config:** `src/config/assets.config.js`, `lighting.config.js`, `quality.config.js` (Ultra/Balanced presets, toggled in the Esc menu).
+
 ## Development
 
 ```bash

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "assets:fetch": "NODE_USE_ENV_PROXY=1 node scripts/fetch-archviz-assets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

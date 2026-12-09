@@ -45,3 +45,4 @@ next-env.d.ts
 *_context.md
 *.context.md
 # <<< AI_CONTEXT_MAP_IGNORE <<<
+.asset-cache/

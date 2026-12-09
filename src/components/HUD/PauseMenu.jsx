@@ -1,5 +1,6 @@
 'use client';
 
+import { QualityToggle } from '@/components/HUD/QualityToggle';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './PauseMenu.module.css';
@@ -69,6 +70,8 @@ export function PauseMenu() {
             Classic HTML View
           </button>
         </div>
+
+        <QualityToggle />
       </div>
     </div>
   );

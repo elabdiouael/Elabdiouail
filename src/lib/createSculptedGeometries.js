@@ -10,7 +10,7 @@ export function createPlushCushionGeometry(
   thickness = 0.18,
   seed = 1
 ) {
-  const geo = new THREE.BoxGeometry(width, height, thickness, 10, 8, 4);
+  const geo = new THREE.BoxGeometry(width, height, thickness, 28, 24, 6);
   const pos = geo.attributes.position;
   const hw = width / 2;
   const hh = height / 2;
@@ -131,31 +131,6 @@ export function createDrapedCurtainGeometry(
     pos.setXYZ(i, x, y, z);
   }
 
-  geo.computeVertexNormals();
-  return geo;
-}
-
-/**
- * Sculpted glazed Moroccan ceramic amphora vase via LatheGeometry
- * with real lip, tapered neck, rounded belly, and inner wall thickness.
- */
-export function createCeramicVaseGeometry() {
-  const points = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.072, 0.0),
-    new THREE.Vector2(0.078, 0.02),
-    new THREE.Vector2(0.118, 0.09),
-    new THREE.Vector2(0.126, 0.165),
-    new THREE.Vector2(0.104, 0.235),
-    new THREE.Vector2(0.068, 0.285),
-    new THREE.Vector2(0.062, 0.325),
-    new THREE.Vector2(0.076, 0.352), // Flared ceramic rim
-    new THREE.Vector2(0.064, 0.355), // Rim top lip
-    new THREE.Vector2(0.052, 0.325), // Inner throat wall
-    new THREE.Vector2(0.048, 0.25),
-    new THREE.Vector2(0.0, 0.24),
-  ];
-  const geo = new THREE.LatheGeometry(points, 28);
   geo.computeVertexNormals();
   return geo;
 }

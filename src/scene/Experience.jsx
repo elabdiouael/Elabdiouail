@@ -5,17 +5,26 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Physics } from '@react-three/rapier';
 import * as THREE from 'three';
+import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
+import { QUALITY_CONFIG } from '@/config/quality.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { useFocusRaycast } from '@/hooks/useFocusRaycast';
+import { useQualityPreset } from '@/hooks/useQualityPreset';
+import { preloadArchvizModels } from '@/scene/assets/useArchvizModel';
 import { Environment } from '@/scene/Environment';
 import { ExhibitsManager } from '@/scene/Exhibits/ExhibitsManager';
-import { Lighting } from '@/scene/Lighting';
+import { CourtyardExterior } from '@/scene/exterior/CourtyardExterior';
+import { LightingRig } from '@/scene/lighting/LightingRig';
+import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
 import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
-import { PostProcessing } from '@/scene/PostProcessing';
+import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
 import { GalleryRoom } from '@/scene/Room/GalleryRoom';
-import { VolumetricSunbeams } from '@/scene/VolumetricSunbeams';
+
+// Start streaming HDRI-independent assets immediately so the loader reports real progress.
+preloadPBRTextures();
+preloadArchvizModels();
 
 function FocusRaycastRunner() {
   useFocusRaycast();
@@ -25,7 +34,6 @@ function FocusRaycastRunner() {
 function SnapSettleController() {
   const { setFrameloop, invalidate } = useThree();
   const framesRef = useRef(0);
-
   useFrame(() => {
     framesRef.current += 1;
     if (framesRef.current === 4) {
@@ -36,19 +44,25 @@ function SnapSettleController() {
   return null;
 }
 
+function devicePixelCap(maxDpr) {
+  const native = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+  return Math.min(native, maxDpr);
+}
+
 export default function Experience() {
   const playerBodyRef = useRef(null);
-  const [maxDpr, setMaxDpr] = useState(SCENE_CONFIG.dpr[1]);
+  const quality = useQualityPreset();
+  const [degraded, setDegraded] = useState(false);
   const [sx, sy, sz] = PLAYER_CONFIG.spawnPosition;
   const isSnapMode =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).has('snap');
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('snap');
+  const maxDpr = degraded ? QUALITY_CONFIG.degradedDpr : devicePixelCap(quality.maxDpr);
 
   return (
     <Canvas
-      shadows
+      shadows={{ type: THREE.PCFShadowMap }}
       style={{ width: '100%', height: '100%', display: 'block' }}
-      dpr={isSnapMode ? 1 : [SCENE_CONFIG.dpr[0], maxDpr]}
+      dpr={isSnapMode ? 1 : [1, maxDpr]}
       camera={{
         position: [sx, sy + PLAYER_CONFIG.eyeHeightOffset, sz],
         fov: SCENE_CONFIG.cameraFov,
@@ -56,24 +70,22 @@ export default function Experience() {
         far: SCENE_CONFIG.cameraFar,
       }}
       gl={{
-        antialias: true,
+        antialias: false,
+        stencil: false,
         powerPreference: 'high-performance',
         preserveDrawingBuffer: isSnapMode,
         outputColorSpace: THREE.SRGBColorSpace,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: SCENE_CONFIG.toneMappingExposure,
+        toneMappingExposure: LIGHTING_CONFIG.renderer.exposure,
       }}
       onCreated={({ gl }) => {
         gl.domElement.setAttribute('data-gallery-canvas', 'true');
       }}
     >
-      <PerformanceMonitor
-        onIncline={() => setMaxDpr(SCENE_CONFIG.dpr[1])}
-        onDecline={() => setMaxDpr(1.25)}
-      />
+      <PerformanceMonitor onIncline={() => setDegraded(false)} onDecline={() => setDegraded(true)} />
       <AdaptiveDpr pixelated={false} />
 
-      <Lighting />
+      <LightingRig />
 
       <Suspense fallback={null}>
         <Environment />
@@ -82,8 +94,8 @@ export default function Experience() {
           <ExhibitsManager />
           <Player bodyRef={playerBodyRef} />
         </Physics>
+        <CourtyardExterior />
 
-        <VolumetricSunbeams />
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />
         <PostProcessing />

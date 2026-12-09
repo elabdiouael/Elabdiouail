@@ -1,0 +1,67 @@
+.wrap {
+  margin-bottom: var(--space-6);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-tertiary);
+  margin-bottom: var(--space-2);
+}
+
+.percent {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-secondary);
+}
+
+.track {
+  width: 100%;
+  height: 3px;
+  background: var(--color-surface-chip);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-emerald));
+  transform-origin: left center;
+  transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.detail {
+  display: flex;
+  gap: var(--space-2);
+  min-height: 1.2em;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.kind {
+  color: var(--color-accent-emerald);
+}
+
+.item {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

@@ -2,12 +2,13 @@
 
 import { Ceiling } from '@/scene/Room/Ceiling';
 import { CenterDesk } from '@/scene/Room/CenterDesk';
+import { MicroDetails } from '@/scene/Room/MicroDetails';
 import { Floor } from '@/scene/Room/Floor';
 import { MoroccanSalon } from '@/scene/Room/MoroccanSalon';
 import { RoomDecor } from '@/scene/Room/RoomDecor';
 import { StaircaseAndMezzanine } from '@/scene/Room/StaircaseAndMezzanine';
 import { Walls } from '@/scene/Room/Walls';
-import { WindowsAndExterior } from '@/scene/Room/WindowsAndExterior';
+import { Windows } from '@/scene/Room/Windows';
 
 export function GalleryRoom() {
   return (
@@ -15,11 +16,12 @@ export function GalleryRoom() {
       <Floor />
       <Walls />
       <Ceiling />
-      <WindowsAndExterior />
+      <Windows />
       <MoroccanSalon />
       <StaircaseAndMezzanine />
       <RoomDecor />
       <CenterDesk />
+      <MicroDetails />
     </group>
   );
 }

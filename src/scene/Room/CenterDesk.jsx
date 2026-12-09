@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import { RigidBody } from '@react-three/rapier';
@@ -12,36 +12,18 @@ import {
   registerExhibitMesh,
   unregisterExhibitMesh,
 } from '@/hooks/useFocusRaycast';
-import {
-  getTadelaktPBR,
-  getWoodPBR,
-} from '@/lib/createPBRMaterials';
-import { createPlaceholderTexture } from '@/lib/createPlaceholderTexture';
-import { createCeramicVaseGeometry } from '@/lib/createSculptedGeometries';
+import { PBRMaterial } from '@/scene/materials/PBRMaterial';
+import { ArchvizModel } from '@/scene/assets/ArchvizModel';
+import { PortfolioTablet } from '@/scene/props/PortfolioTablet';
 import { useGameStore } from '@/store/useGameStore';
 
 export function CenterDesk() {
-  const { desk, colors, floorLayers } = SCENE_CONFIG;
+  const { desk, colors, floorLayers, props } = SCENE_CONFIG;
   const isFocused = useGameStore((s) => s.focusedId === ABOUT_EXHIBIT.id);
 
   const hitMeshRef = useRef(null);
   const trimMaterialRef = useRef(null);
-  const walnutPBR = useMemo(() => getWoodPBR(0.28, 1.0, true), []);
-  const tadelaktPBR = useMemo(() => getTadelaktPBR(2, 1), []);
-  const vaseGeometry = useMemo(() => createCeramicVaseGeometry(), []);
 
-  const placardTexture = useMemo(
-    () =>
-      createPlaceholderTexture({
-        title: ABOUT_EXHIBIT.title,
-        category: ABOUT_EXHIBIT.category,
-        year: 'RESIDENCE & STUDIO',
-        techStack: ['CURATOR DOSSIER', 'PRESS E TO CONNECT'],
-        accentColor: ABOUT_EXHIBIT.accentColor,
-        videoUrl: null,
-      }),
-    []
-  );
 
   useEffect(() => {
     const mesh = hitMeshRef.current;
@@ -50,13 +32,6 @@ export function CenterDesk() {
       unregisterExhibitMesh(ABOUT_EXHIBIT.id, mesh);
     };
   }, []);
-
-  useEffect(() => {
-    return () => {
-      vaseGeometry.dispose();
-      if (placardTexture) placardTexture.dispose();
-    };
-  }, [vaseGeometry, placardTexture]);
 
   useFrame((_, delta) => {
     const mat = trimMaterialRef.current;
@@ -101,14 +76,7 @@ export function CenterDesk() {
           castShadow
           receiveShadow
         >
-          <meshStandardMaterial
-            map={tadelaktPBR.map || null}
-            normalMap={tadelaktPBR.normalMap || null}
-            normalScale={[0.45, 0.45]}
-            roughnessMap={tadelaktPBR.roughnessMap || null}
-            color={colors.deskBody}
-            roughness={1.0}
-          />
+          <PBRMaterial slot="tadelakt" color={colors.deskBody} normalScale={0.5} roughness={0.9} />
         </RoundedBox>
 
         {/* Beveled Oiled Walnut Overhanging Countertop */}
@@ -124,13 +92,7 @@ export function CenterDesk() {
           castShadow
           receiveShadow
         >
-          <meshStandardMaterial
-            map={walnutPBR.map || null}
-            normalMap={walnutPBR.normalMap || null}
-            normalScale={[0.45, 0.45]}
-            roughnessMap={walnutPBR.roughnessMap || null}
-            roughness={0.95}
-          />
+          <PBRMaterial slot="cedar" repeat={[1.1, 0.7]} roughness={0.65} />
         </RoundedBox>
       </RigidBody>
 
@@ -179,74 +141,15 @@ export function CenterDesk() {
         </mesh>
       </group>
 
-      {/* Sculpted Glazed Moroccan Ceramic Amphora Vase (Replaces Primitive Green Cone!) */}
-      <mesh
-        geometry={vaseGeometry}
-        position={[0.66, surfaceY, -0.18]}
-        castShadow
-        receiveShadow
-      >
-        <meshPhysicalMaterial
-          color="#0e5b47"
-          roughness={0.14}
-          metalness={0.05}
-          clearcoat={0.95}
-          clearcoatRoughness={0.08}
-        />
-      </mesh>
+      {/* Real scanned glazed ceramic vase + stacked reference books */}
+      <ArchvizModel slot="vaseCeramic" height={props.deskVaseHeight} position={[0.66, surfaceY, -0.2]} />
+      <ArchvizModel slot="booksShort" height={props.deskBooksHeight} position={[0.58, surfaceY, 0.3]} rotation={[0, -Math.PI / 2 + 0.08, 0]} />
 
-      {/* Framed Beveled Portfolio Centerpiece Display with Glass Cover */}
-      <group
+      <PortfolioTablet
+        ref={trimMaterialRef}
         position={[-0.02, placardY + 0.025, 0.08]}
-        rotation={[desk.placardTilt, 0, 0]}
-      >
-        <RoundedBox
-          args={[desk.placardWidth, desk.placardHeight, desk.placardDepth]}
-          radius={0.012}
-          smoothness={2}
-          castShadow
-        >
-          <meshStandardMaterial
-            ref={trimMaterialRef}
-            color={isFocused ? colors.accentBlue : colors.darkBronze}
-            emissive={colors.accentBlue}
-            emissiveIntensity={0}
-            roughness={0.3}
-            metalness={0.72}
-          />
-        </RoundedBox>
-
-        {/* Crisp Archival Display Surface */}
-        <mesh
-          position={[0, desk.placardHeight / 2 + 0.002, 0]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <planeGeometry args={[desk.placardWidth - 0.06, desk.placardDepth - 0.06]} />
-          <meshStandardMaterial
-            map={placardTexture || null}
-            emissiveMap={placardTexture || null}
-            emissive="#ffffff"
-            emissiveIntensity={0.08}
-            roughness={0.35}
-          />
-        </mesh>
-
-        {/* Subtle Clearcoated Anti-Reflective Glass Screen Sheet */}
-        <mesh
-          position={[0, desk.placardHeight / 2 + 0.0045, 0]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <planeGeometry args={[desk.placardWidth - 0.05, desk.placardDepth - 0.05]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            transparent
-            opacity={0.04}
-            roughness={0.05}
-            clearcoat={0.85}
-            reflectivity={0.6}
-          />
-        </mesh>
-      </group>
+        isFocused={isFocused}
+      />
     </group>
   );
 }

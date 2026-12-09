@@ -1,9 +1,21 @@
 import { create } from 'zustand';
+import { QUALITY_CONFIG, QUALITY_PRESETS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/projects';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 
+function readStoredQuality() {
+  if (typeof window === 'undefined') return QUALITY_CONFIG.defaultPreset;
+  try {
+    const stored = window.localStorage.getItem(QUALITY_CONFIG.storageKey);
+    return stored && QUALITY_PRESETS[stored] ? stored : QUALITY_CONFIG.defaultPreset;
+  } catch {
+    return QUALITY_CONFIG.defaultPreset;
+  }
+}
+
 export const useGameStore = create((set, get) => ({
   phase: 'start',
+  quality: readStoredQuality(),
   focusedId: null,
   tourIndex: 0,
   isPointerLocked: false,
@@ -86,6 +98,16 @@ export const useGameStore = create((set, get) => ({
       isClassicView: true,
       isPointerLocked: false,
     });
+  },
+
+  setQuality: (preset) => {
+    if (!QUALITY_PRESETS[preset] || get().quality === preset) return;
+    try {
+      window.localStorage.setItem(QUALITY_CONFIG.storageKey, preset);
+    } catch {
+      /* storage unavailable (private mode) — keep in-memory value */
+    }
+    set({ quality: preset });
   },
 
   closeClassicView: () =>

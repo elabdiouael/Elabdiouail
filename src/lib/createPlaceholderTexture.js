@@ -1,16 +1,21 @@
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 
-export function createPlaceholderTexture(project) {
+/**
+ * Editorial placard canvas. `pixelScale` renders at a higher backing
+ * resolution (crisp high-DPI typography) while keeping the same layout units.
+ */
+export function createPlaceholderTexture(project, { pixelScale = 1, anisotropy = 4 } = {}) {
   if (typeof document === 'undefined') return null;
 
   const { width, height } = INTERACTION_CONFIG.placeholderTexture;
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = Math.round(width * pixelScale);
+  canvas.height = Math.round(height * pixelScale);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
+  ctx.scale(pixelScale, pixelScale);
 
   const accent = project.accentColor || '#1e3a8a';
 
@@ -79,7 +84,8 @@ export function createPlaceholderTexture(project) {
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.anisotropy = anisotropy;
+  texture.generateMipmaps = true;
   texture.needsUpdate = true;
 
   return texture;

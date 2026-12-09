@@ -3,7 +3,8 @@
 import { useMemo } from 'react';
 import { RigidBody } from '@react-three/rapier';
 import { SCENE_CONFIG } from '@/config/scene.config';
-import { getWoodPBR } from '@/lib/createPBRMaterials';
+import { RecessedCanLight } from '@/scene/architecture/RecessedCanLight';
+import { PBRMaterial } from '@/scene/materials/PBRMaterial';
 
 const SPUTNIK_ARMS = [
   [0.65, 0.22, 0.15],
@@ -64,28 +65,8 @@ function SputnikChandelier({ position, dropLength = 1.25 }) {
   );
 }
 
-function RecessedDownlight({ position }) {
-  return (
-    <group position={position}>
-      <mesh>
-        <cylinderGeometry args={[0.09, 0.09, 0.015, 16]} />
-        <meshStandardMaterial color="#231f1c" metalness={0.75} roughness={0.32} />
-      </mesh>
-      <mesh position={[0, -0.009, 0]}>
-        <cylinderGeometry args={[0.064, 0.064, 0.008, 16]} />
-        <meshStandardMaterial
-          color="#fffaf0"
-          emissive="#ffe2ab"
-          emissiveIntensity={2.2}
-        />
-      </mesh>
-    </group>
-  );
-}
-
 export function Ceiling() {
   const { room, skylight, colors } = SCENE_CONFIG;
-  const cedarPBR = useMemo(() => getWoodPBR(3, 1, true), []);
 
   const t = room.wallThickness;
   const centralWidth = room.patioHalfWidth * 2 + t * 2;
@@ -182,12 +163,7 @@ export function Ceiling() {
           <boxGeometry
             args={[skylight.width - 0.04, skylight.louverHeight, skylight.louverThickness]}
           />
-          <meshStandardMaterial
-            map={cedarPBR.map || null}
-            normalMap={cedarPBR.normalMap || null}
-            roughnessMap={cedarPBR.roughnessMap || null}
-            roughness={1.0}
-          />
+          <PBRMaterial slot="cedar" repeat={[3, 0.3]} roughness={0.8} />
         </mesh>
       ))}
 
@@ -195,12 +171,7 @@ export function Ceiling() {
       {[7.0, 8.6, 10.2, 11.6].map((zPos) => (
         <mesh key={`beam-${zPos}`} position={[0, room.wingHeight - 0.09, zPos]} castShadow>
           <boxGeometry args={[room.patioHalfWidth * 2 - 0.1, 0.16, 0.14]} />
-          <meshStandardMaterial
-            map={cedarPBR.map || null}
-            normalMap={cedarPBR.normalMap || null}
-            roughnessMap={cedarPBR.roughnessMap || null}
-            roughness={1.0}
-          />
+          <PBRMaterial slot="cedar" repeat={[3, 0.3]} roughness={0.8} />
         </mesh>
       ))}
 
@@ -210,16 +181,16 @@ export function Ceiling() {
 
       {/* Recessed Architectural Downlights */}
       {[
-        [-8.3, room.wingHeight - 0.01, -3.2],
-        [-8.3, room.wingHeight - 0.01, 3.2],
-        [8.3, room.wingHeight - 0.01, -3.2],
-        [8.3, room.wingHeight - 0.01, 3.2],
-        [-2.6, room.wingHeight - 0.01, 7.8],
-        [2.6, room.wingHeight - 0.01, 7.8],
-        [-2.6, room.wingHeight - 0.01, 10.8],
-        [2.6, room.wingHeight - 0.01, 10.8],
+        [-8.3, room.wingHeight, -3.2],
+        [-8.3, room.wingHeight, 3.2],
+        [8.3, room.wingHeight, -3.2],
+        [8.3, room.wingHeight, 3.2],
+        [-2.6, room.wingHeight, 7.8],
+        [2.6, room.wingHeight, 7.8],
+        [-2.6, room.wingHeight, 10.8],
+        [2.6, room.wingHeight, 10.8],
       ].map(([lx, ly, lz], idx) => (
-        <RecessedDownlight key={idx} position={[lx, ly, lz]} />
+        <RecessedCanLight key={idx} position={[lx, ly, lz]} />
       ))}
     </group>
   );

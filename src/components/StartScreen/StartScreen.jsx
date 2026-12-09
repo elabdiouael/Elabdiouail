@@ -1,6 +1,7 @@
 'use client';
 
 import { useProgress } from '@react-three/drei';
+import { LoadingProgress } from '@/components/Loading/LoadingProgress';
 import { ABOUT_EXHIBIT } from '@/data/projects';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
@@ -13,13 +14,11 @@ export function StartScreen({ isTouch }) {
   const startTour = useGameStore((s) => s.startTour);
   const openClassicView = useGameStore((s) => s.openClassicView);
 
-  const { active, progress } = useProgress();
+  const { active } = useProgress();
 
   if (phase !== 'start' || isClassicView) {
     return null;
   }
-
-  const displayPercent = active ? Math.round(progress) : 100;
 
   const handleEnterExplore = () => {
     enterExplore();
@@ -50,18 +49,7 @@ export function StartScreen({ isTouch }) {
           wings and up the staircase to the mezzanine overlook.
         </p>
 
-        <div className={styles.progressWrap} aria-live="polite">
-          <div className={styles.progressMeta}>
-            <span>{active ? 'Preparing gallery space' : 'Exhibition ready'}</span>
-            <span>{displayPercent}%</span>
-          </div>
-          <div className={styles.progressTrack}>
-            <div
-              className={styles.progressFill}
-              style={{ width: `${displayPercent}%` }}
-            />
-          </div>
-        </div>
+        <LoadingProgress />
 
         <div className={styles.actions}>
           {isTouch ? (
@@ -70,6 +58,8 @@ export function StartScreen({ isTouch }) {
                 type="button"
                 id="btn-quick-tour-primary"
                 className={styles.primaryBtn}
+                disabled={active}
+                aria-disabled={active}
                 onClick={handleStartTour}
                 aria-label="Start guided gallery tour"
               >
@@ -91,6 +81,8 @@ export function StartScreen({ isTouch }) {
                 type="button"
                 id="btn-enter-gallery"
                 className={styles.primaryBtn}
+                disabled={active}
+                aria-disabled={active}
                 onClick={handleEnterExplore}
                 aria-label="Enter 3D gallery in first-person walk mode"
               >
