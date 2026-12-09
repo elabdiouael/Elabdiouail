@@ -5,27 +5,52 @@ import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { ContactShadows } from '@/scene/furniture/ContactShadows';
 import { GalleryBench } from '@/scene/furniture/GalleryBench';
+import { NookSideTable } from '@/scene/furniture/NookSideTable';
+import { Planter } from '@/scene/furniture/Planter';
+import { Rug } from '@/scene/furniture/Rug';
 import { SculpturePlinth } from '@/scene/furniture/SculpturePlinth';
+import { WallNiche } from '@/scene/furniture/WallNiche';
 
-/** Benches, lounge seating, planting and plinths from furniture.config.js. */
+/** A scanned model, seated in a sculpted planter when the scan has no pot of its own. */
+function PlacedModel({ m }) {
+  const rotation = [0, m.rotY, 0];
+  return (
+    <group>
+      {m.planter ? (
+        <Planter type={m.planter} position={m.pos}>
+          <ArchvizModel slot={m.slot} height={m.height} rotation={rotation} />
+        </Planter>
+      ) : (
+        <ArchvizModel slot={m.slot} height={m.height} position={m.pos} rotation={rotation} />
+      )}
+      {m.shadow && (
+        <RigidBody type="fixed" colliders={false} position={m.pos} rotation={rotation}>
+          <CuboidCollider args={[m.shadow[0] * 0.4, 0.5, m.shadow[1] * 0.4]} position={[0, 0.5, 0]} />
+        </RigidBody>
+      )}
+    </group>
+  );
+}
+
+/** Benches, rugs, lounge & nook seating, planting, plinths and niches from furniture.config.js. */
 export function FurnitureLayout() {
   return (
     <group>
+      {FURNITURE.rugs.map((r) => (
+        <Rug key={r.key} rug={r} />
+      ))}
       {FURNITURE.benches.map((b) => (
         <GalleryBench key={b.key} position={b.pos} rotY={b.rotY} />
       ))}
       {FURNITURE.models.map((m) => (
-        <group key={m.key}>
-          <ArchvizModel slot={m.slot} height={m.height} position={m.pos} rotation={[0, m.rotY, 0]} />
-          {m.shadow && (
-            <RigidBody type="fixed" colliders={false} position={m.pos} rotation={[0, m.rotY, 0]}>
-              <CuboidCollider args={[m.shadow[0] * 0.4, 0.5, m.shadow[1] * 0.4]} position={[0, 0.5, 0]} />
-            </RigidBody>
-          )}
-        </group>
+        <PlacedModel key={m.key} m={m} />
       ))}
+      <NookSideTable />
       {FURNITURE.plinths.map((p) => (
         <SculpturePlinth key={p.key} pos={p.pos} size={p.size} object={p.object} />
+      ))}
+      {FURNITURE.niches.map((n) => (
+        <WallNiche key={n.key} niche={n} />
       ))}
       <ContactShadows />
     </group>

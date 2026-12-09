@@ -4,30 +4,25 @@ import { ATMOSPHERE } from '@/config/atmosphere.config';
 export const windUniforms = { uWindTime: { value: 0 } };
 
 /**
- * Adds a GPU vertex-shader wind sway to every mesh under `root`
- * (materials are cloned so indoor uses of the same scan stay still).
+ * Injects a GPU wind sway into `material` (works for plain and instanced meshes).
  * Sway ramps with world height above `baseY` and phase-shifts across space.
- * Returns a cleanup that restores the original materials and disposes the clones.
  */
-export function applyWindSway(root, baseY = 0) {
+export function windifyMaterial(material, baseY = 0) {
   const { strength, speed, rampHeight } = ATMOSPHERE.wind;
-  const clones = [];
-  root.traverse((obj) => {
-    if (!obj.isMesh || obj.userData.windApplied) return;
-    obj.userData.windApplied = true;
-    const original = obj.material;
-    const material = original.clone();
-    clones.push({ obj, original, material });
-    // Per-plant base height is a uniform so every swaying material shares one program.
-    const base = { value: baseY };
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.uWindTime = windUniforms.uWindTime;
-      shader.uniforms.uWindBase = base;
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float uWindTime;\nuniform float uWindBase;')
-        .replace(
-          '#include <project_vertex>',
-          `vec4 windWorld = modelMatrix * vec4(transformed, 1.0);
+  // Per-plant base height is a uniform so every swaying material shares one program.
+  const base = { value: baseY };
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uWindTime = windUniforms.uWindTime;
+    shader.uniforms.uWindBase = base;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uWindTime;\nuniform float uWindBase;')
+      .replace(
+        '#include <project_vertex>',
+        `mat4 windModel = modelMatrix;
+  #ifdef USE_INSTANCING
+    windModel = modelMatrix * instanceMatrix;
+  #endif
+  vec4 windWorld = windModel * vec4(transformed, 1.0);
   float windK = clamp((windWorld.y - uWindBase) / ${rampHeight.toFixed(3)}, 0.0, 1.0);
   windK *= windK;
   float windT = uWindTime * ${speed.toFixed(3)};
@@ -36,11 +31,27 @@ export function applyWindSway(root, baseY = 0) {
     0.0,
     cos(windT * 0.8 + windWorld.z * 0.3) * 0.6
   ) * ${strength.toFixed(3)} * windK;
-  transformed += (inverse(modelMatrix) * vec4(windOffset, 0.0)).xyz;
+  transformed += (inverse(windModel) * vec4(windOffset, 0.0)).xyz;
   #include <project_vertex>`
-        );
-    };
-    material.customProgramCacheKey = () => 'wind-sway';
+      );
+  };
+  material.customProgramCacheKey = () => 'wind-sway';
+  return material;
+}
+
+/**
+ * Adds wind sway to every mesh under `root` (materials are cloned so indoor
+ * uses of the same scan stay still). Returns a cleanup that restores the
+ * original materials and disposes the clones.
+ */
+export function applyWindSway(root, baseY = 0) {
+  const clones = [];
+  root.traverse((obj) => {
+    if (!obj.isMesh || obj.userData.windApplied) return;
+    obj.userData.windApplied = true;
+    const original = obj.material;
+    const material = windifyMaterial(original.clone(), baseY);
+    clones.push({ obj, original, material });
     obj.material = material;
   });
   return () =>

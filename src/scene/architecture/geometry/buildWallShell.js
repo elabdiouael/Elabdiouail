@@ -18,14 +18,14 @@ function wallPieces(wall, revealH) {
 }
 
 /**
- * Merges every wall run of the museum into three static geometries (plaster,
- * concrete, shadow-gap reveal) plus the list of physics colliders.
+ * Merges every wall run of the museum into one static geometry per finish
+ * (plaster, concrete, charcoal) + the shadow-gap reveal, plus physics colliders.
  * Faces toward +axis get `finish.pos`, faces toward -axis `finish.neg`.
  */
 export function buildWallShell() {
   const { wallThickness: T, reveal } = MUSEUM;
   const half = T / 2;
-  const builders = { plaster: new QuadBuilder(), concrete: new QuadBuilder() };
+  const builders = { plaster: new QuadBuilder(), concrete: new QuadBuilder(), charcoal: new QuadBuilder() };
   const revealBuilder = new QuadBuilder();
   const colliders = [];
 
@@ -66,10 +66,6 @@ export function buildWallShell() {
     });
   });
 
-  return {
-    plaster: builders.plaster.build(),
-    concrete: builders.concrete.build(),
-    reveal: revealBuilder.build(),
-    colliders,
-  };
+  const finishes = Object.fromEntries(Object.entries(builders).map(([k, b]) => [k, b.build()]));
+  return { finishes, reveal: revealBuilder.build(), colliders };
 }

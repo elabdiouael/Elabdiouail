@@ -13,20 +13,24 @@ function subtractHole(rect, hole) {
 }
 
 /**
- * One merged ceiling-slab geometry for every zone. The atrium slab is deeper and
- * pierced by the skylight, so the slab edges form the recessed skylight well.
+ * Ceiling slabs merged per finish (`light` / `dark`, see zone.ceiling). The atrium
+ * slab is deeper and pierced by the skylight, forming the recessed well.
+ *
+ * Slabs stop on the wall CENTER lines, never on a wall face: a slab edge flush
+ * with the face of a taller neighbouring wall z-fights into a bright stray band.
  */
 export function buildCeilings() {
-  const { zones, wallThickness: T, ceilingThickness, skylight } = MUSEUM;
-  const half = T / 2;
-  const builder = new QuadBuilder();
+  const { zones, ceilingThickness, skylight } = MUSEUM;
+  const builders = { light: new QuadBuilder(), dark: new QuadBuilder() };
 
   Object.entries(zones).forEach(([name, zone]) => {
-    const grown = { x: [zone.x[0] - half, zone.x[1] + half], z: [zone.z[0] - half, zone.z[1] + half] };
+    const rect = { x: zone.x, z: zone.z };
     const thickness = name === 'atrium' ? skylight.wellDepth : ceilingThickness;
-    const rects = name === 'atrium' ? subtractHole(grown, skylight) : [grown];
-    rects.forEach((r) => addBox([r.x[0], zone.h, r.z[0]], [r.x[1], zone.h + thickness, r.z[1]], () => builder));
+    const rects = name === 'atrium' ? subtractHole(rect, skylight) : [rect];
+    const builder = builders[zone.ceiling];
+    // Down-facing faces only matter; skip tops so nothing pokes through taller walls.
+    rects.forEach((r) => addBox([r.x[0], zone.h, r.z[0]], [r.x[1], zone.h + thickness, r.z[1]], (f) => (f === 'py' ? null : builder)));
   });
 
-  return builder.build();
+  return { light: builders.light.build(), dark: builders.dark.build() };
 }

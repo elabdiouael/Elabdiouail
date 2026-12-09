@@ -5,6 +5,7 @@ import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROFILE } from '@/data/cv';
 import { CV_HEADER_EXHIBIT } from '@/data/exhibitRegistry';
 import { drawCvHeader } from '@/scene/exhibits/drawCvPanels';
+import { FrameDropShadow } from '@/scene/exhibits/FrameDropShadow';
 import { useCanvasTexture } from '@/scene/exhibits/useCanvasTexture';
 import { useFocusRegistration } from '@/scene/exhibits/useFocusRegistration';
 import { getSteelMaterial } from '@/scene/materials/sharedMaterials';
@@ -33,6 +34,7 @@ export function CvHeaderWall() {
           <cylinderGeometry args={[c.pinRadius, c.pinRadius, c.standoff + 0.022, 12]} />
         </mesh>
       ))}
+      <FrameDropShadow w={c.w} h={c.h} standoff={c.standoff} />
     </group>
   );
 }

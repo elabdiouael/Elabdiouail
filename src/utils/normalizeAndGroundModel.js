@@ -7,7 +7,7 @@ const center = new THREE.Vector3();
 /**
  * Scales `model` so its height equals `targetHeightMeters`, centers it on X/Z
  * and rests its lowest point exactly on `surfaceY` (parent-local space).
- * Enables shadows and calibrates env reflections on every mesh.
+ * Enables shadows (not on foliage), freezes mesh matrices and calibrates env reflections.
  */
 export function normalizeAndGroundModel(
   model,
@@ -31,9 +31,13 @@ export function normalizeAndGroundModel(
 
   model.traverse((child) => {
     if (!child.isMesh) return;
-    child.castShadow = castShadow;
-    child.receiveShadow = receiveShadow;
     const mats = Array.isArray(child.material) ? child.material : [child.material];
+    // Dense alpha-cut foliage never casts into the baked sun shadow map (cost + acne).
+    const foliage = /leaf|leaves|foliage/i.test(child.name) || mats.some((m) => m && (m.alphaTest > 0 || m.transparent));
+    child.castShadow = castShadow && !foliage;
+    child.receiveShadow = receiveShadow;
+    child.matrixAutoUpdate = false;
+    child.updateMatrix();
     mats.forEach((mat) => {
       if (!mat) return;
       if ('envMapIntensity' in mat) mat.envMapIntensity = envMapIntensity;

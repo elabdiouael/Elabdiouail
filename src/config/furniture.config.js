@@ -1,45 +1,79 @@
 /**
  * Furniture, planting and sculpture placements (meters, rotation in radians).
  * Model `height` is the real-world height each scan is normalized to.
+ * Scans face +Z at rotY = 0.
  */
 const PI = Math.PI;
 
 export const FURNITURE = {
   bench: { length: 1.9, depth: 0.5, seatHeight: 0.44, cushion: 0.09, legInset: 0.16, legSize: 0.04 },
+  /** Leather gallery benches ~3 m in front of the screens they face. */
   benches: [
-    { key: 'b1', pos: [12, 0, 7.4], rotY: PI / 2 },
-    { key: 'b2', pos: [12, 0, -1.6], rotY: PI / 2 },
-    { key: 'b3', pos: [12, 0, -7.4], rotY: 0 },
-    { key: 'a1', pos: [-13.2, 0, -6.2], rotY: 0 },
+    { key: 'b-atelier', pos: [9.0, 0, 4.6], rotY: PI / 2 },
+    { key: 'b-meridian', pos: [9.0, 0, -1.4], rotY: PI / 2 },
+    { key: 'b-pulse', pos: [8.0, 0, -4.0], rotY: 0 },
+    { key: 'b-orbit', pos: [7.0, 0, 2.0], rotY: PI / 2 },
+    { key: 'a-timeline', pos: [-9.4, 0, -1.2], rotY: PI / 2 },
   ],
 
+  /** `planter` = the scan ships without a pot: seat it in a sculpted planter. */
   models: [
-    // Lounge conversation group facing the glazing
-    { key: 'sofa', slot: 'sofa', height: 0.82, pos: [0, 0, -4.6], rotY: PI, shadow: [2.9, 1.1] },
-    { key: 'table', slot: 'coffeeTable', height: 0.4, pos: [0, 0, -6.3], rotY: PI / 2, shadow: [1.4, 0.8] },
-    { key: 'chairL', slot: 'loungeChair', height: 0.95, pos: [-2.1, 0, -7.9], rotY: 0.35, shadow: [1.0, 1.1] },
-    { key: 'chairR', slot: 'loungeChair', height: 0.95, pos: [2.1, 0, -7.9], rotY: -0.35, shadow: [1.0, 1.1] },
-    { key: 'books', slot: 'books', height: 0.2, pos: [-0.2, 0.4, -6.4], rotY: 0.3 },
-    { key: 'vaseTable', slot: 'vaseB', height: 0.3, pos: [0.25, 0.4, -6.0], rotY: 0 },
-    // Wing A reading corner
-    { key: 'armA1', slot: 'armChair', height: 0.92, pos: [-16.6, 0, 10.4], rotY: PI * 0.75, shadow: [0.95, 0.95] },
-    { key: 'armA2', slot: 'armChair', height: 0.92, pos: [-14.6, 0, 10.6], rotY: PI * 1.1, shadow: [0.95, 0.95] },
-    { key: 'lampA', slot: 'deskLamp', height: 0.55, pos: [-15.6, 0.62, 11.3], rotY: PI },
-    // Planting at skylight corners and transitions
-    { key: 'plantAtriumW', slot: 'plantTall', height: 2.1, pos: [-5.1, 0, 11.1], rotY: 0.4, shadow: [0.8, 0.8] },
-    { key: 'plantAtriumE', slot: 'plantBushy', height: 2.3, pos: [5.1, 0, 11.1], rotY: 1.1, shadow: [0.8, 0.8] },
-    { key: 'plantLoungeW', slot: 'plantBushy', height: 2.4, pos: [-5.2, 0, -11.1], rotY: 2.2, shadow: [0.8, 0.8] },
-    { key: 'plantLoungeE', slot: 'plantTall', height: 2.2, pos: [5.2, 0, -11.1], rotY: 0.9, shadow: [0.8, 0.8] },
-    { key: 'plantWingB', slot: 'plantTall', height: 2.0, pos: [17.1, 0, 11.1], rotY: 2.6, shadow: [0.8, 0.8] },
-    { key: 'plantWingA', slot: 'plantBushy', height: 2.2, pos: [-17.1, 0, -11.1], rotY: 0.2, shadow: [0.8, 0.8] },
-    { key: 'calathea', slot: 'plantCalathea', height: 0.62, pos: [2.3, 0, 4.0], rotY: 0.6, shadow: [0.9, 0.7] },
+    // Lounge: two lounge chairs angled at the courtyard view around a low table
+    { key: 'chairL', slot: 'loungeChair', height: 0.95, pos: [-1.35, 0, -4.3], rotY: 2.72, shadow: [1.0, 1.1] },
+    { key: 'chairR', slot: 'loungeChair', height: 0.95, pos: [1.35, 0, -4.3], rotY: -2.72, shadow: [1.0, 1.1] },
+    { key: 'table', slot: 'coffeeTable', height: 0.4, pos: [0, 0, -5.35], rotY: PI / 2, shadow: [1.4, 0.8] },
+    { key: 'books', slot: 'books', height: 0.2, pos: [-0.25, 0.4, -5.4], rotY: 0.3 },
+    { key: 'vaseTable', slot: 'vaseB', height: 0.3, pos: [0.3, 0.4, -5.2], rotY: 0 },
+    // Reading nook (Wing A, south-west corner)
+    { key: 'armA1', slot: 'armChair', height: 0.9, pos: [-10.85, 0, 6.05], rotY: 2.2, shadow: [0.95, 0.95] },
+    { key: 'armA2', slot: 'armChair', height: 0.9, pos: [-9.2, 0, 7.15], rotY: -2.84, shadow: [0.95, 0.95] },
+    // Planting at corners and transitions
+    { key: 'plantLoungeW', slot: 'plantTall', height: 1.9, pos: [-3.35, 0, -6.35], rotY: 0.9, shadow: [0.8, 0.8] },
+    { key: 'plantLoungeE', slot: 'plantBushy', height: 1.75, pos: [3.35, 0, -6.35], rotY: 2.2, shadow: [0.8, 0.8], planter: 'stone' },
+    { key: 'plantWingA', slot: 'plantTall', height: 1.8, pos: [-4.65, 0, -6.35], rotY: 0.2, shadow: [0.8, 0.8] },
+    { key: 'calatheaW', slot: 'plantCalathea', height: 0.55, pos: [-3.35, 0, 7.3], rotY: 0.6, shadow: [0.7, 0.7], planter: 'terracotta' },
+    { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
   ],
 
-  /** White plinths carrying sculptural objects. */
-  plinths: [
-    { key: 'bust', pos: [-4.1, 0, 1.4], size: [0.46, 1.05, 0.46], object: { slot: 'bust', height: 0.52, rotY: 0.5 } },
-    { key: 'vase', pos: [4.1, 0, 1.4], size: [0.42, 0.9, 0.42], object: { slot: 'vaseA', height: 0.48, rotY: 0 } },
-    { key: 'lampPlinth', pos: [-15.6, 0, 11.3], size: [0.5, 0.62, 0.5], object: null },
+  /** Sculpted planters: tapered body (lathe), rolled lip and dark soil. */
+  planters: {
+    terracotta: { radiusTop: 0.27, radiusBottom: 0.2, height: 0.5, color: '#a5583a', roughness: 0.85 },
+    stone: { radiusTop: 0.36, radiusBottom: 0.3, height: 0.42, color: '#3b3733', roughness: 0.7 },
+    soilColor: '#2a211b',
+    soilInset: 0.04,
+  },
+
+  /** Rugs: woven low-pile wool slabs (top at y = thickness, nothing coplanar). */
+  rugs: [
+    { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
+    { key: 'nook', center: [-10.0, 6.75], size: [2.6, 2.0], rotY: 0.35, palette: ['#cdbb9c', '#a98e6c', '#6f4b33'] },
   ],
-  plinthColor: '#f1efea',
+  rugThickness: 0.012,
+
+  /** Reading nook: travertine-topped walnut side table, stacked books, cup and the lamp. */
+  nook: {
+    table: { pos: [-10.55, 0, 7.4], topRadius: 0.3, topThickness: 0.035, height: 0.52, baseColor: '#4a3426' },
+    lamp: { slot: 'deskLamp', height: 0.5, rotY: 0.6 },
+    /** Warm bulb (2700K point light) inside the lamp shade. */
+    bulb: [-10.44, 0.98, 7.32],
+    books: [
+      { size: [0.24, 0.03, 0.17], color: '#2f4b46' },
+      { size: [0.22, 0.025, 0.16], color: '#c8b48f' },
+      { size: [0.2, 0.028, 0.15], color: '#7a3b2a' },
+    ],
+    cup: { radius: 0.038, height: 0.075, color: '#ece4d6' },
+  },
+
+  /** White plinths carrying sculptural objects; `lightFrom` = side the track head lights it from. */
+  plinths: [
+    { key: 'bust', pos: [-3.0, 0, 1.0], size: [0.42, 1.0, 0.42], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 } },
+    { key: 'vase', pos: [3.0, 0, 1.0], size: [0.4, 0.9, 0.4], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 } },
+  ],
+  plinthColor: '#ece2d2',
+
+  /** Lit oak display niches flanking the hero screen in the cinema (shadow boxes). */
+  niches: [
+    { key: 'nicheW', wall: 'northB', along: 5.1, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseB', height: 0.4 } },
+    { key: 'nicheE', wall: 'northB', along: 10.9, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseA', height: 0.44 } },
+  ],
 };

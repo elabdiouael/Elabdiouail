@@ -1,12 +1,13 @@
 /** Sky dome, courtyard dressing, wind and ambient soundscape tunables. */
 export const ATMOSPHERE = {
+  /** Warm late-afternoon gradient sky. */
   sky: {
     radius: 220,
-    zenith: '#4f86c9',
-    horizon: '#d7e6f3',
-    ground: '#c9c1b2',
-    sunColor: '#fff1d6',
-    sunGlow: 0.35,
+    zenith: '#5f86b8',
+    horizon: '#f2d6ae',
+    ground: '#8f7b66',
+    sunColor: '#ffd59a',
+    sunGlow: 0.6,
   },
 
   wind: {
@@ -16,16 +17,16 @@ export const ATMOSPHERE = {
     rampHeight: 2.6,
   },
 
-  olive: {
-    trunkColor: '#5b4b3d',
-    trunkHeight: 1.7,
-    /** Several scanned foliage masses clustered into one full crown. */
-    canopy: [
-      { slot: 'shrubA', height: 2.4, offset: [0, 1.35, 0], rotY: 0 },
-      { slot: 'shrubB', height: 2.0, offset: [0.7, 1.75, 0.3], rotY: 1.9 },
-      { slot: 'shrubA', height: 1.9, offset: [-0.6, 1.7, -0.35], rotY: 3.7 },
-      { slot: 'shrubB', height: 1.7, offset: [0.1, 2.3, 0.5], rotY: 5.1 },
-    ],
+  /** Zen courtyard dressing (layout lives in museum.config.js `courtyard`). */
+  courtyard: {
+    gravel: { base: '#3b3835', speck: ['#58534d', '#26231f', '#6b655d'], rakePitch: 0.09, tile: 2.4, textureSize: 512, roughness: 0.95, bumpScale: 1.6 },
+    water: { color: '#11171a', roughness: 0.04, envMapIntensity: 1.1, rippleTile: 1.6, rippleSpeed: [0.012, 0.007], normalScale: 0.35, coping: 0.12 },
+    stoneColor: '#cdbb9b',
+    wallColor: '#d9c4a5',
+    cedarColor: '#8a5634',
+    bamboo: { heights: [3.0, 4.3], radius: 0.022, culmColor: '#7b8a4a', leafColor: '#5d7a35', cardsPerCulm: 4, cardSize: [0.9, 1.1], textureSize: 256 },
+    fern: { fronds: 9, length: 0.75, width: 0.32, color: '#4f6d2e' },
+    uplight: { color: '#ffc27a', width: 1.6, height: 3.2, opacity: 0.32, lensRadius: 0.06, lensIntensity: 3 },
   },
 
   sound: {

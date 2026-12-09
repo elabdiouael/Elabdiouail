@@ -27,14 +27,12 @@ export const ASSETS_CONFIG = {
     plaster: pbrSet('white_plaster_02', '1k', [0.27, 0.244, 0.197]),
     oak: pbrSet('oak_veneer_01', '1k', [0.358, 0.21, 0.097]),
     leather: pbrSet('brown_leather', '1k', [0.082, 0.027, 0.005]),
-    grass: pbrSet('leafy_grass', '1k', [0.311, 0.229, 0.101]),
   },
 
   /** `nodes` = optional list of node names to keep (models shipping several variants). */
   models: {
     loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb` },
     armChair: { path: `${MODELS}/modern_arm_chair_01.glb` },
-    sofa: { path: `${MODELS}/sofa_03.glb` },
     coffeeTable: { path: `${MODELS}/modern_coffee_table_01.glb` },
     plantTall: { path: `${MODELS}/potted_plant_02.glb` },
     plantBushy: {
@@ -50,8 +48,6 @@ export const ASSETS_CONFIG = {
       nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
     },
     deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
-    shrubA: { path: `${MODELS}/shrub_02.glb`, nodes: ['shrub_02_b'] },
-    shrubB: { path: `${MODELS}/shrub_02.glb`, nodes: ['shrub_02_c'] },
   },
 
   /** Default envMapIntensity applied to every loaded glTF material. */

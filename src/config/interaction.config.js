@@ -25,7 +25,7 @@ export const INTERACTION_CONFIG = {
     positionDampLambda: 3.6,
     targetDampLambda: 4.8,
     /** Viewing distance from each exhibit kind's focus point, along its facing normal. */
-    viewDistance: { project: 3.8, timeline: 2.6, cvHeader: 6.2, skills: 2.9, about: 3.4 },
+    viewDistance: { project: 3.7, timeline: 2.4, cvHeader: 5.0, skills: 2.6, about: 3.0 },
     cameraHeight: 1.65,
   },
 

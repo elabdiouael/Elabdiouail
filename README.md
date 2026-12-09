@@ -4,14 +4,19 @@ A walkable, photoreal contemporary museum built with **Next.js App Router**, **R
 
 **Personalize it in 2 minutes:** see [`PORTFOLIO_SETUP.md`](./PORTFOLIO_SETUP.md) (drop `cv.pdf` and your MP4s, edit `src/data/cv.js` and `src/data/exhibits.js`).
 
-## Floorplan (real meters, 1.65 m eye height)
+## Floorplan (compact boutique scale, real meters, 1.65 m eye height)
+
+24 × 15 m footprint; wings 8 m wide with 3.8 m ceilings, atrium 4.4 m.
 
 | Zone | Contents |
 |---|---|
-| Atrium (7.2 m high) | Recessed skylight with sunbeams and dust motes, reception plinth with name + "Start Guided Tour (T)", sculpture plinths |
-| Wing A — About & Career | Typographic CV header on pin standoffs, 6 backlit timeline plaques, illuminated skills pedestal, armchairs |
-| Wing B — Project Cinema | 6 stations: 2.4 × 1.35 m screens on concrete or oak-slat walls, track spotlight, angled plaque, leather benches |
-| Lounge | Oak slat soffit, scanned sofa/chairs/plants, glazing onto a sunlit courtyard with swaying olive trees |
+| Atrium | Recessed skylight with sunbeams and dust motes, reception desk with warm LED toe-kick, backlit oak-slat feature wall, sculpture plinths |
+| Wing A — About & Career (warm plaster) | CV header and 6 career plaques as floating frames on pin standoffs with baked drop shadows, skills monolith, reading nook (two armchairs, woven rug, travertine side table, 2700 K lamp) |
+| Wing B — Project Cinema (darker, charcoal plaster + oak slats) | 6 screens, each with a track spot and a baked wall-wash pool, leather benches 3 m in front, lit display niches |
+| Lounge | Oak-slat soffit with LED reveal, chairs on a rug, glazing onto a zen courtyard |
+| Courtyard (5 m deep) | Raked basalt gravel, stepping stones, dark rippling water strip, cedar slat screen, swaying instanced bamboo and ferns, warm uplights |
+
+Three **automatic double sliding glass doors** (fluted tinted glass, bronze pulls, overhead track, sensor LED) join the atrium to the wings and the lounge. They open within 2.8 m (3.2 m when looking at them), glide in 0.65 s, close past 3.8 m, and their leaves are kinematic colliders.
 
 ## Controls
 
@@ -20,16 +25,17 @@ A walkable, photoreal contemporary museum built with **Next.js App Router**, **R
 ## Rendering & performance design
 
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
-- **Track spotlights, portal RectAreaLights and IBL** cast no shadows; grounding comes from half-res N8AO plus baked contact-shadow decals.
+- **No spotlights:** track heads are instanced geometry and their light is a baked additive wall-wash decal; only 2 non-shadow PointLights (nook lamp, reception) and at most 2 RectAreaLight portals (none on Performance). Grounding comes from half-res N8AO plus baked contact-shadow decals.
 - **No transmission:** glass is a transparent clearcoat material, so the scene is never rendered twice.
-- **Instancing & merging:** walls/ceilings are 4 merged meshes; slats, mullions, track fixtures and contact shadows are one `InstancedMesh` each. about 125 draw calls measured during the tour.
+- **Instancing & merging:** walls are merged per finish and ceilings into 2 meshes; slats, mullions, track rails/heads, coves, wall-washes, door parts, bamboo and contact shadows are one `InstancedMesh` each. Static meshes freeze their matrices.
+- **Triangle budget:** heavy scans are decimated (`simplify` in the fetch script); the courtyard is ~2k triangles; foliage never casts shadows.
 - **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show an animated canvas preview.
 - **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → contrast curve → film grain → vignette.
-- **Presets:** pixel ratio 1.5 / 1.2 / 1.0, AO and bloom off on Performance.
+- **Presets:** pixel ratio 1.5 / 1.25 / 1.0; N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. High is the default. The composer uses `multisampling = 0`.
 
 ## Code map
 
-`src/scene/{architecture,materials,lighting,exhibits,furniture,atmosphere,postprocessing,assets,core,Player}`, data in `src/data`, UI in `src/ui`, every tunable in `src/config`. Real CC0 assets from Poly Haven live in `public/assets` (`npm run fetch-assets` re-downloads them via `scripts/fetch-museum-assets.mjs`).
+`src/scene/{architecture,architecture/doors,materials,lighting,exhibits,furniture,exterior,atmosphere,postprocessing,assets,core,Player}`, data in `src/data`, UI in `src/ui`, every tunable in `src/config`. Real CC0 assets from Poly Haven live in `public/assets` (`npm run fetch-assets` re-downloads them via `scripts/fetch-museum-assets.mjs`).
 
 ## Development
 

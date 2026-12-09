@@ -12,6 +12,8 @@ export function SurfaceMaterial({ finish, color, ...rest }) {
   switch (finish) {
     case 'concrete':
       return <PBRMaterial slot="concrete" tile={m.concrete.tile} color={color || colors.concrete} roughness={m.concrete.roughness} normalScale={m.concrete.normalScale} {...rest} />;
+    case 'charcoal':
+      return <PBRMaterial slot="plaster" tile={m.charcoal.tile} color={color || colors.charcoal} roughness={m.charcoal.roughness} normalScale={m.charcoal.normalScale} envMapIntensity={m.charcoal.envMapIntensity} {...rest} />;
     case 'oak':
       return <PBRMaterial slot="oak" tile={m.oak.tile} color={color || colors.oak} roughness={m.oak.roughness} normalScale={m.oak.normalScale} {...rest} />;
     case 'leather':

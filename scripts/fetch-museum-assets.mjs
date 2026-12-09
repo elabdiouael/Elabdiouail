@@ -35,25 +35,22 @@ const TEXTURES = [
   { slot: 'oak', res: '1k', candidates: ['oak_veneer_01', 'oak_veneer_02', 'white_oak_veneer'] },
   // Dark leather for gallery benches.
   { slot: 'leather', res: '1k', candidates: ['brown_leather', 'fabric_leather_02', 'leather_white'] },
-  // Courtyard ground beyond the glazing.
-  { slot: 'grass', res: '1k', candidates: ['leafy_grass', 'sparse_grass', 'grass_ground'] },
 ];
 const TEXTURE_MAPS = { Diffuse: 'diff', nor_gl: 'nor_gl', arm: 'arm' };
 
 const MODELS = [
   { slot: 'loungeChair', candidates: ['mid_century_lounge_chair', 'modern_arm_chair_01'] },
   { slot: 'armChair', candidates: ['modern_arm_chair_01', 'ArmChair_01'] },
-  { slot: 'sofa', candidates: ['sofa_03', 'sofa_02', 'Sofa_01'] },
   { slot: 'coffeeTable', candidates: ['modern_coffee_table_01', 'modern_coffee_table_02'] },
-  { slot: 'plantTall', candidates: ['potted_plant_02', 'potted_plant_01'] },
-  { slot: 'plantBushy', candidates: ['pachira_aquatica_01', 'potted_plant_01'] },
+  // `simplify` = target triangle ratio (heavy scans are decimated for the FPS budget).
+  { slot: 'plantTall', candidates: ['potted_plant_02', 'potted_plant_01'], simplify: 0.3 },
+  { slot: 'plantBushy', candidates: ['pachira_aquatica_01', 'potted_plant_01'], simplify: 0.3 },
   { slot: 'plantCalathea', candidates: ['calathea_orbifolia_01', 'anthurium_botany_01'] },
-  { slot: 'bust', candidates: ['marble_bust_01', 'concrete_cat_statue'] },
+  { slot: 'bust', candidates: ['marble_bust_01', 'concrete_cat_statue'], simplify: 0.4 },
   { slot: 'vaseA', candidates: ['ceramic_vase_03', 'ceramic_vase_01'] },
   { slot: 'vaseB', candidates: ['ceramic_vase_04', 'ceramic_vase_02'] },
   { slot: 'books', candidates: ['decorative_book_set_01', 'book_encyclopedia_set_01'] },
-  { slot: 'deskLamp', candidates: ['desk_lamp_arm_01', 'modern_ceiling_lamp_01'] },
-  { slot: 'shrub', candidates: ['shrub_02', 'shrub_04'] },
+  { slot: 'deskLamp', candidates: ['desk_lamp_arm_01', 'modern_ceiling_lamp_01'], simplify: 0.4 },
 ];
 
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');
@@ -119,14 +116,17 @@ async function fetchTextures(manifest) {
   }
 }
 
-function optimizeModel(srcGltf, destGlb) {
+function optimizeModel(srcGltf, destGlb, simplify) {
   if (SKIP_OPTIMIZE) return;
+  const simplifyArgs = simplify
+    ? ['--simplify', 'true', '--simplify-ratio', String(simplify), '--simplify-error', '0.004']
+    : ['--simplify', 'false'];
   execFileSync(
     'npx',
     ['-y', '@gltf-transform/cli@4', 'optimize', srcGltf, destGlb,
       '--compress', 'draco', '--texture-compress', 'webp', '--texture-size', '1024',
       // Keep variant nodes separate so a single plant/shrub can be picked at runtime.
-      '--join', 'false', '--flatten', 'false'],
+      '--join', 'false', '--flatten', 'false', ...simplifyArgs],
     { stdio: 'inherit' }
   );
 }
@@ -156,7 +156,7 @@ async function fetchModels(manifest) {
         await download(inc.url, join(workDir, relPath), inc.md5);
       }
       mkdirSync(dirname(dest), { recursive: true });
-      optimizeModel(srcGltf, dest);
+      optimizeModel(srcGltf, dest, model.simplify);
     }
     const sizeKb = existsSync(dest) ? Math.round(statSync(dest).size / 1024) : 0;
     console.log(`[model] ${model.slot} ${chosen} -> ${rel} (${sizeKb} KB)`);

@@ -25,7 +25,7 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael',
     accentColor: colors.accentBlue,
     slats: true,
-    ...screenMount('atriumEast', 9.9, 1),
+    ...screenMount('east', 4.6, -1),
   },
   {
     id: 'meridian-analytics',
@@ -41,7 +41,7 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael',
     accentColor: colors.accentEmerald,
     slats: false,
-    ...screenMount('east', 5, -1),
+    ...screenMount('east', -1.4, -1),
   },
   {
     id: 'pulse-treasury',
@@ -57,7 +57,7 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael',
     accentColor: colors.accentEmerald,
     slats: true,
-    ...screenMount('atriumEast', 1.6, 1),
+    ...screenMount('northB', 8, 1),
   },
   {
     id: 'forma-design-os',
@@ -73,7 +73,7 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael',
     accentColor: colors.accentBlue,
     slats: false,
-    ...screenMount('east', -5, -1),
+    ...screenMount('southB', 8.6, -1),
   },
   {
     id: 'gallery-house',
@@ -89,7 +89,7 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael/Elabdiouail',
     accentColor: colors.accentBlue,
     slats: true,
-    ...screenMount('loungeEast', -9.95, 1),
+    ...screenMount('loungeEast', -3.6, 1),
   },
   {
     id: 'orbit-ops',
@@ -105,6 +105,6 @@ export const PROJECT_EXHIBITS = [
     githubUrl: 'https://github.com/elabdiouael',
     accentColor: colors.accentEmerald,
     slats: false,
-    ...screenMount('northB', 12, 1),
+    ...screenMount('atriumEast', 2.0, 1),
   },
 ];

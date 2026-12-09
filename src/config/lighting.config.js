@@ -1,94 +1,115 @@
 /**
  * Museum lighting rig (color temperatures noted per light). Every intensity,
  * color and placement used by src/scene/lighting & atmosphere lives here.
+ *
+ * Budget: ONE shadowed sun + at most 2 RectAreaLights (tiered) + 2 warm
+ * practical point lights. Gallery "spotlights" are baked light-cone decals on
+ * the walls, so they cost no per-pixel lighting at all.
  */
+
 /**
- * Late-afternoon sun from the south-west (+Z): it rakes through the atrium
- * skylight and lights the courtyard wall seen through the north glazing, while
- * the galleries keep soft, glare-free north light, as real museums do.
+ * Late-afternoon golden sun from the south-west (+Z): it rakes through the
+ * atrium skylight onto the reception and lights the courtyard's back fence,
+ * while the galleries keep soft, glare-free north light.
  */
 const SUN_DIRECTION = [-0.42, 1, 0.5];
 
 export const LIGHTING_CONFIG = {
   renderer: {
     /** AgX is applied once, in the post-processing ToneMapping effect. */
-    exposure: 1.05,
+    exposure: 1.1,
   },
 
   /** HDRI is used for IBL only; the visible sky is the procedural SkyDome. */
   environment: {
-    intensity: 0.58,
+    intensity: 0.48,
     rotationY: 2.4,
   },
 
   fill: {
+    /** Warm interior bounce (sunlit travertine + oak), not a cool overcast sky. */
     hemisphereIntensity: 0.32,
-    hemisphereSky: '#e4ecf7',
-    hemisphereGround: '#cbb89c',
+    hemisphereSky: '#ffeedd',
+    hemisphereGround: '#c9a77c',
   },
 
-  /** ~5000K golden sun: the ONLY shadow caster (static, baked once). */
+  /** ~4500K golden sun: the ONLY shadow caster (static, baked once). */
   sun: {
-    color: '#ffe3c2',
-    intensity: 3.6,
+    color: '#ffd7a3',
+    intensity: 4.4,
     direction: SUN_DIRECTION,
-    distance: 45,
+    distance: 40,
     target: [0, 0, 0],
-    shadowBounds: { min: [-18.4, -0.1, -12.6], max: [18.4, 8.2, 12.6] },
-    shadowMargin: 0.4,
+    shadowBounds: { min: [-12.4, -0.1, -12.8], max: [12.4, 5.2, 8.4] },
+    shadowMargin: 0.3,
     shadowBias: -0.00035,
     shadowNormalBias: 0.03,
   },
 
-  /** ~6200K soft sky bounce from the skylight and the glazing (RectAreaLight, no shadows). */
+  /** ~6200K soft sky bounce (RectAreaLight, no shadows); none on Performance. */
   portals: {
     color: '#eef3ff',
     panels: [
-      { key: 'skylight', pos: [0, 7.15, 6], normal: [0, -1, 0], size: [6, 6], intensity: 3.2, tier: 'performance' },
-      { key: 'glazing', pos: [0, 2.4, -11.8], normal: [0, 0, 1], size: [12, 4.6], intensity: 2.4, tier: 'high' },
-      { key: 'entrance', pos: [0, 1.7, 11.8], normal: [0, 0, -1], size: [4.4, 3.4], intensity: 1.6, tier: 'ultra' },
+      { key: 'skylight', pos: [-0.6, 4.95, 5.0], normal: [0, -1, 0], size: [4, 3.2], intensity: 2.6, tier: 'high' },
+      { key: 'glazing', pos: [0, 1.9, -6.8], normal: [0, 0, 1], size: [8, 3.6], intensity: 1.8, tier: 'ultra' },
     ],
   },
 
-  /** ~3000K museum track spotlights (no shadows). */
+  /** Matte-black ceiling tracks with adjustable heads aimed at every exhibit. */
   track: {
-    color: '#ffd6aa',
-    intensity: 30,
-    angle: 0.34,
-    penumbra: 0.75,
-    distance: 10,
-    decay: 2,
-    /** Fixture offset from the lit wall and height under the ceiling. */
-    standoff: 1.9,
-    dropFromCeiling: 0.45,
-    fixtureRadius: 0.055,
-    fixtureLength: 0.2,
-    railWidth: 0.035,
+    /** Head offset from the lit face, and how far the head hangs below the rail. */
+    standoff: 1.15,
+    headDrop: 0.16,
+    railInset: 0.5,
+    railWidth: 0.04,
     railHeight: 0.035,
-    fixtureColor: '#16171a',
-    lensColor: '#ffe2bd',
-    lensEmissive: 2.6,
+    headRadius: 0.042,
+    headLength: 0.16,
+    color: '#141518',
+    lensColor: '#ffd9ae',
+    lensEmissive: 3.2,
+  },
+
+  /** Baked ~2900K light-cone pools on the walls (additive decals, zero lighting cost). */
+  wallWash: {
+    color: '#ffc27e',
+    opacity: 0.5,
+    textureSize: 256,
+    sizes: {
+      project: { w: 3.8, h: 3.4, offsetY: 0.35 },
+      cvHeader: { w: 6.6, h: 3.0, offsetY: 0.3 },
+      timeline: { w: 1.9, h: 2.6, offsetY: 0.3 },
+    },
+  },
+
+  /** Concealed warm LED coves (instanced emissive strips, bloom catches them). */
+  cove: { color: '#ffc78a', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
+
+  /** Warm ~2700K practicals with physical falloff (no shadows). */
+  practicals: {
+    nookLamp: { color: '#ffb36b', intensity: 5.5, distance: 4.5, decay: 2 },
+    reception: { color: '#ffca91', intensity: 2.4, distance: 4.2, decay: 2, pos: [0, 2.3, 4.6] },
   },
 
   /** Additive light shafts streaming down from the atrium skylight along the sun. */
   sunbeams: {
-    color: '#fff0cf',
-    opacity: 0.045,
+    color: '#ffe6c2',
+    opacity: 0.05,
     fresnelPower: 1.6,
     direction: SUN_DIRECTION,
     beams: [
-      { top: [-1.4, 7.3, 4.4], length: 8.2, radiusTop: 1.1, radiusBottom: 1.6 },
-      { top: [1.2, 7.3, 7.6], length: 8.4, radiusTop: 1.0, radiusBottom: 1.5 },
+      { top: [-1.6, 5.0, 4.2], length: 5.8, radiusTop: 0.8, radiusBottom: 1.2 },
+      { top: [0.5, 5.0, 5.9], length: 5.8, radiusTop: 0.75, radiusBottom: 1.1 },
     ],
   },
 
-  /** ~120 golden dust motes drifting in the skylight air volume. */
+  /** ~120 golden dust motes drifting in the sunlit skylight air. */
   dust: {
     color: '#ffe8c0',
     size: 0.02,
     opacity: 0.55,
     driftSpeed: 0.06,
-    driftAmplitude: 0.35,
-    volumes: [{ center: [2.0, 3.4, 3.2], size: [6.0, 5.2, 6.0] }],
+    driftAmplitude: 0.3,
+    volumes: [{ center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] }],
   },
 };

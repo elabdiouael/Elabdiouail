@@ -15,9 +15,16 @@ function footprints() {
     ...FURNITURE.models.filter((m) => m.shadow).map((m) => [m.pos[0], m.pos[2], m.shadow[0], m.shadow[1], m.rotY]),
     ...FURNITURE.plinths.map((p) => [p.pos[0], p.pos[2], p.size[0] + 0.3, p.size[2] + 0.3, 0]),
     [reception.position[0], reception.position[2], reception.w + 0.45, reception.d + 0.45, 0],
-    [skills.position[0], skills.position[2], skills.d + 0.4, skills.w + 0.4, 0],
+    [skills.position[0], skills.position[2], skills.w + 0.4, skills.d + 0.4, 0],
+    [FURNITURE.nook.table.pos[0], FURNITURE.nook.table.pos[2], 0.75, 0.75, 0],
   ];
   return list;
+}
+
+/** Decal height: just above a rug when the footprint stands on one, else just above the floor. */
+function decalY([x, z], baseY) {
+  const onRug = FURNITURE.rugs.some((r) => Math.abs(x - r.center[0]) < r.size[0] / 2 && Math.abs(z - r.center[1]) < r.size[1] / 2);
+  return onRug ? FURNITURE.rugThickness + baseY : baseY;
 }
 
 /**
@@ -40,7 +47,7 @@ export function ContactShadows() {
     const up = new THREE.Vector3(0, 1, 0);
     items.forEach(([x, z, w, d, ry], i) => {
       q.setFromAxisAngle(up, ry);
-      ref.current.setMatrixAt(i, m.compose(new THREE.Vector3(x, cfg.y, z), q, new THREE.Vector3(w, 1, d)));
+      ref.current.setMatrixAt(i, m.compose(new THREE.Vector3(x, decalY([x, z], cfg.y), z), q, new THREE.Vector3(w, 1, d)));
     });
     ref.current.instanceMatrix.needsUpdate = true;
     ref.current.computeBoundingSphere();

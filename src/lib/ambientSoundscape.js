@@ -73,3 +73,8 @@ export function setAmbientSound(on) {
   master.gain.setValueAtTime(master.gain.value, now);
   master.gain.linearRampToValueAtTime(on ? masterGain : 0, now + fadeSeconds);
 }
+
+/** The shared AudioContext once sound has been enabled (null before). */
+export function getSharedAudioContext() {
+  return ctx;
+}

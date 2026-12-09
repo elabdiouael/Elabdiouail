@@ -3,84 +3,77 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
-import { buildTrackFixtures } from '@/scene/lighting/trackLayout';
-import { getSteelMaterial } from '@/scene/materials/sharedMaterials';
+import { buildTrackLayout } from '@/scene/lighting/trackLayout';
 
 const UP = new THREE.Vector3(0, 1, 0);
+const Z = new THREE.Vector3(0, 0, 1);
 
-/** Spot whose target is a fixed world point (target baked once, no per-frame work). */
-function TrackSpot({ position, target, cfg }) {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const light = ref.current;
-    if (!light) return;
-    light.target.position.set(...target);
-    light.target.updateMatrixWorld();
-  }, [target]);
-  return (
-    <spotLight ref={ref} position={position} color={cfg.color} intensity={cfg.intensity} angle={cfg.angle}
-      penumbra={cfg.penumbra} distance={cfg.distance} decay={cfg.decay} />
-  );
+/** Instance matrices for rails, stems (rail → head), aimed head bodies and lenses. */
+function buildMatrices({ heads, rails }, cfg) {
+  const out = { rails: [], stems: [], bodies: [], lenses: [] };
+  const id = new THREE.Quaternion();
+  rails.forEach((r) => {
+    const len = r.to - r.from;
+    const mid = (r.from + r.to) / 2;
+    const pos = r.alongZ ? [r.line, r.y - cfg.railHeight / 2, mid] : [mid, r.y - cfg.railHeight / 2, r.line];
+    const scale = r.alongZ ? [cfg.railWidth, cfg.railHeight, len] : [len, cfg.railHeight, cfg.railWidth];
+    out.rails.push(new THREE.Matrix4().compose(new THREE.Vector3(...pos), id, new THREE.Vector3(...scale)));
+  });
+  heads.forEach((h) => {
+    const p = new THREE.Vector3(...h.position);
+    const stemLen = h.mount[1] - cfg.railHeight - p.y;
+    out.stems.push(new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + stemLen / 2, p.z), id, new THREE.Vector3(1, stemLen, 1)));
+    const dir = new THREE.Vector3(...h.target).sub(p).normalize();
+    const body = new THREE.Quaternion().setFromUnitVectors(UP, dir.clone().negate());
+    out.bodies.push(new THREE.Matrix4().compose(p, body, new THREE.Vector3(1, 1, 1)));
+    const lensPos = p.clone().addScaledVector(dir, cfg.headLength / 2 + 0.002);
+    out.lenses.push(new THREE.Matrix4().compose(lensPos, new THREE.Quaternion().setFromUnitVectors(Z, dir), new THREE.Vector3(1, 1, 1)));
+  });
+  return out;
 }
 
 /**
- * Matte-black gallery track heads (instanced bodies, stems and glowing lenses)
- * aimed at every exhibit, each with a non-shadow-casting ~3000K spotlight.
+ * Continuous matte-black ceiling tracks with adjustable heads physically aimed
+ * at every exhibit and plinth. Pure geometry (4 instanced draw calls): the light
+ * they "throw" is the baked WallWashDecals, so heads cost nothing per pixel.
  */
 export function TrackLighting() {
   const cfg = LIGHTING_CONFIG.track;
-  const fixtures = useMemo(() => buildTrackFixtures(), []);
-  const bodyRef = useRef(null);
-  const stemRef = useRef(null);
-  const lensRef = useRef(null);
-  const geos = useMemo(
+  const layout = useMemo(() => buildTrackLayout(), []);
+  const matrices = useMemo(() => buildMatrices(layout, cfg), [layout, cfg]);
+  const railsRef = useRef(null);
+  const stemsRef = useRef(null);
+  const bodiesRef = useRef(null);
+  const lensesRef = useRef(null);
+  const res = useMemo(
     () => ({
-      body: new THREE.CylinderGeometry(cfg.fixtureRadius, cfg.fixtureRadius * 0.85, cfg.fixtureLength, 16),
-      stem: new THREE.CylinderGeometry(0.008, 0.008, 1, 6),
-      lens: new THREE.CircleGeometry(cfg.fixtureRadius * 0.8, 16),
+      box: new THREE.BoxGeometry(1, 1, 1),
+      stem: new THREE.CylinderGeometry(0.012, 0.012, 1, 6),
+      body: new THREE.CylinderGeometry(cfg.headRadius, cfg.headRadius * 0.82, cfg.headLength, 14),
+      lens: new THREE.CircleGeometry(cfg.headRadius * 0.78, 14),
+      metal: new THREE.MeshStandardMaterial({ color: cfg.color, metalness: 0.6, roughness: 0.45 }),
+      lensMat: new THREE.MeshBasicMaterial({ color: new THREE.Color(cfg.lensColor).multiplyScalar(cfg.lensEmissive) }),
     }),
-    [cfg]
-  );
-  const lensMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: cfg.lensColor, emissive: cfg.lensColor, emissiveIntensity: cfg.lensEmissive }),
     [cfg]
   );
 
   useLayoutEffect(() => {
-    const m = new THREE.Matrix4();
-    const q = new THREE.Quaternion();
-    const dir = new THREE.Vector3();
-    fixtures.forEach((f, i) => {
-      const p = new THREE.Vector3(...f.position);
-      dir.set(...f.target).sub(p).normalize();
-      // Cylinder axis (+Y) points back up the beam; lens faces along the beam.
-      q.setFromUnitVectors(UP, dir.clone().negate());
-      bodyRef.current.setMatrixAt(i, m.compose(p, q, new THREE.Vector3(1, 1, 1)));
-      const lensPos = p.clone().addScaledVector(dir, cfg.fixtureLength / 2 + 0.002);
-      const lq = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
-      lensRef.current.setMatrixAt(i, m.compose(lensPos, lq, new THREE.Vector3(1, 1, 1)));
-      const stemLen = f.ceiling - f.position[1];
-      stemRef.current.setMatrixAt(i, m.compose(new THREE.Vector3(p.x, p.y + stemLen / 2, p.z), new THREE.Quaternion(), new THREE.Vector3(1, stemLen, 1)));
+    const refs = { rails: railsRef, stems: stemsRef, bodies: bodiesRef, lenses: lensesRef };
+    Object.entries(refs).forEach(([k, ref]) => {
+      const mesh = ref.current;
+      matrices[k].forEach((m, i) => mesh.setMatrixAt(i, m));
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
     });
-    [bodyRef, stemRef, lensRef].forEach((r) => {
-      r.current.instanceMatrix.needsUpdate = true;
-      r.current.computeBoundingSphere();
-    });
-    return () => {
-      Object.values(geos).forEach((g) => g.dispose());
-      lensMat.dispose();
-    };
-  }, [fixtures, geos, lensMat, cfg]);
+  }, [matrices]);
+  useLayoutEffect(() => () => Object.values(res).forEach((r) => r.dispose()), [res]);
 
-  const steel = getSteelMaterial();
   return (
     <group>
-      <instancedMesh ref={bodyRef} args={[geos.body, steel, fixtures.length]} castShadow />
-      <instancedMesh ref={stemRef} args={[geos.stem, steel, fixtures.length]} />
-      <instancedMesh ref={lensRef} args={[geos.lens, lensMat, fixtures.length]} />
-      {fixtures.map((f) => (
-        <TrackSpot key={f.key} position={f.position} target={f.target} cfg={cfg} />
-      ))}
+      <instancedMesh ref={railsRef} args={[res.box, res.metal, matrices.rails.length]} matrixAutoUpdate={false} />
+      <instancedMesh ref={stemsRef} args={[res.stem, res.metal, matrices.stems.length]} matrixAutoUpdate={false} />
+      <instancedMesh ref={bodiesRef} args={[res.body, res.metal, matrices.bodies.length]} matrixAutoUpdate={false} />
+      <instancedMesh ref={lensesRef} args={[res.lens, res.lensMat, matrices.lenses.length]} matrixAutoUpdate={false} />
     </group>
   );
 }

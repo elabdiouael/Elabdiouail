@@ -7,48 +7,57 @@ import { buildCeilings } from '@/scene/architecture/geometry/buildCeilings';
 import { buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 
+/** Painted ceiling: damped IBL (down-facing normals would sample the HDRI ground) + faint bounce. */
+function CeilingMaterial({ color, bounce }) {
+  const { ceiling } = SCENE_CONFIG.materials;
+  return (
+    <SurfaceMaterial
+      finish="plaster"
+      color={color}
+      useAlbedo={false}
+      normalScale={ceiling.normalScale}
+      envMapIntensity={ceiling.envMapIntensity}
+      emissive={bounce}
+      emissiveIntensity={ceiling.bounceIntensity}
+    />
+  );
+}
+
 /**
- * The static architectural shell: every wall run merged into plaster / concrete /
- * shadow-gap-reveal meshes and every ceiling slab into one mesh (4 draw calls total),
- * plus fixed physics colliders that match the solid wall spans.
+ * The static architectural shell: wall runs merged per finish (plaster / warm
+ * concrete / charcoal) + shadow-gap reveal, ceilings merged per tone (light / dark
+ * cinema), i.e. 6 draw calls, plus fixed colliders matching the solid wall spans.
  */
 export function MuseumShell() {
   const { colors, materials } = SCENE_CONFIG;
-  const { ceiling } = materials;
   const shell = useMemo(() => buildWallShell(), []);
   const ceilings = useMemo(() => buildCeilings(), []);
 
   useEffect(
     () => () => {
-      shell.plaster.dispose();
-      shell.concrete.dispose();
+      Object.values(shell.finishes).forEach((g) => g.dispose());
       shell.reveal.dispose();
-      ceilings.dispose();
+      ceilings.light.dispose();
+      ceilings.dark.dispose();
     },
     [shell, ceilings]
   );
 
   return (
     <group>
-      <mesh geometry={shell.plaster} castShadow receiveShadow matrixAutoUpdate={false}>
-        <SurfaceMaterial finish="plaster" />
-      </mesh>
-      <mesh geometry={shell.concrete} castShadow receiveShadow matrixAutoUpdate={false}>
-        <SurfaceMaterial finish="concrete" />
-      </mesh>
+      {Object.entries(shell.finishes).map(([finish, geometry]) => (
+        <mesh key={finish} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
+          <SurfaceMaterial finish={finish} />
+        </mesh>
+      ))}
       <mesh geometry={shell.reveal} receiveShadow matrixAutoUpdate={false}>
         <meshStandardMaterial color={colors.reveal} roughness={0.9} />
       </mesh>
-      <mesh geometry={ceilings} castShadow receiveShadow matrixAutoUpdate={false}>
-        <SurfaceMaterial
-          finish="plaster"
-          color={colors.ceiling}
-          useAlbedo={false}
-          normalScale={ceiling.normalScale}
-          envMapIntensity={ceiling.envMapIntensity}
-          emissive={ceiling.bounce}
-          emissiveIntensity={ceiling.bounceIntensity}
-        />
+      <mesh geometry={ceilings.light} castShadow receiveShadow matrixAutoUpdate={false}>
+        <CeilingMaterial color={colors.ceiling} bounce={materials.ceiling.bounce} />
+      </mesh>
+      <mesh geometry={ceilings.dark} castShadow receiveShadow matrixAutoUpdate={false}>
+        <CeilingMaterial color={colors.ceilingDark} bounce={materials.ceiling.bounceDark} />
       </mesh>
 
       <RigidBody type="fixed" colliders={false}>

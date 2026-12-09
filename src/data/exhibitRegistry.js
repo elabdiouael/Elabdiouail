@@ -23,17 +23,16 @@ export const CV_HEADER_EXHIBIT = {
   kind: 'cvHeader',
   title: 'About & Career',
   subtitle: PROFILE.title,
-  ...wallMount('northA', -12, 1, cvHeader.centerY, cvHeader.standoff),
+  ...wallMount('northA', -8, 1, cvHeader.centerY, cvHeader.standoff),
 };
 
-const TIMELINE_SPACING = 3.3;
 export const TIMELINE_EXHIBITS = TIMELINE.map((entry, i) => ({
   ...entry,
   kind: 'timeline',
   title: entry.role,
   subtitle: `${entry.org} · ${entry.period}`,
   // Left → right for a visitor facing the west wall = +Z → -Z.
-  ...wallMount('west', ((TIMELINE.length - 1) / 2 - i) * TIMELINE_SPACING, 1, timeline.centerY, timeline.standoff),
+  ...wallMount('west', ((TIMELINE.length - 1) / 2 - i) * timeline.spacing, 1, timeline.centerY, timeline.standoff),
 }));
 
 export const SKILLS_EXHIBIT = {
@@ -42,7 +41,7 @@ export const SKILLS_EXHIBIT = {
   title: 'Skills & Architecture',
   subtitle: SKILL_PILLARS.map((p) => p.label).join(' · '),
   position: [skills.position[0], skills.h, skills.position[2]],
-  rotation: [0, Math.PI / 2, 0],
+  rotation: [0, 0, 0],
 };
 
 export const PROJECTS = PROJECT_EXHIBITS.map((p) => ({ ...p, kind: 'project' }));

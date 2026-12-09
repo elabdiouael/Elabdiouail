@@ -50,8 +50,8 @@ How playback works:
 
 Adding a project = adding one object to `PROJECT_EXHIBITS`. It automatically
 gets a screen, plaque, track spotlight, focus target, tour stop, theater modal
-and a card in the classic view. The `southB` wall (Wing B, `side` −1,
-`along` 7…17) is still free for a 7th screen.
+and a card in the classic view. The lounge's west wall (`loungeWest`,
+`side` 1, `along` ≈ −3.2) is still free for a 7th screen.
 
 ## 4. Real 3D assets (already downloaded)
 
