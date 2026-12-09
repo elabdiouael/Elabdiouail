@@ -1,1 +1,97 @@
-{ "status": "not-baked", "version": 1, "note": "Run `npm run bake:lightmaps` (needs Blender 4.x) to generate baked GI." }
+{
+  "status": "baked",
+  "version": 1,
+  "generatedAt": "2026-12-09T18:32:29.173398+00:00",
+  "blender": "5.3.1",
+  "device": "ONEAPI",
+  "samples": 128,
+  "resolution": 2048,
+  "shell": "museum-shell-baked.glb",
+  "lightmapUv": 1,
+  "colorSpace": "srgb",
+  "groups": {
+    "walls_ceilings": {
+      "file": "lightmaps/walls_ceilings.webp",
+      "encodeScale": 8.146039962768555,
+      "denoised": "guided-bilateral",
+      "meshes": [
+        "shell_ceiling_dark",
+        "shell_ceiling_light",
+        "shell_reveal",
+        "shell_walls_charcoal",
+        "shell_walls_concrete",
+        "shell_walls_plaster"
+      ]
+    },
+    "floors": {
+      "file": "lightmaps/floors.webp",
+      "encodeScale": 8.51907730102539,
+      "denoised": "guided-bilateral",
+      "meshes": [
+        "shell_floor_main"
+      ]
+    },
+    "architecture_accents": {
+      "file": "lightmaps/architecture_accents.webp",
+      "encodeScale": 17.371919631958008,
+      "denoised": "guided-bilateral",
+      "meshes": [
+        "shell_console_lounge",
+        "shell_desk_reception",
+        "shell_monolith_skills",
+        "shell_plinth_bust",
+        "shell_plinth_vase"
+      ]
+    }
+  },
+  "meshes": {
+    "shell_walls_plaster": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_walls_concrete": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_walls_charcoal": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_reveal": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_ceiling_light": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_ceiling_dark": {
+      "group": "walls_ceilings",
+      "uvMode": "quad"
+    },
+    "shell_floor_main": {
+      "group": "floors",
+      "uvMode": "quad"
+    },
+    "shell_desk_reception": {
+      "group": "architecture_accents",
+      "uvMode": "box"
+    },
+    "shell_monolith_skills": {
+      "group": "architecture_accents",
+      "uvMode": "box"
+    },
+    "shell_console_lounge": {
+      "group": "architecture_accents",
+      "uvMode": "box"
+    },
+    "shell_plinth_bust": {
+      "group": "architecture_accents",
+      "uvMode": "box"
+    },
+    "shell_plinth_vase": {
+      "group": "architecture_accents",
+      "uvMode": "box"
+    }
+  }
+}
