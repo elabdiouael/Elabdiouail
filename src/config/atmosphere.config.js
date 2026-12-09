@@ -20,7 +20,7 @@ export const ATMOSPHERE = {
   /** Zen courtyard dressing (layout lives in museum.config.js `courtyard`). */
   courtyard: {
     gravel: { base: '#3b3835', speck: ['#58534d', '#26231f', '#6b655d'], rakePitch: 0.09, tile: 2.4, textureSize: 512, roughness: 0.95, bumpScale: 1.6 },
-    water: { color: '#11171a', roughness: 0.04, envMapIntensity: 1.1, rippleTile: 1.6, rippleSpeed: [0.012, 0.007], normalScale: 0.35, coping: 0.12 },
+    water: { color: '#11171a', roughness: 0.04, envMapIntensity: 1.1, rippleTile: 2.8, rippleSpeed: [0.012, 0.007], normalScale: 0.12, coping: 0.12 },
     stoneColor: '#cdbb9b',
     wallColor: '#d9c4a5',
     cedarColor: '#8a5634',

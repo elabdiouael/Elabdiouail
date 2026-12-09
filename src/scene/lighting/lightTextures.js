@@ -64,10 +64,13 @@ export const getDropShadowTexture = (size) =>
 /** Upward fan of light from a ground-recessed uplight (courtyard foliage & fence). */
 export const getUplightTexture = (size) =>
   canvasTexture(`uplight-${size}`, size, (ctx, s) => {
-    const g = ctx.createRadialGradient(s / 2, s, 0, s / 2, s, s);
+    // Elliptical falloff that reaches zero at the side edges and the top (no visible quad).
+    ctx.translate(s / 2, s);
+    ctx.scale(1, 2);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s / 2);
     g.addColorStop(0, 'rgba(255,255,255,1)');
     g.addColorStop(0.35, 'rgba(255,255,255,0.35)');
     g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, s, s);
+    ctx.fillRect(-s / 2, -s / 2, s, s / 2);
   });
