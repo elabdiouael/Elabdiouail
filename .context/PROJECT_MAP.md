@@ -1,5 +1,5 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 17:45 · 62 files · ~14,644 tokens_
+_llm_extractor v3.0 · 2026-12-09 18:04 · 61 files · ~14,587 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
@@ -100,11 +100,10 @@ Elabdiouail/
     ui/
       Fallback/ (4 files omitted)
       HUD/
-        ProjectOverlay.jsx [sig]
         QualityToggle.jsx [sig]
         SoundToggle.jsx [sig]
         TourNavigator.jsx [sig]
-        … +14 files omitted
+        … +15 files omitted
       Inspect/
         CvDownload.jsx [sig]
         CvModal.jsx [sig]
@@ -235,16 +234,21 @@ const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../sr
 
 function withExtension(file) { … }
 
-export async function resolve(specifier, context, next) { … }
+export function resolve(specifier, context, next) { … }
 
-export async function load(url, context, next) { … }
+export function load(url, context, next) { … }
 ```
 
 ### scripts/lib/register-alias.mjs
 ```js
-import { register } from 'node:module';
+import * as nodeModule from 'node:module';
+import { load, resolve } from './alias-loader.mjs';
 
-register('./alias-loader.mjs', import.meta.url);
+if (typeof nodeModule.registerHooks === 'function') {
+  nodeModule.registerHooks({ resolve, load });
+} else {
+  nodeModule.register('./alias-loader.mjs', import.meta.url);
+}
 ```
 
 ### src/app/layout.jsx
@@ -1379,18 +1383,6 @@ export const useLightingStore = create((set, get) => ( … ));
 export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
 ```
 
-### src/ui/HUD/ProjectOverlay.jsx · signatures only
-```jsx
-'use client';
-
-import { getExhibitById } from '@/data/exhibitRegistry';
-import { exhibitPrompt } from '@/lib/exhibitPrompt';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './ProjectOverlay.module.css';
-
-export function ProjectOverlay() { … }
-```
-
 ### src/ui/HUD/QualityToggle.jsx · signatures only
 ```jsx
 'use client';
@@ -1629,5 +1621,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 145 files — see `[omitted]` in Structure
+- omitted (budget): 146 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
