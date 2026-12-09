@@ -1,13 +1,13 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 12:46 · 43 files · ~11,709 tokens_
+_llm_extractor v3.0 · 2026-12-09 13:15 · 46 files · ~12,551 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** jsx 31, js 16, css 9, md 3, json 2, yaml 1
+**Files:** jsx 63, js 32, css 11, md 3, json 3, yaml 1
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | assets:fetch=`NODE_USE_ENV_PROXY=1 node scripts/fetch-archviz-assets.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
@@ -17,6 +17,8 @@ _llm_extractor v3.0 · 2026-12-09 12:46 · 43 files · ~11,709 tokens_
 Elabdiouail/
   .github/workflows/
     ai-context-map.yml
+  public/ (2 files omitted)
+  scripts/ (1 files omitted)
   src/
     app/
       layout.jsx
@@ -33,22 +35,29 @@ Elabdiouail/
         HUD.jsx [sig]
         PauseMenu.jsx [sig]
         ProjectOverlay.jsx [sig]
+        QualityToggle.jsx [sig]
         TourNavigator.jsx [sig]
-        … +5 files omitted
+        … +6 files omitted
+      Loading/
+        LoadingProgress.jsx [sig]
+        LoadingProgress.module.css [omitted]
       StartScreen/
         StartScreen.jsx [sig]
         StartScreen.module.css [omitted]
     config/
+      assets.config.js
       interaction.config.js
+      lighting.config.js
       player.config.js
+      quality.config.js
       scene.config.js
-    data/
-      projects.js
+    data/ (1 files omitted)
     hooks/
       useDeviceCapabilities.js [sig]
       useExhibitVideo.js [sig]
       useFocusRaycast.js [sig]
       useKeyboardControls.js [sig]
+      useQualityPreset.js [sig]
     lib/
       createPBRMaterials.js [sig]
       createPlaceholderTexture.js [sig]
@@ -56,100 +65,49 @@ Elabdiouail/
       getExhibitViewpoint.js [sig]
       pointerLock.js [sig]
     scene/
-      Exhibits/
-        ExhibitSpotlight.jsx [sig]
-        ExhibitsManager.jsx [sig]
-        FrameBorder.jsx [sig]
-        FrameCanvas.jsx [sig]
-        ProjectFrame.jsx [sig]
+      Exhibits/ (5 files omitted)
       Player/
         CameraController.jsx [sig]
-        Player.jsx [sig]
-      Room/
-        GalleryRoom.jsx [sig]
-        … +8 files omitted
-      Environment.jsx [sig]
-      Experience.jsx [sig]
-      Lighting.jsx [sig]
-      PostProcessing.jsx [sig]
-      VolumetricSunbeams.jsx [sig]
+        Player.jsx [omitted]
+      Room/ (10 files omitted)
+      architecture/ (8 files omitted)
+      assets/
+        ArchvizModel.jsx [sig]
+        useArchvizModel.js [sig]
+      exterior/ (6 files omitted)
+      lighting/ (7 files omitted)
+      materials/
+        usePBRTextureSet.js [sig]
+        … +5 files omitted
+      postprocessing/ (1 files omitted)
+      props/
+        PortfolioTablet.jsx [sig]
+        SedariBanquette.jsx [sig]
+        WallPlate.jsx [sig]
+        createArchPrintTexture.js [sig]
+        salonPillowLayout.js
+        CoffeeTableSet.jsx [omitted]
+        CornerConsoleLamp.jsx [omitted]
+        FramedPrint.jsx [omitted]
+      Environment.jsx [omitted]
+      Experience.jsx [omitted]
     store/
       useGameStore.js [sig]
-  AGENTS.md
-  CLAUDE.md
+    utils/
+      boxProjectUVs.js [sig]
+      disposeObject3D.js [sig]
+      fitDirectionalShadow.js [sig]
+      normalizeAndGroundModel.js [sig]
   README.md
   eslint.config.mjs
   next.config.mjs
+  AGENTS.md [omitted]
+  CLAUDE.md [omitted]
   jsconfig.json [omitted]
   package.json [omitted]
 ```
 
 ## Files
-
-### AGENTS.md
-```md
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
-
-<!-- >>> AI_CONTEXT_MAP_RULE >>> -->
-# 3dportfolio-main — Navigation & Context Rule
-
-A lightweight, auto-updated map of this repository is maintained at `.context/PROJECT_MAP.md` (stack overview, API endpoints, frontend routes, data models, directory tree, and function signatures).
-
-## Mandatory Workflow
-1. **Read the map first:** Before running broad searches (`grep`, `find_by_name`, or listing directories) to locate files, endpoints, or symbols, read `.context/PROJECT_MAP.md`.
-2. **Surgical file reads:** Use the map to identify the exact target files, then open ONLY those files. Do not read unrelated files.
-3. **Trust disk over map:** `.context/PROJECT_MAP.md` refreshes automatically before commits (and in CI if enabled). If a file was modified during the current session, always trust the actual file on disk.
-4. **Stay lean:** Do not regenerate full codebase dumps or commit secrets/credentials. Only update `.context/PROJECT_MAP.md` manually if major files/endpoints were added and no hook/CI ran.
-<!-- <<< AI_CONTEXT_MAP_RULE <<< -->
-```
-
-### CLAUDE.md
-```md
-# CLAUDE.md — Project Rules ("The Gallery" 3D Portfolio)
-
-## Non-negotiable rules
-1. **Next.js App Router**, JavaScript (`.jsx` / `.js`). No TypeScript unless explicitly requested.
-2. **Styling: pure CSS + CSS Modules (`*.module.css`) only.** Never install or use Tailwind, styled-components, or any CSS-in-JS. Global tokens live as CSS variables in `src/app/globals.css`.
-3. **Clean architecture: one responsibility per file.** Every 3D object, controller, hook, and UI piece lives in its own file. No monolithic components (soft limit ~150 lines per file; split if a file grows past that).
-4. **No magic numbers in components.** Every tunable value (room size, player speed, jump, focus distance, lerp speeds, colors, light intensities) lives in `src/config/*.js` so the whole experience can be tweaked from one place.
-5. **Data-driven.** Adding a project = adding one object in `src/data/projects.js`. No code changes elsewhere.
-6. **Visual direction:** bright, minimal, architectural gallery. About 70% warm off-white walls, light polished concrete or light oak floor, soft daylight from a skylight. Accents: royal/deep blue (`#1E3A8A`-ish) and emerald (`#047857`-ish) for glows, UI highlights, and the focus state. **No dark/neon "gamer" look.**
-7. **Strict stack:** Do not add dependencies beyond `next`, `react`, `react-dom`, `three`, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, and `zustand` without explicit approval.
-
-## Architecture & Performance Conventions
-- **Client-only 3D:** `Experience` is loaded via `next/dynamic` with `{ ssr: false }` inside a `'use client'` boundary. The HUD is standard React DOM rendered outside `<Canvas>`.
-- **Zustand subscriptions:** Components subscribe via granular selectors (`useGameStore((s) => s.focusedId)`). Inside `useFrame`, always read state via `useGameStore.getState()`, never via reactive subscription.
-- **Single raycast & single active video:** `useFocusRaycast` performs one center-camera raycast against registered exhibit meshes on a throttled interval, updating `focusedId` only when changed. `useExhibitVideo` ensures at most one HTML5 video element plays globally and swaps to `VideoTexture` only after `canplay` fires.
-- **Accessibility & SEO:** Project content is rendered in real semantic HTML (`ProjectsList`) accessible via "Classic view" and as a fallback when WebGL is unavailable. Respect `prefers-reduced-motion` across CSS transitions and Guided Tour camera cuts.
-
-<!-- >>> AI_CONTEXT_MAP_RULE >>> -->
-# 3dportfolio-main — Navigation & Context Rule
-
-A lightweight, auto-updated map of this repository is maintained at `.context/PROJECT_MAP.md` (stack overview, API endpoints, frontend routes, data models, directory tree, and function signatures).
-
-## Mandatory Workflow
-1. **Read the map first:** Before running broad searches (`grep`, `find_by_name`, or listing directories) to locate files, endpoints, or symbols, read `.context/PROJECT_MAP.md`.
-2. **Surgical file reads:** Use the map to identify the exact target files, then open ONLY those files. Do not read unrelated files.
-3. **Trust disk over map:** `.context/PROJECT_MAP.md` refreshes automatically before commits (and in CI if enabled). If a file was modified during the current session, always trust the actual file on disk.
-4. **Stay lean:** Do not regenerate full codebase dumps or commit secrets/credentials. Only update `.context/PROJECT_MAP.md` manually if major files/endpoints were added and no hook/CI ran.
-<!-- <<< AI_CONTEXT_MAP_RULE <<< -->
-```
 
 ### README.md
 ````md
@@ -184,6 +142,12 @@ Visitors walk freely inside a minimal architectural exhibition hall where engine
   - `src/config/scene.config.js`
   - `src/config/player.config.js`
   - `src/config/interaction.config.js`
+
+## Photoreal ArchViz Pipeline
+
+- **Real CC0 assets (Poly Haven):** `npm run assets:fetch` runs `scripts/fetch-archviz-assets.mjs`. It queries the live API, downloads a 2K daylight HDRI, scanned PBR sets (oak floor 2K, plaster, limestone, walnut, linen, exterior plaster, terracotta) and 12 models, checks md5s, optimizes models with `gltf-transform` (Draco + WebP ≤1024px), and writes `public/assets/asset-manifest.json`. The Draco decoder is served locally from `public/draco/`.
+- **Modules:** `src/scene/{assets,materials,lighting,architecture,props,exterior,postprocessing}` plus `src/utils` (`normalizeAndGroundModel`, `boxProjectUVs`, `fitDirectionalShadow`, `disposeObject3D`).
+- **Config:** `src/config/assets.config.js`, `lighting.config.js`, `quality.config.js` (Ultra/Balanced presets, toggled in the Esc menu).
 
 ## Development
 
@@ -420,6 +384,7 @@ export function HUD({ isTouch }) { … }
 ```jsx
 'use client';
 
+import { QualityToggle } from '@/components/HUD/QualityToggle';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './PauseMenu.module.css';
@@ -438,6 +403,17 @@ import styles from './ProjectOverlay.module.css';
 export function ProjectOverlay() { … }
 ```
 
+### src/components/HUD/QualityToggle.jsx · signatures only
+```jsx
+'use client';
+
+import { QUALITY_PRESETS } from '@/config/quality.config';
+import { useGameStore } from '@/store/useGameStore';
+import styles from './QualityToggle.module.css';
+
+export function QualityToggle() { … }
+```
+
 ### src/components/HUD/TourNavigator.jsx · signatures only
 ```jsx
 'use client';
@@ -450,17 +426,96 @@ import styles from './TourNavigator.module.css';
 export function TourNavigator({ isTouch }) { … }
 ```
 
+### src/components/Loading/LoadingProgress.jsx · signatures only
+```jsx
+'use client';
+
+import { useProgress } from '@react-three/drei';
+import styles from './LoadingProgress.module.css';
+
+function prettyAssetName(url) { … }
+
+function assetKind(url = '') { … }
+
+export function LoadingProgress() { … }
+```
+
 ### src/components/StartScreen/StartScreen.jsx · signatures only
 ```jsx
 'use client';
 
 import { useProgress } from '@react-three/drei';
+import { LoadingProgress } from '@/components/Loading/LoadingProgress';
 import { ABOUT_EXHIBIT } from '@/data/projects';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './StartScreen.module.css';
 
 export function StartScreen({ isTouch }) { … }
+```
+
+### src/config/assets.config.js
+```js
+const TEX = '/assets/textures';
+const MODELS = '/assets/models';
+
+const pbrSet = (id, res, albedoMean = null) => ({
+  albedoMean,
+  map: `${TEX}/${id}/${id}_diff_${res}.jpg`,
+  normalMap: `${TEX}/${id}/${id}_nor_gl_${res}.jpg`,
+  arm: `${TEX}/${id}/${id}_arm_${res}.jpg`,
+});
+
+export const ASSETS_CONFIG = {
+  dracoDecoderPath: '/draco/',
+  hdri: '/assets/hdri/bellapais_abbey_ruins_2k.hdr',
+
+  textures: {
+    floorOak: pbrSet('wood_floor', '2k', [0.217, 0.117, 0.055]),
+    tadelakt: pbrSet('plastered_wall', '1k', [0.435, 0.392, 0.334]),
+    limestone: pbrSet('marble_01', '1k', [0.443, 0.337, 0.194]),
+    cedar: pbrSet('european_walnut_veneer_04', '1k'),
+    linen: pbrSet('rough_linen', '1k'),
+    exteriorPlaster: pbrSet('patterned_clay_plaster', '1k', [0.376, 0.283, 0.215]),
+    patioTiles: pbrSet('terracotta_floor_tiles', '1k', [0.075, 0.02, 0.01]),
+  },
+
+  models: {
+    plantTall: { path: `${MODELS}/potted_plant_02.glb` },
+    plantBushy: {
+      path: `${MODELS}/pachira_aquatica_01.glb`,
+      nodes: ['pachira_aquatica_01_bark_b', 'pachira_aquatica_01_leaves_b'],
+    },
+    plantSmall: {
+      path: `${MODELS}/potted_plant_04.glb`,
+      nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'],
+    },
+    vaseAntique: { path: `${MODELS}/antique_ceramic_vase_01.glb` },
+    vaseCeramic: { path: `${MODELS}/ceramic_vase_02.glb` },
+    brassVase: { path: `${MODELS}/brass_vase_01.glb` },
+    jug: { path: `${MODELS}/jug_01.glb` },
+    lantern: { path: `${MODELS}/Lantern_01.glb` },
+    teapot: {
+      path: `${MODELS}/tea_set_01.glb`,
+      nodes: ['tea_set_01_teapot_01', 'tea_set_01_teapot_01_lid'],
+    },
+    teaCup: { path: `${MODELS}/tea_set_01.glb`, nodes: ['tea_set_01_cup_small_01'] },
+    sugarBowl: {
+      path: `${MODELS}/tea_set_01.glb`,
+      nodes: ['tea_set_01_sugar_cup_01', 'tea_set_01_sugar_cup_01_lid'],
+    },
+    booksShort: {
+      path: `${MODELS}/book_encyclopedia_set_01.glb`,
+      nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
+    },
+    pillowChevron: { path: `${MODELS}/throw_pillows_01.glb`, nodes: ['throw_pillows_01_pillow01'] },
+    pillowStripe: { path: `${MODELS}/throw_pillows_01.glb`, nodes: ['throw_pillows_01_pillow02'] },
+    shrubA: { path: `${MODELS}/shrub_02.glb`, nodes: ['shrub_02_b'] },
+    shrubB: { path: `${MODELS}/shrub_02.glb`, nodes: ['shrub_02_c'] },
+  },
+
+  modelEnvMapIntensity: 1.0,
+};
 ```
 
 ### src/config/interaction.config.js
@@ -505,6 +560,107 @@ export const INTERACTION_CONFIG = {
 };
 ```
 
+### src/config/lighting.config.js
+```js
+export const LIGHTING_CONFIG = {
+  renderer: {
+    exposure: 0.98,
+  },
+
+  environment: {
+    intensity: 0.5,
+    backgroundIntensity: 0.85,
+    backgroundBlurriness: 0.02,
+    rotationY: 1.9,
+  },
+
+  fill: {
+    ambientIntensity: 0.08,
+    ambientColor: '#fff6ea',
+    hemisphereIntensity: 0.42,
+    hemisphereSky: '#dfeafb',
+    hemisphereGround: '#d9c0a0',
+  },
+
+  sun: {
+    color: '#ffe2c4',
+    intensity: 3.1,
+    direction: [14, 13, 10],
+    distance: 40,
+    target: [0, 0, 0.5],
+    shadowBounds: { min: [-11.6, -0.1, -12.6], max: [11.6, 6.9, 12.6] },
+    shadowMargin: 0.4,
+    shadowBias: -0.00035,
+    shadowNormalBias: 0.028,
+  },
+
+  windowPortals: {
+    color: '#eef2ff',
+    intensity: 3.2,
+    skylightIntensity: 2.4,
+    inset: 0.06,
+    portals: [
+      { key: 'south', pos: [0, 2.485, 12.0], normal: [0, 0, -1], size: [4.5, 2.45], tier: 'balanced' },
+      { key: 'west', pos: [-11.0, 1.995, 0], normal: [1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
+      { key: 'east', pos: [11.0, 1.995, 0], normal: [-1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
+      { key: 'salonW', pos: [-5.6, 2.485, 8.9], normal: [1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
+      { key: 'salonE', pos: [5.6, 2.485, 8.9], normal: [-1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
+      { key: 'north', pos: [1.2, 4.425, -12.0], normal: [0, 0, 1], size: [4.7, 2.35], tier: 'ultra' },
+      { key: 'stair', pos: [-5.6, 2.925, -8.9], normal: [1, 0, 0], size: [2.3, 5.0], tier: 'ultra' },
+    ],
+    skylight: { pos: [0, 6.25, 0], size: [6.0, 7.2] },
+  },
+
+  practicals: {
+    warmColor: '#ffc887',
+    chandelier: { pos: [0.5, 4.7, 0.8], intensity: 2.0, distance: 16, decay: 1.8, color: '#ffd9a3' },
+    sedariLamps: { positions: [[-4.8, 1.05, 11.15], [4.8, 1.05, 11.15]], intensity: 1.85, distance: 8.5, decay: 2 },
+    soffit: { pos: [2.2, 2.35, -9.4], intensity: 1.1, distance: 9.5, decay: 1.9, color: '#ffddb0' },
+    deskLamp: {
+      offset: [-0.64, 0.33, -0.18],
+      intensity: 2.4,
+      angle: 0.75,
+      penumbra: 0.85,
+      distance: 3.2,
+      decay: 2,
+      aimOffset: [0.35, -0.6, 0.3],
+    },
+    recessedSpots: {
+      intensity: 9,
+      angle: 0.55,
+      penumbra: 0.9,
+      distance: 5.5,
+      decay: 2,
+      positions: [[-2.6, 4.27, 7.8], [2.6, 4.27, 7.8], [-2.6, 4.27, 10.8], [2.6, 4.27, 10.8]],
+    },
+  },
+
+  sunbeams: {
+    color: '#fff2d4',
+    opacity: 0.05,
+    fresnelPower: 1.75,
+    beams: [
+      { pos: [-0.8, 3.1, -0.4], rot: [0.34, 0.12, 0.36], args: [1.5, 2.7, 6.4] },
+      { pos: [1.2, 3.1, 0.9], rot: [0.34, 0.12, 0.36], args: [1.3, 2.4, 6.2] },
+      { pos: [3.2, 2.1, 8.6], rot: [0.22, 0.0, 0.62], args: [0.85, 1.7, 5.2] },
+      { pos: [-0.4, 2.1, 9.8], rot: [-0.52, 0.0, 0.25], args: [1.1, 2.0, 4.8] },
+    ],
+  },
+
+  dust: {
+    color: '#fff4dc',
+    size: 0.018,
+    opacity: 0.5,
+    driftSpeed: 0.06,
+    driftAmplitude: 0.35,
+    volumes: [
+      { center: [0, 3.0, 0], size: [5.5, 5.5, 6.5] },
+      { center: [1.0, 1.9, 9.2], size: [7, 3.2, 4] },
+    ],
+  },
+};
+```
+
 ### src/config/player.config.js
 ```js
 export const PLAYER_CONFIG = {
@@ -541,6 +697,44 @@ export const PLAYER_CONFIG = {
 };
 ```
 
+### src/config/quality.config.js
+```js
+export const QUALITY_PRESETS = {
+  ultra: {
+    label: 'Ultra',
+    maxDpr: 2,
+    shadowMapSize: 4096,
+    shadowRadius: 3,
+    aoHalfRes: false,
+    aoSamples: 16,
+    aoDenoiseSamples: 8,
+    windowPortalLights: true,
+    allWindowPortals: true,
+    dustCount: 900,
+    practicalSpots: true,
+  },
+  balanced: {
+    label: 'Balanced',
+    maxDpr: 1.25,
+    shadowMapSize: 2048,
+    shadowRadius: 2,
+    aoHalfRes: true,
+    aoSamples: 8,
+    aoDenoiseSamples: 4,
+    windowPortalLights: true,
+    allWindowPortals: false,
+    dustCount: 350,
+    practicalSpots: false,
+  },
+};
+
+export const QUALITY_CONFIG = {
+  defaultPreset: 'ultra',
+  storageKey: 'gallery-quality-preset',
+  degradedDpr: 1,
+};
+```
+
 ### src/config/scene.config.js
 ```js
 const HOUSE_WIDTH = 22.0;
@@ -566,10 +760,9 @@ const FRAME_MOUNT_PROUD = 0.045;
 
 export const SCENE_CONFIG = {
   dpr: [1, 2],
-  cameraFov: 54,
+  cameraFov: 52,
   cameraNear: 0.15,
   cameraFar: 140,
-  toneMappingExposure: 1.04,
 
   room: {
     width: HOUSE_WIDTH,
@@ -589,14 +782,34 @@ export const SCENE_CONFIG = {
 
   floorLayers: {
     subfloorTopY: 0.0,
-    woodThickness: 0.016,
-    woodTopY: 0.016,
-    stoneThickness: 0.02,
-    stoneTopY: 0.02,
-    zelligeThickness: 0.006,
-    zelligeTopY: 0.026,
-    rugThickness: 0.018,
-    rugBaseY: 0.016,
+    subfloorThickness: 0.06,
+    woodThickness: 0.006,
+    woodTopY: 0.006,
+    stoneTopY: 0.0,
+    trimWidth: 0.045,
+    trimHeight: 0.0075,
+    zelligeThickness: 0.004,
+    zelligeTopY: 0.004,
+    rugThickness: 0.014,
+    rugBaseY: 0.0065,
+    stoneZone: { width: 9.2, depth: 10.0, centerZ: -0.4 },
+    inlayStripWidth: 0.24,
+    woodTileMeters: 2.4,
+    stoneTileMeters: 2.0,
+  },
+
+  rug: {
+    bevelStart: 0.94,
+    roughness: 0.94,
+    sheen: 0.45,
+    sheenRoughness: 0.8,
+    sheenColor: '#efe3cf',
+    normalScale: 0.3,
+    tasselCount: 40,
+    tasselLength: 0.11,
+    tasselWidth: 0.018,
+    tasselThickness: 0.005,
+    tasselColor: '#e5dac6',
   },
 
   mezzanine: {
@@ -639,6 +852,12 @@ export const SCENE_CONFIG = {
     backrestHeight: 0.44,
     tableSize: [2.1, 0.38, 1.25],
     rugSize: [7.4, 4.3],
+    tableZ: 9.2,
+    consoleZ: 11.38,
+    mainBenchGlbPillows: [
+      { x: -1.5, slot: 'pillowChevron', yaw: 0.12 },
+      { x: 3.62, slot: 'pillowStripe', yaw: -0.3 },
+    ],
   },
 
   wallMounts: {
@@ -684,6 +903,81 @@ export const SCENE_CONFIG = {
     focusTargetY: 1.12,
   },
 
+  microDetails: {
+    switchSize: [0.08, 0.12],
+    outletSize: [0.08, 0.12],
+    plateDepth: 0.008,
+    plateColor: '#f3efe6',
+    socketColor: '#5a554e',
+    plates: [
+      { type: 'switch', pos: [-6.3, 1.1, -5.62], yaw: 0 },
+      { type: 'outlet', pos: [-6.8, 0.3, -5.62], yaw: 0 },
+      { type: 'switch', pos: [6.3, 1.1, 5.62], yaw: Math.PI },
+      { type: 'outlet', pos: [6.8, 0.3, 5.62], yaw: Math.PI },
+      { type: 'switch', pos: [-6.3, 1.1, 5.62], yaw: Math.PI },
+      { type: 'outlet', pos: [6.8, 0.3, -5.62], yaw: 0 },
+    ],
+    nicheSize: [0.56, 0.7],
+    nicheFrame: 0.07,
+    nicheProud: 0.05,
+    nicheBackColor: '#e9dcc6',
+    uplightColor: '#ffc887',
+    uplightGlow: 0.22,
+    ledStripIntensity: 2.6,
+    niches: [
+      { pos: [-5.42, 1.75, 0], yaw: Math.PI / 2 },
+      { pos: [5.42, 1.75, 0], yaw: -Math.PI / 2 },
+    ],
+    printSize: [0.5, 0.68],
+    printFrame: 0.025,
+    printDepth: 0.025,
+    printFrameColor: '#b48b62',
+    printPixels: [512, 696],
+    printInk: '#2b2a27',
+    printPaper: '#f6f1e6',
+    printAccents: ['#0e5b47', '#1e3a8a', '#b85c3a', '#d9c7a5'],
+    prints: [
+      { pos: [-5.78, 1.8, 0], yaw: -Math.PI / 2, variant: 0 },
+      { pos: [5.78, 1.8, 0], yaw: Math.PI / 2, variant: 1 },
+    ],
+  },
+
+  railing: {
+    postSize: 0.054,
+    rodRadius: 0.017,
+    plateSize: 0.13,
+    plateThickness: 0.01,
+    treadThickness: 0.075,
+    treadBevel: 0.012,
+    stringerOffset: 0.55,
+    bracketWidth: 0.07,
+    bracketHeight: 0.06,
+  },
+
+  recessedCan: {
+    trimRadius: 0.1,
+    baffleRadius: 0.075,
+    depth: 0.035,
+    lensInset: 0.004,
+    lensRadius: 0.05,
+    trimColor: '#f4f1ea',
+    baffleColor: '#26231f',
+    lensEmissive: '#ffd9a0',
+    lensIntensity: 3.2,
+  },
+
+  tablet: {
+    bezel: 0.026,
+    bezelColor: '#1f2227',
+    bezelMetalness: 0.8,
+    bezelRoughness: 0.3,
+    pixelScale: 2,
+    screenGlow: 0.015,
+    glassGap: 0.0035,
+    glassOpacity: 0.08,
+    glassEnvIntensity: 1.6,
+  },
+
   colors: {
     background: '#dce7f3',
     fog: '#eae3d6',
@@ -694,8 +988,8 @@ export const SCENE_CONFIG = {
     cedarWood: '#6d4528',
     cedarDark: '#4a2e1a',
     oakLight: '#b9936a',
-    wroughtIron: '#1d1c1e',
-    darkBronze: '#25211e',
+    wroughtIron: '#1d1f23',
+    darkBronze: '#26221f',
     brass: '#c9a152',
     zelligeEmerald: '#0a5c46',
     zelligeBlue: '#1e3a8a',
@@ -703,10 +997,16 @@ export const SCENE_CONFIG = {
     linenCurtain: '#f6f1e7',
     skylightGlass: '#e8f3ff',
     floor: '#e6dccb',
+    floorOakAlbedo: '#c9a074',
+    limestoneAlbedo: '#d9c9ad',
     floorInlay: '#c6a05c',
     baseboard: '#d6c8b2',
     deskBody: '#efe6d8',
     deskTop: '#5f3b22',
+    upholsteryBack: '#e8dfd0',
+    upholsterySeat: '#ece4d6',
+    bookCharcoal: '#2a2f36',
+    bookIvory: '#f3ede1',
     frameIdle: '#26211d',
     frameMat: '#fbf9f4',
     plaque: '#e6dccb',
@@ -737,21 +1037,115 @@ export const SCENE_CONFIG = {
     density: 0.011,
   },
 
+  props: {
+    hallPlants: [
+      { slot: 'plantBushy', height: 1.75, pos: [-4.85, 4.95], yaw: 0.4 },
+      { slot: 'plantTall', height: 1.45, pos: [4.85, 4.95], yaw: 2.2 },
+      { slot: 'plantTall', height: 1.5, pos: [-4.85, -4.95], yaw: 1.1 },
+      { slot: 'plantBushy', height: 1.7, pos: [4.85, -4.95], yaw: 3.4 },
+    ],
+    nicheVaseHeight: 0.5,
+    nicheSmallPlantHeight: 0.34,
+    jugHeight: 0.24,
+    shelfVaseHeight: 0.3,
+    shelfBooksHeight: 0.26,
+    shelfBrassVaseHeight: 0.34,
+    deskVaseHeight: 0.34,
+    deskBooksHeight: 0.24,
+    teapotHeight: 0.2,
+    teaCupHeight: 0.07,
+    sugarBowlHeight: 0.1,
+    lanternHeight: 0.42,
+    floorBrassVaseHeight: 0.72,
+    pillowHeight: 0.46,
+  },
+
+  windows: {
+    frameExtraDepth: 0.05,
+    frameBar: 0.066,
+    mullion: 0.05,
+  },
+
+  glass: {
+    color: '#f1f7ff',
+    transmission: 0.88,
+    ior: 1.5,
+    roughness: 0.05,
+    thickness: 0.02,
+    metalness: 0,
+    specularIntensity: 1,
+    envMapIntensity: 1.2,
+  },
+
+  exterior: {
+    groundSize: 104,
+    groundTopY: -0.12,
+    terraceTopY: -0.04,
+    terraceThickness: 0.08,
+    patioTileMeters: 1.6,
+    plasterTileMeters: 3.0,
+    plasterColor: '#d8a77c',
+    patioColor: '#c27552',
+    copingColor: '#e8dccb',
+    hedgeColor: '#3f5931',
+    poolColor: '#1d6570',
+    wallHeight: 3.1,
+    shrubHeights: [1.5, 1.9],
+    oliveCanopyHeight: 2.6,
+    oliveCanopyLift: 1.25,
+  },
+
+  walls: {
+    plasterTileMeters: 2.2,
+    plasterNormalScale: 0.55,
+    plasterRoughness: 0.95,
+    plasterAoIntensity: 0.6,
+    dadoHeight: 0.94,
+    dadoCenterY: 0.62,
+    dadoProud: 0.012,
+    zelligeTileMeters: 0.94,
+    capMouldingY: 1.115,
+    capMouldingHeight: 0.05,
+    capMouldingProud: 0.03,
+    beadHeight: 0.018,
+    beadProud: 0.02,
+  },
+
+  fabric: {
+    sheen: 0.85,
+    sheenRoughness: 0.55,
+    sheenColor: '#fffaf0',
+    upholsteryNormalScale: 0.7,
+    curtainNormalScale: 0.5,
+    curtainTransmission: 0,
+    curtainThickness: 0.004,
+  },
+
+  zellige: {
+    textureSize: 1024,
+    tilesPerSide: 16,
+    groutWidth: 0.05,
+    bevelWidth: 0.1,
+    tiltMinDeg: 2,
+    tiltMaxDeg: 4,
+    roughness: 0.16,
+    groutRoughness: 0.92,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 1.3,
+    normalScale: 1.0,
+    palette: [
+      [13, 94, 74],
+      [18, 112, 88],
+      [22, 84, 70],
+      [232, 224, 206],
+      [221, 211, 191],
+      [28, 62, 118],
+    ],
+    groutColor: [202, 193, 178],
+  },
+
   lighting: {
-    environmentIntensity: 0.54,
-    ambientIntensity: 0.18,
-    hemisphereIntensity: 0.68,
-    directionalIntensity: 3.0,
-    directionalPosition: [14, 18, 11],
-    shadowMapSize: 2048,
-    shadowCameraBounds: 15.5,
-    shadowCameraNear: 2,
-    shadowCameraFar: 46,
-    shadowBias: -0.00045,
-    shadowNormalBias: 0.032,
-    salonLampIntensity: 1.85,
-    deskLampIntensity: 1.65,
-    chandelierIntensity: 2.0,
     exhibitSpotIdleIntensity: 0.55,
     exhibitSpotFocusedIntensity: 2.2,
     exhibitSpotAngle: 0.54,
@@ -762,121 +1156,19 @@ export const SCENE_CONFIG = {
   },
 
   postprocessing: {
-    aoRadius: 1.35,
-    aoIntensity: 2.35,
-    aoDistanceFalloff: 0.9,
+    aoRadius: 0.55,
+    aoIntensity: 2.1,
+    aoDistanceFalloff: 0.6,
+    aoDenoiseRadius: 12,
+    aoColor: '#2e241b',
     bloomThreshold: 1.15,
-    bloomIntensity: 0.24,
+    bloomSmoothing: 0.08,
+    bloomIntensity: 0.22,
+    bloomRadius: 0.6,
     vignetteOffset: 0.36,
-    vignetteDarkness: 0.34,
+    vignetteDarkness: 0.3,
   },
 };
-```
-
-### src/data/projects.js
-```js
-import { SCENE_CONFIG } from '@/config/scene.config';
-
-const { wallMounts, desk, colors } = SCENE_CONFIG;
-
-export const PROJECTS = [
-  {
-    id: 'atelier-commerce',
-    kind: 'project',
-    title: 'Atelier Commerce',
-    category: 'Full-Stack Platform',
-    year: '2026',
-    description:
-      'Headless architectural furniture storefront with real-time spatial finish previews and sub-50ms edge checkout.',
-    techStack: ['Next.js', 'Three.js', 'PostgreSQL', 'Stripe'],
-    accentColor: colors.accentBlue,
-    thumbnailUrl: null,
-    videoUrl: '/videos/atelier-commerce.mp4',
-    liveUrl: 'https://github.com/elabdiouael',
-    repoUrl: 'https://github.com/elabdiouael/3dportfolio',
-    position: [wallMounts.leftX, wallMounts.centerY, wallMounts.frontRowZ],
-    rotation: wallMounts.leftRotation,
-  },
-  {
-    id: 'meridian-spatial',
-    kind: 'project',
-    title: 'Meridian Analytics',
-    category: 'Geospatial Engine',
-    year: '2025',
-    description:
-      'Interactive urban mobility intelligence suite streaming millions of transit telemetry points at 60 fps.',
-    techStack: ['React', 'WebGL', 'Node.js', 'ClickHouse'],
-    accentColor: colors.accentEmerald,
-    thumbnailUrl: null,
-    videoUrl: '/videos/meridian-spatial.mp4',
-    liveUrl: 'https://github.com/elabdiouael',
-    repoUrl: 'https://github.com/elabdiouael',
-    position: [wallMounts.leftX, wallMounts.centerY, wallMounts.backRowZ],
-    rotation: wallMounts.leftRotation,
-  },
-  {
-    id: 'pulse-ledger',
-    kind: 'project',
-    title: 'Pulse Treasury',
-    category: 'Fintech Infrastructure',
-    year: '2026',
-    description:
-      'Multi-currency treasury workstation featuring double-entry audit trails and automated liquidity forecasting.',
-    techStack: ['Next.js', 'GraphQL', 'Redis', 'Docker'],
-    accentColor: colors.accentEmerald,
-    thumbnailUrl: null,
-    videoUrl: '/videos/pulse-ledger.mp4',
-    liveUrl: 'https://github.com/elabdiouael',
-    repoUrl: 'https://github.com/elabdiouael',
-    position: [wallMounts.rightX, wallMounts.centerY, wallMounts.frontRowZ],
-    rotation: wallMounts.rightRotation,
-  },
-  {
-    id: 'forma-design-os',
-    kind: 'project',
-    title: 'Forma Design OS',
-    category: 'Developer Tooling',
-    year: '2025',
-    description:
-      'Token-first design system compiler translating Figma variables into zero-runtime CSS Modules and accessibility audits.',
-    techStack: ['JavaScript', 'CSS Modules', 'AST', 'CI/CD'],
-    accentColor: colors.accentBlue,
-    thumbnailUrl: null,
-    videoUrl: null,
-    liveUrl: 'https://github.com/elabdiouael',
-    repoUrl: null,
-    position: [wallMounts.rightX, wallMounts.centerY, wallMounts.backRowZ],
-    rotation: wallMounts.rightRotation,
-  },
-];
-
-export const ABOUT_EXHIBIT = {
-  id: 'about-desk',
-  kind: 'about',
-  title: 'Ouael El Abdi',
-  role: 'Full-Stack & Creative Web Engineer',
-  category: 'Curator & Architect',
-  year: 'Available for Select Work',
-  description:
-    'I build fast, tactile web applications and architectural interfaces where thoughtful engineering meets calm visual clarity.',
-  techStack: ['Next.js', 'React Three Fiber', 'Node.js', 'PostgreSQL', 'System Design'],
-  accentColor: colors.accentBlue,
-  email: 'mailto:hello@elabdiouael.dev',
-  emailLabel: 'hello@elabdiouael.dev',
-  liveUrl: 'https://github.com/elabdiouael',
-  githubUrl: 'https://github.com/elabdiouael',
-  linkedinUrl: 'https://www.linkedin.com',
-  position: [desk.position[0], desk.focusTargetY, desk.position[2]],
-  rotation: desk.rotation,
-};
-
-export const TOUR_STOPS = [...PROJECTS, ABOUT_EXHIBIT];
-
-export function getExhibitById(id) {
-  if (!id) return null;
-  if (id === ABOUT_EXHIBIT.id) return ABOUT_EXHIBIT;
-  return PROJECTS.find((project) => project.id === id) || null;
-}
 ```
 
 ### src/hooks/useDeviceCapabilities.js · signatures only
@@ -952,6 +1244,14 @@ export function openFocusedExhibitLink() { … }
 export function useKeyboardControls() { … }
 ```
 
+### src/hooks/useQualityPreset.js · signatures only
+```js
+import { QUALITY_PRESETS } from '@/config/quality.config';
+import { useGameStore } from '@/store/useGameStore';
+
+export function useQualityPreset() { … }
+```
+
 ### src/lib/createPBRMaterials.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -975,13 +1275,7 @@ function buildBundle(baseKey, repeatX, repeatY, builder, clamp = false) { … }
 
 export function getTadelaktPBR(repeatX = 3, repeatY = 2) { … }
 
-export function getZelligePBR(repeatX = 4, repeatY = 1.5) { … }
-
 export function getWoodPBR(repeatX = 4, repeatY = 8, dark = false) { … }
-
-export function getTravertinePBR(repeatX = 5, repeatY = 5) { … }
-
-export function getFabricPBR(repeatX = 10, repeatY = 10) { … }
 
 export function getRugPBR() { … }
 
@@ -995,7 +1289,7 @@ export function getStuccoFriezePBR(repeatX = 5, repeatY = 1) { … }
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 
-export function createPlaceholderTexture(project) { … }
+export function createPlaceholderTexture(project, { pixelScale = 1, anisotropy = 4 } = {}) { … }
 ```
 
 ### src/lib/createSculptedGeometries.js · signatures only
@@ -1017,8 +1311,6 @@ export function createDrapedCurtainGeometry(
   foldCount = 6,
   tieSide = 0
 ) { … }
-
-export function createCeramicVaseGeometry() { … }
 
 export function createBotanicalLeafGeometry(
   length = 0.52,
@@ -1046,217 +1338,6 @@ export function requestGalleryPointerLock() { … }
 export function releaseGalleryPointerLock() { … }
 ```
 
-### src/scene/Environment.jsx · signatures only
-```jsx
-'use client';
-
-import { Environment as DreiEnvironment, Sky } from '@react-three/drei';
-import { SCENE_CONFIG } from '@/config/scene.config';
-
-export function Environment() { … }
-```
-
-### src/scene/Experience.jsx · signatures only
-```jsx
-'use client';
-
-import { Suspense, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
-import { Physics } from '@react-three/rapier';
-import * as THREE from 'three';
-import { PLAYER_CONFIG } from '@/config/player.config';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { useFocusRaycast } from '@/hooks/useFocusRaycast';
-import { Environment } from '@/scene/Environment';
-import { ExhibitsManager } from '@/scene/Exhibits/ExhibitsManager';
-import { Lighting } from '@/scene/Lighting';
-import { CameraController } from '@/scene/Player/CameraController';
-import { Player } from '@/scene/Player/Player';
-import { PostProcessing } from '@/scene/PostProcessing';
-import { GalleryRoom } from '@/scene/Room/GalleryRoom';
-import { VolumetricSunbeams } from '@/scene/VolumetricSunbeams';
-
-function FocusRaycastRunner() { … }
-
-function SnapSettleController() { … }
-
-export default function Experience() { … }
-```
-
-### src/scene/Lighting.jsx · signatures only
-```jsx
-'use client';
-
-import { SCENE_CONFIG } from '@/config/scene.config';
-
-export function Lighting() { … }
-```
-
-### src/scene/PostProcessing.jsx · signatures only
-```jsx
-'use client';
-
-import {
-  Bloom,
-  EffectComposer,
-  N8AO,
-  SMAA,
-  ToneMapping,
-  Vignette,
-} from '@react-three/postprocessing';
-import { ToneMappingMode } from 'postprocessing';
-import { SCENE_CONFIG } from '@/config/scene.config';
-
-export function PostProcessing() { … }
-```
-
-### src/scene/VolumetricSunbeams.jsx · signatures only
-```jsx
-'use client';
-
-import { useMemo } from 'react';
-import * as THREE from 'three';
-
-const VERTEX_SHADER = `
-  varying vec2 vUv;
-  varying vec3 vNormalView;
-  varying vec3 vViewDir;
-
-  void main() {
-    vUv = uv;
-    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    vNormalView = normalize(normalMatrix * normal);
-    vViewDir = normalize(-mvPosition.xyz);
-    gl_Position = projectionMatrix * mvPosition;
-  }
-`;
-
-const FRAGMENT_SHADER = `
-  uniform vec3 uColor;
-  uniform float uOpacity;
-  varying vec2 vUv;
-  varying vec3 vNormalView;
-  varying vec3 vViewDir;
-
-  void main() {
-    // Soft vertical fade near both window origin and floor arrival
-    float verticalFade = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.25, vUv.y);
-    // Edge-softening Fresnel so beam edges dissolve gently without harsh cone borders
-    float fresnel = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.75);
-    float alpha = verticalFade * fresnel * uOpacity;
-    gl_FragColor = vec4(uColor, alpha);
-  }
-`;
-
-export function VolumetricSunbeams() { … }
-```
-
-### src/scene/Exhibits/ExhibitSpotlight.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { useGameStore } from '@/store/useGameStore';
-
-export function ExhibitSpotlight({ projectId }) { … }
-```
-
-### src/scene/Exhibits/ExhibitsManager.jsx · signatures only
-```jsx
-'use client';
-
-import { PROJECTS } from '@/data/projects';
-import { ProjectFrame } from '@/scene/Exhibits/ProjectFrame';
-
-export function ExhibitsManager() { … }
-```
-
-### src/scene/Exhibits/FrameBorder.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { useGameStore } from '@/store/useGameStore';
-
-const { frame, colors, materials } = SCENE_CONFIG;
-
-const innerWidth = frame.canvasWidth + frame.matPadding * 2;
-const innerHeight = frame.canvasHeight + frame.matPadding * 2;
-const outerWidth = innerWidth + frame.borderThickness * 2;
-const outerHeight = innerHeight + frame.borderThickness * 2;
-
-const SHARED_TOP_BOTTOM_GEO = new THREE.BoxGeometry(
-  outerWidth,
-  frame.borderThickness,
-  frame.borderDepth
-);
-const SHARED_SIDE_GEO = new THREE.BoxGeometry(
-  frame.borderThickness,
-  innerHeight,
-  frame.borderDepth
-);
-const SHARED_MAT_GEO = new THREE.BoxGeometry(innerWidth, innerHeight, 0.02);
-const SHARED_PLAQUE_GEO = new THREE.BoxGeometry(
-  frame.plaqueWidth,
-  frame.plaqueHeight,
-  frame.plaqueDepth
-);
-
-const SHARED_MAT_MATERIAL = new THREE.MeshStandardMaterial({
-  color: colors.frameMat,
-  roughness: 0.92,
-});
-const SHARED_PLAQUE_MATERIAL = new THREE.MeshStandardMaterial({
-  color: colors.plaque,
-  roughness: 0.65,
-});
-
-export function FrameBorder({ projectId, accentColor }) { … }
-```
-
-### src/scene/Exhibits/FrameCanvas.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { useExhibitVideo } from '@/hooks/useExhibitVideo';
-import {
-  registerExhibitMesh,
-  unregisterExhibitMesh,
-} from '@/hooks/useFocusRaycast';
-import { createPlaceholderTexture } from '@/lib/createPlaceholderTexture';
-
-const SHARED_CANVAS_GEO = new THREE.PlaneGeometry(
-  SCENE_CONFIG.frame.canvasWidth,
-  SCENE_CONFIG.frame.canvasHeight
-);
-
-export function FrameCanvas({ project, isFocused }) { … }
-```
-
-### src/scene/Exhibits/ProjectFrame.jsx · signatures only
-```jsx
-'use client';
-
-import { useGameStore } from '@/store/useGameStore';
-import { ExhibitSpotlight } from '@/scene/Exhibits/ExhibitSpotlight';
-import { FrameBorder } from '@/scene/Exhibits/FrameBorder';
-import { FrameCanvas } from '@/scene/Exhibits/FrameCanvas';
-
-export function ProjectFrame({ project }) { … }
-```
-
 ### src/scene/Player/CameraController.jsx · signatures only
 ```jsx
 'use client';
@@ -1281,47 +1362,181 @@ function clampWalkableXZ(x, z) { … }
 export function CameraController({ bodyRef }) { … }
 ```
 
-### src/scene/Player/Player.jsx · signatures only
+### src/scene/assets/ArchvizModel.jsx · signatures only
 ```jsx
 'use client';
 
-import { useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { CapsuleCollider, RigidBody } from '@react-three/rapier';
-import * as THREE from 'three';
-import { PLAYER_CONFIG } from '@/config/player.config';
-import { useKeyboardControls } from '@/hooks/useKeyboardControls';
-import { useGameStore } from '@/store/useGameStore';
+import { useArchvizModel } from '@/scene/assets/useArchvizModel';
 
-const WORLD_FORWARD = new THREE.Vector3(0, 0, -1);
-const WORLD_RIGHT = new THREE.Vector3(1, 0, 0);
-
-export function Player({ bodyRef }) { … }
+export function ArchvizModel({ slot, height, position = [0, 0, 0], rotation = [0, 0, 0], envMapIntensity }) { … }
 ```
 
-### src/scene/Room/GalleryRoom.jsx · signatures only
+### src/scene/assets/useArchvizModel.js · signatures only
+```js
+'use client';
+
+import { useEffect, useMemo } from 'react';
+import { useGLTF } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { ASSETS_CONFIG } from '@/config/assets.config';
+import { disposeObject3D } from '@/utils/disposeObject3D';
+import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
+
+const refCounts = new Map();
+const DISPOSE_GRACE_MS = 1500;
+
+function retain(path) { … }
+
+function release(path, scene) { … }
+
+export function useArchvizModel(slot, { height, surfaceY = 0, envMapIntensity } = {}) { … }
+
+export function preloadArchvizModels() { … }
+```
+
+### src/scene/materials/usePBRTextureSet.js · signatures only
+```js
+'use client';
+
+import { useEffect, useMemo } from 'react';
+import { useTexture } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { ASSETS_CONFIG } from '@/config/assets.config';
+
+export function usePBRTextureSet(slot, repeatX = 1, repeatY = 1) { … }
+
+export function preloadPBRTextures() { … }
+```
+
+### src/scene/props/PortfolioTablet.jsx · signatures only
 ```jsx
 'use client';
 
-import { Ceiling } from '@/scene/Room/Ceiling';
-import { CenterDesk } from '@/scene/Room/CenterDesk';
-import { Floor } from '@/scene/Room/Floor';
-import { MoroccanSalon } from '@/scene/Room/MoroccanSalon';
-import { RoomDecor } from '@/scene/Room/RoomDecor';
-import { StaircaseAndMezzanine } from '@/scene/Room/StaircaseAndMezzanine';
-import { Walls } from '@/scene/Room/Walls';
-import { WindowsAndExterior } from '@/scene/Room/WindowsAndExterior';
+import { forwardRef, useEffect, useMemo } from 'react';
+import { RoundedBox } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import { SCENE_CONFIG } from '@/config/scene.config';
+import { ABOUT_EXHIBIT } from '@/data/projects';
+import { createPlaceholderTexture } from '@/lib/createPlaceholderTexture';
 
-export function GalleryRoom() { … }
+export const PortfolioTablet = forwardRef(function PortfolioTablet({ position, isFocused }, trimMaterialRef) { … });
+```
+
+### src/scene/props/SedariBanquette.jsx · signatures only
+```jsx
+'use client';
+
+import { RoundedBox } from '@react-three/drei';
+import { SCENE_CONFIG } from '@/config/scene.config';
+import { ArchvizModel } from '@/scene/assets/ArchvizModel';
+import { PBRMaterial } from '@/scene/materials/PBRMaterial';
+import { UpholsteryMaterial } from '@/scene/materials/UpholsteryMaterial';
+
+export function SedariBanquette({
+  position,
+  rotation = [0, 0, 0],
+  length,
+  kilimPBR,
+  cushionGeos,
+  pillowLayout,
+  glbPillows = [],
+}) { … }
+```
+
+### src/scene/props/WallPlate.jsx · signatures only
+```jsx
+'use client';
+
+import { SCENE_CONFIG } from '@/config/scene.config';
+
+export function WallPlate({ position, rotation, type = 'switch' }) { … }
+```
+
+### src/scene/props/createArchPrintTexture.js · signatures only
+```js
+import * as THREE from 'three';
+import { SCENE_CONFIG } from '@/config/scene.config';
+
+export function createArchPrintTexture(variant = 0) { … }
+```
+
+### src/scene/props/salonPillowLayout.js
+```js
+export const MAIN_BENCH_PILLOWS = [
+  { x: -3.55, yOffset: 0.21, zOffset: 0.23, tiltX: -0.22, yaw: 0.26, roll: -0.05, geoIdx: 0, color: '#e6dccb' },
+  { x: -3.05, yOffset: 0.18, zOffset: 0.31, tiltX: -0.28, yaw: 0.14, roll: 0.04, geoIdx: 1, color: '#1b3564', velvet: true, sheenColor: '#6f8ec9' },
+  { x: -2.05, yOffset: 0.21, zOffset: 0.22, tiltX: -0.2, yaw: -0.08, roll: 0.03, geoIdx: 0, color: '#ede4d5' },
+  { x: -0.35, yOffset: 0.15, zOffset: 0.26, tiltX: -0.24, yaw: 0.05, roll: 0.02, geoIdx: 2, color: '#0e5240', velvet: true, sheenColor: '#56a38c' },
+  { x: 0.78, yOffset: 0.21, zOffset: 0.22, tiltX: -0.21, yaw: 0.11, roll: -0.04, geoIdx: 0, color: '#e8decb' },
+  { x: 1.32, yOffset: 0.18, zOffset: 0.3, tiltX: -0.27, yaw: -0.15, roll: 0.05, geoIdx: 1, color: '#a84e2e', velvet: true, sheenColor: '#e08e6e' },
+  { x: 2.55, yOffset: 0.21, zOffset: 0.22, tiltX: -0.22, yaw: -0.1, roll: 0.03, geoIdx: 0, color: '#ebe2d3' },
+  { x: 3.12, yOffset: 0.18, zOffset: 0.3, tiltX: -0.28, yaw: -0.24, roll: -0.05, geoIdx: 1, color: '#1b3564', velvet: true, sheenColor: '#6f8ec9' },
+];
+
+export const SIDE_BENCH_PILLOWS = [
+  { x: -1.25, yOffset: 0.21, zOffset: 0.23, tiltX: -0.22, yaw: 0.22, roll: -0.04, geoIdx: 0, color: '#eae1d2' },
+  { x: -0.78, yOffset: 0.18, zOffset: 0.31, tiltX: -0.28, yaw: 0.1, roll: 0.05, geoIdx: 3, color: '#ffffff', kilim: true },
+  { x: 0.18, yOffset: 0.16, zOffset: 0.26, tiltX: -0.25, yaw: -0.06, roll: -0.03, geoIdx: 2, color: '#1b3564', velvet: true, sheenColor: '#6f8ec9' },
+  { x: 1.05, yOffset: 0.21, zOffset: 0.22, tiltX: -0.2, yaw: -0.14, roll: 0.04, geoIdx: 0, color: '#e5dac7' },
+  { x: 1.42, yOffset: 0.17, zOffset: 0.32, tiltX: -0.3, yaw: -0.32, roll: -0.06, geoIdx: 1, color: '#0e5240', velvet: true, sheenColor: '#56a38c' },
+];
 ```
 
 ### src/store/useGameStore.js · signatures only
 ```js
 import { create } from 'zustand';
+import { QUALITY_CONFIG, QUALITY_PRESETS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/projects';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 
+function readStoredQuality() { … }
+
 export const useGameStore = create((set, get) => ( … ));
 ```
+
+### src/utils/boxProjectUVs.js · signatures only
+```js
+export function boxProjectUVs(geometry, tileSize = 1, offset = [0, 0]) { … }
+```
+
+### src/utils/disposeObject3D.js · signatures only
+```js
+const TEXTURE_KEYS = [
+  'map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap',
+  'alphaMap', 'bumpMap', 'clearcoatNormalMap', 'sheenColorMap', 'transmissionMap',
+];
+
+export function disposeMaterial(material) { … }
+
+export function disposeObject3D(root) { … }
+```
+
+### src/utils/fitDirectionalShadow.js · signatures only
+```js
+import * as THREE from 'three';
+
+const corner = new THREE.Vector3();
+
+export function fitDirectionalShadow(light, boxMin, boxMax, margin = 0.25) { … }
+```
+
+### src/utils/normalizeAndGroundModel.js · signatures only
+```js
+import * as THREE from 'three';
+
+const box = new THREE.Box3();
+const size = new THREE.Vector3();
+const center = new THREE.Vector3();
+
+export function normalizeAndGroundModel(
+  model,
+  targetHeightMeters,
+  surfaceY = 0,
+  { envMapIntensity = 1, anisotropy = 8, castShadow = true, receiveShadow = true } = {}
+) { … }
+```
 ## Not included
-- omitted (budget): 19 files — see `[omitted]` in Structure
+- omitted (budget): 67 files — see `[omitted]` in Structure
+- too large: public/draco/draco_decoder.js (500 KB)
