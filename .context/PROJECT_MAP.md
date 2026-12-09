@@ -1,13 +1,13 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 15:57 · 64 files · ~13,656 tokens_
+_llm_extractor v3.0 · 2026-12-09 17:45 · 62 files · ~14,644 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** jsx 78, js 68, css 16, md 6, json 3, yaml 1
+**Files:** jsx 89, js 88, css 16, md 6, json 4, py 3, yaml 1
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
@@ -16,26 +16,31 @@ _llm_extractor v3.0 · 2026-12-09 15:57 · 64 files · ~13,656 tokens_
 ```
 Elabdiouail/
   .github/workflows/ (1 files omitted)
-  public/
-    assets/
-      videos/
-        README.md
-      asset-manifest.json [omitted]
-    cv/
-      README.md
-    draco/ (1 files omitted)
-  scripts/ (1 files omitted)
+  public/ (5 files omitted)
+  scripts/
+    blender/ (2 files omitted)
+    lib/
+      alias-loader.mjs [sig]
+      register-alias.mjs
+    bake_lightmaps.py [omitted]
+    export-museum-shell.mjs [omitted]
+    fetch-museum-assets.mjs [omitted]
+    run-lightmap-bake.mjs [omitted]
   src/
     app/
       layout.jsx
       page.jsx [sig]
       globals.css [omitted]
       page.module.css [omitted]
+    baking/
+      useBakedScale.js [sig]
+      … +8 files omitted
     config/
       assets.config.js
       atmosphere.config.js
       doors.config.js
       furniture.config.js
+      gi.config.js
       interaction.config.js
       lighting.config.js
       museum.config.js
@@ -54,6 +59,7 @@ Elabdiouail/
       doorSound.js [sig]
       exhibitPrompt.js
       getExhibitViewpoint.js [sig]
+      guidedTarget.js [sig]
       pointerLock.js [sig]
       viewPreset.js [sig]
       walkableArea.js [sig]
@@ -62,7 +68,7 @@ Elabdiouail/
         CameraController.jsx [sig]
         usePointerLookInput.js [sig]
         Player.jsx [omitted]
-      architecture/ (16 files omitted)
+      architecture/ (21 files omitted)
       assets/
         ArchvizModel.jsx [sig]
         useArchvizModel.js [sig]
@@ -72,15 +78,16 @@ Elabdiouail/
         useCanvasTexture.js [sig]
         useFocusRegistration.js [sig]
         useScreenTexture.js [sig]
-        … +14 files omitted
-      exterior/ (6 files omitted)
-      furniture/ (10 files omitted)
-      lighting/ (12 files omitted)
+        … +15 files omitted
+      exterior/ (8 files omitted)
+      furniture/ (13 files omitted)
+      lighting/ (13 files omitted)
       materials/
         sharedMaterials.js [sig]
         usePBRTextureSet.js [sig]
         PBRMaterial.jsx [omitted]
         SurfaceMaterial.jsx [omitted]
+        architecturalGI.js [omitted]
         stoneJointsChunk.js [omitted]
       postprocessing/ (1 files omitted)
       AtmosphereLayer.jsx [omitted]
@@ -89,23 +96,15 @@ Elabdiouail/
       MuseumScene.jsx [omitted]
     store/
       useGameStore.js [sig]
+      useLightingStore.js [sig]
     ui/
-      Fallback/
-        ProjectsList.jsx [sig]
-        SceneErrorBoundary.jsx [sig]
-        CareerSection.jsx [omitted]
-        ProjectsList.module.css [omitted]
+      Fallback/ (4 files omitted)
       HUD/
-        ControlsBar.jsx [sig]
-        Crosshair.jsx [sig]
-        HUD.jsx [sig]
-        PauseMenu.jsx [sig]
-        PerfCounter.jsx [sig]
         ProjectOverlay.jsx [sig]
         QualityToggle.jsx [sig]
         SoundToggle.jsx [sig]
         TourNavigator.jsx [sig]
-        … +8 files omitted
+        … +14 files omitted
       Inspect/
         CvDownload.jsx [sig]
         CvModal.jsx [sig]
@@ -125,6 +124,7 @@ Elabdiouail/
         StartScreen.jsx [sig]
         StartScreen.module.css [omitted]
     utils/
+      batchByMaterial.js [sig]
       boxProjectUVs.js [sig]
       disposeObject3D.js [sig]
       fitDirectionalShadow.js [sig]
@@ -173,11 +173,12 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 - **Triangle budget:** heavy scans are decimated (`simplify` in the fetch script); the courtyard is ~2k triangles; foliage never casts shadows.
 - **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show an animated canvas preview.
 - **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → contrast curve → film grain → vignette.
+- **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); when `public/assets/baked/bake-manifest.json` reports a bake, the runtime mounts the baked shell geometry (lightmap UVs on `uv1`), binds `material.lightMap`, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
 - **Presets:** pixel ratio 1.5 / 1.25 / 1.0; N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. High is the default. The composer uses `multisampling = 0`.
 
 ## Code map
 
-`src/scene/{architecture,architecture/doors,materials,lighting,exhibits,furniture,exterior,atmosphere,postprocessing,assets,core,Player}`, data in `src/data`, UI in `src/ui`, every tunable in `src/config`. Real CC0 assets from Poly Haven live in `public/assets` (`npm run fetch-assets` re-downloads them via `scripts/fetch-museum-assets.mjs`).
+`src/baking` (lightmap registry, exporter, runtime), `src/scene/{architecture,architecture/doors,materials,lighting,exhibits,furniture,exterior,atmosphere,postprocessing,assets,core,Player}`, data in `src/data`, UI in `src/ui`, every tunable in `src/config`. Real CC0 assets from Poly Haven live in `public/assets` (`npm run fetch-assets` re-downloads them via `scripts/fetch-museum-assets.mjs`).
 
 ## Development
 
@@ -224,15 +225,26 @@ const nextConfig = {
 export default nextConfig;
 ```
 
-### public/assets/videos/README.md
-```md
-Drop project demo videos here: project-1.mp4 … project-6.mp4 (H.264 MP4, 720p/1080p, < 8 MB).
-See PORTFOLIO_SETUP.md at the repository root.
+### scripts/lib/alias-loader.mjs · signatures only
+```js
+import { existsSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src');
+
+function withExtension(file) { … }
+
+export async function resolve(specifier, context, next) { … }
+
+export async function load(url, context, next) { … }
 ```
 
-### public/cv/README.md
-```md
-Drop your CV here as cv.pdf. See PORTFOLIO_SETUP.md at the repository root.
+### scripts/lib/register-alias.mjs
+```js
+import { register } from 'node:module';
+
+register('./alias-loader.mjs', import.meta.url);
 ```
 
 ### src/app/layout.jsx
@@ -321,6 +333,14 @@ const Experience = dynamic(() => import('@/scene/Experience'), {
 export default function GalleryPage() { … }
 ```
 
+### src/baking/useBakedScale.js · signatures only
+```js
+import { GI_CONFIG } from '@/config/gi.config';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
+
+export function useBakedScale(key) { … }
+```
+
 ### src/config/assets.config.js
 ```js
 const TEX = '/assets/textures';
@@ -391,6 +411,9 @@ export const ATMOSPHERE = {
     gravel: { base: '#3b3835', speck: ['#58534d', '#26231f', '#6b655d'], rakePitch: 0.09, tile: 2.4, textureSize: 512, roughness: 0.95, bumpScale: 1.6 },
     water: { color: '#11171a', roughness: 0.04, envMapIntensity: 1.1, rippleTile: 2.8, rippleSpeed: [0.012, 0.007], normalScale: 0.12, coping: 0.12 },
     stoneColor: '#cdbb9b',
+    copingColor: '#34302c',
+    crownColors: ['#2f4a26', '#3b5a2c', '#263d20'],
+    fenceJitter: 0.12,
     wallColor: '#d9c4a5',
     cedarColor: '#8a5634',
     bamboo: { heights: [3.0, 4.3], radius: 0.022, culmColor: '#7b8a4a', leafColor: '#5d7a35', cardsPerCulm: 4, cardSize: [0.9, 1.1], textureSize: 256 },
@@ -417,21 +440,24 @@ export const DOORS_CONFIG = {
   lookRadius: 3.2,
   lookDot: 0.6,
   closeRadius: 3.8,
+  lookAhead: 3.0,
   glideSeconds: 0.65,
 
-  leaf: { thickness: 0.04, stile: 0.045, overlap: 0.03, gapToWall: 0.035, handleLength: 0.62, handleRadius: 0.012, handleStandoff: 0.05, handleY: 1.05 },
-  frame: { jamb: 0.05, casingDepthExtra: 0.03, threshold: 0.006 },
+  leaf: { thickness: 0.04, stile: 0.045, muntin: 0.022, muntinHeights: [0.36, 0.68], band: [0.42, 0.52], overlap: 0.03, gapToWall: 0.035, handleLength: 0.62, handleRadius: 0.012, handleStandoff: 0.05, handleY: 1.05 },
+  frame: { jamb: 0.07, casingDepthExtra: 0.03, threshold: 0.006, casing: 0.06, casingProud: 0.015 },
   track: { height: 0.09, depth: 0.07, overhang: 0.25, carriage: [0.12, 0.04, 0.03] },
   sensor: { size: [0.22, 0.035, 0.03], led: 0.012 },
 
   colors: {
     metal: '#1b1a18',
-    bronze: '#8a6a45',
-    glass: '#d9ddd6',
+    bronze: '#a88a5c',
+    glass: '#ccd8da',
+    band: '#eef0ee',
     ledClosed: '#ffb347',
     ledOpen: '#3ddc97',
   },
-  glass: { opacity: 0.24, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.4, flutePitch: 0.022, normalScale: 0.6 },
+  glass: { opacity: 0.26, roughness: 0.1, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.85 },
+  band: { opacity: 0.62, roughness: 0.55, flutePitch: 0.022, normalScale: 0.5 },
 
   sound: { gain: 0.12, seconds: 0.7, hiss: [900, 2600], hum: 96 },
 };
@@ -475,7 +501,7 @@ export const FURNITURE = {
 
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
-    { key: 'nook', center: [-10.0, 6.75], size: [2.6, 2.0], rotY: 0.35, palette: ['#cdbb9c', '#a98e6c', '#6f4b33'] },
+    { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
   ],
   rugThickness: 0.012,
 
@@ -492,15 +518,69 @@ export const FURNITURE = {
   },
 
   plinths: [
-    { key: 'bust', pos: [-3.0, 0, 1.0], size: [0.42, 1.0, 0.42], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 } },
-    { key: 'vase', pos: [3.0, 0, 1.0], size: [0.4, 0.9, 0.4], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 } },
+    {
+      key: 'bust', pos: [-3.0, 0, 1.0], size: [0.46, 1.0, 0.46], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 },
+      label: { title: 'Marble Bust', meta: 'Photogrammetry scan · CC0' },
+      backdrop: { wall: 'atriumNorth', along: -3.0, side: 1, w: 1.25, h: 2.5 },
+    },
+    {
+      key: 'vase', pos: [3.0, 0, 1.0], size: [0.44, 0.9, 0.44], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 },
+      label: { title: 'Glazed Vessel', meta: 'Ceramic scan · CC0' },
+      backdrop: { wall: 'atriumNorth', along: 3.0, side: 1, w: 1.25, h: 2.5 },
+    },
   ],
-  plinthColor: '#ece2d2',
+  plinthColor: '#d9c7a8',
+  plinthFlutes: { radius: 0.014, pitch: 0.052, inset: 0.05 },
+  plinthLabel: { w: 0.26, h: 0.15, height: 0.95, tilt: 0.5, offset: [0.42, 0.08], canvasWidth: 520 },
+
+  vignette: {
+    panel: { wall: 'loungeWest', along: -2.3, side: 1, w: 1.5, h: 2.9 },
+    console: { pos: [-3.55, 0, -2.3], size: [0.42, 0.42, 1.5], color: '#cdb995' },
+    books: [
+      { size: [0.3, 0.035, 0.23], color: '#1f2a33' },
+      { size: [0.28, 0.03, 0.22], color: '#d8c9ab' },
+      { size: [0.26, 0.04, 0.2], color: '#8c4a32' },
+    ],
+    vessel: { slot: 'vaseB', height: 0.34 },
+    lamp: { pos: [-3.55, 0, -1.25], height: 1.62, shadeRadius: [0.16, 0.2], shadeHeight: 0.3, color: '#f3e6cf', glow: '#ffc684', glowIntensity: 2.2 },
+  },
 
   niches: [
     { key: 'nicheW', wall: 'northB', along: 5.1, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseB', height: 0.4 } },
     { key: 'nicheE', wall: 'northB', along: 10.9, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseA', height: 0.44 } },
   ],
+};
+```
+
+### src/config/gi.config.js
+```js
+export const GI_CONFIG = {
+  procedural: {
+    floorReach: 0.45,
+    ceilingReach: 0.55,
+    cornerReach: 0.6,
+    strength: 0.55,
+    directShare: 0.3,
+    bounceColor: [1.0, 0.86, 0.7],
+    bounceStrength: 0.16,
+    planeEpsilon: [0.006, 0.03],
+  },
+
+  bake: {
+    resolution: 2048,
+    samples: 128,
+    units: { sun: 1.1, area: 18, spot: 160, point: 55, led: 6 },
+    sky: { airDensity: 1.0, dustDensity: 1.2, ozoneDensity: 1.0, strength: 0.35 },
+    spot: { angleDeg: 38, blend: 0.65, color: '#ffd2a1' },
+    led: { color: '#ffc98e', height: 0.04 },
+  },
+
+  baked: {
+    manifestUrl: '/assets/baked/bake-manifest.json',
+    lightMapIntensity: 1.25,
+    fillScale: { hemisphere: 0.25, portals: 0.35, environment: 0.75, sun: 0.45 },
+    disableAOOn: ['high', 'performance'],
+  },
 };
 ```
 
@@ -605,13 +685,13 @@ export const LIGHTING_CONFIG = {
   },
 
   wallWash: {
-    color: '#ffc27e',
-    opacity: 0.5,
+    color: '#fff1dc',
+    opacity: 0.26,
     textureSize: 256,
     sizes: {
-      project: { w: 3.8, h: 3.4, offsetY: 0.35 },
-      cvHeader: { w: 6.6, h: 3.0, offsetY: 0.3 },
-      timeline: { w: 1.9, h: 2.6, offsetY: 0.3 },
+      project: { w: 3.6, h: 3.4, offsetY: 0.35 },
+      cvHeader: { w: 6.4, h: 2.6, offsetY: 0.0 },
+      timeline: { w: 1.9, h: 3.3, offsetY: 0.5 },
     },
   },
 
@@ -674,6 +754,13 @@ export const MUSEUM = {
   },
 
   door: DOOR,
+  inlays: {
+    width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
+    runs: [
+      { axis: 'x', at: 4.9, from: -10.6, to: 8.3 },
+      { axis: 'z', at: 0, from: 3.85, to: 4.9 },
+    ],
+  },
   doors: [
     { id: 'door-wing-a', wall: 'atriumWest', center: 4.9, width: 1.8, side: 1 },
     { id: 'door-wing-b', wall: 'atriumEast', center: 4.9, width: 1.8, side: -1 },
@@ -706,7 +793,20 @@ export const MUSEUM = {
 
   glazing: { z: -7, from: -4, to: 4, h: WING_H, mullionSpacing: 2, mullion: 0.06, frameDepth: 0.12 },
 
-  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6 },
+  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+
+  ceilingDetail: {
+    gap: { width: 0.05, depth: 0.006, color: '#191715' },
+    vents: [
+      { zone: 'wingA', x: -8, z: -3.2, length: 1.6, axis: 'z' },
+      { zone: 'wingA', x: -8, z: 3.6, length: 1.6, axis: 'z' },
+      { zone: 'wingB', x: 8, z: -3.2, length: 1.6, axis: 'z' },
+      { zone: 'wingB', x: 8, z: 3.6, length: 1.6, axis: 'z' },
+      { zone: 'atrium', x: 2.9, z: 1.6, length: 1.4, axis: 'z' },
+      { zone: 'atrium', x: -3.0, z: 6.4, length: 1.4, axis: 'z' },
+    ],
+    vent: { width: 0.07, color: '#141312', frame: '#8f8a82' },
+  },
 
   loungeSoffit: { x: [-3.5, 3.5], z: [-6.5, -0.5], drop: 0.28, slat: 0.045, gap: 0.065, depth: 0.1 },
 
@@ -729,6 +829,8 @@ export const MUSEUM = {
       { center: [6.2, -10.4], count: 6, radius: 0.6 },
     ],
     ferns: [[-3.6, -10.2], [2.0, -11.9], [5.0, -9.4], [-6.4, -9.2]],
+    pergola: { x: [-4.3, 4.3], z: [-10.2, -7.2], y: 3.25, beam: [0.09, 0.2], slat: [0.05, 0.11], slatPitch: 0.3, posts: [[-4.3, -10.2], [4.3, -10.2]] },
+    crowns: { count: 16, z: [-13.6, -15.8], y: [3.7, 5.4], radius: [0.9, 1.7], x: [-8.5, 8.5] },
   },
 };
 ```
@@ -870,7 +972,7 @@ export const SCENE_CONFIG = {
   },
 
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, normalScale: 0.3, envMapIntensity: 0.9, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
+    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.28, 0.55], normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
     plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
     concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
     charcoal: { tile: 2.2, roughness: 0.92, normalScale: 0.35, envMapIntensity: 0.55 },
@@ -909,13 +1011,29 @@ export const SCENE_CONFIG = {
     canvas: { width: 1280, height: 720, fps: 14 },
   },
 
-  cvHeader: { w: 5.4, h: 1.95, centerY: 2.05, standoff: 0.03, pinRadius: 0.011, canvasWidth: 2368 },
+  cvHeader: {
+    w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
+    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#5b4f43', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
+    cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
+  },
   timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.03, frame: 0.025, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
-  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400 },
-  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, glowHeight: 0.04, canvasWidth: 1800 },
+  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
+  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
 
   contactShadow: { opacity: 0.42, y: 0.003, textureSize: 128 },
+
+  grounding: {
+    toeHeight: 0.08,
+    toeInset: 0.07,
+    toeColor: '#1f1c19',
+    ledColor: '#ffc98e',
+    ledIntensity: 2.6,
+    capHeight: 0.04,
+    capOverhang: 0.015,
+    capBevel: 0.008,
+    floorGlow: { opacity: 0.42, spread: 0.55, color: '#ffc58a', textureSize: 128 },
+  },
 
   postprocessing: {
     aoRadius: 0.55,
@@ -1058,6 +1176,15 @@ import { facingNormal } from '@/data/placements';
 export function getExhibitViewpoint(exhibit) { … }
 ```
 
+### src/lib/guidedTarget.js · signatures only
+```js
+import { getExhibitById, TOUR_STOPS } from '@/data/exhibitRegistry';
+
+export const GUIDED_PHASES = new Set(['tour', 'inspect']);
+
+export function guidedExhibit({ phase, tourIndex, inspectId }) { … }
+```
+
 ### src/lib/pointerLock.js · signatures only
 ```js
 export function requestGalleryPointerLock() { … }
@@ -1092,9 +1219,9 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
-import { getExhibitById, TOUR_STOPS } from '@/data/exhibitRegistry';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
 import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
+import { GUIDED_PHASES as GUIDED, guidedExhibit } from '@/lib/guidedTarget';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 import { readViewPreset } from '@/lib/viewPreset';
 import { clampWalkableXZ } from '@/lib/walkableArea';
@@ -1102,9 +1229,6 @@ import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { useGameStore } from '@/store/useGameStore';
 
 const { damp } = THREE.MathUtils;
-const GUIDED = new Set(['tour', 'inspect']);
-
-function guidedExhibit({ phase, tourIndex, inspectId }) { … }
 
 export function CameraController({ bodyRef }) { … }
 ```
@@ -1141,10 +1265,16 @@ import { useGLTF } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
+import { batchByMaterial } from '@/utils/batchByMaterial';
 import { disposeObject3D } from '@/utils/disposeObject3D';
 import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
 
 const refCounts = new Map();
+const batchCache = new WeakMap();
+
+function batchedTemplate(gltf, slot, def) { … }
+
+function disposeBatches(scene) { … }
 const DISPOSE_GRACE_MS = 1500;
 
 function retain(path) { … }
@@ -1236,103 +1366,17 @@ function readStoredQuality() { … }
 export const useGameStore = create((set, get) => ( … ));
 ```
 
-### src/ui/Fallback/ProjectsList.jsx · signatures only
-```jsx
-'use client';
+### src/store/useLightingStore.js · signatures only
+```js
+import { create } from 'zustand';
 
-import { PROFILE } from '@/data/cv';
-import { PROJECTS } from '@/data/exhibitRegistry';
-import { CareerSection } from '@/ui/Fallback/CareerSection';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './ProjectsList.module.css';
+const STORAGE_KEY = 'gallery-lighting-mode';
 
-export function ProjectsList({ isVisible, hasWebGL }) { … }
-```
+function readPreference() { … }
 
-### src/ui/Fallback/SceneErrorBoundary.jsx · signatures only
-```jsx
-'use client';
+export const useLightingStore = create((set, get) => ( … ));
 
-import { Component } from 'react';
-import { useGameStore } from '@/store/useGameStore';
-
-export class SceneErrorBoundary extends Component {
-  constructor(props) { … }
-
-  static getDerivedStateFromError() { … }
-
-  componentDidCatch(error) { … }
-
-  render() { … }
-}
-```
-
-### src/ui/HUD/ControlsBar.jsx · signatures only
-```jsx
-'use client';
-
-import { useGameStore } from '@/store/useGameStore';
-import styles from './ControlsBar.module.css';
-
-export function ControlsBar({ isTouch }) { … }
-```
-
-### src/ui/HUD/Crosshair.jsx · signatures only
-```jsx
-'use client';
-
-import { getExhibitById } from '@/data/exhibitRegistry';
-import { exhibitPrompt } from '@/lib/exhibitPrompt';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './Crosshair.module.css';
-
-export function Crosshair() { … }
-```
-
-### src/ui/HUD/HUD.jsx · signatures only
-```jsx
-'use client';
-
-import { ControlsBar } from '@/ui/HUD/ControlsBar';
-import { Crosshair } from '@/ui/HUD/Crosshair';
-import { PauseMenu } from '@/ui/HUD/PauseMenu';
-import { PerfCounter } from '@/ui/HUD/PerfCounter';
-import { ProjectOverlay } from '@/ui/HUD/ProjectOverlay';
-import { SoundToggle } from '@/ui/HUD/SoundToggle';
-import { TourNavigator } from '@/ui/HUD/TourNavigator';
-import { InspectLayer } from '@/ui/Inspect/InspectLayer';
-
-export function HUD({ isTouch }) { … }
-```
-
-### src/ui/HUD/PauseMenu.jsx · signatures only
-```jsx
-'use client';
-
-import { QualityToggle } from '@/ui/HUD/QualityToggle';
-import { requestGalleryPointerLock } from '@/lib/pointerLock';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './PauseMenu.module.css';
-
-export function PauseMenu() { … }
-```
-
-### src/ui/HUD/PerfCounter.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useState } from 'react';
-import { perfStats } from '@/scene/core/perfStats';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './PerfCounter.module.css';
-
-const REFRESH_MS = 500;
-
-export function PerfCounter() { … }k</dd></div>
-      <div><dt>Preset</dt><dd>{quality}</dd></div>
-    </dl>
-  );
-}
+export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
 ```
 
 ### src/ui/HUD/ProjectOverlay.jsx · signatures only
@@ -1531,6 +1575,18 @@ import styles from './StartScreen.module.css';
 export function StartScreen({ isTouch }) { … }
 ```
 
+### src/utils/batchByMaterial.js · signatures only
+```js
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+
+const FOLIAGE = /leaf|leaves|foliage/i;
+
+function harmonize(geometries) { … }
+
+export function batchByMaterial(root) { … }
+```
+
 ### src/utils/boxProjectUVs.js · signatures only
 ```js
 export function boxProjectUVs(geometry, tileSize = 1, offset = [0, 0]) { … }
@@ -1573,5 +1629,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 108 files — see `[omitted]` in Structure
+- omitted (budget): 145 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
