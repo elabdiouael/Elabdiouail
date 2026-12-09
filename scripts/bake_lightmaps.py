@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(HERE, 'blender'))
 
 import bake_io  # noqa: E402
 import bake_rig  # noqa: E402
+from bake_io import log  # noqa: E402
 
 GROUPS = ('walls_ceilings', 'floors', 'architecture_accents')
 REPO = os.path.dirname(HERE)
@@ -77,16 +78,17 @@ def main():
     lm_dir = os.path.join(args.out_dir, 'lightmaps')
     os.makedirs(lm_dir, exist_ok=True)
 
+    log(f'Blender {bpy.app.version_string}, preparing scene')
     bpy.ops.wm.read_factory_settings(use_empty=True)
     device = bake_rig.setup_device(args.device)
     bake_rig.configure_cycles(args.samples)
-    print(f'[bake] Cycles on {device}, {args.samples} samples, {args.resolution}px')
+    log(f'Cycles on {device}, {args.samples} samples, {args.resolution}px')
 
     bpy.ops.import_scene.gltf(filepath=args.input, merge_vertices=False)
     with open(args.lights, encoding='utf-8') as f:
         rig = json.load(f)
     bake_rig.build_world(rig['sky'])
-    print(f'[bake] lights: {bake_rig.build_lights(rig)}')
+    log(f'lights: {bake_rig.build_lights(rig)}')
 
     meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.startswith('shell_')]
     groups = {}
@@ -94,21 +96,25 @@ def main():
         objs = [o for o in meshes if group_of(o.name) == name]
         if not objs:
             continue
-        print(f'[bake] {name}: {len(objs)} meshes')
+        log(f'{name}: {len(objs)} meshes')
         bake_io.neutral_albedo(objs)
         bake_io.unwrap_lightmap_uvs(objs)
         size = args.resolution
         light = bake_io.new_image(f'lm_{name}', size)
         albedo = bake_io.new_image(f'lm_{name}_albedo', size)
         normal = bake_io.new_image(f'lm_{name}_normal', size)
+        log(f'  {name}: albedo + normal guide passes')
         bake_io.bake_pass(objs, albedo, 'DIFFUSE', {'COLOR'}, args.margin, samples=8)
         bake_io.bake_pass(objs, normal, 'NORMAL', None, args.margin, samples=8)
+        log(f'  {name}: path tracing {args.samples} spp (the long step)...')
+        t = time.time()
         bake_io.bake_pass(objs, light, 'DIFFUSE', {'DIRECT', 'INDIRECT'}, args.margin, samples=args.samples)
+        log(f'  {name}: traced in {time.time() - t:.0f}s, denoising')
         denoised = bake_io.denoise(light, albedo, normal)
         file, scale = bake_io.encode_and_save(light, os.path.join(lm_dir, name))
         groups[name] = {'file': f'lightmaps/{file}', 'encodeScale': scale, 'denoised': denoised,
                         'meshes': sorted(o.name for o in objs)}
-        print(f'[bake]   -> {file} (encodeScale {scale:.4f}, denoised={denoised})')
+        log(f'  -> {file} (encodeScale {scale:.4f}, denoised={denoised})')
 
     glb_path = os.path.join(args.out_dir, 'museum-shell-baked.glb')
     export_glb(glb_path, keep_uv0=True)
@@ -116,7 +122,7 @@ def main():
     if 'TEXCOORD_1' not in bake_io.glb_texcoords(glb_path):
         # Some exporter versions drop UV maps no material uses: ship the lightmap
         # UVs alone in TEXCOORD_0; the runtime rebuilds the tiled-PBR uv0 itself.
-        print('[bake] TEXCOORD_1 missing, re-exporting with lightmap UVs in TEXCOORD_0')
+        log('TEXCOORD_1 missing, re-exporting with lightmap UVs in TEXCOORD_0')
         export_glb(glb_path, keep_uv0=False)
         lightmap_uv = 0
 
@@ -136,7 +142,7 @@ def main():
     }
     with open(os.path.join(args.out_dir, 'bake-manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=2)
-    print(f'[bake] done in {time.time() - t0:.0f}s -> {args.out_dir}')
+    log(f'done in {time.time() - t0:.0f}s -> {args.out_dir}')
 
 
 if __name__ == '__main__':

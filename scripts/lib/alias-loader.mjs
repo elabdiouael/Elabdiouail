@@ -16,7 +16,7 @@ function withExtension(file) {
   return file;
 }
 
-export async function resolve(specifier, context, next) {
+export function resolve(specifier, context, next) {
   if (specifier.startsWith('@/')) {
     return { url: pathToFileURL(withExtension(path.join(SRC, specifier.slice(2)))).href, shortCircuit: true };
   }
@@ -29,7 +29,7 @@ export async function resolve(specifier, context, next) {
   return next(specifier, context);
 }
 
-export async function load(url, context, next) {
+export function load(url, context, next) {
   if (url.startsWith('file:') && fileURLToPath(url).startsWith(SRC) && url.endsWith('.js')) {
     return next(url, { ...context, format: 'module' });
   }

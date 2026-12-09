@@ -77,18 +77,31 @@ def configure_cycles(samples):
 def build_world(sky):
     world = bpy.data.worlds.new('MuseumSky')
     bpy.context.scene.world = world
-    world.use_nodes = True
+    if bpy.app.version < (5, 0, 0):
+        world.use_nodes = True  # always on (deprecated) in Blender 5
     nodes, links = world.node_tree.nodes, world.node_tree.links
     nodes.clear()
     tex = nodes.new('ShaderNodeTexSky')
-    tex.sky_type = 'NISHITA'
-    tex.sun_disc = False  # direct sun comes from the sun lamp only
+    # 'NISHITA' was renamed in Blender 5 (single / multiple scattering models).
+    for sky_type in ('NISHITA', 'MULTIPLE_SCATTERING', 'SINGLE_SCATTERING', 'HOSEK_WILKIE'):
+        try:
+            tex.sky_type = sky_type
+            break
+        except TypeError:
+            continue
+    if hasattr(tex, 'sun_disc'):
+        tex.sun_disc = False  # direct sun comes from the sun lamp only
     d = to_blender(sky['sunDirection']).normalized()
-    tex.sun_elevation = math.asin(max(-1.0, min(1.0, d.z)))
-    tex.sun_rotation = math.atan2(d.x, d.y) % (2 * math.pi)
-    tex.air_density = sky.get('airDensity', 1.0)
-    tex.dust_density = sky.get('dustDensity', 1.0)
-    tex.ozone_density = sky.get('ozoneDensity', 1.0)
+    settings = {
+        'sun_elevation': math.asin(max(-1.0, min(1.0, d.z))),
+        'sun_rotation': math.atan2(d.x, d.y) % (2 * math.pi),
+        'air_density': sky.get('airDensity', 1.0),
+        'dust_density': sky.get('dustDensity', 1.0),
+        'ozone_density': sky.get('ozoneDensity', 1.0),
+    }
+    for key, value in settings.items():
+        if hasattr(tex, key):
+            setattr(tex, key, value)
     bg = nodes.new('ShaderNodeBackground')
     bg.inputs['Strength'].default_value = sky.get('strength', 0.35)
     out = nodes.new('ShaderNodeOutputWorld')

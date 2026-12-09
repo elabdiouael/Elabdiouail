@@ -62,8 +62,11 @@ console.log(`▶ Exporting the static shell + light rig (${TMP})`);
 run(process.execPath, [path.join(ROOT, 'scripts', 'export-museum-shell.mjs'), `--out-dir=${TMP}`]);
 
 console.log(`▶ Baking with ${blender}`);
+console.log('  Cycles path tracing takes ~5–15 min on a GPU and 20–60 min on a CPU (128 spp).');
+console.log('  Quick preview: npm run bake:lightmaps -- --samples=32 --resolution=1024');
 run(blender, [
-  '--background', '--factory-startup', '--python', path.join(ROOT, 'scripts', 'bake_lightmaps.py'), '--',
+  // --python-exit-code: a Python error fails the command instead of exiting 0.
+  '--background', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts', 'bake_lightmaps.py'), '--',
   `--input=${path.join(TMP, 'museum-shell-raw.glb')}`, `--lights=${path.join(TMP, 'bake-lights.json')}`,
   ...passArgs,
 ]);
