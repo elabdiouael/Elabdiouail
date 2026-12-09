@@ -1,5 +1,5 @@
-# Project: 3dportfolio-main
-_llm_extractor v3.0 · 2026-12-09 13:45 · 42 files · ~11,113 tokens_
+# Project: Elabdiouail
+_llm_extractor v3.0 · 2026-12-09 12:46 · 43 files · ~11,709 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
@@ -14,7 +14,7 @@ _llm_extractor v3.0 · 2026-12-09 13:45 · 42 files · ~11,113 tokens_
 
 ## Structure
 ```
-3dportfolio-main/
+Elabdiouail/
   .github/workflows/
     ai-context-map.yml
   src/
@@ -75,16 +75,49 @@ _llm_extractor v3.0 · 2026-12-09 13:45 · 42 files · ~11,113 tokens_
       VolumetricSunbeams.jsx [sig]
     store/
       useGameStore.js [sig]
+  AGENTS.md
   CLAUDE.md
   README.md
   eslint.config.mjs
   next.config.mjs
-  AGENTS.md [omitted]
   jsconfig.json [omitted]
   package.json [omitted]
 ```
 
 ## Files
+
+### AGENTS.md
+```md
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+<!-- >>> AI_CONTEXT_MAP_RULE >>> -->
+# 3dportfolio-main — Navigation & Context Rule
+
+A lightweight, auto-updated map of this repository is maintained at `.context/PROJECT_MAP.md` (stack overview, API endpoints, frontend routes, data models, directory tree, and function signatures).
+
+## Mandatory Workflow
+1. **Read the map first:** Before running broad searches (`grep`, `find_by_name`, or listing directories) to locate files, endpoints, or symbols, read `.context/PROJECT_MAP.md`.
+2. **Surgical file reads:** Use the map to identify the exact target files, then open ONLY those files. Do not read unrelated files.
+3. **Trust disk over map:** `.context/PROJECT_MAP.md` refreshes automatically before commits (and in CI if enabled). If a file was modified during the current session, always trust the actual file on disk.
+4. **Stay lean:** Do not regenerate full codebase dumps or commit secrets/credentials. Only update `.context/PROJECT_MAP.md` manually if major files/endpoints were added and no hook/CI ran.
+<!-- <<< AI_CONTEXT_MAP_RULE <<< -->
+```
 
 ### CLAUDE.md
 ```md
@@ -1291,4 +1324,4 @@ import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 export const useGameStore = create((set, get) => ( … ));
 ```
 ## Not included
-- omitted (budget): 20 files — see `[omitted]` in Structure
+- omitted (budget): 19 files — see `[omitted]` in Structure
