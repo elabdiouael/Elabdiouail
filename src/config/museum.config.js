@@ -40,6 +40,17 @@ export const MUSEUM = {
   },
 
   door: DOOR,
+  /**
+   * Recessed brushed-brass guide inlays (twin lines, 2 mm proud): a spine along z
+   * through both wing doors, plus a spur from the reception desk to the spine.
+   */
+  inlays: {
+    width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
+    runs: [
+      { axis: 'x', at: 4.9, from: -10.6, to: 8.3 },
+      { axis: 'z', at: 0, from: 3.85, to: 4.9 },
+    ],
+  },
   /** Proximity-triggered double sliding glass doors (leaves ride on the `side` face). */
   doors: [
     { id: 'door-wing-a', wall: 'atriumWest', center: 4.9, width: 1.8, side: 1 },
@@ -81,7 +92,22 @@ export const MUSEUM = {
   glazing: { z: -7, from: -4, to: 4, h: WING_H, mullionSpacing: 2, mullion: 0.06, frameDepth: 0.12 },
 
   /** Recessed atrium skylight, offset so the sun pool lands on the reception desk. */
-  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6 },
+  /** Recessed atrium skylight; `baffles` = vertical louver fins striping the sun pool. */
+  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+
+  /** Ceiling perimeter shadow gaps + linear ventilation slots (center x/z, length, axis). */
+  ceilingDetail: {
+    gap: { width: 0.05, depth: 0.006, color: '#191715' },
+    vents: [
+      { zone: 'wingA', x: -8, z: -3.2, length: 1.6, axis: 'z' },
+      { zone: 'wingA', x: -8, z: 3.6, length: 1.6, axis: 'z' },
+      { zone: 'wingB', x: 8, z: -3.2, length: 1.6, axis: 'z' },
+      { zone: 'wingB', x: 8, z: 3.6, length: 1.6, axis: 'z' },
+      { zone: 'atrium', x: 2.9, z: 1.6, length: 1.4, axis: 'z' },
+      { zone: 'atrium', x: -3.0, z: 6.4, length: 1.4, axis: 'z' },
+    ],
+    vent: { width: 0.07, color: '#141312', frame: '#8f8a82' },
+  },
 
   /** Oak acoustic slat ceiling soffit floating under the lounge slab. */
   loungeSoffit: { x: [-3.5, 3.5], z: [-6.5, -0.5], drop: 0.28, slat: 0.045, gap: 0.065, depth: 0.1 },
@@ -107,5 +133,9 @@ export const MUSEUM = {
       { center: [6.2, -10.4], count: 6, radius: 0.6 },
     ],
     ferns: [[-3.6, -10.2], [2.0, -11.9], [5.0, -9.4], [-6.4, -9.2]],
+    /** Slatted cedar pergola off the lounge glazing (striped sun shadows on the gravel). */
+    pergola: { x: [-4.3, 4.3], z: [-10.2, -7.2], y: 3.25, beam: [0.09, 0.2], slat: [0.05, 0.11], slatPitch: 0.3, posts: [[-4.3, -10.2], [4.3, -10.2]] },
+    /** Layered tree crowns rising behind the cedar screen (no flat void above the fence). */
+    crowns: { count: 16, z: [-13.6, -15.8], y: [3.7, 5.4], radius: [0.9, 1.7], x: [-8.5, 8.5] },
   },
 };

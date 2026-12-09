@@ -20,7 +20,10 @@ function write(mesh, items, toMatrix) {
   mesh.computeBoundingSphere();
 }
 
-/** Instanced bamboo culms, alpha leaf cards and ferns, all swaying on the GPU (~2k tris). */
+/**
+ * Instanced bamboo culms, alpha leaf cards and ferns, all swaying on the GPU (~2k tris).
+ * Bamboo casts into the once-baked sun shadow map so the cedar screen gets dappled shade.
+ */
 export function BambooGrove() {
   const cfg = ATMOSPHERE.courtyard;
   const groundY = MUSEUM.courtyard.groundY;
@@ -63,8 +66,8 @@ export function BambooGrove() {
 
   return (
     <group>
-      <instancedMesh ref={culmsRef} args={[res.culm, res.culmMat, bamboo.culms.length]} receiveShadow />
-      <instancedMesh ref={cardsRef} args={[res.card, res.cardMat, bamboo.cards.length]} receiveShadow />
+      <instancedMesh ref={culmsRef} args={[res.culm, res.culmMat, bamboo.culms.length]} castShadow receiveShadow />
+      <instancedMesh ref={cardsRef} args={[res.card, res.cardMat, bamboo.cards.length]} castShadow receiveShadow />
       <instancedMesh ref={fernsRef} args={[res.frond, res.fernMat, ferns.length]} receiveShadow />
     </group>
   );

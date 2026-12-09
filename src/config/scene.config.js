@@ -28,7 +28,7 @@ export const SCENE_CONFIG = {
 
   /** Scanned PBR surfaces: `tile` = meters per texture repeat. */
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, normalScale: 0.3, envMapIntensity: 0.9, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
+    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.28, 0.55], normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
     plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
     concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
     /** Deep warm limewash for the cinema hall: low IBL so the screens pop. */
@@ -74,14 +74,35 @@ export const SCENE_CONFIG = {
     canvas: { width: 1280, height: 720, fps: 14 },
   },
 
-  cvHeader: { w: 5.4, h: 1.95, centerY: 2.05, standoff: 0.03, pinRadius: 0.011, canvasWidth: 2368 },
+  /**
+   * CV feature wall: honed dark-stone panel (0.04 m deep, 0.02 m off the wall, warm
+   * perimeter halo) carrying the signage 0.03 m proud on pins. `standoff` = wall → signage.
+   */
+  cvHeader: {
+    w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
+    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#3a332d', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
+    cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
+  },
   /** Floating framed plaques: 0.03 m off the wall on pin-standoffs, soft drop shadow. */
   timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.03, frame: 0.025, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
-  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400 },
-  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, glowHeight: 0.04, canvasWidth: 1800 },
+  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
+  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
 
   contactShadow: { opacity: 0.42, y: 0.003, textureSize: 128 },
+
+  /** Grounding detail for desks, monoliths and plinths: shadow-gap toe-kick, 2700K LED, chamfered cap. */
+  grounding: {
+    toeHeight: 0.08,
+    toeInset: 0.07,
+    toeColor: '#1f1c19',
+    ledColor: '#ffc98e',
+    ledIntensity: 2.6,
+    capHeight: 0.04,
+    capOverhang: 0.015,
+    capBevel: 0.008,
+    floorGlow: { opacity: 0.42, spread: 0.55, color: '#ffc58a', textureSize: 128 },
+  },
 
   postprocessing: {
     aoRadius: 0.55,

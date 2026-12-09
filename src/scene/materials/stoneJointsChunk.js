@@ -22,6 +22,7 @@ varying vec3 vJointWorld;
 uniform vec2 uJointSize;
 uniform vec3 uJointParams;
 float jointMask = 0.0;
+float jointTile = 0.5;
 float jointHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`
     )
     .replace(
@@ -37,12 +38,15 @@ float jointHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5
     float d = min(edge.x, edge.y);
     float aa = fwidth(d) * 1.5;
     jointMask = 1.0 - smoothstep(uJointParams.x * 0.5, uJointParams.x * 0.5 + aa, d);
+    jointTile = jointHash(cell + 17.0);
     float tone = 1.0 + (jointHash(cell) - 0.5) * 2.0 * uJointParams.z;
     diffuseColor.rgb *= tone * mix(1.0, uJointParams.y, jointMask);
   }`
     )
     .replace(
       '#include <roughnessmap_fragment>',
-      '#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 0.95, jointMask);'
+      `#include <roughnessmap_fragment>
+  roughnessFactor = clamp(roughnessFactor * mix(0.78, 1.22, jointTile), ${(joints.roughnessRange || [0.28, 0.55])[0].toFixed(3)}, ${(joints.roughnessRange || [0.28, 0.55])[1].toFixed(3)});
+  roughnessFactor = mix(roughnessFactor, 0.95, jointMask);`
     );
 }

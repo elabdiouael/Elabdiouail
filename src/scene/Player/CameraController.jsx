@@ -5,9 +5,9 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
-import { getExhibitById, TOUR_STOPS } from '@/data/exhibitRegistry';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
 import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
+import { GUIDED_PHASES as GUIDED, guidedExhibit } from '@/lib/guidedTarget';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 import { readViewPreset } from '@/lib/viewPreset';
 import { clampWalkableXZ } from '@/lib/walkableArea';
@@ -15,13 +15,6 @@ import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { useGameStore } from '@/store/useGameStore';
 
 const { damp } = THREE.MathUtils;
-const GUIDED = new Set(['tour', 'inspect']);
-
-/** Exhibit the camera should glide to in the current guided phase. */
-function guidedExhibit({ phase, tourIndex, inspectId }) {
-  if (phase === 'inspect') return getExhibitById(inspectId);
-  return TOUR_STOPS[tourIndex] || TOUR_STOPS[0];
-}
 
 /**
  * First-person camera: damped mouse look + walking head-bob in explore,

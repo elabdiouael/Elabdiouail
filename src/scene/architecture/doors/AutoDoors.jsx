@@ -11,7 +11,8 @@ import { createDoorStates, updateDoors } from './autoDoors';
 import { buildDoorLayout } from './doorLayout';
 import { disposeDoorMaterials, getDoorMaterials } from './doorMaterials';
 import { DoorFrames } from './DoorFrames';
-import { buildLeaves, leafColliderPosition, writeLeafMatrices } from './leafMatrices';
+import { createDoorProbe } from './doorProbe';
+import { buildLeaves, leafColliderPosition, leafPartCounts, writeLeafMatrices } from './leafMatrices';
 
 const _dir = new THREE.Vector3();
 const _pos = new THREE.Vector3();
@@ -24,6 +25,8 @@ export function AutoDoors() {
   const layout = useMemo(() => buildDoorLayout(), []);
   const leaves = useMemo(() => buildLeaves(layout), [layout]);
   const states = useMemo(() => createDoorStates(layout), [layout]);
+  const counts = useMemo(() => leafPartCounts(leaves), [leaves]);
+  const probe = useMemo(() => createDoorProbe(), []);
   const mats = useMemo(() => getDoorMaterials(layout[0].leafW), [layout]);
   const geo = useMemo(() => ({
     box: new THREE.BoxGeometry(1, 1, 1),
@@ -32,12 +35,14 @@ export function AutoDoors() {
   }), []);
   const metalRef = useRef(null);
   const glassRef = useRef(null);
+  const bandRef = useRef(null);
   const handlesRef = useRef(null);
+  const bracketsRef = useRef(null);
   const ledRef = useRef(null);
   const bodies = useRef([]);
 
   const writeAll = (time) => {
-    writeLeafMatrices({ metal: metalRef.current, glass: glassRef.current, handles: handlesRef.current }, leaves, states);
+    writeLeafMatrices({ metal: metalRef.current, glass: glassRef.current, band: bandRef.current, handles: handlesRef.current, brackets: bracketsRef.current }, leaves, states);
     const led = ledRef.current;
     if (!led) return;
     layout.forEach((d, i) => {
@@ -65,9 +70,10 @@ export function AutoDoors() {
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.1);
     state.camera.getWorldDirection(_dir);
-    const soundOn = useGameStore.getState().soundOn;
-    const moving = updateDoors(states, layout, state.camera.position, _dir, dt, (_, open) => {
-      if (soundOn) playDoorGlide(open);
+    const store = useGameStore.getState();
+    const ahead = probe(state.camera.position, store, dt);
+    const moving = updateDoors(states, layout, state.camera.position, _dir, ahead, dt, (_, open) => {
+      if (store.soundOn) playDoorGlide(open);
     });
     const anyOpen = states.some((s) => s.open);
     if (!moving && !anyOpen) return;
@@ -82,9 +88,11 @@ export function AutoDoors() {
   return (
     <group>
       <DoorFrames layout={layout} material={mats.metal} />
-      <instancedMesh ref={metalRef} args={[geo.box, mats.metal, leaves.length * 6]} castShadow />
-      <instancedMesh ref={glassRef} args={[geo.box, mats.glass, leaves.length]} renderOrder={2} />
-      <instancedMesh ref={handlesRef} args={[geo.handle, mats.bronze, leaves.length * 2]} />
+      <instancedMesh ref={metalRef} args={[geo.box, mats.metal, counts.metal]} castShadow />
+      <instancedMesh ref={glassRef} args={[geo.box, mats.glass, counts.glass]} renderOrder={2} />
+      <instancedMesh ref={bandRef} args={[geo.box, mats.band, counts.band]} renderOrder={2} />
+      <instancedMesh ref={handlesRef} args={[geo.handle, mats.bronze, counts.handles]} />
+      <instancedMesh ref={bracketsRef} args={[geo.box, mats.bronze, counts.brackets]} />
       <instancedMesh ref={ledRef} args={[geo.led, mats.led, layout.length]} />
       {leaves.map((lf, i) => {
         const p = leafColliderPosition(lf, 0, new THREE.Vector3());

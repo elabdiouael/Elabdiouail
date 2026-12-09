@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { FURNITURE } from '@/config/furniture.config';
 import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROJECT_EXHIBITS } from '@/data/exhibits';
@@ -7,7 +8,7 @@ import { wallMount } from '@/data/placements';
 /**
  * World matrices for every oak slat: vertical acoustic panels behind the
  * `slats: true` project screens, the backlit atrium feature wall and the
- * floating lounge ceiling soffit.
+ * floating lounge ceiling soffit, plus plinth backdrops and the lounge vignette panel.
  */
 export function buildSlatMatrices() {
   const matrices = [];
@@ -41,6 +42,20 @@ export function buildSlatMatrices() {
     const pos = new THREE.Vector3(...mount.position).add(local);
     matrices.push(new THREE.Matrix4().compose(pos, q, new THREE.Vector3(f.slat, f.h, f.depth)));
   }
+
+  // Free-standing wall accent panels: plinth backdrops + the lounge corner vignette.
+  const panels = [...FURNITURE.plinths.map((p) => p.backdrop), FURNITURE.vignette.panel].filter(Boolean);
+  panels.forEach((b) => {
+    const mount = wallMount(b.wall, b.along, b.side, MUSEUM.reveal.height + b.h / 2, slats.standoff);
+    q.setFromEuler(euler.set(0, mount.rotation[1], 0));
+    const pitch = slats.slat + slats.gap;
+    const count = Math.floor(b.w / pitch);
+    for (let i = 0; i < count; i += 1) {
+      local.set(-b.w / 2 + pitch * (i + 0.5), 0, slats.depth / 2).applyQuaternion(q);
+      const pos = new THREE.Vector3(...mount.position).add(local);
+      matrices.push(new THREE.Matrix4().compose(pos, q, new THREE.Vector3(slats.slat, b.h, slats.depth)));
+    }
+  });
 
   const s = MUSEUM.loungeSoffit;
   const y = MUSEUM.zones.lounge.h - s.drop - s.depth / 2;

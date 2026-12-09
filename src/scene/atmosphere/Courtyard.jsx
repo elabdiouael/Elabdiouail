@@ -2,9 +2,11 @@
 
 import { useEffect } from 'react';
 import { BambooGrove } from '@/scene/exterior/BambooGrove';
+import { CourtyardPergola } from '@/scene/exterior/CourtyardPergola';
 import { CourtyardEnclosure } from '@/scene/exterior/CourtyardEnclosure';
 import { CourtyardUplights } from '@/scene/exterior/CourtyardUplights';
 import { disposeCourtyardTextures } from '@/scene/exterior/courtyardTextures';
+import { TreeCrowns } from '@/scene/exterior/TreeCrowns';
 import { ZenGround } from '@/scene/exterior/ZenGround';
 
 /** Compact zen courtyard beyond the lounge glazing (4–6 m deep, fully enclosed). */
@@ -14,6 +16,8 @@ export function Courtyard() {
     <group>
       <ZenGround />
       <CourtyardEnclosure />
+      <CourtyardPergola />
+      <TreeCrowns />
       <BambooGrove />
       <CourtyardUplights />
     </group>

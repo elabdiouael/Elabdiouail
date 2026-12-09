@@ -29,13 +29,18 @@ export function CourtyardEnclosure() {
   useLayoutEffect(() => {
     const mesh = slatsRef.current;
     const m = new THREE.Matrix4();
+    const tint = new THREE.Color();
     for (let i = 0; i < count; i += 1) {
       m.makeTranslation(0, c.groundY + f.y[0] + i * pitch + f.slat / 2, f.z + f.depth / 2);
       mesh.setMatrixAt(i, m);
+      // Oiled cedar varies board to board: per-slat tone jitter (instance color).
+      const j = 1 + (Math.sin(i * 91.7) * 0.5) * cfg.fenceJitter * 2;
+      mesh.setColorAt(i, tint.set(cfg.cedarColor).multiplyScalar(j));
     }
     mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [count, pitch, c.groundY, f]);
+  }, [count, pitch, c.groundY, f, cfg]);
 
   return (
     <group>
@@ -50,7 +55,7 @@ export function CourtyardEnclosure() {
         </WorldBox>
       ))}
       <instancedMesh ref={slatsRef} args={[slatGeo, undefined, count]} receiveShadow castShadow>
-        <SurfaceMaterial finish="oak" color={cfg.cedarColor} />
+        <SurfaceMaterial finish="oak" color="#ffffff" />
       </instancedMesh>
     </group>
   );

@@ -19,6 +19,7 @@ function CeilingMaterial({ color, bounce }) {
       envMapIntensity={ceiling.envMapIntensity}
       emissive={bounce}
       emissiveIntensity={ceiling.bounceIntensity}
+      gi
     />
   );
 }
@@ -47,7 +48,7 @@ export function MuseumShell() {
     <group>
       {Object.entries(shell.finishes).map(([finish, geometry]) => (
         <mesh key={finish} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
-          <SurfaceMaterial finish={finish} />
+          <SurfaceMaterial finish={finish} gi />
         </mesh>
       ))}
       <mesh geometry={shell.reveal} receiveShadow matrixAutoUpdate={false}>

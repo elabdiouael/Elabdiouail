@@ -24,22 +24,34 @@ function fluteNormalMap() {
 
 export function getDoorMaterials(leafWidth) {
   if (cache.metal) return cache;
-  const { colors, glass } = DOORS_CONFIG;
+  const { colors, glass, band } = DOORS_CONFIG;
   cache.metal = new THREE.MeshStandardMaterial({ color: colors.metal, metalness: 0.8, roughness: 0.38 });
   cache.bronze = new THREE.MeshStandardMaterial({ color: colors.bronze, metalness: 0.92, roughness: 0.28 });
-  const normalMap = fluteNormalMap();
-  normalMap.repeat.set(leafWidth / glass.flutePitch, 1);
+  // Clear tinted architectural glass: see-through, no transmission pass.
   cache.glass = new THREE.MeshPhysicalMaterial({
     color: colors.glass,
     transparent: true,
     opacity: glass.opacity,
     roughness: glass.roughness,
-    metalness: 0,
+    metalness: glass.metalness,
     clearcoat: glass.clearcoat,
     clearcoatRoughness: glass.clearcoatRoughness,
     envMapIntensity: glass.envMapIntensity,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const normalMap = fluteNormalMap();
+  normalMap.repeat.set(leafWidth / band.flutePitch, 1);
+  cache.band = new THREE.MeshPhysicalMaterial({
+    color: colors.band,
+    transparent: true,
+    opacity: band.opacity,
+    roughness: band.roughness,
+    clearcoat: glass.clearcoat,
+    clearcoatRoughness: glass.clearcoatRoughness,
+    envMapIntensity: glass.envMapIntensity * 0.6,
     normalMap,
-    normalScale: new THREE.Vector2(glass.normalScale, glass.normalScale),
+    normalScale: new THREE.Vector2(band.normalScale, band.normalScale),
     depthWrite: false,
     side: THREE.DoubleSide,
   });

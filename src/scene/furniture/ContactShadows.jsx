@@ -17,6 +17,8 @@ function footprints() {
     [reception.position[0], reception.position[2], reception.w + 0.45, reception.d + 0.45, 0],
     [skills.position[0], skills.position[2], skills.w + 0.4, skills.d + 0.4, 0],
     [FURNITURE.nook.table.pos[0], FURNITURE.nook.table.pos[2], 0.75, 0.75, 0],
+    [FURNITURE.vignette.console.pos[0], FURNITURE.vignette.console.pos[2], FURNITURE.vignette.console.size[0] + 0.3, FURNITURE.vignette.console.size[2] + 0.3, 0],
+    [FURNITURE.vignette.lamp.pos[0], FURNITURE.vignette.lamp.pos[2], 0.45, 0.45, 0],
   ];
   return list;
 }

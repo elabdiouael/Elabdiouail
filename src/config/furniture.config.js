@@ -46,7 +46,7 @@ export const FURNITURE = {
   /** Rugs: woven low-pile wool slabs (top at y = thickness, nothing coplanar). */
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
-    { key: 'nook', center: [-10.0, 6.75], size: [2.6, 2.0], rotY: 0.35, palette: ['#cdbb9c', '#a98e6c', '#6f4b33'] },
+    { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
   ],
   rugThickness: 0.012,
 
@@ -64,12 +64,43 @@ export const FURNITURE = {
     cup: { radius: 0.038, height: 0.075, color: '#ece4d6' },
   },
 
-  /** White plinths carrying sculptural objects; `lightFrom` = side the track head lights it from. */
+  /**
+   * Fluted travertine plinths carrying sculptural objects; `lightFrom` = side the track
+   * head lights them from. Each has an angled museum label and an oak-slat backdrop
+   * on the wall behind (`backdrop.wall` / `along` / `side`).
+   */
   plinths: [
-    { key: 'bust', pos: [-3.0, 0, 1.0], size: [0.42, 1.0, 0.42], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 } },
-    { key: 'vase', pos: [3.0, 0, 1.0], size: [0.4, 0.9, 0.4], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 } },
+    {
+      key: 'bust', pos: [-3.0, 0, 1.0], size: [0.46, 1.0, 0.46], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 },
+      label: { title: 'Marble Bust', meta: 'Photogrammetry scan · CC0' },
+      backdrop: { wall: 'atriumNorth', along: -3.0, side: 1, w: 1.25, h: 2.5 },
+    },
+    {
+      key: 'vase', pos: [3.0, 0, 1.0], size: [0.44, 0.9, 0.44], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 },
+      label: { title: 'Glazed Vessel', meta: 'Ceramic scan · CC0' },
+      backdrop: { wall: 'atriumNorth', along: 3.0, side: 1, w: 1.25, h: 2.5 },
+    },
   ],
-  plinthColor: '#ece2d2',
+  plinthColor: '#d9c7a8',
+  /** Vertical flutes on every plinth face + the angled brushed-metal label beside it. */
+  plinthFlutes: { radius: 0.014, pitch: 0.052, inset: 0.05 },
+  plinthLabel: { w: 0.26, h: 0.15, height: 0.95, tilt: 0.5, offset: [0.42, 0.08], canvasWidth: 520 },
+
+  /**
+   * Lounge corner vignette (west wall, between the door and the glazing): oak-slat
+   * panel, low travertine console with monographs + vessel, glowing floor lamp.
+   */
+  vignette: {
+    panel: { wall: 'loungeWest', along: -2.3, side: 1, w: 1.5, h: 2.9 },
+    console: { pos: [-3.55, 0, -2.3], size: [0.42, 0.42, 1.5], color: '#cdb995' },
+    books: [
+      { size: [0.3, 0.035, 0.23], color: '#1f2a33' },
+      { size: [0.28, 0.03, 0.22], color: '#d8c9ab' },
+      { size: [0.26, 0.04, 0.2], color: '#8c4a32' },
+    ],
+    vessel: { slot: 'vaseB', height: 0.34 },
+    lamp: { pos: [-3.55, 0, -1.25], height: 1.62, shadeRadius: [0.16, 0.2], shadeHeight: 0.3, color: '#f3e6cf', glow: '#ffc684', glowIntensity: 2.2 },
+  },
 
   /** Lit oak display niches flanking the hero screen in the cinema (shadow boxes). */
   niches: [

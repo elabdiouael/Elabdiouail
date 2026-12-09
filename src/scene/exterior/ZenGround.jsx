@@ -81,7 +81,7 @@ export function ZenGround() {
       {coping.map(([[x, z], [sx, sz]]) => (
         <mesh key={`${x}:${z}`} position={[x, c.groundY + copingH / 2, z]} receiveShadow matrixAutoUpdate={false} onUpdate={freezeMatrix}>
           <boxGeometry args={[sx, copingH, sz]} />
-          <SurfaceMaterial finish="stone" color={cfg.stoneColor} />
+          <SurfaceMaterial finish="stone" color={cfg.copingColor} roughness={0.5} />
         </mesh>
       ))}
       <mesh rotation-x={-Math.PI / 2} position={[wcx, water.y, wcz]} matrixAutoUpdate={false} onUpdate={freezeMatrix}>

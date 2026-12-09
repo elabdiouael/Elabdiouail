@@ -1,6 +1,8 @@
 'use client';
 
 import { MUSEUM } from '@/config/museum.config';
+import { BrassInlays } from '@/scene/architecture/BrassInlays';
+import { CeilingDetails } from '@/scene/architecture/CeilingDetails';
 import { FloorSlab } from '@/scene/architecture/FloorSlab';
 import { GlazingWall } from '@/scene/architecture/GlazingWall';
 import { AutoDoors } from '@/scene/architecture/doors/AutoDoors';
@@ -16,10 +18,12 @@ export function MuseumScene() {
   return (
     <>
       <FloorSlab />
+      <BrassInlays />
       <MuseumShell />
       <GlazingWall z={g.z} from={g.from} to={g.to} height={g.h} mullionSpacing={g.mullionSpacing} mullion={g.mullion} frameDepth={g.frameDepth} facing={1} />
       <AutoDoors />
       <Skylight />
+      <CeilingDetails />
       <OakSlats />
       <ExhibitsManager />
       <FurnitureLayout />

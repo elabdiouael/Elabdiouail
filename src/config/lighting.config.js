@@ -72,13 +72,14 @@ export const LIGHTING_CONFIG = {
 
   /** Baked ~2900K light-cone pools on the walls (additive decals, zero lighting cost). */
   wallWash: {
-    color: '#ffc27e',
-    opacity: 0.5,
+    color: '#fff1dc',
+    opacity: 0.26,
     textureSize: 256,
+    /** Decal tops sit just under the track heads (ceiling); `offsetY` from the exhibit center. */
     sizes: {
-      project: { w: 3.8, h: 3.4, offsetY: 0.35 },
-      cvHeader: { w: 6.6, h: 3.0, offsetY: 0.3 },
-      timeline: { w: 1.9, h: 2.6, offsetY: 0.3 },
+      project: { w: 3.6, h: 3.4, offsetY: 0.35 },
+      cvHeader: { w: 6.4, h: 2.6, offsetY: 0.0 },
+      timeline: { w: 1.9, h: 3.3, offsetY: 0.5 },
     },
   },
 

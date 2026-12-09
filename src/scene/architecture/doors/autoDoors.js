@@ -7,13 +7,22 @@ export function createDoorStates(layout) {
 
 export const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 
+const segDist = (px, pz, ax, az, bx, bz) => {
+  const vx = bx - ax;
+  const vz = bz - az;
+  const len2 = vx * vx + vz * vz;
+  const t = len2 > 1e-6 ? Math.min(1, Math.max(0, ((px - ax) * vx + (pz - az) * vz) / len2)) : 0;
+  return Math.hypot(px - (ax + vx * t), pz - (az + vz * t));
+};
+
 /**
  * Proximity / look logic with hysteresis, then advances each glide.
- * `cam` = camera world position, `dir` = camera forward (world).
- * Calls `onToggle(index, open)` when a door decides to open or close and
- * returns true while any leaf is still moving.
+ * `cam` = camera world position, `dir` = camera forward, `ahead` = a point
+ * ~3 m ahead along the walk or guided-tour glide (the swept segment cam→ahead
+ * counts as "near", so doors open before the camera reaches them).
+ * Calls `onToggle(index, open)` on each decision; returns true while a leaf moves.
  */
-export function updateDoors(states, layout, cam, dir, dt, onToggle) {
+export function updateDoors(states, layout, cam, dir, ahead, dt, onToggle) {
   const { openRadius, lookRadius, lookDot, closeRadius, glideSeconds } = DOORS_CONFIG;
   const fl = Math.hypot(dir.x, dir.z) || 1;
   let moving = false;
@@ -22,11 +31,12 @@ export function updateDoors(states, layout, cam, dir, dt, onToggle) {
     const s = states[i];
     const dx = door.center.x - cam.x;
     const dz = door.center.z - cam.z;
-    const dist = Math.hypot(dx, dz);
-    const facing = dist > 1e-3 ? (dx * dir.x + dz * dir.z) / (dist * fl) : 1;
+    const dist = segDist(door.center.x, door.center.z, cam.x, cam.z, ahead.x, ahead.z);
+    const camDist = Math.hypot(dx, dz);
+    const facing = camDist > 1e-3 ? (dx * dir.x + dz * dir.z) / (camDist * fl) : 1;
 
     let want = s.open;
-    if (!s.open && (dist < openRadius || (dist < lookRadius && facing > lookDot))) want = true;
+    if (!s.open && (dist < openRadius || (camDist < lookRadius && facing > lookDot))) want = true;
     if (s.open && dist > closeRadius) want = false;
     if (want !== s.open) {
       s.open = want;

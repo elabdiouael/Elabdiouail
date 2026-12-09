@@ -14,7 +14,8 @@ const LIFT = 0.004;
 function surfaceOffset(e) {
   const { station, cvHeader, timeline } = SCENE_CONFIG;
   if (e.kind === 'project') return e.slats ? -(station.slats.standoff + station.slats.depth) : 0;
-  return e.kind === 'cvHeader' ? cvHeader.standoff : timeline.standoff;
+  // The CV pool falls on the dark-stone feature panel, not the wall behind it.
+  return e.kind === 'cvHeader' ? cvHeader.panel.wallGap + cvHeader.panel.depth : timeline.standoff;
 }
 
 function buildDecals() {

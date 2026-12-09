@@ -27,7 +27,7 @@ export function FloorSlab() {
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   const joints = useMemo(
-    () => ({ size: floor.joint, width: floor.jointWidth, darken: floor.jointDarken, variation: floor.tileVariation }),
+    () => ({ size: floor.joint, width: floor.jointWidth, darken: floor.jointDarken, variation: floor.tileVariation, roughnessRange: floor.roughnessRange }),
     [floor]
   );
 
@@ -36,7 +36,7 @@ export function FloorSlab() {
   return (
     <group>
       <mesh geometry={geometry} receiveShadow matrixAutoUpdate={false}>
-        <SurfaceMaterial finish="stone" joints={joints} />
+        <SurfaceMaterial finish="stone" joints={joints} gi />
       </mesh>
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[w / 2, SLAB_DEPTH / 2, d / 2]} position={[0, -SLAB_DEPTH / 2, 0]} />

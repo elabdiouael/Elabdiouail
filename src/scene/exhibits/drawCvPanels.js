@@ -97,3 +97,22 @@ export function drawReception(ctx, w, h, { profile }) {
   ctx.fillText('Press T — Start Guided Tour   ·   E — Inspect', w / 2, h * 0.82);
   ctx.textAlign = 'left';
 }
+
+/** Brushed-metal call-to-action plaque under the CV signage. */
+export function drawCvCta(ctx, w, h, { accent }) {
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#d9d4ca');
+  g.addColorStop(1, '#b9b3a8');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = accent;
+  ctx.fillRect(h * 0.28, h * 0.28, h * 0.44, h * 0.44);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = font(700, h * 0.3);
+  ctx.textAlign = 'center';
+  ctx.fillText('E', h * 0.5, h * 0.6);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = INK;
+  ctx.font = font(600, h * 0.3);
+  ctx.fillText('Open full CV  ·  Download PDF', h * 0.95, h * 0.6);
+}

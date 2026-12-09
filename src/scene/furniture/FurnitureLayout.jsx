@@ -5,6 +5,7 @@ import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { ContactShadows } from '@/scene/furniture/ContactShadows';
 import { GalleryBench } from '@/scene/furniture/GalleryBench';
+import { LoungeVignette } from '@/scene/furniture/LoungeVignette';
 import { NookSideTable } from '@/scene/furniture/NookSideTable';
 import { Planter } from '@/scene/furniture/Planter';
 import { Rug } from '@/scene/furniture/Rug';
@@ -46,8 +47,9 @@ export function FurnitureLayout() {
         <PlacedModel key={m.key} m={m} />
       ))}
       <NookSideTable />
+      <LoungeVignette />
       {FURNITURE.plinths.map((p) => (
-        <SculpturePlinth key={p.key} pos={p.pos} size={p.size} object={p.object} />
+        <SculpturePlinth key={p.key} plinth={p} />
       ))}
       {FURNITURE.niches.map((n) => (
         <WallNiche key={n.key} niche={n} />

@@ -3,6 +3,7 @@
 import { useCallback, useMemo } from 'react';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
+import { injectArchitecturalGI } from '@/scene/materials/architecturalGI';
 import { injectStoneJoints } from '@/scene/materials/stoneJointsChunk';
 import { usePBRTextureSet } from '@/scene/materials/usePBRTextureSet';
 
@@ -13,6 +14,7 @@ import { usePBRTextureSet } from '@/scene/materials/usePBRTextureSet';
  *   `repeat` sets an explicit repeat for meshes with 0..1 UVs.
  * - Slots with `albedoMean` are albedo-normalized: `color` is the true mean albedo.
  * - `joints` = { size:[x,z], width, darken, variation } adds world-space stone joints.
+ * - `gi` adds the procedural Architectural GI (crevice / corner occlusion) for the shell.
  * - `physical` switches to MeshPhysicalMaterial (sheen / clearcoat props pass through).
  */
 export function PBRMaterial({
@@ -26,6 +28,7 @@ export function PBRMaterial({
   roughness = 1,
   metalness = 0,
   joints = null,
+  gi = false,
   materialRef,
   ...rest
 }) {
@@ -46,11 +49,12 @@ export function PBRMaterial({
           .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= uAlbedoMeanInv;');
       }
       if (joints) injectStoneJoints(shader, joints);
+      if (gi) injectArchitecturalGI(shader);
     },
-    [meanInv, joints]
+    [meanInv, joints, gi]
   );
 
-  const cacheKey = `pbr-${meanInv ? 'n' : 'r'}-${joints ? 'j' : 'p'}`;
+  const cacheKey = `pbr-${meanInv ? 'n' : 'r'}-${joints ? 'j' : 'p'}-${gi ? 'g' : 'x'}`;
   const shared = {
     ref: materialRef,
     map: useAlbedo ? tex.map : null,

@@ -15,20 +15,27 @@ function canvasTexture(key, size, draw, colorSpace = THREE.SRGBColorSpace) {
   return tex;
 }
 
-/** Spotlight pool grazing down a wall: bright core near the top, soft elliptical cone edge. */
+/**
+ * IES-style architectural wall-wash: a soft parabolic scallop starting just under
+ * the track head, a smooth multi-stop decay down the wall and wide feathered sides
+ * (no circular rim). v = 0 at the fixture, 1 at the bottom of the decal.
+ */
 export const getWallWashTexture = (size) =>
-  canvasTexture(`wash-${size}`, size, (ctx, s) => {
+  canvasTexture(`wash-ies-${size}`, size, (ctx, s) => {
+    const { smoothstep } = THREE.MathUtils;
     const img = ctx.createImageData(s, s);
     for (let y = 0; y < s; y += 1) {
       for (let x = 0; x < s; x += 1) {
         const u = (x / (s - 1)) * 2 - 1;
         const v = y / (s - 1);
-        // Cone widens downward from the fixture: radius grows with v.
-        const width = 0.35 + 0.65 * Math.min(1, v * 1.25);
-        const edge = 1 - THREE.MathUtils.smoothstep(Math.abs(u) / width, 0.55, 1);
-        const vertical = THREE.MathUtils.smoothstep(v, 0, 0.18) * (1 - THREE.MathUtils.smoothstep(v, 0.55, 1));
-        const core = Math.exp(-((u * 1.6) ** 2) - ((v - 0.28) * 3) ** 2);
-        const a = Math.min(1, edge * vertical * (0.55 + 0.45 * core));
+        const top = 0.03 + 0.2 * u * u; // scallop cut-off
+        const above = smoothstep(v, top - 0.03, top + 0.09);
+        const t = Math.max(0, v - top);
+        const decay = 1 / (1 + 4.5 * t) ** 2 + 0.18 * (1 - smoothstep(t, 0.2, 0.85));
+        const width = 0.5 + 0.55 * Math.min(1, v * 1.4);
+        const lateral = Math.exp(-((u / width) ** 2) * 2.2) * (1 - smoothstep(Math.abs(u), 0.82, 1));
+        const bottom = 1 - smoothstep(v, 0.7, 1);
+        const a = Math.min(1, above * decay * lateral * bottom * 1.15);
         const i = (y * s + x) * 4;
         img.data[i] = 255;
         img.data[i + 1] = 255;
@@ -58,6 +65,15 @@ export const getDropShadowTexture = (size) =>
     const pad = s * 0.1;
     ctx.filter = `blur(${Math.round(s * 0.06)}px)`;
     ctx.fillStyle = '#000';
+    ctx.fillRect(pad, pad, s - pad * 2, s - pad * 2);
+  });
+
+/** Soft white rectangle (same footprint as the drop shadow) for additive floor glows. */
+export const getSoftRectGlowTexture = (size) =>
+  canvasTexture(`softrect-${size}`, size, (ctx, s) => {
+    const pad = s * 0.18;
+    ctx.filter = `blur(${Math.round(s * 0.09)}px)`;
+    ctx.fillStyle = '#fff';
     ctx.fillRect(pad, pad, s - pad * 2, s - pad * 2);
   });
 
