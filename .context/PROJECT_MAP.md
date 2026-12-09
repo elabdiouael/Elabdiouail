@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 13:15 · 46 files · ~12,551 tokens_
+_llm_extractor v3.0 · 2026-12-09 14:03 · 45 files · ~12,445 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** jsx 63, js 32, css 11, md 3, json 3, yaml 1
+**Files:** jsx 66, js 32, css 11, md 3, json 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | assets:fetch=`NODE_USE_ENV_PROXY=1 node scripts/fetch-archviz-assets.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -28,6 +28,7 @@ Elabdiouail/
     components/
       Fallback/
         ProjectsList.jsx [sig]
+        SceneErrorBoundary.jsx [sig]
         ProjectsList.module.css [omitted]
       HUD/
         ControlsBar.jsx [sig]
@@ -74,6 +75,7 @@ Elabdiouail/
       assets/
         ArchvizModel.jsx [sig]
         useArchvizModel.js [sig]
+      core/ (2 files omitted)
       exterior/ (6 files omitted)
       lighting/ (7 files omitted)
       materials/
@@ -81,14 +83,10 @@ Elabdiouail/
         … +5 files omitted
       postprocessing/ (1 files omitted)
       props/
-        PortfolioTablet.jsx [sig]
-        SedariBanquette.jsx [sig]
         WallPlate.jsx [sig]
         createArchPrintTexture.js [sig]
         salonPillowLayout.js
-        CoffeeTableSet.jsx [omitted]
-        CornerConsoleLamp.jsx [omitted]
-        FramedPrint.jsx [omitted]
+        … +5 files omitted
       Environment.jsx [omitted]
       Experience.jsx [omitted]
     store/
@@ -321,6 +319,7 @@ export default function RootLayout({ children }) {
 'use client';
 
 import dynamic from 'next/dynamic';
+import { SceneErrorBoundary } from '@/components/Fallback/SceneErrorBoundary';
 import { ProjectsList } from '@/components/Fallback/ProjectsList';
 import { HUD } from '@/components/HUD/HUD';
 import { StartScreen } from '@/components/StartScreen/StartScreen';
@@ -344,6 +343,24 @@ import { useGameStore } from '@/store/useGameStore';
 import styles from './ProjectsList.module.css';
 
 export function ProjectsList({ isVisible, hasWebGL }) { … }
+```
+
+### src/components/Fallback/SceneErrorBoundary.jsx · signatures only
+```jsx
+'use client';
+
+import { Component } from 'react';
+import { useGameStore } from '@/store/useGameStore';
+
+export class SceneErrorBoundary extends Component {
+  constructor(props) { … }
+
+  static getDerivedStateFromError() { … }
+
+  componentDidCatch(error) { … }
+
+  render() { … }
+}
 ```
 
 ### src/components/HUD/ControlsBar.jsx · signatures only
@@ -431,6 +448,7 @@ export function TourNavigator({ isTouch }) { … }
 'use client';
 
 import { useProgress } from '@react-three/drei';
+import { useGameStore } from '@/store/useGameStore';
 import styles from './LoadingProgress.module.css';
 
 function prettyAssetName(url) { … }
@@ -444,7 +462,6 @@ export function LoadingProgress() { … }
 ```jsx
 'use client';
 
-import { useProgress } from '@react-three/drei';
 import { LoadingProgress } from '@/components/Loading/LoadingProgress';
 import { ABOUT_EXHIBIT } from '@/data/projects';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
@@ -478,6 +495,7 @@ export const ASSETS_CONFIG = {
     linen: pbrSet('rough_linen', '1k'),
     exteriorPlaster: pbrSet('patterned_clay_plaster', '1k', [0.376, 0.283, 0.215]),
     patioTiles: pbrSet('terracotta_floor_tiles', '1k', [0.075, 0.02, 0.01]),
+    grass: pbrSet('leafy_grass', '1k', [0.311, 0.229, 0.101]),
   },
 
   models: {
@@ -575,9 +593,9 @@ export const LIGHTING_CONFIG = {
   },
 
   fill: {
-    ambientIntensity: 0.08,
+    ambientIntensity: 0.04,
     ambientColor: '#fff6ea',
-    hemisphereIntensity: 0.42,
+    hemisphereIntensity: 0.3,
     hemisphereSky: '#dfeafb',
     hemisphereGround: '#d9c0a0',
   },
@@ -596,17 +614,15 @@ export const LIGHTING_CONFIG = {
 
   windowPortals: {
     color: '#eef2ff',
-    intensity: 3.2,
-    skylightIntensity: 2.4,
+    intensity: 2.7,
+    skylightIntensity: 2.2,
     inset: 0.06,
     portals: [
       { key: 'south', pos: [0, 2.485, 12.0], normal: [0, 0, -1], size: [4.5, 2.45], tier: 'balanced' },
-      { key: 'west', pos: [-11.0, 1.995, 0], normal: [1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
-      { key: 'east', pos: [11.0, 1.995, 0], normal: [-1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
+      { key: 'west', pos: [-11.0, 1.995, 0], normal: [1, 0, 0], size: [2.08, 3.6], tier: 'ultra' },
+      { key: 'east', pos: [11.0, 1.995, 0], normal: [-1, 0, 0], size: [2.08, 3.6], tier: 'ultra' },
       { key: 'salonW', pos: [-5.6, 2.485, 8.9], normal: [1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
       { key: 'salonE', pos: [5.6, 2.485, 8.9], normal: [-1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
-      { key: 'north', pos: [1.2, 4.425, -12.0], normal: [0, 0, 1], size: [4.7, 2.35], tier: 'ultra' },
-      { key: 'stair', pos: [-5.6, 2.925, -8.9], normal: [1, 0, 0], size: [2.3, 5.0], tier: 'ultra' },
     ],
     skylight: { pos: [0, 6.25, 0], size: [6.0, 7.2] },
   },
@@ -618,7 +634,7 @@ export const LIGHTING_CONFIG = {
     soffit: { pos: [2.2, 2.35, -9.4], intensity: 1.1, distance: 9.5, decay: 1.9, color: '#ffddb0' },
     deskLamp: {
       offset: [-0.64, 0.33, -0.18],
-      intensity: 2.4,
+      intensity: 1.8,
       angle: 0.75,
       penumbra: 0.85,
       distance: 3.2,
@@ -702,20 +718,20 @@ export const PLAYER_CONFIG = {
 export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
-    maxDpr: 2,
+    maxDpr: 1.5,
     shadowMapSize: 4096,
     shadowRadius: 3,
-    aoHalfRes: false,
-    aoSamples: 16,
-    aoDenoiseSamples: 8,
+    aoHalfRes: true,
+    aoSamples: 12,
+    aoDenoiseSamples: 6,
     windowPortalLights: true,
     allWindowPortals: true,
-    dustCount: 900,
+    dustCount: 700,
     practicalSpots: true,
   },
   balanced: {
     label: 'Balanced',
-    maxDpr: 1.25,
+    maxDpr: 1,
     shadowMapSize: 2048,
     shadowRadius: 2,
     aoHalfRes: true,
@@ -732,6 +748,7 @@ export const QUALITY_CONFIG = {
   defaultPreset: 'ultra',
   storageKey: 'gallery-quality-preset',
   degradedDpr: 1,
+  shadowBakeFrames: 3,
 };
 ```
 
@@ -810,6 +827,17 @@ export const SCENE_CONFIG = {
     tasselWidth: 0.018,
     tasselThickness: 0.005,
     tasselColor: '#e5dac6',
+  },
+
+  rugWool: {
+    supersample: 2,
+    edgeBlurPx: 0.8,
+    abrash: 0.07,
+    knotContrast: 0.035,
+    fibreNoise: 0.16,
+    desaturate: 0.22,
+    wear: 0.05,
+    warmTint: [1.0, 0.97, 0.92],
   },
 
   mezzanine: {
@@ -972,7 +1000,8 @@ export const SCENE_CONFIG = {
     bezelMetalness: 0.8,
     bezelRoughness: 0.3,
     pixelScale: 2,
-    screenGlow: 0.015,
+    screenGlow: 0.004,
+    screenTint: '#d6d1c7',
     glassGap: 0.0035,
     glassOpacity: 0.08,
     glassEnvIntensity: 1.6,
@@ -981,7 +1010,7 @@ export const SCENE_CONFIG = {
   colors: {
     background: '#dce7f3',
     fog: '#eae3d6',
-    wall: '#f2eadc',
+    wall: '#ece2d1',
     wallWarmAccent: '#ebe0ce',
     wallArchTrim: '#dfd2be',
     ceiling: '#f8f4ec',
@@ -1016,9 +1045,7 @@ export const SCENE_CONFIG = {
     groundBounceColor: '#d9c0a0',
     sunColor: '#ffefd0',
     exteriorGround: '#d8cbb7',
-    exteriorGrass: '#5c7548',
     oliveFoliage: '#546b42',
-    bougainvillea: '#b52b5e',
   },
 
   materials: {
@@ -1068,7 +1095,10 @@ export const SCENE_CONFIG = {
 
   glass: {
     color: '#f1f7ff',
-    transmission: 0.88,
+    transmission: 0,
+    transparent: true,
+    opacity: 0.16,
+    depthWrite: false,
     ior: 1.5,
     roughness: 0.05,
     thickness: 0.02,
@@ -1080,14 +1110,18 @@ export const SCENE_CONFIG = {
   exterior: {
     groundSize: 104,
     groundTopY: -0.12,
+    grassTileMeters: 3.2,
+    grassColor: '#8d8a66',
     terraceTopY: -0.04,
     terraceThickness: 0.08,
     patioTileMeters: 1.6,
     plasterTileMeters: 3.0,
-    plasterColor: '#d8a77c',
+    plasterColor: '#dcb98e',
     patioColor: '#c27552',
     copingColor: '#e8dccb',
-    hedgeColor: '#3f5931',
+    wallShrubSpacing: 4.2,
+    wallShrubInset: 1.0,
+    wallShrubHeights: [1.6, 2.2],
     poolColor: '#1d6570',
     wallHeight: 3.1,
     shrubHeights: [1.5, 1.9],
@@ -1123,8 +1157,10 @@ export const SCENE_CONFIG = {
 
   zellige: {
     textureSize: 1024,
-    tilesPerSide: 16,
-    groutWidth: 0.05,
+    tilesPerSide: 12,
+    accentRatio: 0.07,
+    glazeDrift: 26,
+    groutWidth: 0.032,
     bevelWidth: 0.1,
     tiltMinDeg: 2,
     tiltMaxDeg: 4,
@@ -1135,14 +1171,14 @@ export const SCENE_CONFIG = {
     envMapIntensity: 1.3,
     normalScale: 1.0,
     palette: [
-      [13, 94, 74],
-      [18, 112, 88],
-      [22, 84, 70],
-      [232, 224, 206],
-      [221, 211, 191],
+      [12, 86, 68],
+      [17, 104, 82],
+      [20, 78, 64],
+      [9, 70, 58],
+      [24, 96, 80],
       [28, 62, 118],
     ],
-    groutColor: [202, 193, 178],
+    groutColor: [176, 168, 152],
   },
 
   lighting: {
@@ -1255,6 +1291,7 @@ export function useQualityPreset() { … }
 ### src/lib/createPBRMaterials.js · signatures only
 ```js
 import * as THREE from 'three';
+import { SCENE_CONFIG } from '@/config/scene.config';
 
 const baseCanvasCache = new Map();
 const textureBundleCache = new Map();
@@ -1276,6 +1313,8 @@ function buildBundle(baseKey, repeatX, repeatY, builder, clamp = false) { … }
 export function getTadelaktPBR(repeatX = 3, repeatY = 2) { … }
 
 export function getWoodPBR(repeatX = 4, repeatY = 8, dark = false) { … }
+
+function weaveWool(ctx, px, cfg) { … }
 
 export function getRugPBR() { … }
 
@@ -1410,41 +1449,6 @@ export function usePBRTextureSet(slot, repeatX = 1, repeatY = 1) { … }
 export function preloadPBRTextures() { … }
 ```
 
-### src/scene/props/PortfolioTablet.jsx · signatures only
-```jsx
-'use client';
-
-import { forwardRef, useEffect, useMemo } from 'react';
-import { RoundedBox } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { ABOUT_EXHIBIT } from '@/data/projects';
-import { createPlaceholderTexture } from '@/lib/createPlaceholderTexture';
-
-export const PortfolioTablet = forwardRef(function PortfolioTablet({ position, isFocused }, trimMaterialRef) { … });
-```
-
-### src/scene/props/SedariBanquette.jsx · signatures only
-```jsx
-'use client';
-
-import { RoundedBox } from '@react-three/drei';
-import { SCENE_CONFIG } from '@/config/scene.config';
-import { ArchvizModel } from '@/scene/assets/ArchvizModel';
-import { PBRMaterial } from '@/scene/materials/PBRMaterial';
-import { UpholsteryMaterial } from '@/scene/materials/UpholsteryMaterial';
-
-export function SedariBanquette({
-  position,
-  rotation = [0, 0, 0],
-  length,
-  kilimPBR,
-  cushionGeos,
-  pillowLayout,
-  glbPillows = [],
-}) { … }
-```
-
 ### src/scene/props/WallPlate.jsx · signatures only
 ```jsx
 'use client';
@@ -1538,5 +1542,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 67 files — see `[omitted]` in Structure
+- omitted (budget): 71 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
