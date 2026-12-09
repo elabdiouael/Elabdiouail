@@ -1,5 +1,5 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 15:53 · 64 files · ~13,656 tokens_
+_llm_extractor v3.0 · 2026-12-09 15:57 · 64 files · ~13,656 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
@@ -566,7 +566,7 @@ export const LIGHTING_CONFIG = {
   },
 
   fill: {
-    hemisphereIntensity: 0.32,
+    hemisphereIntensity: 0.4,
     hemisphereSky: '#ffeedd',
     hemisphereGround: '#c9a77c',
   },
@@ -854,7 +854,7 @@ export const SCENE_CONFIG = {
   fog: { color: '#efe2cf', density: 0.006 },
 
   colors: {
-    plaster: '#f1ece3',
+    plaster: '#f6e9d6',
     concrete: '#d2b893',
     charcoal: '#3a332d',
     floorStone: '#cfbc9c',
