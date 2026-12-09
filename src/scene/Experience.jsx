@@ -17,6 +17,8 @@ import { ExhibitsManager } from '@/scene/Exhibits/ExhibitsManager';
 import { CourtyardExterior } from '@/scene/exterior/CourtyardExterior';
 import { LightingRig } from '@/scene/lighting/LightingRig';
 import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
+import { SceneWarmup } from '@/scene/core/SceneWarmup';
+import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
@@ -99,6 +101,8 @@ export default function Experience() {
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />
         <PostProcessing />
+        <StaticShadowBaker />
+        <SceneWarmup />
         {isSnapMode && <SnapSettleController />}
       </Suspense>
     </Canvas>

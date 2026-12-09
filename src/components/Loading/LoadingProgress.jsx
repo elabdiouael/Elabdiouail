@@ -1,6 +1,7 @@
 'use client';
 
 import { useProgress } from '@react-three/drei';
+import { useGameStore } from '@/store/useGameStore';
 import styles from './LoadingProgress.module.css';
 
 /** Turns '/assets/models/potted_plant_02.glb' into 'potted plant 02'. */
@@ -23,12 +24,21 @@ function assetKind(url = '') {
  */
 export function LoadingProgress() {
   const { active, progress, loaded, total, item } = useProgress();
-  const percent = active ? Math.round(progress) : 100;
+  const sceneReady = useGameStore((s) => s.sceneReady);
+  // Before the 3D chunk boots, nothing is queued yet: never show a false 100%.
+  const booting = !active && total === 0 && !sceneReady;
+  const compiling = !active && !booting && !sceneReady;
+  const percent = sceneReady ? 100 : booting ? 0 : Math.min(99, Math.round(active ? progress : 100));
+  const label = sceneReady
+    ? 'Residence ready'
+    : compiling
+      ? 'Lighting the residence'
+      : 'Preparing the residence';
 
   return (
     <div className={styles.wrap} aria-live="polite">
       <div className={styles.meta}>
-        <span>{active ? 'Preparing the residence' : 'Residence ready'}</span>
+        <span>{label}</span>
         <span className={styles.percent}>{percent}%</span>
       </div>
       <div
@@ -51,7 +61,13 @@ export function LoadingProgress() {
             </span>
           </>
         ) : (
-          <span className={styles.kind}>HDRI · PBR textures · scanned models loaded</span>
+          <span className={styles.kind}>
+            {sceneReady
+              ? 'HDRI · PBR textures · scanned models loaded'
+              : compiling
+                ? 'Compiling materials & baking sun shadows…'
+                : 'Starting the 3D engine…'}
+          </span>
         )}
       </div>
     </div>

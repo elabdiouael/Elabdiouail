@@ -35,8 +35,8 @@ export function WindowPortalLights() {
 
   return (
     <group>
-      {portals.map((p) => (
-        <Portal key={p.key} {...p} intensity={cfg.intensity} color={cfg.color} inset={cfg.inset} />
+      {portals.map(({ key, ...portal }) => (
+        <Portal key={key} {...portal} intensity={cfg.intensity} color={cfg.color} inset={cfg.inset} />
       ))}
       <Portal
         pos={cfg.skylight.pos}

@@ -30,6 +30,7 @@ export const ASSETS_CONFIG = {
     linen: pbrSet('rough_linen', '1k'),
     exteriorPlaster: pbrSet('patterned_clay_plaster', '1k', [0.376, 0.283, 0.215]),
     patioTiles: pbrSet('terracotta_floor_tiles', '1k', [0.075, 0.02, 0.01]),
+    grass: pbrSet('leafy_grass', '1k', [0.311, 0.229, 0.101]),
   },
 
   /** `nodes` = optional list of node names to keep (models shipping several variants). */

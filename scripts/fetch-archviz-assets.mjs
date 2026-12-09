@@ -32,6 +32,7 @@ const TEXTURES = [
   { slot: 'linen', res: '1k', candidates: ['rough_linen', 'fabric_pattern_07', 'cotton_jersey'] },
   { slot: 'exteriorPlaster', res: '1k', candidates: ['patterned_clay_plaster', 'clay_plaster', 'red_plaster_weathered'] },
   { slot: 'patioTiles', res: '1k', candidates: ['terracotta_floor_tiles', 'patio_tiles', 'square_tiles_02'] },
+  { slot: 'grass', res: '1k', candidates: ['leafy_grass', 'sparse_grass', 'grass_ground'] },
 ];
 const TEXTURE_MAPS = { Diffuse: 'diff', nor_gl: 'nor_gl', arm: 'arm' };
 

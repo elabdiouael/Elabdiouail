@@ -51,6 +51,7 @@ export const PortfolioTablet = forwardRef(function PortfolioTablet({ position, i
         <planeGeometry args={[screenW, screenD]} />
         <meshStandardMaterial
           map={texture || null}
+          color={tablet.screenTint}
           emissiveMap={texture || null}
           emissive="#ffffff"
           emissiveIntensity={tablet.screenGlow}

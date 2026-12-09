@@ -16,9 +16,9 @@ export const LIGHTING_CONFIG = {
   },
 
   fill: {
-    ambientIntensity: 0.08,
+    ambientIntensity: 0.04,
     ambientColor: '#fff6ea',
-    hemisphereIntensity: 0.42,
+    hemisphereIntensity: 0.3,
     hemisphereSky: '#dfeafb',
     hemisphereGround: '#d9c0a0',
   },
@@ -39,17 +39,15 @@ export const LIGHTING_CONFIG = {
   /** ~6200K cool-neutral sky bounce emitted from window openings (RectAreaLight). */
   windowPortals: {
     color: '#eef2ff',
-    intensity: 3.2,
-    skylightIntensity: 2.4,
+    intensity: 2.7,
+    skylightIntensity: 2.2,
     inset: 0.06,
     portals: [
       { key: 'south', pos: [0, 2.485, 12.0], normal: [0, 0, -1], size: [4.5, 2.45], tier: 'balanced' },
-      { key: 'west', pos: [-11.0, 1.995, 0], normal: [1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
-      { key: 'east', pos: [11.0, 1.995, 0], normal: [-1, 0, 0], size: [2.08, 3.6], tier: 'balanced' },
+      { key: 'west', pos: [-11.0, 1.995, 0], normal: [1, 0, 0], size: [2.08, 3.6], tier: 'ultra' },
+      { key: 'east', pos: [11.0, 1.995, 0], normal: [-1, 0, 0], size: [2.08, 3.6], tier: 'ultra' },
       { key: 'salonW', pos: [-5.6, 2.485, 8.9], normal: [1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
       { key: 'salonE', pos: [5.6, 2.485, 8.9], normal: [-1, 0, 0], size: [2.4, 2.45], tier: 'ultra' },
-      { key: 'north', pos: [1.2, 4.425, -12.0], normal: [0, 0, 1], size: [4.7, 2.35], tier: 'ultra' },
-      { key: 'stair', pos: [-5.6, 2.925, -8.9], normal: [1, 0, 0], size: [2.3, 5.0], tier: 'ultra' },
     ],
     skylight: { pos: [0, 6.25, 0], size: [6.0, 7.2] },
   },
@@ -62,7 +60,7 @@ export const LIGHTING_CONFIG = {
     soffit: { pos: [2.2, 2.35, -9.4], intensity: 1.1, distance: 9.5, decay: 1.9, color: '#ffddb0' },
     deskLamp: {
       offset: [-0.64, 0.33, -0.18],
-      intensity: 2.4,
+      intensity: 1.8,
       angle: 0.75,
       penumbra: 0.85,
       distance: 3.2,

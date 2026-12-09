@@ -49,14 +49,13 @@ function buildCanvases() {
         continue;
       }
 
-      const isAccent = (tx + ty) % 4 === 0 && tx % 2 === 0;
-      const pick = hash2D(tx, ty, 71);
+      // Real zellige: one glaze field whose hand-fired tiles drift in tone, with rare accents.
+      const accentIndex = cfg.palette.length - 1;
+      const isAccent = hash2D(tx, ty, 53) < cfg.accentRatio;
       const base = isAccent
-        ? cfg.palette[5]
-        : (tx + ty) % 2 === 0
-          ? cfg.palette[Math.floor(pick * 3)]
-          : cfg.palette[3 + Math.floor(pick * 2)];
-      const glaze = (hash2D(tx, ty, 91) - 0.5) * 18;
+        ? cfg.palette[accentIndex]
+        : cfg.palette[Math.floor(hash2D(tx, ty, 71) * accentIndex)];
+      const glaze = (hash2D(tx, ty, 91) - 0.5) * cfg.glazeDrift;
       const pool = Math.sin(lx * 6.1 + tx) * Math.cos(ly * 5.3 + ty) * 5;
       const bevelT = Math.min(1, (edge - cfg.groutWidth) / (cfg.bevelWidth - cfg.groutWidth));
       const edgeShade = (1 - bevelT) * -14;

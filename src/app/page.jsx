@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { SceneErrorBoundary } from '@/components/Fallback/SceneErrorBoundary';
 import { ProjectsList } from '@/components/Fallback/ProjectsList';
 import { HUD } from '@/components/HUD/HUD';
 import { StartScreen } from '@/components/StartScreen/StartScreen';
@@ -23,7 +24,9 @@ export default function GalleryPage() {
       {hasWebGL && (
         <>
           <div className={styles.canvasStage} aria-hidden="true">
-            <Experience />
+            <SceneErrorBoundary>
+              <Experience />
+            </SceneErrorBoundary>
           </div>
           <StartScreen isTouch={isTouch} />
           <HUD isTouch={isTouch} />

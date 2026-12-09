@@ -5,20 +5,20 @@
 export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
-    maxDpr: 2,
+    maxDpr: 1.5,
     shadowMapSize: 4096,
     shadowRadius: 3,
-    aoHalfRes: false,
-    aoSamples: 16,
-    aoDenoiseSamples: 8,
+    aoHalfRes: true,
+    aoSamples: 12,
+    aoDenoiseSamples: 6,
     windowPortalLights: true,
     allWindowPortals: true,
-    dustCount: 900,
+    dustCount: 700,
     practicalSpots: true,
   },
   balanced: {
     label: 'Balanced',
-    maxDpr: 1.25,
+    maxDpr: 1,
     shadowMapSize: 2048,
     shadowRadius: 2,
     aoHalfRes: true,
@@ -36,4 +36,9 @@ export const QUALITY_CONFIG = {
   storageKey: 'gallery-quality-preset',
   /** PerformanceMonitor decline floor regardless of preset. */
   degradedDpr: 1,
+  /**
+   * The villa is static, so the sun shadow map is rendered only for a few frames
+   * after the scene (or a quality change) is ready instead of every frame.
+   */
+  shadowBakeFrames: 3,
 };

@@ -16,6 +16,8 @@ function readStoredQuality() {
 export const useGameStore = create((set, get) => ({
   phase: 'start',
   quality: readStoredQuality(),
+  /** True once assets are loaded, shaders compiled and the first frame rendered. */
+  sceneReady: false,
   focusedId: null,
   tourIndex: 0,
   isPointerLocked: false,
@@ -108,6 +110,11 @@ export const useGameStore = create((set, get) => ({
       /* storage unavailable (private mode) — keep in-memory value */
     }
     set({ quality: preset });
+  },
+
+  setSceneReady: (ready) => {
+    if (get().sceneReady === ready) return;
+    set({ sceneReady: ready });
   },
 
   closeClassicView: () =>

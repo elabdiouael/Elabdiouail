@@ -78,6 +78,18 @@ export const SCENE_CONFIG = {
     tasselColor: '#e5dac6',
   },
 
+  /** Procedural hand-knotted wool treatment applied over the rug artwork. */
+  rugWool: {
+    supersample: 2,
+    edgeBlurPx: 0.8,
+    abrash: 0.07,
+    knotContrast: 0.035,
+    fibreNoise: 0.16,
+    desaturate: 0.22,
+    wear: 0.05,
+    warmTint: [1.0, 0.97, 0.92],
+  },
+
   mezzanine: {
     floorY: MEZZANINE_Y,
     slabThickness: MEZZANINE_SLAB,
@@ -239,7 +251,9 @@ export const SCENE_CONFIG = {
     bezelMetalness: 0.8,
     bezelRoughness: 0.3,
     pixelScale: 2,
-    screenGlow: 0.015,
+    screenGlow: 0.004,
+    /** Paper-white prints under skylight + lamp clip to pure white; tint keeps detail. */
+    screenTint: '#d6d1c7',
     glassGap: 0.0035,
     glassOpacity: 0.08,
     glassEnvIntensity: 1.6,
@@ -248,7 +262,7 @@ export const SCENE_CONFIG = {
   colors: {
     background: '#dce7f3',
     fog: '#eae3d6',
-    wall: '#f2eadc',
+    wall: '#ece2d1',
     wallWarmAccent: '#ebe0ce',
     wallArchTrim: '#dfd2be',
     ceiling: '#f8f4ec',
@@ -283,9 +297,7 @@ export const SCENE_CONFIG = {
     groundBounceColor: '#d9c0a0',
     sunColor: '#ffefd0',
     exteriorGround: '#d8cbb7',
-    exteriorGrass: '#5c7548',
     oliveFoliage: '#546b42',
-    bougainvillea: '#b52b5e',
   },
 
   materials: {
@@ -337,7 +349,12 @@ export const SCENE_CONFIG = {
   /** Architectural float glass (MeshPhysicalMaterial params). */
   glass: {
     color: '#f1f7ff',
-    transmission: 0.88,
+    /* Screen-space transmission re-renders the whole villa every frame; thin float
+       glass reads the same as a transparent reflective pane at a fraction of the cost. */
+    transmission: 0,
+    transparent: true,
+    opacity: 0.16,
+    depthWrite: false,
     ior: 1.5,
     roughness: 0.05,
     thickness: 0.02,
@@ -349,14 +366,19 @@ export const SCENE_CONFIG = {
   exterior: {
     groundSize: 104,
     groundTopY: -0.12,
+    grassTileMeters: 3.2,
+    grassColor: '#8d8a66',
     terraceTopY: -0.04,
     terraceThickness: 0.08,
     patioTileMeters: 1.6,
     plasterTileMeters: 3.0,
-    plasterColor: '#d8a77c',
+    plasterColor: '#dcb98e',
     patioColor: '#c27552',
     copingColor: '#e8dccb',
-    hedgeColor: '#3f5931',
+    /** Scanned shrubs planted along the inside of the garden walls (replaces flat box hedges). */
+    wallShrubSpacing: 4.2,
+    wallShrubInset: 1.0,
+    wallShrubHeights: [1.6, 2.2],
     poolColor: '#1d6570',
     wallHeight: 3.1,
     shrubHeights: [1.5, 1.9],
@@ -392,8 +414,12 @@ export const SCENE_CONFIG = {
 
   zellige: {
     textureSize: 1024,
-    tilesPerSide: 16,
-    groutWidth: 0.05,
+    tilesPerSide: 12,
+    /** Share of tiles glazed in the accent (deep blue) instead of the emerald field. */
+    accentRatio: 0.07,
+    /** ± glaze value drift between hand-cut tiles (0-255 scale). */
+    glazeDrift: 26,
+    groutWidth: 0.032,
     bevelWidth: 0.1,
     tiltMinDeg: 2,
     tiltMaxDeg: 4,
@@ -404,14 +430,14 @@ export const SCENE_CONFIG = {
     envMapIntensity: 1.3,
     normalScale: 1.0,
     palette: [
-      [13, 94, 74],
-      [18, 112, 88],
-      [22, 84, 70],
-      [232, 224, 206],
-      [221, 211, 191],
+      [12, 86, 68],
+      [17, 104, 82],
+      [20, 78, 64],
+      [9, 70, 58],
+      [24, 96, 80],
       [28, 62, 118],
     ],
-    groutColor: [202, 193, 178],
+    groutColor: [176, 168, 152],
   },
 
   /** Exhibit spotlights only — the global lighting rig lives in lighting.config.js */

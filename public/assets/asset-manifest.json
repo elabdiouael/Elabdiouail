@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:01:07.394Z",
+  "generatedAt": "2026-12-09T13:52:53.656Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
@@ -78,6 +78,16 @@
         "diff": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_diff_1k.jpg",
         "nor_gl": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_nor_gl_1k.jpg",
         "arm": "/assets/textures/terracotta_floor_tiles/terracotta_floor_tiles_arm_1k.jpg"
+      }
+    },
+    "grass": {
+      "id": "leafy_grass",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "maps": {
+        "diff": "/assets/textures/leafy_grass/leafy_grass_diff_1k.jpg",
+        "nor_gl": "/assets/textures/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+        "arm": "/assets/textures/leafy_grass/leafy_grass_arm_1k.jpg"
       }
     }
   },

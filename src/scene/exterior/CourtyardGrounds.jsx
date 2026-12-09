@@ -13,15 +13,19 @@ const TERRACES = [
 
 /** Garden ground, sunlit terracotta patio terraces and a reflecting pool — all below interior floor level. */
 export function CourtyardGrounds() {
-  const { exterior: ex, colors } = SCENE_CONFIG;
+  const { exterior: ex } = SCENE_CONFIG;
   const terraceY = ex.terraceTopY - ex.terraceThickness / 2;
 
   return (
     <group>
-      <mesh position={[0, ex.groundTopY - 0.06, 0]} receiveShadow>
-        <boxGeometry args={[ex.groundSize, 0.12, ex.groundSize]} />
-        <meshStandardMaterial color={colors.exteriorGrass} roughness={0.94} />
-      </mesh>
+      <WorldBox
+        args={[ex.groundSize, 0.12, ex.groundSize]}
+        position={[0, ex.groundTopY - 0.06, 0]}
+        tile={ex.grassTileMeters}
+        receiveShadow
+      >
+        <PBRMaterial slot="grass" color={ex.grassColor} normalScale={1} roughness={1} />
+      </WorldBox>
 
       {TERRACES.map((t) => (
         <WorldBox

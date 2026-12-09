@@ -1,6 +1,5 @@
 'use client';
 
-import { useProgress } from '@react-three/drei';
 import { LoadingProgress } from '@/components/Loading/LoadingProgress';
 import { ABOUT_EXHIBIT } from '@/data/projects';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
@@ -14,7 +13,8 @@ export function StartScreen({ isTouch }) {
   const startTour = useGameStore((s) => s.startTour);
   const openClassicView = useGameStore((s) => s.openClassicView);
 
-  const { active } = useProgress();
+  const sceneReady = useGameStore((s) => s.sceneReady);
+  const notReady = !sceneReady;
 
   if (phase !== 'start' || isClassicView) {
     return null;
@@ -58,8 +58,8 @@ export function StartScreen({ isTouch }) {
                 type="button"
                 id="btn-quick-tour-primary"
                 className={styles.primaryBtn}
-                disabled={active}
-                aria-disabled={active}
+                disabled={notReady}
+                aria-disabled={notReady}
                 onClick={handleStartTour}
                 aria-label="Start guided gallery tour"
               >
@@ -81,8 +81,8 @@ export function StartScreen({ isTouch }) {
                 type="button"
                 id="btn-enter-gallery"
                 className={styles.primaryBtn}
-                disabled={active}
-                aria-disabled={active}
+                disabled={notReady}
+                aria-disabled={notReady}
                 onClick={handleEnterExplore}
                 aria-label="Enter 3D gallery in first-person walk mode"
               >
@@ -92,6 +92,8 @@ export function StartScreen({ isTouch }) {
                 type="button"
                 id="btn-quick-tour"
                 className={styles.secondaryBtn}
+                disabled={notReady}
+                aria-disabled={notReady}
                 onClick={handleStartTour}
                 aria-label="Take an automated guided tour of all exhibits"
               >

@@ -3,9 +3,9 @@
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 
-/** Gnarled olive trunk crowned by a real scanned foliage mass (Poly Haven shrub) + optional bougainvillea. */
+/** Gnarled olive trunk crowned by a real scanned foliage mass (Poly Haven shrub) + optional underplanting shrub. */
 export function OliveTree({ position, scale = 1, variant = 'shrubA', hasBlooms = false }) {
-  const { exterior: ex, colors } = SCENE_CONFIG;
+  const { exterior: ex } = SCENE_CONFIG;
   return (
     <group position={position} scale={scale}>
       <mesh position={[0, 0.8, 0]} rotation={[0.04, 0, -0.06]} castShadow>
@@ -20,13 +20,6 @@ export function OliveTree({ position, scale = 1, variant = 'shrubA', hasBlooms =
       {hasBlooms && (
         <ArchvizModel slot="shrubB" height={1.2} position={[0.9, 0, 0.6]} rotation={[0, 1.2, 0]} />
       )}
-      {hasBlooms &&
-        [[0.95, 1.05, 0.72], [0.62, 0.9, 0.95], [1.2, 0.8, 0.4]].map((p) => (
-          <mesh key={p.join()} position={p}>
-            <dodecahedronGeometry args={[0.14, 0]} />
-            <meshStandardMaterial color={colors.bougainvillea} roughness={0.85} />
-          </mesh>
-        ))}
     </group>
   );
 }

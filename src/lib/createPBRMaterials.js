@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SCENE_CONFIG } from '@/config/scene.config';
 
 const baseCanvasCache = new Map();
 const textureBundleCache = new Map();
@@ -219,14 +220,48 @@ export function getWoodPBR(repeatX = 4, repeatY = 8, dark = false) {
 /**
  * Heirloom Single-Piece Moroccan Medallion Wool Rug (1:1 UV, Woven Normal, Zero Shine)
  */
+/**
+ * Turns flat vector rug artwork into hand-knotted wool: softened motif edges,
+ * abrash (row-wise dye-lot banding), per-knot fibre noise, gentle desaturation
+ * and a faint worn walk path through the middle.
+ */
+function weaveWool(ctx, px, cfg) {
+  ctx.filter = `blur(${cfg.edgeBlurPx}px)`;
+  ctx.drawImage(ctx.canvas, 0, 0, px / cfg.supersample, px / cfg.supersample);
+  ctx.filter = 'none';
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const img = ctx.getImageData(0, 0, px, px);
+  const d = img.data;
+  for (let y = 0; y < px; y += 1) {
+    const v = y / px;
+    const abrash = 1 + (Math.sin(v * 23.0) * 0.5 + Math.sin(v * 61.0 + 1.3) * 0.5) * cfg.abrash;
+    for (let x = 0; x < px; x += 1) {
+      const u = x / px;
+      const i = (y * px + x) * 4;
+      const knot = ((x >> 1) + (y >> 1)) & 1 ? 1 - cfg.knotContrast : 1 + cfg.knotContrast;
+      const fibre = 1 + (hash2D(x, y, 557) - 0.5) * cfg.fibreNoise;
+      const wear = 1 + cfg.wear * Math.exp(-((u - 0.5) ** 2 + (v - 0.5) ** 2) * 9);
+      const luma = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+      const k = abrash * knot * fibre;
+      for (let c = 0; c < 3; c += 1) {
+        const muted = d[i + c] + (luma - d[i + c]) * cfg.desaturate;
+        d[i + c] = Math.min(255, Math.max(0, (muted * k + (wear - 1) * 255 * 0.5) * cfg.warmTint[c]));
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
 export function getRugPBR() {
   const key = 'heirloom-rug-pbr';
   if (textureBundleCache.has(key)) return textureBundleCache.get(key);
   const canvases = getOrCreateCanvases(key, () => {
     const size = 512;
+    const { rugWool } = SCENE_CONFIG;
     const col = document.createElement('canvas');
-    col.width = col.height = size;
+    col.width = col.height = size * rugWool.supersample;
     const ctx = col.getContext('2d');
+    ctx.scale(rugWool.supersample, rugWool.supersample);
 
     ctx.fillStyle = '#202b38';
     ctx.fillRect(0, 0, size, size);
@@ -287,21 +322,14 @@ export function getRugPBR() {
       drawMedallion(px, py, 10, 10, '#202b38', null);
     });
 
-    for (let i = 0; i < 900; i += 1) {
-      const x = Math.floor(hash2D(i, 1, 503) * size);
-      const y = Math.floor(hash2D(i, 2, 509) * size);
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(235, 226, 208, 0.08)' : 'rgba(22, 30, 40, 0.09)';
-      ctx.fillRect(x, y, 8 + (i % 14), 2);
-    }
+    weaveWool(ctx, col.width, rugWool);
 
     const nSize = 128;
     const height = new Float32Array(nSize * nSize);
     for (let y = 0; y < nSize; y += 1) {
       for (let x = 0; x < nSize; x += 1) {
-        height[y * nSize + x] =
-          (Math.sin(x * 1.6) * 0.35 + Math.sin(y * 2.2) * 0.35) * 0.5 +
-          0.5 +
-          (hash2D(x, y, 521) - 0.5) * 0.35;
+        // Hand-tied knot grid: alternating knot rows + random pile height (no directional streaks).
+        height[y * nSize + x] = 0.5 + ((x + y) & 1) * 0.12 + (hash2D(x, y, 521) - 0.5) * 0.4;
       }
     }
     return { col, norm: heightToNormalCanvas(height, nSize, 2.2), rough: null };
@@ -340,6 +368,7 @@ export function getKilimPBR() {
       }
       ctx.stroke();
     }
+    weaveWool(ctx, size, { ...SCENE_CONFIG.rugWool, supersample: 1, wear: 0 });
     return { col, norm: getOrCreateCanvases('fabric', () => ({}))?.norm || null, rough: null };
   });
 }
