@@ -1,5 +1,5 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-09 18:04 · 61 files · ~14,587 tokens_
+_llm_extractor v3.0 · 2026-12-10 09:32 · 62 files · ~14,657 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
@@ -100,10 +100,11 @@ Elabdiouail/
     ui/
       Fallback/ (4 files omitted)
       HUD/
+        ProjectOverlay.jsx [sig]
         QualityToggle.jsx [sig]
         SoundToggle.jsx [sig]
         TourNavigator.jsx [sig]
-        … +15 files omitted
+        … +14 files omitted
       Inspect/
         CvDownload.jsx [sig]
         CvModal.jsx [sig]
@@ -447,7 +448,7 @@ export const DOORS_CONFIG = {
   lookAhead: 3.0,
   glideSeconds: 0.65,
 
-  leaf: { thickness: 0.04, stile: 0.045, muntin: 0.022, muntinHeights: [0.36, 0.68], band: [0.42, 0.52], overlap: 0.03, gapToWall: 0.035, handleLength: 0.62, handleRadius: 0.012, handleStandoff: 0.05, handleY: 1.05 },
+  leaf: { thickness: 0.04, stile: 0.045, muntin: 0.022, muntinHeights: [0.36, 0.68], band: [0.45, 0.49], overlap: 0.03, gapToWall: 0.035, handleLength: 0.62, handleRadius: 0.012, handleStandoff: 0.05, handleY: 1.05 },
   frame: { jamb: 0.07, casingDepthExtra: 0.03, threshold: 0.006, casing: 0.06, casingProud: 0.015 },
   track: { height: 0.09, depth: 0.07, overhang: 0.25, carriage: [0.12, 0.04, 0.03] },
   sensor: { size: [0.22, 0.035, 0.03], led: 0.012 },
@@ -455,13 +456,13 @@ export const DOORS_CONFIG = {
   colors: {
     metal: '#1b1a18',
     bronze: '#a88a5c',
-    glass: '#ccd8da',
+    glass: '#e6eeec',
     band: '#eef0ee',
     ledClosed: '#ffb347',
     ledOpen: '#3ddc97',
   },
-  glass: { opacity: 0.26, roughness: 0.1, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.85 },
-  band: { opacity: 0.62, roughness: 0.55, flutePitch: 0.022, normalScale: 0.5 },
+  glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
+  band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
 
   sound: { gain: 0.12, seconds: 0.7, hiss: [900, 2600], hum: 96 },
 };
@@ -506,6 +507,7 @@ export const FURNITURE = {
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
     { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
+    { key: 'cinema', center: [8.2, 0.2], size: [5.4, 11.0], rotY: 0, textureSize: 1024, palette: ['#3b3430', '#2a2420', '#7a6048'] },
   ],
   rugThickness: 0.012,
 
@@ -581,8 +583,8 @@ export const GI_CONFIG = {
 
   baked: {
     manifestUrl: '/assets/baked/bake-manifest.json',
-    lightMapIntensity: 1.25,
-    fillScale: { hemisphere: 0.25, portals: 0.35, environment: 0.75, sun: 0.45 },
+    lightMapIntensity: 0.42,
+    fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },
     disableAOOn: ['high', 'performance'],
   },
 };
@@ -761,7 +763,7 @@ export const MUSEUM = {
   inlays: {
     width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
     runs: [
-      { axis: 'x', at: 4.9, from: -10.6, to: 8.3 },
+      { axis: 'x', at: 4.9, from: -10.6, to: 5.35 },
       { axis: 'z', at: 0, from: 3.85, to: 4.9 },
     ],
   },
@@ -801,15 +803,8 @@ export const MUSEUM = {
 
   ceilingDetail: {
     gap: { width: 0.05, depth: 0.006, color: '#191715' },
-    vents: [
-      { zone: 'wingA', x: -8, z: -3.2, length: 1.6, axis: 'z' },
-      { zone: 'wingA', x: -8, z: 3.6, length: 1.6, axis: 'z' },
-      { zone: 'wingB', x: 8, z: -3.2, length: 1.6, axis: 'z' },
-      { zone: 'wingB', x: 8, z: 3.6, length: 1.6, axis: 'z' },
-      { zone: 'atrium', x: 2.9, z: 1.6, length: 1.4, axis: 'z' },
-      { zone: 'atrium', x: -3.0, z: 6.4, length: 1.4, axis: 'z' },
-    ],
-    vent: { width: 0.07, color: '#141312', frame: '#8f8a82' },
+    vents: [],
+    vent: { width: 0.08, color: '#4b4742', frame: '#d8d2c8' },
   },
 
   loungeSoffit: { x: [-3.5, 3.5], z: [-6.5, -0.5], drop: 0.28, slat: 0.045, gap: 0.065, depth: 0.1 },
@@ -967,6 +962,7 @@ export const SCENE_CONFIG = {
     oak: '#b98352',
     leather: '#3b2b21',
     steel: '#1d1f23',
+    frame: '#8a7458',
     reveal: '#26241f',
     ceiling: '#f2ede4',
     ceilingDark: '#2e2925',
@@ -983,16 +979,17 @@ export const SCENE_CONFIG = {
     oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5 },
     leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
     steel: { metalness: 0.85, roughness: 0.34 },
+    frame: { metalness: 0.75, roughness: 0.32 },
     ceiling: { envMapIntensity: 0.18, normalScale: 0.08, bounce: '#f4ecdf', bounceIntensity: 0.14, bounceDark: '#1c1814' },
     glass: {
       color: '#eef5fb',
       transparent: true,
-      opacity: 0.12,
-      roughness: 0.04,
+      opacity: 0.07,
+      roughness: 0.03,
       metalness: 0,
       clearcoat: 1,
       clearcoatRoughness: 0.04,
-      envMapIntensity: 1.7,
+      envMapIntensity: 1.0,
       depthWrite: false,
     },
   },
@@ -1017,10 +1014,10 @@ export const SCENE_CONFIG = {
 
   cvHeader: {
     w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
-    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#5b4f43', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
+    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#9a7656', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
-  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.03, frame: 0.025, spacing: 1.9, canvasWidth: 600 },
+  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
   skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
   reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
@@ -1339,6 +1336,9 @@ function shared(key, create) { … }
 export const getGlassMaterial = () =>
   shared('glass', () => new THREE.MeshPhysicalMaterial({ ...SCENE_CONFIG.materials.glass }));
 
+export const getFrameMaterial = () =>
+  shared('frame', () => { … });
+
 export const getSteelMaterial = () =>
   shared('steel', () => { … });
 ```
@@ -1381,6 +1381,18 @@ function readPreference() { … }
 export const useLightingStore = create((set, get) => ( … ));
 
 export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
+```
+
+### src/ui/HUD/ProjectOverlay.jsx · signatures only
+```jsx
+'use client';
+
+import { getExhibitById } from '@/data/exhibitRegistry';
+import { exhibitPrompt } from '@/lib/exhibitPrompt';
+import { useGameStore } from '@/store/useGameStore';
+import styles from './ProjectOverlay.module.css';
+
+export function ProjectOverlay() { … }
 ```
 
 ### src/ui/HUD/QualityToggle.jsx · signatures only
@@ -1621,5 +1633,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 146 files — see `[omitted]` in Structure
+- omitted (budget): 145 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
