@@ -41,7 +41,7 @@ export function ZoneCuller() {
     if (!camZone) return;
     VIEW_PROJ.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     FRUSTUM.setFromProjectionMatrix(VIEW_PROJ);
-    const seen = visibleZones(camZone, FRUSTUM, portals);
+    const seen = visibleZones(camZone, camera.position, FRUSTUM, portals);
     const key = [...seen].sort().join(',');
     if (key === last.current) return;
     last.current = key;
