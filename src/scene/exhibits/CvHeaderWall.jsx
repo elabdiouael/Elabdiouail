@@ -6,6 +6,7 @@ import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROFILE } from '@/data/cv';
 import { CV_HEADER_EXHIBIT } from '@/data/exhibitRegistry';
 import { drawCvCta, drawCvHeader } from '@/scene/exhibits/drawCvPanels';
+import { WorldBox } from '@/scene/architecture/WorldBox';
 import { FrameDropShadow } from '@/scene/exhibits/FrameDropShadow';
 import { useCanvasTexture } from '@/scene/exhibits/useCanvasTexture';
 import { useFocusRegistration } from '@/scene/exhibits/useFocusRegistration';
@@ -40,11 +41,10 @@ export function CvHeaderWall() {
         <meshBasicMaterial color={p.halo.color} map={getSoftRectGlowTexture(128)} transparent opacity={p.halo.opacity}
           blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
-      <mesh name="cv_feature_panel"
+      <WorldBox name="cv_feature_panel" args={[panelW, panelH, p.depth]} tile={1}
         position={[0, panelY, -signGap - p.depth / 2]} castShadow receiveShadow>
-        <boxGeometry args={[panelW, panelH, p.depth]} />
-        <SurfaceMaterial finish="stone" color={p.color} roughness={0.62} />
-      </mesh>
+        <SurfaceMaterial finish="oak" color={p.color} />
+      </WorldBox>
       <mesh position={[0, 0, 0.006]} castShadow receiveShadow>
         <boxGeometry args={[c.w, c.h, 0.012]} />
         <meshStandardMaterial color="#f2f0eb" roughness={0.6} />

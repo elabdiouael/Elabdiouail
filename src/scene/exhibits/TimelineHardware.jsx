@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { TIMELINE_EXHIBITS } from '@/data/exhibitRegistry';
 import { getDropShadowTexture } from '@/scene/lighting/lightTextures';
-import { getSteelMaterial } from '@/scene/materials/sharedMaterials';
+import { getFrameMaterial, getSteelMaterial } from '@/scene/materials/sharedMaterials';
 
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
@@ -65,7 +65,7 @@ export function TimelineHardware() {
   const steel = getSteelMaterial();
   return (
     <group>
-      <instancedMesh ref={framesRef} args={[res.box, steel, n]} castShadow />
+      <instancedMesh ref={framesRef} args={[res.box, getFrameMaterial(), n]} castShadow />
       <instancedMesh ref={pinsRef} args={[res.pin, steel, n * 4]} />
       <instancedMesh ref={shadowsRef} args={[res.plane, res.shadow, n]} renderOrder={1} raycast={() => null} />
     </group>

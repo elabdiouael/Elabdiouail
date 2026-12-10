@@ -18,6 +18,8 @@ export const SCENE_CONFIG = {
     oak: '#b98352',
     leather: '#3b2b21',
     steel: '#1d1f23',
+    /** Champagne-bronze anodized picture frames (CV plaques). */
+    frame: '#8a7458',
     reveal: '#26241f',
     ceiling: '#f2ede4',
     ceilingDark: '#2e2925',
@@ -36,6 +38,7 @@ export const SCENE_CONFIG = {
     oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5 },
     leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
     steel: { metalness: 0.85, roughness: 0.34 },
+    frame: { metalness: 0.75, roughness: 0.32 },
     /**
      * Painted ceiling: down-facing normals would sample the HDRI's brown ground,
      * so IBL is damped and a faint emissive stands in for floor bounce light.
@@ -45,12 +48,12 @@ export const SCENE_CONFIG = {
     glass: {
       color: '#eef5fb',
       transparent: true,
-      opacity: 0.12,
-      roughness: 0.04,
+      opacity: 0.07,
+      roughness: 0.03,
       metalness: 0,
       clearcoat: 1,
       clearcoatRoughness: 0.04,
-      envMapIntensity: 1.7,
+      envMapIntensity: 1.0,
       depthWrite: false,
     },
   },
@@ -80,11 +83,11 @@ export const SCENE_CONFIG = {
    */
   cvHeader: {
     w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
-    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#5b4f43', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
+    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#9a7656', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
   /** Floating framed plaques: 0.03 m off the wall on pin-standoffs, soft drop shadow. */
-  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.03, frame: 0.025, spacing: 1.9, canvasWidth: 600 },
+  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
   skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
   reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },

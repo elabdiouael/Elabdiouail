@@ -47,7 +47,7 @@ export const MUSEUM = {
   inlays: {
     width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
     runs: [
-      { axis: 'x', at: 4.9, from: -10.6, to: 8.3 },
+      { axis: 'x', at: 4.9, from: -10.6, to: 5.35 }, // stops at the cinema carpet
       { axis: 'z', at: 0, from: 3.85, to: 4.9 },
     ],
   },
@@ -98,15 +98,9 @@ export const MUSEUM = {
   /** Ceiling perimeter shadow gaps + linear ventilation slots (center x/z, length, axis). */
   ceilingDetail: {
     gap: { width: 0.05, depth: 0.006, color: '#191715' },
-    vents: [
-      { zone: 'wingA', x: -8, z: -3.2, length: 1.6, axis: 'z' },
-      { zone: 'wingA', x: -8, z: 3.6, length: 1.6, axis: 'z' },
-      { zone: 'wingB', x: 8, z: -3.2, length: 1.6, axis: 'z' },
-      { zone: 'wingB', x: 8, z: 3.6, length: 1.6, axis: 'z' },
-      { zone: 'atrium', x: 2.9, z: 1.6, length: 1.4, axis: 'z' },
-      { zone: 'atrium', x: -3.0, z: 6.4, length: 1.4, axis: 'z' },
-    ],
-    vent: { width: 0.07, color: '#141312', frame: '#8f8a82' },
+    /** Linear diffusers (none by default: at a distance they read as stray sticks). */
+    vents: [],
+    vent: { width: 0.08, color: '#4b4742', frame: '#d8d2c8' },
   },
 
   /** Oak acoustic slat ceiling soffit floating under the lounge slab. */

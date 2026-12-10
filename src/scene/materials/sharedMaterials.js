@@ -16,6 +16,12 @@ function shared(key, create) {
 export const getGlassMaterial = () =>
   shared('glass', () => new THREE.MeshPhysicalMaterial({ ...SCENE_CONFIG.materials.glass }));
 
+export const getFrameMaterial = () =>
+  shared('frame', () => {
+    const { frame } = SCENE_CONFIG.materials;
+    return new THREE.MeshStandardMaterial({ color: SCENE_CONFIG.colors.frame, metalness: frame.metalness, roughness: frame.roughness });
+  });
+
 export const getSteelMaterial = () =>
   shared('steel', () => {
     const { steel } = SCENE_CONFIG.materials;

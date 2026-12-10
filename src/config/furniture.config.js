@@ -47,6 +47,8 @@ export const FURNITURE = {
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
     { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
+    // Cinema: deep charcoal wool carpet under the benches (quiets the bright stone in the dark hall)
+    { key: 'cinema', center: [8.2, 0.2], size: [5.4, 11.0], rotY: 0, textureSize: 1024, palette: ['#3b3430', '#2a2420', '#7a6048'] },
   ],
   rugThickness: 0.012,
 

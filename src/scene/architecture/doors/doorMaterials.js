@@ -38,7 +38,8 @@ export function getDoorMaterials(leafWidth) {
     clearcoatRoughness: glass.clearcoatRoughness,
     envMapIntensity: glass.envMapIntensity,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    // FrontSide: a glass box shows ONE layer (DoubleSide stacked 2 layers → milky white).
+    side: THREE.FrontSide,
   });
   const normalMap = fluteNormalMap();
   normalMap.repeat.set(leafWidth / band.flutePitch, 1);
@@ -49,11 +50,11 @@ export function getDoorMaterials(leafWidth) {
     roughness: band.roughness,
     clearcoat: glass.clearcoat,
     clearcoatRoughness: glass.clearcoatRoughness,
-    envMapIntensity: glass.envMapIntensity * 0.6,
+    envMapIntensity: glass.envMapIntensity * 0.8,
     normalMap,
     normalScale: new THREE.Vector2(band.normalScale, band.normalScale),
     depthWrite: false,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
   });
   cache.led = new THREE.MeshBasicMaterial({ toneMapped: false });
   return cache;

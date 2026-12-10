@@ -55,6 +55,7 @@ export function CeilingDetails() {
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     [[gapRef.current, parts.gaps], [frameRef.current, parts.frames]].forEach(([mesh, list]) => {
+      if (!mesh) return;
       list.forEach((p, i) => mesh.setMatrixAt(i, m.compose(new THREE.Vector3(...p.pos), q, new THREE.Vector3(...p.size))));
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
@@ -63,7 +64,7 @@ export function CeilingDetails() {
 
   return (
     <group>
-      <instancedMesh ref={frameRef} args={[res.geometry, res.frame, parts.frames.length]} raycast={() => null} />
+      {parts.frames.length > 0 && <instancedMesh ref={frameRef} args={[res.geometry, res.frame, parts.frames.length]} raycast={() => null} />}
       <instancedMesh ref={gapRef} args={[res.geometry, res.gap, parts.gaps.length]} raycast={() => null} />
     </group>
   );

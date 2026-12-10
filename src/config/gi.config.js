@@ -31,9 +31,9 @@ export const GI_CONFIG = {
   /** Baked GI (Blender Cycles → lightmaps on uv1). */
   baked: {
     manifestUrl: '/assets/baked/bake-manifest.json',
-    lightMapIntensity: 1.25,
+    lightMapIntensity: 0.42,
     /** Real-time fills scaled down when the baked lightmap supplies indirect light. */
-    fillScale: { hemisphere: 0.25, portals: 0.35, environment: 0.75, sun: 0.45 },
+    fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },
     /** Presets whose N8AO is switched off in baked mode (Cycles already has the AO). */
     disableAOOn: ['high', 'performance'],
   },
