@@ -23,6 +23,8 @@ import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
+import { AvatarRig } from '@/scene/Player/AvatarRig';
+import { SeatGaze } from '@/scene/interactions/SeatGaze';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
 
 // Start streaming HDRI-independent assets immediately so the loader reports real progress.
@@ -101,6 +103,8 @@ export default function Experience() {
 
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />
+        <SeatGaze />
+        <AvatarRig bodyRef={playerBodyRef} />
         <PostProcessing />
         <StaticShadowBaker />
         <SceneWarmup />

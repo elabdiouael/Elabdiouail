@@ -19,7 +19,7 @@ export function ControlsBar({ isTouch }) {
       ? '← / → navigate exhibits · E inspect · Esc exit tour'
       : isPointerLocked
         ? 'WASD move · Shift sprint · Mouse look · E / Click inspect · T tour · F stats · M sound · Esc menu'
-        : 'Click the museum for mouse look · WASD move · E inspect · T tour · Esc menu';
+        : 'Click the museum for mouse look · WASD move · E inspect / sit · C crouch · T tour · Esc menu';
 
   const showClickableButtons = !isPointerLocked || phase === 'tour';
 

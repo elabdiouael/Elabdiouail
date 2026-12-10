@@ -16,6 +16,8 @@ export const PLAYER_CONFIG = {
     sofas: { pos: [5.0, 0.86, -5.9], yaw: -2.35, pitch: -0.08 },
     wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
+    seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
+    seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
   },
 
   walkSpeed: 3.6,
@@ -27,7 +29,7 @@ export const PLAYER_CONFIG = {
 
   capsuleHalfHeight: 0.52,
   capsuleRadius: 0.32,
-  eyeHeightOffset: 0.79, // standingBodyY (0.86) + 0.79 = 1.65m architectural eye height
+  eyeHeightOffset: 0.82, // standingBodyY (0.86) + 0.82 = 1.68m standing eye height (see visitor.config)
   standingBodyY: 0.86,
 
   headBobFrequency: 7.8,

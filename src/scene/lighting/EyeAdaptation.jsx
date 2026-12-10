@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
-import { useGameStore } from '@/store/useGameStore';
+import { seatContextNow } from '@/scene/interactions/seatContext';
 
 const forward = new THREE.Vector3();
 
@@ -20,7 +20,7 @@ function targetFactor(camera, apertures) {
     const w = Math.max(0, forward.dot(ap.dir)) ** ap.sharpness;
     f *= 1 + (ap.factor - 1) * w;
   });
-  const seat = useGameStore.getState().seat;
+  const seat = seatContextNow();
   if (seat?.context && a.seated[seat.context]) f *= a.seated[seat.context];
   return f;
 }

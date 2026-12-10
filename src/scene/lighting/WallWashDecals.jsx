@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { DECOR } from '@/config/decor.config';
@@ -8,6 +9,8 @@ import { SCENE_CONFIG } from '@/config/scene.config';
 import { CV_HEADER_EXHIBIT, PROJECTS, TIMELINE_EXHIBITS } from '@/data/exhibitRegistry';
 import { facingNormal, wallMount } from '@/data/placements';
 import { getWallWashTexture } from '@/scene/lighting/lightTextures';
+import { zoneAt } from '@/scene/visibility/zoneGraph';
+import { cinemaMood } from './cinemaMood';
 
 const LIFT = 0.004;
 
@@ -29,9 +32,12 @@ function buildDecals() {
     const back = LIFT - surfaceOffset(e);
     const pos = new THREE.Vector3(e.position[0] + n[0] * back, e.position[1] + size.offsetY, e.position[2] + n[2] * back);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, e.rotation[1], 0));
-    return new THREE.Matrix4().compose(pos, q, new THREE.Vector3(size.w, size.h, 1));
+    const matrix = new THREE.Matrix4().compose(pos, q, new THREE.Vector3(size.w, size.h, 1));
+    return { matrix, cinema: zoneAt(pos.x, pos.z) === 'wingB' };
   });
 }
+
+const tint = new THREE.Color();
 
 /**
  * Baked warm (~2900K) track-light pools grazing down the walls behind every
@@ -40,8 +46,9 @@ function buildDecals() {
  */
 export function WallWashDecals() {
   const cfg = LIGHTING_CONFIG.wallWash;
-  const matrices = useMemo(() => buildDecals(), []);
+  const decals = useMemo(() => buildDecals(), []);
   const ref = useRef(null);
+  const applied = useRef(-1);
   const res = useMemo(
     () => ({
       geometry: new THREE.PlaneGeometry(1, 1),
@@ -61,10 +68,26 @@ export function WallWashDecals() {
 
   useLayoutEffect(() => {
     const mesh = ref.current;
-    matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+    decals.forEach((d, i) => {
+      mesh.setMatrixAt(i, d.matrix);
+      mesh.setColorAt(i, tint.setScalar(1));
+    });
     mesh.instanceMatrix.needsUpdate = true;
+    mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [matrices]);
+    applied.current = -1;
+  }, [decals]);
+
+  // Seated in the cinema: the perimeter wall-wash dims so the screens dominate.
+  useFrame(() => {
+    const mesh = ref.current;
+    const level = Math.round(cinemaMood.level * 100) / 100;
+    if (!mesh || level === applied.current) return;
+    applied.current = level;
+    tint.setScalar(1 - level);
+    decals.forEach((d, i) => d.cinema && mesh.setColorAt(i, tint));
+    mesh.instanceColor.needsUpdate = true;
+  });
   useLayoutEffect(
     () => () => {
       res.geometry.dispose();
@@ -73,5 +96,5 @@ export function WallWashDecals() {
     [res]
   );
 
-  return <instancedMesh ref={ref} args={[res.geometry, res.material, matrices.length]} renderOrder={1} raycast={() => null} matrixAutoUpdate={false} />;
+  return <instancedMesh ref={ref} args={[res.geometry, res.material, decals.length]} renderOrder={1} raycast={() => null} matrixAutoUpdate={false} />;
 }

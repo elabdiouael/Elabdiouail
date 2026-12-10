@@ -4,7 +4,7 @@
  */
 export const SCENE_CONFIG = {
   /** Architectural photography lens at 1.65 m eye height (see player.config). */
-  cameraFov: 50,
+  cameraFov: 52,
   cameraNear: 0.08,
   cameraFar: 260,
 

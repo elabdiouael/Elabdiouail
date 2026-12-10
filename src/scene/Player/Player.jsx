@@ -7,7 +7,9 @@ import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
 import { readViewPreset } from '@/lib/viewPreset';
+import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { useGameStore } from '@/store/useGameStore';
+import { useVisitorStore } from '@/store/useVisitorStore';
 
 const WORLD_FORWARD = new THREE.Vector3(0, 0, -1);
 const WORLD_RIGHT = new THREE.Vector3(1, 0, 0);
@@ -29,7 +31,9 @@ export function Player({ bodyRef }) {
 
     const { phase, isClassicView } = useGameStore.getState();
 
-    if (phase !== 'explore' || isClassicView) {
+    const { seatId, stance } = useVisitorStore.getState();
+
+    if (phase !== 'explore' || isClassicView || seatId) {
       smoothVelRef.current.x = 0;
       smoothVelRef.current.z = 0;
       const vel = body.linvel();
@@ -64,9 +68,10 @@ export function Player({ bodyRef }) {
       moveDir.normalize();
     }
 
-    const targetSpeed = input.sprint
+    const crouched = stance === 'crouch';
+    const targetSpeed = input.sprint && !crouched
       ? PLAYER_CONFIG.sprintSpeed
-      : PLAYER_CONFIG.walkSpeed;
+      : PLAYER_CONFIG.walkSpeed * (crouched ? VISITOR_CONFIG.crouchSpeedScale : 1);
 
     const targetX = moveDir.x * targetSpeed;
     const targetZ = moveDir.z * targetSpeed;
@@ -92,6 +97,7 @@ export function Player({ bodyRef }) {
 
     if (
       input.jump &&
+      !crouched &&
       Math.abs(currentVel.y) < PLAYER_CONFIG.groundedThreshold
     ) {
       nextY = PLAYER_CONFIG.jumpVelocity;

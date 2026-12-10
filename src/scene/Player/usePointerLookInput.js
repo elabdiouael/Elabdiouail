@@ -5,6 +5,7 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
+import { sitOnGazedSeat } from '@/hooks/visitorKeys';
 import { useGameStore } from '@/store/useGameStore';
 
 /**
@@ -41,6 +42,7 @@ export function usePointerLookInput(targetYawRef, targetPitchRef) {
       if (store.isClassicView || store.phase !== 'explore') return;
       if (!store.isPointerLocked) requestGalleryPointerLock();
       else if (store.focusedId) store.openInspect(store.focusedId);
+      else sitOnGazedSeat();
     };
 
     document.addEventListener('pointerlockchange', onPointerLockChange);

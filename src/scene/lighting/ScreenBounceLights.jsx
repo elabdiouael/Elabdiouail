@@ -8,7 +8,7 @@ import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { getActiveScreens } from '@/scene/exhibits/videoExhibitManager';
-import { useGameStore } from '@/store/useGameStore';
+import { seatContextNow } from '@/scene/interactions/seatContext';
 import { sampleScreenColor } from './screenColor';
 
 RectAreaLightUniformsLib.init();
@@ -33,7 +33,7 @@ export function ScreenBounceLights() {
     const resample = clock.current >= cfg.sampleMs;
     if (resample) clock.current = 0;
     const screens = getActiveScreens();
-    const boost = useGameStore.getState().seat?.context === 'cinema' ? cfg.cinemaBoost : 1;
+    const boost = seatContextNow()?.context === 'cinema' ? cfg.cinemaBoost : 1;
     refs.current.forEach((light, i) => {
       if (!light) return;
       const s = screens[i];

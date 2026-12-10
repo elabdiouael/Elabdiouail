@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { useGameStore } from '@/store/useGameStore';
+import { handleVisitorKey } from './visitorKeys';
 
 const INITIAL_INPUT = {
   forward: false,
@@ -66,6 +67,11 @@ export function useKeyboardControls() {
           store.prevExhibit();
           return;
         }
+      }
+
+      if (store.phase === 'explore' && !store.isClassicView && !event.repeat && handleVisitorKey(code, store) === 'consume') {
+        event.preventDefault();
+        return;
       }
 
       setMovementFlag(code, true);
