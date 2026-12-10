@@ -77,10 +77,14 @@ export function setDoorGlassMode(glass, transmission) {
   glass.needsUpdate = true;
 }
 
+/**
+ * Frees the GPU programs and textures but keeps the material objects: React
+ * Strict Mode (dev) unmounts and remounts with the same memoized cache, and
+ * three.js re-uploads a disposed material the next time it renders.
+ */
 export function disposeDoorMaterials() {
   Object.values(cache).forEach((m) => {
     m.normalMap?.dispose();
     m.dispose();
   });
-  Object.keys(cache).forEach((k) => delete cache[k]);
 }
