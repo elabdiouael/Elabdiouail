@@ -12,6 +12,7 @@ import { Skylight } from '@/scene/architecture/Skylight';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
+import { ZoneCuller } from '@/scene/visibility/ZoneCuller';
 
 /** Static architecture, exhibits and furniture (everything that owns colliders). */
 export function MuseumScene() {
@@ -29,6 +30,7 @@ export function MuseumScene() {
       <ExhibitsManager />
       <FurnitureLayout />
       <WallDecor />
+      <ZoneCuller />
     </>
   );
 }

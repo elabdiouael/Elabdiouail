@@ -47,18 +47,18 @@ const MODELS = [
   { slot: 'plantBushy', candidates: ['pachira_aquatica_01', 'potted_plant_01'], simplify: 0.18 },
   { slot: 'plantCalathea', candidates: ['calathea_orbifolia_01', 'anthurium_botany_01'], simplify: 0.6 },
   { slot: 'bust', candidates: ['marble_bust_01', 'concrete_cat_statue'], simplify: 0.4 },
-  { slot: 'vaseA', candidates: ['ceramic_vase_03', 'ceramic_vase_01'] },
-  { slot: 'vaseB', candidates: ['ceramic_vase_04', 'ceramic_vase_02'] },
+  { slot: 'vaseA', candidates: ['ceramic_vase_03', 'ceramic_vase_01'], simplify: 0.3, simplifyError: 0.01 },
+  { slot: 'vaseB', candidates: ['ceramic_vase_04', 'ceramic_vase_02'], simplify: 0.2, simplifyError: 0.01 },
   { slot: 'books', candidates: ['decorative_book_set_01', 'book_encyclopedia_set_01'], simplify: 0.3 },
   { slot: 'deskLamp', candidates: ['desk_lamp_arm_01', 'modern_ceiling_lamp_01'], simplify: 0.4 },
   // Screening lounge + richer furnishing (cinema sofas, side tables, sideboards, decor, art)
   { slot: 'sofa', candidates: ['sofa_02'] },
   { slot: 'sideTable', candidates: ['side_table_01'] },
   { slot: 'roundTable', candidates: ['coffee_table_round_01', 'modern_coffee_table_02'] },
-  { slot: 'sideboard', candidates: ['modern_wooden_cabinet', 'drawer_cabinet'], simplify: 0.35 },
-  { slot: 'succulent', candidates: ['potted_plant_04', 'potted_plant_01'], simplify: 0.5 },
-  { slot: 'ceramicPot', candidates: ['ceramic_pot', 'planter_pot_clay'] },
-  { slot: 'brassVase', candidates: ['brass_vase_01', 'brass_vase_02'], simplify: 0.25, simplifyError: 0.01 },
+  { slot: 'sideboard', candidates: ['modern_wooden_cabinet', 'drawer_cabinet'], simplify: 0.15, simplifyError: 0.03 },
+  { slot: 'succulent', candidates: ['potted_plant_04', 'potted_plant_01'], simplify: 0.25, simplifyError: 0.01 },
+  { slot: 'ceramicPot', candidates: ['ceramic_pot', 'planter_pot_clay'], simplify: 0.35, simplifyError: 0.01 },
+  { slot: 'brassVase', candidates: ['brass_vase_01', 'brass_vase_02'], simplify: 0.12, simplifyError: 0.01 },
 ];
 
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');

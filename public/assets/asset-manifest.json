@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:10:57.153Z",
+  "generatedAt": "2026-12-10T12:33:41.870Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
@@ -114,14 +114,14 @@
     "vaseA": {
       "id": "ceramic_vase_03",
       "path": "/assets/models/ceramic_vase_03.glb",
-      "sizeKb": 259,
+      "sizeKb": 249,
       "license": "CC0",
       "source": "https://polyhaven.com/a/ceramic_vase_03"
     },
     "vaseB": {
       "id": "ceramic_vase_04",
       "path": "/assets/models/ceramic_vase_04.glb",
-      "sizeKb": 158,
+      "sizeKb": 141,
       "license": "CC0",
       "source": "https://polyhaven.com/a/ceramic_vase_04"
     },
@@ -163,28 +163,28 @@
     "sideboard": {
       "id": "modern_wooden_cabinet",
       "path": "/assets/models/modern_wooden_cabinet.glb",
-      "sizeKb": 242,
+      "sizeKb": 235,
       "license": "CC0",
       "source": "https://polyhaven.com/a/modern_wooden_cabinet"
     },
     "succulent": {
       "id": "potted_plant_04",
       "path": "/assets/models/potted_plant_04.glb",
-      "sizeKb": 359,
+      "sizeKb": 347,
       "license": "CC0",
       "source": "https://polyhaven.com/a/potted_plant_04"
     },
     "ceramicPot": {
       "id": "ceramic_pot",
       "path": "/assets/models/ceramic_pot.glb",
-      "sizeKb": 219,
+      "sizeKb": 211,
       "license": "CC0",
       "source": "https://polyhaven.com/a/ceramic_pot"
     },
     "brassVase": {
       "id": "brass_vase_01",
       "path": "/assets/models/brass_vase_01.glb",
-      "sizeKb": 144,
+      "sizeKb": 135,
       "license": "CC0",
       "source": "https://polyhaven.com/a/brass_vase_01"
     }

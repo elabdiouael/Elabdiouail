@@ -40,6 +40,8 @@ export const MUSEUM = {
   },
 
   door: DOOR,
+  /** Room portal culling: doorway box half-depth and frames to keep all rooms visible after (re)baking shadows. */
+  culling: { portalDepth: 0.4, holdFrames: 4 },
   /**
    * Recessed brushed-brass guide inlays (twin lines, 2 mm proud): a spine along z
    * through both wing doors, plus a spur from the reception desk to the spine.

@@ -10,6 +10,7 @@ import { Planter } from '@/scene/furniture/Planter';
 import { Rug } from '@/scene/furniture/Rug';
 import { SculpturePlinth } from '@/scene/furniture/SculpturePlinth';
 import { WallNiche } from '@/scene/furniture/WallNiche';
+import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
 
 /** A scanned model, seated in a sculpted planter when the scan has no pot of its own. */
 function PlacedModel({ m }) {
@@ -37,13 +38,21 @@ export function FurnitureLayout() {
   return (
     <group>
       {FURNITURE.rugs.map((r) => (
-        <Rug key={r.key} rug={r} />
+        <ZoneGroup key={r.key} at={r.center}>
+          <Rug rug={r} />
+        </ZoneGroup>
       ))}
       {FURNITURE.models.map((m) => (
-        <PlacedModel key={m.key} m={m} />
+        <ZoneGroup key={m.key} at={[m.pos[0], m.pos[2]]}>
+          <PlacedModel m={m} />
+        </ZoneGroup>
       ))}
-      <NookSideTable />
-      <LoungeVignette />
+      <ZoneGroup at={[FURNITURE.nook.table.pos[0], FURNITURE.nook.table.pos[2]]}>
+        <NookSideTable />
+      </ZoneGroup>
+      <ZoneGroup at={[FURNITURE.vignette.console.pos[0], FURNITURE.vignette.console.pos[2]]}>
+        <LoungeVignette />
+      </ZoneGroup>
       {FURNITURE.plinths.map((p) => (
         <SculpturePlinth key={p.key} plinth={p} />
       ))}
