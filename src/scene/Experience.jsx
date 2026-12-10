@@ -25,6 +25,7 @@ import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
 import { AvatarRig } from '@/scene/Player/AvatarRig';
 import { SeatGaze } from '@/scene/interactions/SeatGaze';
+import { SpatialAudio } from '@/scene/audio/SpatialAudio';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
 
 // Start streaming HDRI-independent assets immediately so the loader reports real progress.
@@ -104,6 +105,7 @@ export default function Experience() {
         <CameraController bodyRef={playerBodyRef} />
         <FocusRaycastRunner />
         <SeatGaze />
+        <SpatialAudio />
         <AvatarRig bodyRef={playerBodyRef} />
         <PostProcessing />
         <StaticShadowBaker />

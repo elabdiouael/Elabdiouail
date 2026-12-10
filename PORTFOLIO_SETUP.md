@@ -105,3 +105,18 @@ room signs above the doors and framed art prints (`decor.config.js`),
 sky/wind/sound (`atmosphere.config.js`), GI and lightmap bake (`gi.config.js`),
 auto doors (`doors.config.js`), movement (`player.config.js`) and
 keys/video proximity (`interaction.config.js`).
+Visitor body, seating and cinema seats live in `visitor.config.js`;
+footsteps, foley, reverb and room ambience in `audio.config.js`.
+
+## 7. Living in the space
+
+- **E** on a sofa or armchair sits down; **E**, **Space** or **WASD** stands
+  back up. In the cinema, **← / →** switch between the screens you can see
+  from that seat and **Enter** opens the project.
+- **C** crouches. **M** turns on sound: footsteps change between stone and
+  rugs, leather creaks when you sit, the cinema hums and the courtyard
+  carries wind and birdsong.
+- **V** shows a rigged avatar once you set `avatar.modelPath` in
+  `visitor.config.js` to a `.glb` with the clips `idle`, `walk`, `sit_down`,
+  `sit_idle` and `stand_up` (rename them under `avatar.clips` if needed).
+  With no model set, V does nothing.
