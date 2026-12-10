@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 13:30 · 50 files · ~14,504 tokens_
+_llm_extractor v3.0 · 2026-12-10 14:02 · 46 files · ~14,595 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 93, jsx 93, css 16, md 6, json 4, py 3, yaml 1
+**Files:** js 97, jsx 96, css 16, md 6, json 4, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -71,8 +71,8 @@ Elabdiouail/
         Player.jsx [omitted]
       architecture/ (21 files omitted)
       assets/
-        ArchvizModel.jsx [sig]
         useArchvizModel.js [sig]
+        ArchvizModel.jsx [omitted]
       atmosphere/ (6 files omitted)
       core/ (4 files omitted)
       decor/ (5 files omitted)
@@ -83,7 +83,7 @@ Elabdiouail/
         … +15 files omitted
       exterior/ (8 files omitted)
       furniture/ (12 files omitted)
-      lighting/ (13 files omitted)
+      lighting/ (18 files omitted)
       materials/
         usePBRTextureSet.js [sig]
         … +5 files omitted
@@ -108,12 +108,8 @@ Elabdiouail/
       Loading/ (2 files omitted)
       StartScreen/ (2 files omitted)
     utils/
-      boxProjectUVs.js [sig]
-      disposeObject3D.js [sig]
-      fitDirectionalShadow.js [sig]
       normalizeAndGroundModel.js [sig]
-      batchByMaterial.js [omitted]
-      freezeMatrix.js [omitted]
+      … +7 files omitted
   README.md
   eslint.config.mjs
   next.config.mjs
@@ -355,8 +351,8 @@ export const ASSETS_CONFIG = {
   },
 
   models: {
-    loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb` },
-    armChair: { path: `${MODELS}/modern_arm_chair_01.glb` },
+    loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb`, physical: { clearcoat: 0.22, clearcoatRoughness: 0.45 } },
+    armChair: { path: `${MODELS}/modern_arm_chair_01.glb`, physical: { clearcoat: 0.2, clearcoatRoughness: 0.45 } },
     coffeeTable: { path: `${MODELS}/modern_coffee_table_01.glb` },
     plantTall: { path: `${MODELS}/potted_plant_02.glb` },
     plantBushy: {
@@ -372,7 +368,7 @@ export const ASSETS_CONFIG = {
       nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
     },
     deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
-    sofa: { path: `${MODELS}/sofa_02.glb` },
+    sofa: { path: `${MODELS}/sofa_02.glb`, physical: { clearcoat: 0.32, clearcoatRoughness: 0.4 } },
     sideTable: { path: `${MODELS}/side_table_01.glb` },
     roundTable: { path: `${MODELS}/coffee_table_round_01.glb` },
     sideboard: { path: `${MODELS}/modern_wooden_cabinet.glb` },
@@ -487,6 +483,7 @@ export const DOORS_CONFIG = {
     ledOpen: '#3ddc97',
   },
   glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
+  frosted: { color: '#edf3f2', roughness: 0.38, thickness: 0.012, ior: 1.5, resolutionScale: 0.5, fallbackOpacity: 0.3 },
   band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
 
   sound: { gain: 0.12, seconds: 0.7, hiss: [900, 2600], hum: 96 },
@@ -714,6 +711,7 @@ export const LIGHTING_CONFIG = {
     panels: [
       { key: 'skylight', pos: [-0.6, 4.95, 5.0], normal: [0, -1, 0], size: [4, 3.2], intensity: 2.6, tier: 'high' },
       { key: 'glazing', pos: [0, 1.9, -6.8], normal: [0, 0, 1], size: [8, 3.6], intensity: 1.8, tier: 'ultra' },
+      { key: 'floorBounce', pos: [-0.6, 0.06, 4.9], normal: [0, 1, 0], size: [3.2, 2.6], intensity: 1.1, color: '#ffcf9a', tier: 'high' },
     ],
   },
 
@@ -766,8 +764,23 @@ export const LIGHTING_CONFIG = {
     opacity: 0.55,
     driftSpeed: 0.06,
     driftAmplitude: 0.3,
-    volumes: [{ center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] }],
+    volumes: [
+      { center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] },
+      { center: [0, 1.8, -9.4], size: [7.0, 3.2, 3.0] },
+    ],
   },
+
+  adaptation: {
+    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.18 },
+    apertures: [{ zone: 'lounge', dir: [0, 0, -1], factor: 0.84, sharpness: 2.5 }],
+    seated: { cinema: 1.08, courtyard: 0.92 },
+    rateToBright: 2.4,
+    rateToDark: 0.8,
+  },
+
+  screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
+
+  probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
 };
 ```
 
@@ -943,6 +956,8 @@ export const QUALITY_PRESETS = {
     portalTier: 'ultra',
     dustCount: 120,
     maxPlayingVideos: 2,
+    screenBounceLights: 2,
+    doorTransmission: true,
   },
   high: {
     label: 'High',
@@ -958,6 +973,8 @@ export const QUALITY_PRESETS = {
     portalTier: 'high',
     dustCount: 120,
     maxPlayingVideos: 2,
+    screenBounceLights: 1,
+    doorTransmission: true,
   },
   performance: {
     label: 'Performance',
@@ -973,6 +990,8 @@ export const QUALITY_PRESETS = {
     portalTier: 'performance',
     dustCount: 60,
     maxPlayingVideos: 1,
+    screenBounceLights: 0,
+    doorTransmission: false,
   },
 };
 
@@ -999,8 +1018,10 @@ export const SCENE_CONFIG = {
 
   fog: { color: '#efe2cf', density: 0.006 },
 
+  albedoCap: '#e2e0da',
+
   colors: {
-    plaster: '#f6e9d6',
+    plaster: '#e2d8c6',
     concrete: '#d2b893',
     charcoal: '#3a332d',
     floorStone: '#cfbc9c',
@@ -1009,7 +1030,7 @@ export const SCENE_CONFIG = {
     steel: '#1d1f23',
     frame: '#8a7458',
     reveal: '#26241f',
-    ceiling: '#f2ede4',
+    ceiling: '#e2ddd4',
     ceilingDark: '#2e2925',
     accentBlue: '#1E3A8A',
     accentEmerald: '#047857',
@@ -1017,11 +1038,12 @@ export const SCENE_CONFIG = {
   },
 
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.28, 0.55], normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
+    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.34, 0.46], jointRoughness: 0.86, normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
     plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
     concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
     charcoal: { tile: 2.2, roughness: 0.92, normalScale: 0.35, envMapIntensity: 0.55 },
-    oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5 },
+    oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5, toneRange: [0.84, 1.06] },
+    felt: { color: '#1c1a18', roughness: 1 },
     leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
     steel: { metalness: 0.85, roughness: 0.34 },
     frame: { metalness: 0.75, roughness: 0.32 },
@@ -1062,7 +1084,7 @@ export const SCENE_CONFIG = {
     panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#9a7656', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
-  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
+  timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
   skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
   reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
@@ -1089,11 +1111,11 @@ export const SCENE_CONFIG = {
     aoColor: '#000000',
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
-    bloomIntensity: 0.16,
+    bloomIntensity: 0.28,
     bloomRadius: 0.6,
     contrast: 0.06,
     brightness: 0.0,
-    grain: 0.02,
+    grain: 0.025,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
   },
@@ -1293,15 +1315,6 @@ import { useGameStore } from '@/store/useGameStore';
 export function usePointerLookInput(targetYawRef, targetPitchRef) { … }
 ```
 
-### src/scene/assets/ArchvizModel.jsx · signatures only
-```jsx
-'use client';
-
-import { useArchvizModel } from '@/scene/assets/useArchvizModel';
-
-export function ArchvizModel({ slot, height, position = [0, 0, 0], rotation = [0, 0, 0], envMapIntensity }) { … }
-```
-
 ### src/scene/assets/useArchvizModel.js · signatures only
 ```js
 'use client';
@@ -1314,6 +1327,7 @@ import { ASSETS_CONFIG } from '@/config/assets.config';
 import { batchByMaterial } from '@/utils/batchByMaterial';
 import { disposeObject3D } from '@/utils/disposeObject3D';
 import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
+import { upgradeToPhysical } from '@/utils/upgradeToPhysical';
 
 const refCounts = new Map();
 const batchCache = new WeakMap();
@@ -1442,32 +1456,6 @@ import { probeVideo } from '@/scene/exhibits/videoExhibitManager';
 export function useVideoAvailability(url) { … }
 ```
 
-### src/utils/boxProjectUVs.js · signatures only
-```js
-export function boxProjectUVs(geometry, tileSize = 1, offset = [0, 0]) { … }
-```
-
-### src/utils/disposeObject3D.js · signatures only
-```js
-const TEXTURE_KEYS = [
-  'map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap',
-  'alphaMap', 'bumpMap', 'clearcoatNormalMap', 'sheenColorMap', 'transmissionMap',
-];
-
-export function disposeMaterial(material) { … }
-
-export function disposeObject3D(root) { … }
-```
-
-### src/utils/fitDirectionalShadow.js · signatures only
-```js
-import * as THREE from 'three';
-
-const corner = new THREE.Vector3();
-
-export function fitDirectionalShadow(light, boxMin, boxMax, margin = 0.25) { … }
-```
-
 ### src/utils/normalizeAndGroundModel.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -1484,5 +1472,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 166 files — see `[omitted]` in Structure
+- omitted (budget): 177 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
