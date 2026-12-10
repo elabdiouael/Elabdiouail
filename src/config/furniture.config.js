@@ -30,8 +30,9 @@ export const FURNITURE = {
     { key: 'armCinemaGallery', slot: 'armChair', height: 0.9, pos: [6.3, 0, -3.3], rotY: -PI / 2 - 0.2, shadow: [0.95, 0.95] },
     { key: 'armCinemaOrbit', slot: 'armChair', height: 0.9, pos: [6.3, 0, 3.9], rotY: -PI / 2 + 0.35, shadow: [0.95, 0.95] },
     { key: 'cinemaTable', slot: 'coffeeTable', height: 0.38, pos: [9.95, 0, 1.25], rotY: 0, shadow: [0.8, 1.4] },
-    { key: 'cinemaTeaSet', slot: 'teaSet', height: 0.12, pos: [9.85, 0.38, 1.85], rotY: 0.4 },
-    { key: 'cinemaBooks', slot: 'books', height: 0.12, pos: [10.05, 0.38, 0.6], rotY: 1.3 },
+    // Table top: x 9.66–10.24, z 0.66–1.84 at y 0.38. Props stay inside it.
+    { key: 'cinemaTeaSet', slot: 'teaSet', height: 0.1, pos: [9.95, 0.38, 1.42], rotY: PI / 2 },
+    { key: 'cinemaBooks', slot: 'books', height: 0.1, pos: [10.1, 0.38, 0.86], rotY: PI / 2 },
     { key: 'cinemaOttoman', slot: 'ottoman', height: 0.42, pos: [10.55, 0, 3.35], rotY: 0.3, shadow: [0.6, 0.6] },
     { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
     { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
@@ -82,7 +83,7 @@ export const FURNITURE = {
   },
 
   /** Cinema control tablet on the screening-lounge coffee table. */
-  cinemaTablet: { pos: [10.1, 0.38, 1.3], rotY: -PI / 2, size: [0.3, 0.21], thickness: 0.008, bezel: 0.01, emissive: 1.4, canvas: [768, 538] },
+  cinemaTablet: { pos: [9.82, 0.38, 0.88], rotY: -PI / 2, size: [0.3, 0.21], thickness: 0.008, bezel: 0.01, emissive: 1.4, canvas: [768, 538] },
 
   /** Sculpted planters: tapered body (lathe), rolled lip and dark soil. */
   planters: {

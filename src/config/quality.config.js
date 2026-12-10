@@ -66,6 +66,12 @@ export const QUALITY_CONFIG = {
    * after the scene (or a quality change) is ready instead of every frame.
    */
   shadowBakeFrames: 3,
+  /**
+   * Auto-quality: drei PerformanceMonitor samples FPS; on a sustained decline the
+   * DPR drops to `degradedDpr` first, then (after `stepAfterDeclines` more declines,
+   * spaced by `cooldownMs`) the preset steps down one tier for this session.
+   */
+  auto: { enabled: true, stepAfterDeclines: 2, cooldownMs: 6000, monitorMs: 250, iterations: 12 },
 };
 
 /** True when `featureTier` is included by the active preset's tier. */

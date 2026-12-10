@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { QUALITY_CONFIG, QUALITY_PRESETS } from '@/config/quality.config';
+import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 
@@ -115,6 +115,14 @@ export const useGameStore = create((set, get) => ({
       /* storage unavailable (private mode) — keep in-memory value */
     }
     set({ quality: preset });
+  },
+
+  /** Auto-quality: step one preset down for this session (not persisted). */
+  stepQualityDown: () => {
+    const i = QUALITY_TIERS.indexOf(get().quality);
+    if (i <= 0) return false;
+    set({ quality: QUALITY_TIERS[i - 1] });
+    return true;
   },
 
   openInspect: (id) => {

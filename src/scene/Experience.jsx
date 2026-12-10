@@ -2,7 +2,8 @@
 
 import { Suspense, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
+import { AdaptiveDpr } from '@react-three/drei';
+import { AutoQuality } from '@/scene/core/AutoQuality';
 import { Physics } from '@react-three/rapier';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
@@ -89,7 +90,7 @@ export default function Experience() {
         gl.domElement.setAttribute('data-gallery-canvas', 'true');
       }}
     >
-      <PerformanceMonitor onIncline={() => setDegraded(false)} onDecline={() => setDegraded(true)} />
+      {!isSnapMode && <AutoQuality onDegrade={setDegraded} />}
       <AdaptiveDpr pixelated={false} />
 
       <LightingRig />

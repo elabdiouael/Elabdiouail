@@ -24,6 +24,7 @@ export const PLAYER_CONFIG = {
     wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
     seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
+    cinemaTable: { pos: [8.9, 0.86, 1.3], yaw: -Math.PI / 2, pitch: -0.95 },
     seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
     cinemaWest: { pos: [8.6, 0.86, 0.6], yaw: Math.PI / 2 - 0.25, pitch: 0.02 },
   },

@@ -105,7 +105,7 @@ export const SCENE_CONFIG = {
       z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
       frameColor: '#6a5236', glassOpacity: 0.12,
       artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
-      uplightColor: '#ffc98e', lightIntensity: 0.6, lightDistance: 1.6, spinSpeed: 0.25,
+      uplightColor: '#ffc98e', spinSpeed: 0.25,
     },
   },
   reception: {

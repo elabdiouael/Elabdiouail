@@ -62,7 +62,6 @@ export function SkillsVitrine({ width }) {
         <mesh geometry={res.core} material={res.coreMat} userData={{ noMerge: true }} />
         <mesh geometry={res.ring} material={res.ringMat} rotation={[Math.PI / 2.6, 0, 0]} userData={{ noMerge: true }} />
       </group>
-      <pointLight position={[0, frame + 0.08, 0]} color={v.uplightColor} intensity={v.lightIntensity} distance={v.lightDistance} decay={2} />
     </group>
   );
 }
