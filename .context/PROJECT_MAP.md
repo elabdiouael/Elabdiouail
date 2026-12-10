@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 14:02 · 46 files · ~14,595 tokens_
+_llm_extractor v3.0 · 2026-12-10 14:16 · 41 files · ~14,617 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 97, jsx 96, css 16, md 6, json 4, py 3, yaml 1
+**Files:** js 113, jsx 102, css 16, md 6, json 4, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -17,27 +17,18 @@ _llm_extractor v3.0 · 2026-12-10 14:02 · 46 files · ~14,595 tokens_
 Elabdiouail/
   .github/workflows/ (1 files omitted)
   public/ (5 files omitted)
-  scripts/
-    blender/ (2 files omitted)
-    lib/
-      alias-loader.mjs [sig]
-      register-alias.mjs
-    bake_lightmaps.py [omitted]
-    export-museum-shell.mjs [omitted]
-    fetch-museum-assets.mjs [omitted]
-    run-lightmap-bake.mjs [omitted]
+  scripts/ (8 files omitted)
   src/
     app/
       layout.jsx
       page.jsx [sig]
       globals.css [omitted]
       page.module.css [omitted]
-    baking/
-      useBakedScale.js [sig]
-      … +8 files omitted
+    baking/ (9 files omitted)
     config/
       assets.config.js
       atmosphere.config.js
+      audio.config.js
       decor.config.js
       doors.config.js
       furniture.config.js
@@ -48,32 +39,33 @@ Elabdiouail/
       player.config.js
       quality.config.js
       scene.config.js
+      visitor.config.js
     data/ (4 files omitted)
-    hooks/
-      useDeviceCapabilities.js [sig]
-      useFocusRaycast.js [sig]
-      useKeyboardControls.js [sig]
-      useQualityPreset.js [sig]
-      useReducedMotion.js [sig]
+    hooks/ (6 files omitted)
     lib/
-      ambientSoundscape.js [sig]
-      doorSound.js [sig]
-      exhibitPrompt.js
-      getExhibitViewpoint.js [sig]
+      audio/
+        audioCore.js [sig]
+        foley.js [sig]
+        footsteps.js [sig]
+        zoneAmbience.js [sig]
       guidedTarget.js [sig]
       pointerLock.js [sig]
       viewPreset.js [sig]
+      visitorEvents.js [sig]
       walkableArea.js [sig]
+      ambientSoundscape.js [omitted]
+      doorSound.js [omitted]
+      exhibitPrompt.js [omitted]
+      getExhibitViewpoint.js [omitted]
     scene/
       Player/
         CameraController.jsx [sig]
         usePointerLookInput.js [sig]
-        Player.jsx [omitted]
+        … +6 files omitted
       architecture/ (21 files omitted)
-      assets/
-        useArchvizModel.js [sig]
-        ArchvizModel.jsx [omitted]
+      assets/ (2 files omitted)
       atmosphere/ (6 files omitted)
+      audio/ (1 files omitted)
       core/ (4 files omitted)
       decor/ (5 files omitted)
       exhibits/
@@ -83,7 +75,11 @@ Elabdiouail/
         … +15 files omitted
       exterior/ (8 files omitted)
       furniture/ (12 files omitted)
-      lighting/ (18 files omitted)
+      interactions/
+        seatContext.js [sig]
+        SeatGaze.jsx [omitted]
+        seatRegistry.js [omitted]
+      lighting/ (20 files omitted)
       materials/
         usePBRTextureSet.js [sig]
         … +5 files omitted
@@ -96,11 +92,10 @@ Elabdiouail/
     store/
       useGameStore.js [sig]
       useLightingStore.js [sig]
+      useVisitorStore.js [sig]
     ui/
       Fallback/ (4 files omitted)
-      HUD/
-        SoundToggle.jsx [sig]
-        … +17 files omitted
+      HUD/ (20 files omitted)
       Inspect/
         useFileExists.js [sig]
         useVideoAvailability.js [sig]
@@ -205,33 +200,6 @@ const nextConfig = {
 export default nextConfig;
 ```
 
-### scripts/lib/alias-loader.mjs · signatures only
-```js
-import { existsSync } from 'node:fs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import path from 'node:path';
-
-const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src');
-
-function withExtension(file) { … }
-
-export function resolve(specifier, context, next) { … }
-
-export function load(url, context, next) { … }
-```
-
-### scripts/lib/register-alias.mjs
-```js
-import * as nodeModule from 'node:module';
-import { load, resolve } from './alias-loader.mjs';
-
-if (typeof nodeModule.registerHooks === 'function') {
-  nodeModule.registerHooks({ resolve, load });
-} else {
-  nodeModule.register('./alias-loader.mjs', import.meta.url);
-}
-```
-
 ### src/app/layout.jsx
 ```jsx
 import { Geist, Geist_Mono } from 'next/font/google';
@@ -316,14 +284,6 @@ const Experience = dynamic(() => import('@/scene/Experience'), {
 });
 
 export default function GalleryPage() { … }
-```
-
-### src/baking/useBakedScale.js · signatures only
-```js
-import { GI_CONFIG } from '@/config/gi.config';
-import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
-
-export function useBakedScale(key) { … }
 ```
 
 ### src/config/assets.config.js
@@ -421,6 +381,46 @@ export const ATMOSPHERE = {
     padFrequencies: [110, 138.59, 164.81, 207.65],
     breathSeconds: 9,
     fadeSeconds: 1.6,
+  },
+};
+```
+
+### src/config/audio.config.js
+```js
+export const AUDIO_CONFIG = {
+  reverb: { seconds: 1.9, decay: 3.2, wet: { atrium: 0.32, wingA: 0.26, lounge: 0.2, wingB: 0.08 }, lambda: 2 },
+
+  footsteps: {
+    gain: 0.5,
+    sprintBoost: 1.25,
+    woodAreas: [],
+    surfaces: {
+      limestone_tile: { heel: 130, click: 2600, clickQ: 1.4, body: 0.55, clickGain: 0.6, decay: 0.07, send: 1 },
+      cinema_rug: { heel: 90, click: 520, clickQ: 0.7, body: 0.35, clickGain: 0.25, decay: 0.11, send: 0.15 },
+      rug: { heel: 100, click: 700, clickQ: 0.7, body: 0.4, clickGain: 0.3, decay: 0.1, send: 0.3 },
+      wood_deck: { heel: 170, click: 950, clickQ: 3, body: 0.7, clickGain: 0.45, decay: 0.12, send: 0.7 },
+    },
+  },
+
+  foley: {
+    creak: { gain: 0.22, seconds: 0.45, grains: 7, band: [380, 1400] },
+    click: { gain: 0.14, freq: 3200, seconds: 0.03 },
+  },
+
+  ambience: {
+    lambda: 1.5,
+    cinemaHum: { gain: 0.05, freqs: [55, 110.4, 164.6], zones: ['wingB'] },
+    courtyard: {
+      position: [0, 1.6, -7.6],
+      windGain: 0.16,
+      windCutoff: 650,
+      birdGain: 0.05,
+      birdEvery: [2.5, 7],
+      zones: { lounge: 1, atrium: 0.35 },
+      seatedBoost: 1.8,
+      refDistance: 2.5,
+    },
+    cinemaSeatFocus: 1.6,
   },
 };
 ```
@@ -908,6 +908,8 @@ export const PLAYER_CONFIG = {
     sofas: { pos: [5.0, 0.86, -5.9], yaw: -2.35, pitch: -0.08 },
     wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
+    seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
+    seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
   },
 
   walkSpeed: 3.6,
@@ -919,7 +921,7 @@ export const PLAYER_CONFIG = {
 
   capsuleHalfHeight: 0.52,
   capsuleRadius: 0.32,
-  eyeHeightOffset: 0.79,
+  eyeHeightOffset: 0.82,
   standingBodyY: 0.86,
 
   headBobFrequency: 7.8,
@@ -1012,7 +1014,7 @@ export function tierIncluded(presetTier, featureTier) {
 ### src/config/scene.config.js
 ```js
 export const SCENE_CONFIG = {
-  cameraFov: 50,
+  cameraFov: 52,
   cameraNear: 0.08,
   cameraFar: 260,
 
@@ -1122,126 +1124,64 @@ export const SCENE_CONFIG = {
 };
 ```
 
-### src/hooks/useDeviceCapabilities.js · signatures only
+### src/config/visitor.config.js
 ```js
-'use client';
+const DEG = Math.PI / 180;
 
-import { useEffect, useState } from 'react';
+export const VISITOR_CONFIG = {
+  eye: { stand: 1.68, crouch: 1.22, seat: 1.12, lambda: 9 },
+  crouchSpeedScale: 0.45,
 
-function detectWebGLSupport() { … }
+  lens: { fov: 52, sprintFovBoost: 3.5, lambda: 5 },
 
-function detectTouchDevice() { … }
+  bob: {
+    stepFrequency: 7.6,
+    vertical: 0.024,
+    lateral: 0.014,
+    strafeRoll: 0.8 * DEG,
+    stepRoll: 0.25 * DEG,
+    rollLambda: 8,
+    landingDip: 0.06,
+    landingStiffness: 90,
+    landingDamping: 13,
+    breathing: { amplitude: 0.0045, period: 4.4 },
+  },
 
-export function useDeviceCapabilities() { … }
-```
+  seat: {
+    maxDistance: 2.8,
+    gazeRadius: 0.75,
+    gazeIntervalMs: 120,
+    sitSeconds: 0.85,
+    standSeconds: 0.7,
+    settleDip: 0.035,
+    yawLimit: 75 * DEG,
+    pitchMin: -25 * DEG,
+    pitchMax: 40 * DEG,
+    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1 },
+    exitDistance: 0.95,
+    maxProjectDistance: 9,
+    slots: ['sofa', 'armChair', 'loungeChair'],
+    zoneContext: { wingB: 'cinema', lounge: 'courtyard' },
+    breathing: { amplitude: 0.0035, period: 4.8 },
+  },
 
-### src/hooks/useFocusRaycast.js · signatures only
-```js
-'use client';
+  cinemaMood: { dim: 0.35, lambda: 2.2, lookLambda: 4 },
 
-import { useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { useGameStore } from '@/store/useGameStore';
+  avatar: {
+    modelPath: null,
+    height: 1.78,
+    clips: { idle: 'idle', walk: 'walk', sitDown: 'sit_down', sitIdle: 'sit_idle', standUp: 'stand_up' },
+  },
 
-const exhibitMeshRegistry = new Map();
-const CENTER_NDC = new THREE.Vector2(0, 0);
-
-export function registerExhibitMesh(id, mesh) { … }
-
-export function unregisterExhibitMesh(id, mesh) { … }
-
-export function useFocusRaycast() { … }
-```
-
-### src/hooks/useKeyboardControls.js · signatures only
-```js
-'use client';
-
-import { useEffect, useRef } from 'react';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { useGameStore } from '@/store/useGameStore';
-
-const INITIAL_INPUT = {
-  forward: false,
-  backward: false,
-  left: false,
-  right: false,
-  sprint: false,
-  jump: false,
+  keys: {
+    crouch: ['KeyC'],
+    avatar: ['KeyV'],
+    standUp: ['Space'],
+    cinemaPrev: ['ArrowLeft'],
+    cinemaNext: ['ArrowRight'],
+    cinemaWatch: ['Enter'],
+  },
 };
-
-function matchesKey(code, list) { … }
-
-export function useKeyboardControls() { … }
-```
-
-### src/hooks/useQualityPreset.js · signatures only
-```js
-import { QUALITY_PRESETS } from '@/config/quality.config';
-import { useGameStore } from '@/store/useGameStore';
-
-export function useQualityPreset() { … }
-```
-
-### src/hooks/useReducedMotion.js · signatures only
-```js
-'use client';
-
-import { useEffect, useRef } from 'react';
-
-export function useReducedMotionRef() { … }
-```
-
-### src/lib/ambientSoundscape.js · signatures only
-```js
-import { ATMOSPHERE } from '@/config/atmosphere.config';
-
-let ctx = null;
-let master = null;
-
-function brownNoiseBuffer(context) { … }
-
-function build() { … }
-
-export function setAmbientSound(on) { … }
-
-export function getSharedAudioContext() { … }
-```
-
-### src/lib/doorSound.js · signatures only
-```js
-import { DOORS_CONFIG } from '@/config/doors.config';
-import { getSharedAudioContext } from '@/lib/ambientSoundscape';
-
-let noiseBuffer = null;
-
-function whiteNoise(ctx) { … }
-
-export function playDoorGlide(opening) { … }
-```
-
-### src/lib/exhibitPrompt.js
-```js
-const VERBS = {
-  project: 'Inspect Project',
-  timeline: 'Read Milestone',
-  cvHeader: 'Open CV',
-  skills: 'View Skills',
-  about: 'Meet the Engineer',
-};
-
-export const exhibitPrompt = (exhibit) => (exhibit ? VERBS[exhibit.kind] || 'Inspect' : '');
-```
-
-### src/lib/getExhibitViewpoint.js · signatures only
-```js
-import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { facingNormal } from '@/data/placements';
-
-export function getExhibitViewpoint(exhibit) { … }
 ```
 
 ### src/lib/guidedTarget.js · signatures only
@@ -1267,6 +1207,15 @@ import { PLAYER_CONFIG } from '@/config/player.config';
 export function readViewPreset() { … }
 ```
 
+### src/lib/visitorEvents.js · signatures only
+```js
+const listeners = new Map();
+
+export function onVisitorEvent(type, fn) { … }
+
+export function emitVisitorEvent(type, payload) { … }
+```
+
 ### src/lib/walkableArea.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -1278,6 +1227,64 @@ const ZONES = Object.values(MUSEUM.zones);
 export function clampWalkableXZ(x, z) { … }
 ```
 
+### src/lib/audio/audioCore.js · signatures only
+```js
+import { AUDIO_CONFIG } from '@/config/audio.config';
+import { getSharedAudioContext } from '@/lib/ambientSoundscape';
+
+let bus = null;
+let noise = null;
+
+export function noiseBuffer(ctx) { … }
+
+function impulse(ctx) { … }
+
+export function getAudioBus() { … }
+
+export function oneShot(b, gain, sendLevel, seconds) { … }
+```
+
+### src/lib/audio/foley.js · signatures only
+```js
+import { AUDIO_CONFIG } from '@/config/audio.config';
+import { getAudioBus, noiseBuffer, oneShot } from './audioCore';
+
+export function playLeatherCreak(sitting = true) { … }
+
+export function playInspectClick() { … }
+```
+
+### src/lib/audio/footsteps.js · signatures only
+```js
+import { AUDIO_CONFIG } from '@/config/audio.config';
+import { FURNITURE } from '@/config/furniture.config';
+import { getAudioBus, noiseBuffer, oneShot } from './audioCore';
+
+const inRect = (x, z, [x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+
+export function surfaceAt(x, z) { … }
+
+export function playFootstep(surface, intensity = 1) { … }
+```
+
+### src/lib/audio/zoneAmbience.js · signatures only
+```js
+import { AUDIO_CONFIG } from '@/config/audio.config';
+import { getAudioBus, noiseBuffer } from './audioCore';
+
+let layers = null;
+
+function panner(ctx, [x, y, z], refDistance) { … }
+
+function chirp(ctx, out) { … }
+
+function build(b) { … }
+
+const set = (param, value, ctx, lambda) => param.setTargetAtTime(value, ctx.currentTime, 1 / lambda);
+
+export function updateAmbience(state) { … }
+```
+
 ### src/scene/Player/CameraController.jsx · signatures only
 ```jsx
 'use client';
@@ -1285,18 +1292,21 @@ export function clampWalkableXZ(x, z) { … }
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
+import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
-import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
-import { GUIDED_PHASES as GUIDED, guidedExhibit } from '@/lib/guidedTarget';
-import { releaseGalleryPointerLock } from '@/lib/pointerLock';
+import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { readViewPreset } from '@/lib/viewPreset';
-import { clampWalkableXZ } from '@/lib/walkableArea';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { useGameStore } from '@/store/useGameStore';
+import { useVisitorStore } from '@/store/useVisitorStore';
+import { GUIDED, handlePhaseChange, updateGuidedCamera } from './guidedCamera';
+import { createHeadBob, updateHeadBob } from './headBob';
+import { createSeatRig, updateSeatCamera } from './seatCamera';
+import { updateLens } from './lens';
 
 const { damp } = THREE.MathUtils;
+const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 
 export function CameraController({ bodyRef }) { … }
 ```
@@ -1310,40 +1320,10 @@ import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
+import { sitOnGazedSeat } from '@/hooks/visitorKeys';
 import { useGameStore } from '@/store/useGameStore';
 
 export function usePointerLookInput(targetYawRef, targetPitchRef) { … }
-```
-
-### src/scene/assets/useArchvizModel.js · signatures only
-```js
-'use client';
-
-import { useEffect, useMemo } from 'react';
-import { useGLTF } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
-import * as THREE from 'three';
-import { ASSETS_CONFIG } from '@/config/assets.config';
-import { batchByMaterial } from '@/utils/batchByMaterial';
-import { disposeObject3D } from '@/utils/disposeObject3D';
-import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
-import { upgradeToPhysical } from '@/utils/upgradeToPhysical';
-
-const refCounts = new Map();
-const batchCache = new WeakMap();
-
-function batchedTemplate(gltf, slot, def) { … }
-
-function disposeBatches(scene) { … }
-const DISPOSE_GRACE_MS = 1500;
-
-function retain(path) { … }
-
-function release(path, scene) { … }
-
-export function useArchvizModel(slot, { height, surfaceY = 0, envMapIntensity } = {}) { … }
-
-export function preloadArchvizModels() { … }
 ```
 
 ### src/scene/exhibits/useCanvasTexture.js · signatures only
@@ -1381,6 +1361,14 @@ import {
 } from '@/scene/exhibits/videoExhibitManager';
 
 export function useScreenTexture(exhibit) { … }
+```
+
+### src/scene/interactions/seatContext.js · signatures only
+```js
+import { useVisitorStore } from '@/store/useVisitorStore';
+import { getSeat } from './seatRegistry';
+
+export function seatContextNow() { … }
 ```
 
 ### src/scene/materials/usePBRTextureSet.js · signatures only
@@ -1423,16 +1411,13 @@ export const useLightingStore = create((set, get) => ( … ));
 export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
 ```
 
-### src/ui/HUD/SoundToggle.jsx · signatures only
-```jsx
-'use client';
+### src/store/useVisitorStore.js · signatures only
+```js
+import { create } from 'zustand';
 
-import { useEffect } from 'react';
-import { setAmbientSound } from '@/lib/ambientSoundscape';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './SoundToggle.module.css';
+export const useVisitorStore = create((set, get) => ( … ));
 
-export function SoundToggle() { … }
+export function visitorState(phase, seatStage, seatContext) { … }
 ```
 
 ### src/ui/Inspect/useFileExists.js · signatures only
@@ -1472,5 +1457,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 177 files — see `[omitted]` in Structure
+- omitted (budget): 204 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
