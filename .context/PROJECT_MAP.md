@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 16:49 · 50 files · ~14,474 tokens_
+_llm_extractor v3.0 · 2026-12-10 17:04 · 50 files · ~14,517 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 125, jsx 116, css 19, md 6, json 4, py 3, yaml 1
+**Files:** js 125, jsx 117, css 19, md 6, json 4, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -70,7 +70,7 @@ Elabdiouail/
       assets/ (2 files omitted)
       atmosphere/ (6 files omitted)
       audio/ (1 files omitted)
-      core/ (6 files omitted)
+      core/ (7 files omitted)
       decor/ (5 files omitted)
       exhibits/
         useCanvasTexture.js [sig]
@@ -906,6 +906,7 @@ export const PLAYER_CONFIG = {
     wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
     seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
+    cinemaTable: { pos: [8.9, 0.86, 1.3], yaw: -Math.PI / 2, pitch: -0.95 },
     seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
     cinemaWest: { pos: [8.6, 0.86, 0.6], yaw: Math.PI / 2 - 0.25, pitch: 0.02 },
   },
@@ -999,6 +1000,7 @@ export const QUALITY_CONFIG = {
   storageKey: 'museum-quality-preset',
   degradedDpr: 1,
   shadowBakeFrames: 3,
+  auto: { enabled: true, stepAfterDeclines: 2, cooldownMs: 6000, monitorMs: 250, iterations: 12 },
 };
 
 export function tierIncluded(presetTier, featureTier) {
@@ -1090,7 +1092,7 @@ export const SCENE_CONFIG = {
       z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
       frameColor: '#6a5236', glassOpacity: 0.12,
       artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
-      uplightColor: '#ffc98e', lightIntensity: 0.6, lightDistance: 1.6, spinSpeed: 0.25,
+      uplightColor: '#ffc98e', spinSpeed: 0.25,
     },
   },
   reception: {
@@ -1490,7 +1492,7 @@ export function preloadPBRTextures() { … }
 ### src/store/useGameStore.js · signatures only
 ```js
 import { create } from 'zustand';
-import { QUALITY_CONFIG, QUALITY_PRESETS } from '@/config/quality.config';
+import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 
@@ -1579,5 +1581,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 224 files — see `[omitted]` in Structure
+- omitted (budget): 225 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
