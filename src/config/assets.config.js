@@ -29,10 +29,13 @@ export const ASSETS_CONFIG = {
     leather: pbrSet('brown_leather', '1k', [0.082, 0.027, 0.005]),
   },
 
-  /** `nodes` = optional list of node names to keep (models shipping several variants). */
+  /**
+   * `nodes` = optional list of node names to keep (models shipping several variants).
+   * `physical` = upgrade the scan's materials to MeshPhysicalMaterial with these props.
+   */
   models: {
-    loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb` },
-    armChair: { path: `${MODELS}/modern_arm_chair_01.glb` },
+    loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb`, physical: { clearcoat: 0.22, clearcoatRoughness: 0.45 } },
+    armChair: { path: `${MODELS}/modern_arm_chair_01.glb`, physical: { clearcoat: 0.2, clearcoatRoughness: 0.45 } },
     coffeeTable: { path: `${MODELS}/modern_coffee_table_01.glb` },
     plantTall: { path: `${MODELS}/potted_plant_02.glb` },
     plantBushy: {
@@ -48,7 +51,8 @@ export const ASSETS_CONFIG = {
       nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
     },
     deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
-    sofa: { path: `${MODELS}/sofa_02.glb` },
+    /** Tufted black leather: grazing clearcoat sheen over the scanned grain. */
+    sofa: { path: `${MODELS}/sofa_02.glb`, physical: { clearcoat: 0.32, clearcoatRoughness: 0.4 } },
     sideTable: { path: `${MODELS}/side_table_01.glb` },
     roundTable: { path: `${MODELS}/coffee_table_round_01.glb` },
     sideboard: { path: `${MODELS}/modern_wooden_cabinet.glb` },

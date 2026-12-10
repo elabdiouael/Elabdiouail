@@ -2,7 +2,8 @@
  * Museum lighting rig (color temperatures noted per light). Every intensity,
  * color and placement used by src/scene/lighting & atmosphere lives here.
  *
- * Budget: ONE shadowed sun + at most 2 RectAreaLights (tiered) + 2 warm
+ * Budget: ONE shadowed sun + tiered RectAreaLights (sky portals, a warm floor
+ * bounce, and a small pool that follows the playing cinema screens) + 2 warm
  * practical point lights. Gallery "spotlights" are baked light-cone decals on
  * the walls, so they cost no per-pixel lighting at all.
  */
@@ -52,6 +53,8 @@ export const LIGHTING_CONFIG = {
     panels: [
       { key: 'skylight', pos: [-0.6, 4.95, 5.0], normal: [0, -1, 0], size: [4, 3.2], intensity: 2.6, tier: 'high' },
       { key: 'glazing', pos: [0, 1.9, -6.8], normal: [0, 0, 1], size: [8, 3.6], intensity: 1.8, tier: 'ultra' },
+      // Sunlit travertine under the skylight bouncing warm light up onto walls and ceiling.
+      { key: 'floorBounce', pos: [-0.6, 0.06, 4.9], normal: [0, 1, 0], size: [3.2, 2.6], intensity: 1.1, color: '#ffcf9a', tier: 'high' },
     ],
   },
 
@@ -113,6 +116,32 @@ export const LIGHTING_CONFIG = {
     opacity: 0.55,
     driftSpeed: 0.06,
     driftAmplitude: 0.3,
-    volumes: [{ center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] }],
+    volumes: [
+      { center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] },
+      // Courtyard sun shafts beyond the lounge glazing.
+      { center: [0, 1.8, -9.4], size: [7.0, 3.2, 3.0] },
+    ],
   },
+
+  /**
+   * Eye adaptation: exposure eases toward base × zone factor × the factor of any
+   * bright aperture the visitor looks at (lowered toward the sunlit courtyard,
+   * raised in the dark cinema). Eyes adapt to light faster than to darkness.
+   */
+  adaptation: {
+    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.18 },
+    apertures: [{ zone: 'lounge', dir: [0, 0, -1], factor: 0.84, sharpness: 2.5 }],
+    /** Seated in the cinema / facing the courtyard (Phase 2 reactions). */
+    seated: { cinema: 1.08, courtyard: 0.92 },
+    rateToBright: 2.4,
+    rateToDark: 0.8,
+  },
+
+  /** Live screen bounce: RectAreaLights that follow the playing screens and take their average color. */
+  screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
+
+  /** Per-room reflection probes (PMREM cube captures at eye height, baked once after loading). */
+  // zones: rooms that use their captured probe; the dark cinema keeps the HDRI
+  // (its probe is too dark and turns normal-mapped walls into black blotches).
+  probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
 };

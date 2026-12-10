@@ -35,7 +35,9 @@ export const getWallWashTexture = (size) =>
         const width = 0.5 + 0.55 * Math.min(1, v * 1.4);
         const lateral = Math.exp(-((u / width) ** 2) * 2.2) * (1 - smoothstep(Math.abs(u), 0.82, 1));
         const bottom = 1 - smoothstep(v, 0.7, 1);
-        const a = Math.min(1, above * decay * lateral * bottom * 1.15);
+        // IES photometry: a brighter caustic rim just below the scallop cut-off.
+        const ring = 0.38 * Math.exp(-(((v - top - 0.07) / 0.04) ** 2)) * Math.exp(-((u / 0.7) ** 2) * 1.5);
+        const a = Math.min(1, above * (decay + ring) * lateral * bottom * 1.15);
         const i = (y * s + x) * 4;
         img.data[i] = 255;
         img.data[i + 1] = 255;

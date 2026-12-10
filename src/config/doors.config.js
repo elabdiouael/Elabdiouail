@@ -27,6 +27,12 @@ export const DOORS_CONFIG = {
     ledOpen: '#3ddc97',
   },
   glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
+  /**
+   * Acid-etched frosted glass. With `doorTransmission` (Ultra / High) it is real
+   * transmissive glass blurring the room behind (half-res transmission pass);
+   * Performance falls back to a translucent frosted sheet with no extra pass.
+   */
+  frosted: { color: '#edf3f2', roughness: 0.38, thickness: 0.012, ior: 1.5, resolutionScale: 0.5, fallbackOpacity: 0.3 },
   /** Etched privacy band (fluted, frosted) across each leaf. */
   band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
 

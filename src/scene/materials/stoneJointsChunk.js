@@ -47,6 +47,6 @@ float jointHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5
       '#include <roughnessmap_fragment>',
       `#include <roughnessmap_fragment>
   roughnessFactor = clamp(roughnessFactor * mix(0.78, 1.22, jointTile), ${(joints.roughnessRange || [0.28, 0.55])[0].toFixed(3)}, ${(joints.roughnessRange || [0.28, 0.55])[1].toFixed(3)});
-  roughnessFactor = mix(roughnessFactor, 0.95, jointMask);`
+  roughnessFactor = mix(roughnessFactor, ${(joints.jointRoughness ?? 0.86).toFixed(3)}, jointMask);`
     );
 }

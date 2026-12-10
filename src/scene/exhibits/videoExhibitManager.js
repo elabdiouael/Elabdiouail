@@ -130,6 +130,21 @@ export function subscribeScreen(id, cb) {
 
 export const getScreenTexture = (id) => entries.get(id)?.texture || null;
 
+/**
+ * Screens currently playing, nearest first as ranked by the proximity check:
+ * { id, position, normal, source } where `source` is the decoded video or the
+ * animated preview canvas (for sampling the screen's average color).
+ */
+export function getActiveScreens() {
+  const out = [];
+  entries.forEach((entry, id) => {
+    if (!entry.active) return;
+    const source = entry.texture === entry.canvasTexture ? entry.ctx.canvas : entry.video;
+    out.push({ id, position: entry.position, normal: entry.normal, source, rank: entry.rank ?? 0 });
+  });
+  return out.sort((a, b) => a.rank - b.rank);
+}
+
 /** Called once per frame by VideoExhibitDriver. */
 export function updateVideoExhibits(camera, delta, { maxPlaying, suspended, reducedMotion }) {
   const cfg = INTERACTION_CONFIG.video;
@@ -146,6 +161,7 @@ export function updateVideoExhibits(camera, delta, { maxPlaying, suspended, redu
       if (!suspended && dist < cfg.playDistance && inFront && facesCamera) ranked.push({ entry, dist });
     });
     ranked.sort((a, b) => a.dist - b.dist);
+    ranked.forEach((r, i) => { r.entry.rank = i; });
     const winners = new Set(ranked.slice(0, maxPlaying).map((r) => r.entry));
     entries.forEach((entry) => setActive(entry, winners.has(entry)));
   }

@@ -26,6 +26,8 @@ export const useGameStore = create((set, get) => ({
   inspectId: null,
   phaseBeforeInspect: 'explore',
   showPerf: false,
+  /** Seat the visitor occupies (Phase 2 seating): { id, context } or null. */
+  seat: null,
   soundOn: false,
 
   enterExplore: () =>

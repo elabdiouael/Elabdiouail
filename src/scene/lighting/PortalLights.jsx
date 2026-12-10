@@ -23,7 +23,7 @@ function Panel({ pos, normal, size, intensity, color }) {
   return <rectAreaLight ref={ref} position={pos} width={size[0]} height={size[1]} intensity={intensity} color={color} />;
 }
 
-/** Soft ~6200K sky-bounce panels at the skylight, glazing and entrance (tiered by preset). */
+/** Soft ~6200K sky-bounce panels at the skylight and glazing + a warm floor bounce (tiered by preset). */
 export function PortalLights() {
   const { portalTier } = useQualityPreset();
   const { portals } = LIGHTING_CONFIG;
@@ -34,7 +34,7 @@ export function PortalLights() {
       {portals.panels
         .filter((p) => tierIncluded(portalTier, p.tier))
         .map(({ key, ...panel }) => (
-          <Panel key={key} {...panel} intensity={panel.intensity * scale} color={portals.color} />
+          <Panel key={key} {...panel} intensity={panel.intensity * scale} color={panel.color || portals.color} />
         ))}
     </group>
   );

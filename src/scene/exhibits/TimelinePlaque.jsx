@@ -21,7 +21,7 @@ export function TimelinePlaque({ exhibit, index, total }) {
     <group position={exhibit.position} rotation={exhibit.rotation}>
       <mesh ref={ref} position={[0, 0, t.depth + 0.001]}>
         <planeGeometry args={[t.w, t.h]} />
-        <meshStandardMaterial color="#000000" emissive="#ffffff" emissiveMap={texture} emissiveIntensity={0.95} roughness={0.4} />
+        <meshStandardMaterial map={texture} emissive="#ffffff" emissiveMap={texture} emissiveIntensity={SCENE_CONFIG.timeline.backlight} roughness={0.55} />
       </mesh>
     </group>
   );

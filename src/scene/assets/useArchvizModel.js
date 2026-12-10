@@ -8,6 +8,7 @@ import { ASSETS_CONFIG } from '@/config/assets.config';
 import { batchByMaterial } from '@/utils/batchByMaterial';
 import { disposeObject3D } from '@/utils/disposeObject3D';
 import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
+import { upgradeToPhysical } from '@/utils/upgradeToPhysical';
 
 const refCounts = new Map();
 /** gltf.scene → Map(slot → batched template) so every placement shares merged geometry. */
@@ -25,13 +26,25 @@ function batchedTemplate(gltf, slot, def) {
     gltf.scene.children.forEach((child) => {
       if (!def.nodes || def.nodes.includes(child.name)) picked.add(child.clone(true));
     });
-    bySlot.set(slot, batchByMaterial(picked));
+    const batch = batchByMaterial(picked);
+    batch.materials = [];
+    if (def.physical) {
+      batch.root.traverse((m) => {
+        if (!m.isMesh) return;
+        m.material = upgradeToPhysical(m.material, def.physical);
+        batch.materials.push(m.material);
+      });
+    }
+    bySlot.set(slot, batch);
   }
   return bySlot.get(slot);
 }
 
 function disposeBatches(scene) {
-  batchCache.get(scene)?.forEach(({ geometries }) => geometries.forEach((g) => g.dispose()));
+  batchCache.get(scene)?.forEach(({ geometries, materials }) => {
+    geometries.forEach((g) => g.dispose());
+    materials.forEach((m) => m.dispose());
+  });
   batchCache.delete(scene);
 }
 const DISPOSE_GRACE_MS = 1500;

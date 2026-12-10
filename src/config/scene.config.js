@@ -10,8 +10,11 @@ export const SCENE_CONFIG = {
 
   fog: { color: '#efe2cf', density: 0.006 },
 
+  /** Brightest matte albedo any lit surface may have (museum white plaster). */
+  albedoCap: '#e2e0da',
+
   colors: {
-    plaster: '#f6e9d6',
+    plaster: '#e2d8c6',
     concrete: '#d2b893',
     charcoal: '#3a332d',
     floorStone: '#cfbc9c',
@@ -21,7 +24,7 @@ export const SCENE_CONFIG = {
     /** Champagne-bronze anodized picture frames (CV plaques). */
     frame: '#8a7458',
     reveal: '#26241f',
-    ceiling: '#f2ede4',
+    ceiling: '#e2ddd4',
     ceilingDark: '#2e2925',
     accentBlue: '#1E3A8A',
     accentEmerald: '#047857',
@@ -30,12 +33,15 @@ export const SCENE_CONFIG = {
 
   /** Scanned PBR surfaces: `tile` = meters per texture repeat. */
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.28, 0.55], normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
+    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.34, 0.46], jointRoughness: 0.86, normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
     plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
     concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
     /** Deep warm limewash for the cinema hall: low IBL so the screens pop. */
     charcoal: { tile: 2.2, roughness: 0.92, normalScale: 0.35, envMapIntensity: 0.55 },
-    oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5 },
+    /** `toneRange` = per-slat brightness spread (instance colors). */
+    oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5, toneRange: [0.84, 1.06] },
+    /** Dark acoustic felt behind slatted walls. */
+    felt: { color: '#1c1a18', roughness: 1 },
     leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
     steel: { metalness: 0.85, roughness: 0.34 },
     frame: { metalness: 0.75, roughness: 0.32 },
@@ -87,7 +93,8 @@ export const SCENE_CONFIG = {
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
   /** Floating framed plaques: 0.03 m off the wall on pin-standoffs, soft drop shadow. */
-  timeline: { w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
+  /** `backlight` = faint emissive glow of the printed acrylic (lit mostly by the track heads). */
+  timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
   skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
   reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
@@ -115,11 +122,11 @@ export const SCENE_CONFIG = {
     aoColor: '#000000',
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
-    bloomIntensity: 0.16,
+    bloomIntensity: 0.28,
     bloomRadius: 0.6,
     contrast: 0.06,
     brightness: 0.0,
-    grain: 0.02,
+    grain: 0.025,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
   },

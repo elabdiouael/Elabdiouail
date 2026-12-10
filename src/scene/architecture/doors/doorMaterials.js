@@ -27,7 +27,7 @@ export function getDoorMaterials(leafWidth) {
   const { colors, glass, band } = DOORS_CONFIG;
   cache.metal = new THREE.MeshStandardMaterial({ color: colors.metal, metalness: 0.8, roughness: 0.38 });
   cache.bronze = new THREE.MeshStandardMaterial({ color: colors.bronze, metalness: 0.92, roughness: 0.28 });
-  // Clear tinted architectural glass: see-through, no transmission pass.
+  // Leaf glass: frosted mode is applied by setDoorGlassMode() per quality preset.
   cache.glass = new THREE.MeshPhysicalMaterial({
     color: colors.glass,
     transparent: true,
@@ -58,6 +58,23 @@ export function getDoorMaterials(leafWidth) {
   });
   cache.led = new THREE.MeshBasicMaterial({ toneMapped: false });
   return cache;
+}
+
+/**
+ * Switches the leaf glass between real frosted transmission (Ultra / High) and a
+ * translucent frosted sheet (Performance). Changing modes recompiles one program.
+ */
+export function setDoorGlassMode(glass, transmission) {
+  const f = DOORS_CONFIG.frosted;
+  glass.color.set(f.color);
+  glass.roughness = f.roughness;
+  glass.ior = f.ior;
+  glass.thickness = f.thickness;
+  glass.transmission = transmission ? 1 : 0;
+  glass.transparent = !transmission;
+  glass.opacity = transmission ? 1 : f.fallbackOpacity;
+  glass.depthWrite = transmission;
+  glass.needsUpdate = true;
 }
 
 export function disposeDoorMaterials() {
