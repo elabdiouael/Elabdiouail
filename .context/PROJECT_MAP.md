@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 14:16 · 41 files · ~14,617 tokens_
+_llm_extractor v3.0 · 2026-12-10 16:49 · 50 files · ~14,474 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 113, jsx 102, css 16, md 6, json 4, py 3, yaml 1
+**Files:** js 125, jsx 116, css 19, md 6, json 4, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -31,16 +31,17 @@ Elabdiouail/
       audio.config.js
       decor.config.js
       doors.config.js
-      furniture.config.js
       gi.config.js
       interaction.config.js
       lighting.config.js
+      mood.config.js
       museum.config.js
       player.config.js
       quality.config.js
       scene.config.js
       visitor.config.js
-    data/ (4 files omitted)
+      furniture.config.js [omitted]
+    data/ (5 files omitted)
     hooks/ (6 files omitted)
     lib/
       audio/
@@ -48,15 +49,18 @@ Elabdiouail/
         foley.js [sig]
         footsteps.js [sig]
         zoneAmbience.js [sig]
+      ambientSoundscape.js [sig]
+      doorSound.js [sig]
+      exhibitPrompt.js
+      getExhibitViewpoint.js [sig]
       guidedTarget.js [sig]
+      moodState.js [sig]
       pointerLock.js [sig]
+      shadowRefresh.js
+      teleport.js [sig]
       viewPreset.js [sig]
       visitorEvents.js [sig]
       walkableArea.js [sig]
-      ambientSoundscape.js [omitted]
-      doorSound.js [omitted]
-      exhibitPrompt.js [omitted]
-      getExhibitViewpoint.js [omitted]
     scene/
       Player/
         CameraController.jsx [sig]
@@ -66,25 +70,25 @@ Elabdiouail/
       assets/ (2 files omitted)
       atmosphere/ (6 files omitted)
       audio/ (1 files omitted)
-      core/ (4 files omitted)
+      core/ (6 files omitted)
       decor/ (5 files omitted)
       exhibits/
         useCanvasTexture.js [sig]
         useFocusRegistration.js [sig]
         useScreenTexture.js [sig]
-        … +15 files omitted
-      exterior/ (8 files omitted)
-      furniture/ (12 files omitted)
+        … +18 files omitted
+      exterior/ (11 files omitted)
+      furniture/ (16 files omitted)
       interactions/
         seatContext.js [sig]
         SeatGaze.jsx [omitted]
         seatRegistry.js [omitted]
-      lighting/ (20 files omitted)
+      lighting/ (22 files omitted)
       materials/
         usePBRTextureSet.js [sig]
         … +5 files omitted
       postprocessing/ (1 files omitted)
-      visibility/ (4 files omitted)
+      visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
@@ -92,19 +96,21 @@ Elabdiouail/
     store/
       useGameStore.js [sig]
       useLightingStore.js [sig]
+      useMoodStore.js [sig]
+      usePhotoStore.js [sig]
       useVisitorStore.js [sig]
     ui/
       Fallback/ (4 files omitted)
-      HUD/ (20 files omitted)
+      HUD/ (24 files omitted)
       Inspect/
         useFileExists.js [sig]
         useVideoAvailability.js [sig]
-        … +9 files omitted
+        … +11 files omitted
       Loading/ (2 files omitted)
       StartScreen/ (2 files omitted)
     utils/
       normalizeAndGroundModel.js [sig]
-      … +7 files omitted
+      … +8 files omitted
   README.md
   eslint.config.mjs
   next.config.mjs
@@ -335,6 +341,11 @@ export const ASSETS_CONFIG = {
     succulent: { path: `${MODELS}/potted_plant_04.glb`, nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'] },
     ceramicPot: { path: `${MODELS}/ceramic_pot.glb` },
     brassVase: { path: `${MODELS}/brass_vase_01.glb` },
+    ottoman: { path: `${MODELS}/Ottoman_01.glb`, physical: { sheen: 0.6, sheenRoughness: 0.6 } },
+    teaSet: { path: `${MODELS}/tea_set_01.glb` },
+    woodenBowl: { path: `${MODELS}/wooden_bowl_02.glb` },
+    rockMoss: { path: `${MODELS}/rock_moss_set_01.glb` },
+    boulder: { path: `${MODELS}/rock_07.glb` },
   },
 
   modelEnvMapIntensity: 1.0,
@@ -361,7 +372,7 @@ export const ATMOSPHERE = {
 
   courtyard: {
     gravel: { base: '#3b3835', speck: ['#58534d', '#26231f', '#6b655d'], rakePitch: 0.09, tile: 2.4, textureSize: 512, roughness: 0.95, bumpScale: 1.6 },
-    water: { color: '#11171a', roughness: 0.04, envMapIntensity: 1.1, rippleTile: 2.8, rippleSpeed: [0.012, 0.007], normalScale: 0.12, coping: 0.12 },
+    water: { color: '#0e1417', roughness: 0.04, envMapIntensity: 1.1, fresnel: [0.35, 1.9], slab: [0.9, 0.12, 0.55], slabColor: '#d9ccb4', rippleTile: 2.8, rippleSpeed: [0.012, 0.007], normalScale: 0.12, coping: 0.12 },
     stoneColor: '#cdbb9b',
     copingColor: '#34302c',
     crownColors: ['#2f4a26', '#3b5a2c', '#263d20'],
@@ -483,115 +494,19 @@ export const DOORS_CONFIG = {
     ledOpen: '#3ddc97',
   },
   glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
-  frosted: { color: '#edf3f2', roughness: 0.38, thickness: 0.012, ior: 1.5, resolutionScale: 0.5, fallbackOpacity: 0.3 },
+  frosted: {
+    color: '#edf3f2',
+    opacity: 0.48,
+    roughness: 0.34,
+    metalness: 0.05,
+    envMapIntensity: 1.25,
+    noiseSize: 128,
+    noiseRepeat: 3,
+    noiseScale: 0.18,
+  },
   band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
 
   sound: { gain: 0.12, seconds: 0.7, hiss: [900, 2600], hum: 96 },
-};
-```
-
-### src/config/furniture.config.js
-```js
-const PI = Math.PI;
-
-export const FURNITURE = {
-  models: [
-    { key: 'chairL', slot: 'loungeChair', height: 0.95, pos: [-1.35, 0, -4.3], rotY: 2.72, shadow: [1.0, 1.1] },
-    { key: 'chairR', slot: 'loungeChair', height: 0.95, pos: [1.35, 0, -4.3], rotY: -2.72, shadow: [1.0, 1.1] },
-    { key: 'table', slot: 'coffeeTable', height: 0.4, pos: [0, 0, -5.35], rotY: PI / 2, shadow: [1.4, 0.8] },
-    { key: 'books', slot: 'books', height: 0.2, pos: [-0.25, 0.4, -5.4], rotY: 0.3 },
-    { key: 'vaseTable', slot: 'vaseB', height: 0.3, pos: [0.3, 0.4, -5.2], rotY: 0 },
-    { key: 'armA1', slot: 'armChair', height: 0.9, pos: [-10.85, 0, 6.05], rotY: 2.2, shadow: [0.95, 0.95] },
-    { key: 'armA2', slot: 'armChair', height: 0.9, pos: [-9.2, 0, 7.15], rotY: -2.84, shadow: [0.95, 0.95] },
-    { key: 'plantLoungeW', slot: 'plantTall', height: 1.9, pos: [-3.35, 0, -6.35], rotY: 0.9, shadow: [0.8, 0.8] },
-    { key: 'plantLoungeE', slot: 'plantBushy', height: 1.75, pos: [3.35, 0, -6.35], rotY: 2.2, shadow: [0.8, 0.8], planter: 'stone' },
-    { key: 'plantWingA', slot: 'plantTall', height: 1.8, pos: [-4.65, 0, -6.35], rotY: 0.2, shadow: [0.8, 0.8] },
-    { key: 'calatheaW', slot: 'plantCalathea', height: 0.55, pos: [-3.35, 0, 7.3], rotY: 0.6, shadow: [0.7, 0.7], planter: 'terracotta' },
-    { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
-
-    { key: 'sofaAtelier', slot: 'sofa', height: 0.78, pos: [9.2, 0, 4.6], rotY: PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sofaMeridian', slot: 'sofa', height: 0.78, pos: [9.2, 0, -1.4], rotY: PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sofaPulse', slot: 'sofa', height: 0.78, pos: [8.6, 0, -4.3], rotY: -2.91, shadow: [2.0, 0.95] },
-    { key: 'sofaGallery', slot: 'sofa', height: 0.78, pos: [6.9, 0, -2.45], rotY: -1.92, shadow: [2.0, 0.95] },
-    { key: 'sofaOrbit', slot: 'sofa', height: 0.78, pos: [7.0, 0, 2.0], rotY: -PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sideAtelier', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 3.25], rotY: 0, shadow: [0.55, 0.55] },
-    { key: 'sideAtelierPlant', slot: 'succulent', height: 0.26, pos: [9.2, 0.5, 3.25], rotY: 0.4 },
-    { key: 'sideMeridian', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 0.0], rotY: 0, shadow: [0.55, 0.55] },
-    { key: 'sideMeridianVase', slot: 'brassVase', height: 0.4, pos: [9.2, 0.5, 0.0], rotY: 0 },
-    { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
-    { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
-    { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-9.3, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
-    { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-10.55, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
-    { key: 'tableTimelineBooks', slot: 'books', height: 0.16, pos: [-10.6, 0.42, -1.4], rotY: 0.5 },
-    { key: 'tableTimelineVase', slot: 'vaseB', height: 0.3, pos: [-10.4, 0.42, -0.9], rotY: 0 },
-    { key: 'sideboardA', slot: 'sideboard', height: 0.7, pos: [-4.45, 0, -3.0], rotY: -PI / 2, shadow: [2.5, 0.55] },
-    { key: 'sideboardABrass', slot: 'brassVase', height: 0.52, pos: [-4.45, 0.7, -3.8], rotY: 0 },
-    { key: 'sideboardABooks', slot: 'books', height: 0.16, pos: [-4.45, 0.7, -2.95], rotY: 1.4 },
-    { key: 'sideboardAPlant', slot: 'succulent', height: 0.28, pos: [-4.45, 0.7, -2.25], rotY: 0 },
-    { key: 'sideboardL', slot: 'sideboard', height: 0.7, pos: [3.55, 0, -2.6], rotY: -PI / 2, shadow: [2.5, 0.55] },
-    { key: 'sideboardLPot', slot: 'ceramicPot', height: 0.24, pos: [3.55, 0.7, -3.35], rotY: 0.8 },
-    { key: 'sideboardLBooks', slot: 'books', height: 0.16, pos: [3.55, 0.7, -2.6], rotY: 1.7 },
-    { key: 'sideboardLPlant', slot: 'succulent', height: 0.28, pos: [3.55, 0.7, -1.9], rotY: 0.9 },
-  ],
-
-  planters: {
-    terracotta: { radiusTop: 0.27, radiusBottom: 0.2, height: 0.5, color: '#a5583a', roughness: 0.85 },
-    stone: { radiusTop: 0.36, radiusBottom: 0.3, height: 0.42, color: '#3b3733', roughness: 0.7 },
-    soilColor: '#2a211b',
-    soilInset: 0.04,
-  },
-
-  rugs: [
-    { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
-    { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
-    { key: 'cinema', center: [8.2, 0.2], size: [5.4, 11.0], rotY: 0, textureSize: 1024, palette: ['#3b3430', '#2a2420', '#7a6048'] },
-  ],
-  rugThickness: 0.012,
-
-  nook: {
-    table: { pos: [-10.55, 0, 7.4], topRadius: 0.3, topThickness: 0.035, height: 0.52, baseColor: '#4a3426' },
-    lamp: { slot: 'deskLamp', height: 0.5, rotY: 0.6 },
-    bulb: [-10.44, 0.98, 7.32],
-    books: [
-      { size: [0.24, 0.03, 0.17], color: '#2f4b46' },
-      { size: [0.22, 0.025, 0.16], color: '#c8b48f' },
-      { size: [0.2, 0.028, 0.15], color: '#7a3b2a' },
-    ],
-    cup: { radius: 0.038, height: 0.075, color: '#ece4d6' },
-  },
-
-  plinths: [
-    {
-      key: 'bust', pos: [-3.0, 0, 1.0], size: [0.46, 1.0, 0.46], lightFrom: [0, 0, 1], object: { slot: 'bust', height: 0.5, rotY: 0.5 },
-      label: { title: 'Marble Bust', meta: 'Photogrammetry scan · CC0' },
-      backdrop: { wall: 'atriumNorth', along: -3.0, side: 1, w: 1.25, h: 2.5 },
-    },
-    {
-      key: 'vase', pos: [3.0, 0, 1.0], size: [0.44, 0.9, 0.44], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 },
-      label: { title: 'Glazed Vessel', meta: 'Ceramic scan · CC0' },
-      backdrop: { wall: 'atriumNorth', along: 3.0, side: 1, w: 1.25, h: 2.5 },
-    },
-  ],
-  plinthColor: '#d9c7a8',
-  plinthFlutes: { radius: 0.014, pitch: 0.052, inset: 0.05 },
-  plinthLabel: { w: 0.26, h: 0.15, height: 0.95, tilt: 0.5, offset: [0.42, 0.08], canvasWidth: 520 },
-
-  vignette: {
-    panel: { wall: 'loungeWest', along: -2.3, side: 1, w: 1.5, h: 2.9 },
-    console: { pos: [-3.55, 0, -2.3], size: [0.42, 0.42, 1.5], color: '#cdb995' },
-    books: [
-      { size: [0.3, 0.035, 0.23], color: '#1f2a33' },
-      { size: [0.28, 0.03, 0.22], color: '#d8c9ab' },
-      { size: [0.26, 0.04, 0.2], color: '#8c4a32' },
-    ],
-    vessel: { slot: 'vaseB', height: 0.34 },
-    lamp: { pos: [-3.55, 0, -1.25], height: 1.62, shadeRadius: [0.16, 0.2], shadeHeight: 0.3, color: '#f3e6cf', glow: '#ffc684', glowIntensity: 2.2 },
-  },
-
-  niches: [
-    { key: 'nicheW', wall: 'northB', along: 5.1, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseB', height: 0.4 } },
-    { key: 'nicheE', wall: 'northB', along: 10.9, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseA', height: 0.44 } },
-  ],
 };
 ```
 
@@ -620,6 +535,7 @@ export const GI_CONFIG = {
 
   baked: {
     manifestUrl: '/assets/baked/bake-manifest.json',
+    shellVersion: 2,
     lightMapIntensity: 0.42,
     fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },
     disableAOOn: ['high', 'performance'],
@@ -670,6 +586,8 @@ export const INTERACTION_CONFIG = {
     tourNext: ['ArrowRight'],
     perfToggle: ['KeyF'],
     soundToggle: ['KeyM'],
+    moodToggle: ['KeyL'],
+    photoToggle: ['KeyP'],
   },
 };
 ```
@@ -781,6 +699,69 @@ export const LIGHTING_CONFIG = {
   screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
 
   probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
+
+  sconces: {
+    mounts: [
+      ['east', 1.6, -1], ['east', -4.4, -1],
+      ['loungeEast', -0.9, 1],
+      ['northB', 5.5, 1], ['northB', 10.6, 1],
+      ['southB', 6.2, -1], ['southB', 11.0, -1],
+    ],
+    y: 2.05,
+    radius: 0.045,
+    height: 0.3,
+    standoff: 0.06,
+    bodyColor: '#6a5236',
+    slotColor: '#ffcf96',
+    slotIntensity: 3.2,
+    wash: { w: 0.85, h: 1.35, gap: 0.02, color: '#ffc98e', opacity: 0.34, textureSize: 128 },
+  },
+};
+```
+
+### src/config/mood.config.js
+```js
+export const MOOD_CONFIG = {
+  order: ['morning', 'golden', 'night'],
+  defaultMood: 'golden',
+  crossfadeSeconds: 1.2,
+  storageKey: 'museum-mood',
+  moods: {
+    morning: {
+      label: 'Morning',
+      sunDirection: [0.35, 1.25, 0.55],
+      sunColor: '#fff4e6',
+      sunK: 0.9,
+      sky: { zenith: '#4f86c9', horizon: '#dfe9f1', ground: '#8f8576', sunColor: '#fff3df', sunGlow: 0.35 },
+      exposureK: 0.95,
+      envK: 1.1,
+      hemiK: 1.15,
+      glow: 0.0,
+    },
+    golden: {
+      label: 'Golden Hour',
+      sunDirection: [-0.42, 1, 0.5],
+      sunColor: '#ffd7a3',
+      sunK: 1.0,
+      sky: { zenith: '#5f86b8', horizon: '#f2d6ae', ground: '#8f7b66', sunColor: '#ffd59a', sunGlow: 0.6 },
+      exposureK: 1.0,
+      envK: 1.0,
+      hemiK: 1.0,
+      glow: 0.25,
+    },
+    night: {
+      label: 'Night Museum',
+      sunDirection: [-0.6, 0.45, 0.4],
+      sunColor: '#8fa6d6',
+      sunK: 0.06,
+      sky: { zenith: '#0b1426', horizon: '#2b3550', ground: '#1a1a1f', sunColor: '#9fb3e0', sunGlow: 0.05 },
+      exposureK: 1.55,
+      envK: 0.5,
+      hemiK: 0.6,
+      glow: 1.0,
+    },
+  },
+  glowBoost: { wallWash: 0.35, cove: 1.4, sconce: 0.9, uplight: 1.6 },
 };
 ```
 
@@ -871,11 +852,21 @@ export const MUSEUM = {
     z: [-12.6, -7.15],
     groundY: -0.06,
     wallHeight: 3.4,
-    water: { x: [-4.3, 4.3], z: [-8.25, -7.35], y: -0.03 },
+    water: { x: [-4.3, 4.3], z: [-9.85, -7.35], y: -0.03 },
     fence: { z: -12.25, y: [0.25, 3.05], slat: 0.09, gap: 0.035, depth: 0.04 },
     steppingStones: [
-      [-1.2, -8.7, 0.1], [-0.6, -9.5, -0.2], [0.2, -10.3, 0.15], [0.9, -11.1, -0.1],
+      [0.75, -10.55, 0.15], [1.35, -11.35, -0.1],
     ],
+    poolSlabs: [
+      [-0.95, -7.95, 0.06], [-0.4, -8.75, -0.08], [0.2, -9.55, 0.05],
+    ],
+    rocks: [
+      ['boulder', -5.4, -9.0, 0.55, 0.4],
+      ['rockMoss', -3.4, -10.5, 0.35, 1.2],
+      ['boulder', 4.9, -10.9, 0.45, 2.1],
+      ['rockMoss', 2.6, -10.2, 0.3, 0.3],
+    ],
+    featureTree: { slot: 'plantBushy', pos: [-1.9, -11.0], height: 2.7, rotY: 0.8, planter: 'stone' },
     bamboo: [
       { center: [-5.6, -11.3], count: 9, radius: 0.85 },
       { center: [-2.6, -11.7], count: 6, radius: 0.6 },
@@ -896,6 +887,12 @@ export const PLAYER_CONFIG = {
   initialYaw: 0,
   initialPitch: -0.03,
 
+  teleports: {
+    lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
+    career: { label: 'Career & Skills Wing', pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
+    courtyard: { label: 'Courtyard Lounge', pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
+    cinema: { label: 'Project Cinema', pos: [6.6, 0.86, 6.4], yaw: -0.7, pitch: -0.02 },
+  },
   viewPresets: {
     entrance: { pos: [0, 0.86, 7.0], yaw: 0, pitch: -0.03 },
     feature: { pos: [0.4, 0.86, 1.6], yaw: Math.PI, pitch: 0.02 },
@@ -910,6 +907,7 @@ export const PLAYER_CONFIG = {
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
     seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
     seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
+    cinemaWest: { pos: [8.6, 0.86, 0.6], yaw: Math.PI / 2 - 0.25, pitch: 0.02 },
   },
 
   walkSpeed: 3.6,
@@ -959,7 +957,6 @@ export const QUALITY_PRESETS = {
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 2,
-    doorTransmission: true,
   },
   high: {
     label: 'High',
@@ -976,7 +973,6 @@ export const QUALITY_PRESETS = {
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 1,
-    doorTransmission: true,
   },
   performance: {
     label: 'Performance',
@@ -993,7 +989,6 @@ export const QUALITY_PRESETS = {
     dustCount: 60,
     maxPlayingVideos: 1,
     screenBounceLights: 0,
-    doorTransmission: false,
   },
 };
 
@@ -1088,8 +1083,25 @@ export const SCENE_CONFIG = {
   },
   timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
-  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
-  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
+  skills: {
+    position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#cdbd9f',
+    displayDepth: 0.44,
+    vitrine: {
+      z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
+      frameColor: '#6a5236', glassOpacity: 0.12,
+      artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
+      uplightColor: '#ffc98e', lightIntensity: 0.6, lightDistance: 1.6, spinSpeed: 0.25,
+    },
+  },
+  reception: {
+    position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800,
+    terminal: { offset: [0.72, -0.05], size: [0.46, 0.3], tilt: 0.2, standHeight: 0.07, emissive: 1.25, canvas: [920, 600] },
+    props: [
+      ['deskLamp', -1.0, -0.12, 0.48, 0.6],
+      ['books', -0.45, -0.18, 0.12, 0.2],
+      ['woodenBowl', 0.2, -0.2, 0.08, 0],
+    ],
+  },
 
   contactShadow: { opacity: 0.42, y: 0.003, textureSize: 128 },
 
@@ -1106,18 +1118,19 @@ export const SCENE_CONFIG = {
   },
 
   postprocessing: {
-    aoRadius: 0.55,
-    aoIntensity: 2.0,
+    aoRadius: 0.45,
+    aoIntensity: 1.5,
     aoDistanceFalloff: 1.0,
     aoDenoiseRadius: 12,
     aoColor: '#000000',
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
-    bloomIntensity: 0.28,
+    bloomIntensity: 0.26,
     bloomRadius: 0.6,
+    bloomLevels: 5,
     contrast: 0.06,
     brightness: 0.0,
-    grain: 0.025,
+    grain: 0.02,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
   },
@@ -1157,7 +1170,7 @@ export const VISITOR_CONFIG = {
     yawLimit: 75 * DEG,
     pitchMin: -25 * DEG,
     pitchMax: 40 * DEG,
-    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1 },
+    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, modularSofa: 0.12 },
     exitDistance: 0.95,
     maxProjectDistance: 9,
     slots: ['sofa', 'armChair', 'loungeChair'],
@@ -1184,6 +1197,57 @@ export const VISITOR_CONFIG = {
 };
 ```
 
+### src/lib/ambientSoundscape.js · signatures only
+```js
+import { ATMOSPHERE } from '@/config/atmosphere.config';
+
+let ctx = null;
+let master = null;
+
+function brownNoiseBuffer(context) { … }
+
+function build() { … }
+
+export function setAmbientSound(on) { … }
+
+export function getSharedAudioContext() { … }
+```
+
+### src/lib/doorSound.js · signatures only
+```js
+import { DOORS_CONFIG } from '@/config/doors.config';
+import { getSharedAudioContext } from '@/lib/ambientSoundscape';
+
+let noiseBuffer = null;
+
+function whiteNoise(ctx) { … }
+
+export function playDoorGlide(opening) { … }
+```
+
+### src/lib/exhibitPrompt.js
+```js
+const VERBS = {
+  project: 'Watch Project',
+  timeline: 'Read Milestone',
+  cvHeader: 'Open CV',
+  skills: 'View Skills',
+  about: 'Meet the Engineer',
+  terminal: 'Open Visitor Terminal',
+};
+
+export const exhibitPrompt = (exhibit) => (exhibit ? VERBS[exhibit.kind] || 'Inspect' : '');
+```
+
+### src/lib/getExhibitViewpoint.js · signatures only
+```js
+import * as THREE from 'three';
+import { INTERACTION_CONFIG } from '@/config/interaction.config';
+import { facingNormal } from '@/data/placements';
+
+export function getExhibitViewpoint(exhibit) { … }
+```
+
 ### src/lib/guidedTarget.js · signatures only
 ```js
 import { getExhibitById, TOUR_STOPS } from '@/data/exhibitRegistry';
@@ -1193,11 +1257,47 @@ export const GUIDED_PHASES = new Set(['tour', 'inspect']);
 export function guidedExhibit({ phase, tourIndex, inspectId }) { … }
 ```
 
+### src/lib/moodState.js · signatures only
+```js
+import * as THREE from 'three';
+import { MOOD_CONFIG } from '@/config/mood.config';
+
+function snapshot(m) { … }
+
+export const moodSnapshot = (key) => snapshot(MOOD_CONFIG.moods[key]);
+
+export const moodState = { ...snapshot(MOOD_CONFIG.moods[MOOD_CONFIG.defaultMood]), fading: false, version: 0 };
+
+export function blendMood(a, b, t) { … }
+
+export function currentMood() { … }
+```
+
 ### src/lib/pointerLock.js · signatures only
 ```js
 export function requestGalleryPointerLock() { … }
 
 export function releaseGalleryPointerLock() { … }
+```
+
+### src/lib/shadowRefresh.js
+```js
+export const shadowRefresh = { frames: 0 };
+
+export function requestShadowRefresh(frames = 2) {
+  shadowRefresh.frames = Math.max(shadowRefresh.frames, frames);
+}
+```
+
+### src/lib/teleport.js · signatures only
+```js
+import { PLAYER_CONFIG } from '@/config/player.config';
+
+let pending = null;
+
+export function requestTeleport(name) { … }
+
+export function consumeTeleport() { … }
 ```
 
 ### src/lib/viewPreset.js · signatures only
@@ -1296,6 +1396,7 @@ import { PLAYER_CONFIG } from '@/config/player.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
 import { emitVisitorEvent } from '@/lib/visitorEvents';
+import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { useGameStore } from '@/store/useGameStore';
@@ -1341,7 +1442,7 @@ export function useCanvasTexture(draw, width, height, data) { … }
 ```js
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { registerExhibitMesh, unregisterExhibitMesh } from '@/hooks/useFocusRaycast';
 
 export function useFocusRegistration(id) { … }
@@ -1411,6 +1512,27 @@ export const useLightingStore = create((set, get) => ( … ));
 export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
 ```
 
+### src/store/useMoodStore.js · signatures only
+```js
+'use client';
+
+import { create } from 'zustand';
+import { MOOD_CONFIG } from '@/config/mood.config';
+
+const readStored = () => { … };
+
+export const useMoodStore = create((set, get) => ( … ));
+```
+
+### src/store/usePhotoStore.js · signatures only
+```js
+'use client';
+
+import { create } from 'zustand';
+
+export const usePhotoStore = create((set, get) => ( … ));
+```
+
 ### src/store/useVisitorStore.js · signatures only
 ```js
 import { create } from 'zustand';
@@ -1457,5 +1579,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 204 files — see `[omitted]` in Structure
+- omitted (budget): 224 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
