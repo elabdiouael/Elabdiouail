@@ -45,8 +45,8 @@ How playback works:
 
 | File | What it controls |
 |---|---|
-| `src/data/cv.js` | `PROFILE` (name, title, summary, email, GitHub, LinkedIn), `TIMELINE` (career/education plaques on the Wing A wall, left → right), `SKILL_PILLARS` (illuminated pedestal) |
-| `src/data/exhibits.js` | One object per project: `title`, `subtitle`, `year`, `role`, `techStack[]`, `highlights[]`, `videoUrl`, `posterUrl`, `liveUrl`, `githubUrl`, `accentColor`, `slats` (oak slat backdrop) and the wall placement (`screenMount(wall, along, side)`) |
+| `src/data/museumContent.js` | **All the text in one place:** `IDENTITY` (name, title, summary, email, GitHub, LinkedIn), `CAREER` (plaques on the Wing A wall, oldest → newest), `SKILLS` (vitrine pedestal), `PROJECTS_CONTENT` (title, subtitle, year, role, tech stack, highlights, links). Replace the placeholder email `hello@elabdiouael.dev` with your real one. |
+| `src/data/exhibits.js` | Where each project hangs: `MOUNTS` (accent colour, oak slats, `screenMount(wall, along, side)`), in the same order as `PROJECTS_CONTENT`. Videos are `project-1.mp4` … `project-6.mp4` in that order. |
 
 Adding a project = adding one object to `PROJECT_EXHIBITS`. It automatically
 gets a screen, plaque, track spotlight, focus target, tour stop, theater modal
@@ -69,6 +69,9 @@ optimizes heavy `.glb` files with `npx @gltf-transform/cli` (Draco + WebP
 ≤ 1024 px) and writes `public/assets/asset-manifest.json`.
 
 ## 5. Baked global illumination (optional, needs Blender 4.x)
+
+> The wall geometry changed (wall junctions were fixed), so an older bake is
+> ignored automatically. Re-run `npm run bake:lightmaps` to get Baked GI back.
 
 The museum ships with a real-time **Architectural GI** shader (crevice and
 corner occlusion + warm floor bounce, zero extra render passes). For true
@@ -116,6 +119,13 @@ footsteps, foley, reverb and room ambience in `audio.config.js`.
 - **C** crouches. **M** turns on sound: footsteps change between stone and
   rugs, leather creaks when you sit, the cinema hums and the courtyard
   carries wind and birdsong.
+- **L** cycles the atmosphere: Morning, Golden Hour, Night Museum (the
+  coves, sconces and courtyard uplights glow at night). The pill top-left
+  shows the current one; it is remembered between visits.
+- **P** enters Photo Mode: the HUD hides, the round shutter saves a PNG of
+  the frame. **P** or **Esc** leaves it.
+- **E** on the laptop at the reception desk opens the Visitor Terminal:
+  jump to any room, read the CV overview, download the PDF.
 - **V** shows a rigged avatar once you set `avatar.modelPath` in
   `visitor.config.js` to a `.glb` with the clips `idle`, `walk`, `sit_down`,
   `sit_idle` and `stand_up` (rename them under `avatar.clips` if needed).
