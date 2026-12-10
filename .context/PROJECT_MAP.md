@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 10:26 · 62 files · ~14,657 tokens_
+_llm_extractor v3.0 · 2026-12-10 13:30 · 50 files · ~14,504 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** jsx 89, js 88, css 16, md 6, json 4, py 3, yaml 1
+**Files:** js 93, jsx 93, css 16, md 6, json 4, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -38,6 +38,7 @@ Elabdiouail/
     config/
       assets.config.js
       atmosphere.config.js
+      decor.config.js
       doors.config.js
       furniture.config.js
       gi.config.js
@@ -74,22 +75,20 @@ Elabdiouail/
         useArchvizModel.js [sig]
       atmosphere/ (6 files omitted)
       core/ (4 files omitted)
+      decor/ (5 files omitted)
       exhibits/
         useCanvasTexture.js [sig]
         useFocusRegistration.js [sig]
         useScreenTexture.js [sig]
         … +15 files omitted
       exterior/ (8 files omitted)
-      furniture/ (13 files omitted)
+      furniture/ (12 files omitted)
       lighting/ (13 files omitted)
       materials/
-        sharedMaterials.js [sig]
         usePBRTextureSet.js [sig]
-        PBRMaterial.jsx [omitted]
-        SurfaceMaterial.jsx [omitted]
-        architecturalGI.js [omitted]
-        stoneJointsChunk.js [omitted]
+        … +5 files omitted
       postprocessing/ (1 files omitted)
+      visibility/ (4 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
@@ -100,35 +99,20 @@ Elabdiouail/
     ui/
       Fallback/ (4 files omitted)
       HUD/
-        ProjectOverlay.jsx [sig]
-        QualityToggle.jsx [sig]
         SoundToggle.jsx [sig]
-        TourNavigator.jsx [sig]
-        … +14 files omitted
+        … +17 files omitted
       Inspect/
-        CvDownload.jsx [sig]
-        CvModal.jsx [sig]
-        InspectLayer.jsx [sig]
-        ModalShell.jsx [sig]
-        TheaterModal.jsx [sig]
-        VideoPlayer.jsx [sig]
         useFileExists.js [sig]
         useVideoAvailability.js [sig]
-        Modal.module.css [omitted]
-        TheaterModal.module.css [omitted]
-        VideoPlayer.module.css [omitted]
-      Loading/
-        LoadingProgress.jsx [sig]
-        LoadingProgress.module.css [omitted]
-      StartScreen/
-        StartScreen.jsx [sig]
-        StartScreen.module.css [omitted]
+        … +9 files omitted
+      Loading/ (2 files omitted)
+      StartScreen/ (2 files omitted)
     utils/
-      batchByMaterial.js [sig]
       boxProjectUVs.js [sig]
       disposeObject3D.js [sig]
       fitDirectionalShadow.js [sig]
       normalizeAndGroundModel.js [sig]
+      batchByMaterial.js [omitted]
       freezeMatrix.js [omitted]
   README.md
   eslint.config.mjs
@@ -388,6 +372,13 @@ export const ASSETS_CONFIG = {
       nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
     },
     deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
+    sofa: { path: `${MODELS}/sofa_02.glb` },
+    sideTable: { path: `${MODELS}/side_table_01.glb` },
+    roundTable: { path: `${MODELS}/coffee_table_round_01.glb` },
+    sideboard: { path: `${MODELS}/modern_wooden_cabinet.glb` },
+    succulent: { path: `${MODELS}/potted_plant_04.glb`, nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'] },
+    ceramicPot: { path: `${MODELS}/ceramic_pot.glb` },
+    brassVase: { path: `${MODELS}/brass_vase_01.glb` },
   },
 
   modelEnvMapIntensity: 1.0,
@@ -438,6 +429,40 @@ export const ATMOSPHERE = {
 };
 ```
 
+### src/config/decor.config.js
+```js
+export const DECOR = {
+  sign: {
+    w: 1.5, h: 0.36, depth: 0.03, standoff: 0.03, y: 3.22, canvasWidth: 1500,
+    plate: '#2b2622', text: '#f1e8d8', accent: '#c29a62', meta: '#b9ab95', emissive: 0.32,
+    metalness: 0.55, roughness: 0.42,
+  },
+  signs: [
+    { key: 'toWingA', wall: 'atriumWest', along: 4.9, side: 1, tag: 'Wing A', title: 'About & Career', meta: 'Biography · Timeline · Skills' },
+    { key: 'toWingB', wall: 'atriumEast', along: 4.9, side: -1, tag: 'Wing B', title: 'Project Cinema', meta: 'Six video exhibits' },
+    { key: 'toLounge', wall: 'atriumNorth', along: 0, side: 1, tag: 'Lounge', title: 'Courtyard View', meta: 'Zen garden · Reading' },
+    { key: 'fromWingA', wall: 'atriumWest', along: 4.9, side: -1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
+    { key: 'fromWingB', wall: 'atriumEast', along: 4.9, side: 1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
+    { key: 'fromLounge', wall: 'atriumNorth', along: 0, side: -1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
+  ],
+
+  frame: { depth: 0.035, border: 0.028, mat: 0.08, standoff: 0.02, canvasWidth: 900, matColor: '#f4efe6' },
+  frameFinishes: {
+    oak: { color: '#8a6440', metalness: 0, roughness: 0.55 },
+    black: { color: '#1f1d1b', metalness: 0.4, roughness: 0.45 },
+    brass: { color: '#a98550', metalness: 0.85, roughness: 0.32 },
+  },
+  artworks: [
+    { key: 'artWingA', wall: 'loungeWest', along: -3.0, side: -1, y: 1.8, w: 1.75, h: 1.2, finish: 'oak', style: 'arches', palette: ['#efe6d6', '#c2643c', '#d9a35c', '#3f5a54'] },
+    { key: 'artLounge', wall: 'loungeEast', along: -2.6, side: -1, y: 1.78, w: 0.95, h: 1.25, finish: 'black', style: 'sun', palette: ['#ece2d0', '#b8553a', '#2f4b5a', '#d6b07a'] },
+    { key: 'artNook', wall: 'southA', along: -10.2, side: -1, y: 1.95, w: 1.1, h: 0.8, finish: 'brass', style: 'bands', palette: ['#f0e8da', '#8f4a32', '#c99a5b', '#2c3a44'] },
+    { key: 'artAtriumW', wall: 'atriumWest', along: 6.95, side: 1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'blocks', palette: ['#efe7d9', '#1e3a5f', '#c8783f', '#e1c38f'] },
+    { key: 'artAtriumE', wall: 'atriumEast', along: 6.95, side: -1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'arches', palette: ['#ede4d3', '#2f5a4a', '#c79a54', '#a24a32'] },
+    { key: 'artWingASouth', wall: 'southA', along: -6.6, side: -1, y: 1.7, w: 0.85, h: 1.1, finish: 'oak', style: 'sun', palette: ['#f1e9dc', '#d08a3a', '#5a3a2c', '#9fb2a4'] },
+  ],
+};
+```
+
 ### src/config/doors.config.js
 ```js
 export const DOORS_CONFIG = {
@@ -473,15 +498,6 @@ export const DOORS_CONFIG = {
 const PI = Math.PI;
 
 export const FURNITURE = {
-  bench: { length: 1.9, depth: 0.5, seatHeight: 0.44, cushion: 0.09, legInset: 0.16, legSize: 0.04 },
-  benches: [
-    { key: 'b-atelier', pos: [9.0, 0, 4.6], rotY: PI / 2 },
-    { key: 'b-meridian', pos: [9.0, 0, -1.4], rotY: PI / 2 },
-    { key: 'b-pulse', pos: [8.0, 0, -4.0], rotY: 0 },
-    { key: 'b-orbit', pos: [7.0, 0, 2.0], rotY: PI / 2 },
-    { key: 'a-timeline', pos: [-9.4, 0, -1.2], rotY: PI / 2 },
-  ],
-
   models: [
     { key: 'chairL', slot: 'loungeChair', height: 0.95, pos: [-1.35, 0, -4.3], rotY: 2.72, shadow: [1.0, 1.1] },
     { key: 'chairR', slot: 'loungeChair', height: 0.95, pos: [1.35, 0, -4.3], rotY: -2.72, shadow: [1.0, 1.1] },
@@ -495,6 +511,30 @@ export const FURNITURE = {
     { key: 'plantWingA', slot: 'plantTall', height: 1.8, pos: [-4.65, 0, -6.35], rotY: 0.2, shadow: [0.8, 0.8] },
     { key: 'calatheaW', slot: 'plantCalathea', height: 0.55, pos: [-3.35, 0, 7.3], rotY: 0.6, shadow: [0.7, 0.7], planter: 'terracotta' },
     { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
+
+    { key: 'sofaAtelier', slot: 'sofa', height: 0.78, pos: [9.2, 0, 4.6], rotY: PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sofaMeridian', slot: 'sofa', height: 0.78, pos: [9.2, 0, -1.4], rotY: PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sofaPulse', slot: 'sofa', height: 0.78, pos: [8.6, 0, -4.3], rotY: -2.91, shadow: [2.0, 0.95] },
+    { key: 'sofaGallery', slot: 'sofa', height: 0.78, pos: [6.9, 0, -2.45], rotY: -1.92, shadow: [2.0, 0.95] },
+    { key: 'sofaOrbit', slot: 'sofa', height: 0.78, pos: [7.0, 0, 2.0], rotY: -PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sideAtelier', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 3.25], rotY: 0, shadow: [0.55, 0.55] },
+    { key: 'sideAtelierPlant', slot: 'succulent', height: 0.26, pos: [9.2, 0.5, 3.25], rotY: 0.4 },
+    { key: 'sideMeridian', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 0.0], rotY: 0, shadow: [0.55, 0.55] },
+    { key: 'sideMeridianVase', slot: 'brassVase', height: 0.4, pos: [9.2, 0.5, 0.0], rotY: 0 },
+    { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
+    { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
+    { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-9.3, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
+    { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-10.55, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
+    { key: 'tableTimelineBooks', slot: 'books', height: 0.16, pos: [-10.6, 0.42, -1.4], rotY: 0.5 },
+    { key: 'tableTimelineVase', slot: 'vaseB', height: 0.3, pos: [-10.4, 0.42, -0.9], rotY: 0 },
+    { key: 'sideboardA', slot: 'sideboard', height: 0.7, pos: [-4.45, 0, -3.0], rotY: -PI / 2, shadow: [2.5, 0.55] },
+    { key: 'sideboardABrass', slot: 'brassVase', height: 0.52, pos: [-4.45, 0.7, -3.8], rotY: 0 },
+    { key: 'sideboardABooks', slot: 'books', height: 0.16, pos: [-4.45, 0.7, -2.95], rotY: 1.4 },
+    { key: 'sideboardAPlant', slot: 'succulent', height: 0.28, pos: [-4.45, 0.7, -2.25], rotY: 0 },
+    { key: 'sideboardL', slot: 'sideboard', height: 0.7, pos: [3.55, 0, -2.6], rotY: -PI / 2, shadow: [2.5, 0.55] },
+    { key: 'sideboardLPot', slot: 'ceramicPot', height: 0.24, pos: [3.55, 0.7, -3.35], rotY: 0.8 },
+    { key: 'sideboardLBooks', slot: 'books', height: 0.16, pos: [3.55, 0.7, -2.6], rotY: 1.7 },
+    { key: 'sideboardLPlant', slot: 'succulent', height: 0.28, pos: [3.55, 0.7, -1.9], rotY: 0.9 },
   ],
 
   planters: {
@@ -698,6 +738,7 @@ export const LIGHTING_CONFIG = {
       project: { w: 3.6, h: 3.4, offsetY: 0.35 },
       cvHeader: { w: 6.4, h: 2.6, offsetY: 0.0 },
       timeline: { w: 1.9, h: 3.3, offsetY: 0.5 },
+      art: { pad: 0.9, h: 2.6, offsetY: 0.45 },
     },
   },
 
@@ -760,6 +801,7 @@ export const MUSEUM = {
   },
 
   door: DOOR,
+  culling: { portalDepth: 0.4, holdFrames: 4, samples: [5, 3] },
   inlays: {
     width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
     runs: [
@@ -850,6 +892,9 @@ export const PLAYER_CONFIG = {
     cinema: { pos: [5.4, 0.86, 6.2], yaw: -0.62, pitch: -0.02 },
     lounge: { pos: [1.1, 0.86, -1.1], yaw: 0.06, pitch: -0.02 },
     courtyard: { pos: [0.3, 0.86, -5.7], yaw: 0, pitch: 0.02 },
+    sofas: { pos: [5.0, 0.86, -5.9], yaw: -2.35, pitch: -0.08 },
+    wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
+    signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
   },
 
   walkSpeed: 3.6,
@@ -1324,25 +1369,6 @@ import {
 export function useScreenTexture(exhibit) { … }
 ```
 
-### src/scene/materials/sharedMaterials.js · signatures only
-```js
-import * as THREE from 'three';
-import { SCENE_CONFIG } from '@/config/scene.config';
-
-const cache = new Map();
-
-function shared(key, create) { … }
-
-export const getGlassMaterial = () =>
-  shared('glass', () => new THREE.MeshPhysicalMaterial({ ...SCENE_CONFIG.materials.glass }));
-
-export const getFrameMaterial = () =>
-  shared('frame', () => { … });
-
-export const getSteelMaterial = () =>
-  shared('steel', () => { … });
-```
-
 ### src/scene/materials/usePBRTextureSet.js · signatures only
 ```js
 'use client';
@@ -1383,29 +1409,6 @@ export const useLightingStore = create((set, get) => ( … ));
 export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
 ```
 
-### src/ui/HUD/ProjectOverlay.jsx · signatures only
-```jsx
-'use client';
-
-import { getExhibitById } from '@/data/exhibitRegistry';
-import { exhibitPrompt } from '@/lib/exhibitPrompt';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './ProjectOverlay.module.css';
-
-export function ProjectOverlay() { … }
-```
-
-### src/ui/HUD/QualityToggle.jsx · signatures only
-```jsx
-'use client';
-
-import { QUALITY_PRESETS } from '@/config/quality.config';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './QualityToggle.module.css';
-
-export function QualityToggle() { … }
-```
-
 ### src/ui/HUD/SoundToggle.jsx · signatures only
 ```jsx
 'use client';
@@ -1416,118 +1419,6 @@ import { useGameStore } from '@/store/useGameStore';
 import styles from './SoundToggle.module.css';
 
 export function SoundToggle() { … }
-```
-
-### src/ui/HUD/TourNavigator.jsx · signatures only
-```jsx
-'use client';
-
-import { TOUR_STOPS } from '@/data/exhibitRegistry';
-import { requestGalleryPointerLock } from '@/lib/pointerLock';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './TourNavigator.module.css';
-
-export function TourNavigator({ isTouch }) { … }
-```
-
-### src/ui/Inspect/CvDownload.jsx · signatures only
-```jsx
-'use client';
-
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { PROFILE } from '@/data/cv';
-import { useFileExists } from '@/ui/Inspect/useFileExists';
-import styles from './Modal.module.css';
-
-export function CvDownload() { … }
-```
-
-### src/ui/Inspect/CvModal.jsx · signatures only
-```jsx
-'use client';
-
-import { PROFILE, SKILL_PILLARS, TIMELINE } from '@/data/cv';
-import { CvDownload } from '@/ui/Inspect/CvDownload';
-import { ModalShell } from '@/ui/Inspect/ModalShell';
-import styles from './Modal.module.css';
-
-function TimelineBody({ exhibit }) {
-  return (
-    <>
-      <p className={styles.lead}>{exhibit.org}</p>
-      <span className={styles.sectionLabel}>Milestones</span>
-      <ul className={styles.list}>{exhibit.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-      <span className={styles.sectionLabel}>Core stack</span>
-      <ul className={styles.tags}>{exhibit.stack.map((t) => <li key={t} className={styles.tag}>{t}</li>)}</ul>
-    </>
-  );
-}
-
-function SkillsBody() {
-  return (
-    <div className={styles.pillars}>
-      {SKILL_PILLARS.map((p) => ( … )}
-    </div>
-  );
-}
-
-function ProfileBody() { … }
-
-const EYEBROW = { about: 'Welcome', cvHeader: 'About & Career', skills: 'Skills & Architecture' };
-
-export function CvModal({ exhibit }) { … }
-```
-
-### src/ui/Inspect/InspectLayer.jsx · signatures only
-```jsx
-'use client';
-
-import { getExhibitById } from '@/data/exhibitRegistry';
-import { useGameStore } from '@/store/useGameStore';
-import { CvModal } from '@/ui/Inspect/CvModal';
-import { TheaterModal } from '@/ui/Inspect/TheaterModal';
-
-export function InspectLayer() { … }
-```
-
-### src/ui/Inspect/ModalShell.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useRef } from 'react';
-import { requestGalleryPointerLock } from '@/lib/pointerLock';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './Modal.module.css';
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input, video[controls], [tabindex]:not([tabindex="-1"])';
-
-export function ModalShell({ labelId, eyebrow, title, accent, wide = false, children }) { … }
-```
-
-### src/ui/Inspect/TheaterModal.jsx · signatures only
-```jsx
-'use client';
-
-import { ModalShell } from '@/ui/Inspect/ModalShell';
-import { useVideoAvailability } from '@/ui/Inspect/useVideoAvailability';
-import { VideoPlayer } from '@/ui/Inspect/VideoPlayer';
-import styles from './Modal.module.css';
-import playerStyles from './VideoPlayer.module.css';
-import theater from './TheaterModal.module.css';
-
-export function TheaterModal({ exhibit }) { … }
-```
-
-### src/ui/Inspect/VideoPlayer.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
-import styles from './VideoPlayer.module.css';
-
-const fmt = (s) => ( … );
-
-export function VideoPlayer({ src, poster, title }) { … }
 ```
 
 ### src/ui/Inspect/useFileExists.js · signatures only
@@ -1549,46 +1440,6 @@ import { useEffect, useState } from 'react';
 import { probeVideo } from '@/scene/exhibits/videoExhibitManager';
 
 export function useVideoAvailability(url) { … }
-```
-
-### src/ui/Loading/LoadingProgress.jsx · signatures only
-```jsx
-'use client';
-
-import { useProgress } from '@react-three/drei';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './LoadingProgress.module.css';
-
-function prettyAssetName(url) { … }
-
-function assetKind(url = '') { … }
-
-export function LoadingProgress() { … }
-```
-
-### src/ui/StartScreen/StartScreen.jsx · signatures only
-```jsx
-'use client';
-
-import { LoadingProgress } from '@/ui/Loading/LoadingProgress';
-import { PROFILE } from '@/data/cv';
-import { requestGalleryPointerLock } from '@/lib/pointerLock';
-import { useGameStore } from '@/store/useGameStore';
-import styles from './StartScreen.module.css';
-
-export function StartScreen({ isTouch }) { … }
-```
-
-### src/utils/batchByMaterial.js · signatures only
-```js
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-
-const FOLIAGE = /leaf|leaves|foliage/i;
-
-function harmonize(geometries) { … }
-
-export function batchByMaterial(root) { … }
 ```
 
 ### src/utils/boxProjectUVs.js · signatures only
@@ -1633,5 +1484,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 145 files — see `[omitted]` in Structure
+- omitted (budget): 166 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
