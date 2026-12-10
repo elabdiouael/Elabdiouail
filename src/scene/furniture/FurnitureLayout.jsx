@@ -4,7 +4,6 @@ import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { ContactShadows } from '@/scene/furniture/ContactShadows';
-import { GalleryBench } from '@/scene/furniture/GalleryBench';
 import { LoungeVignette } from '@/scene/furniture/LoungeVignette';
 import { NookSideTable } from '@/scene/furniture/NookSideTable';
 import { Planter } from '@/scene/furniture/Planter';
@@ -33,15 +32,12 @@ function PlacedModel({ m }) {
   );
 }
 
-/** Benches, rugs, lounge & nook seating, planting, plinths and niches from furniture.config.js. */
+/** Rugs, sofas, lounge & nook seating, planting, plinths and niches from furniture.config.js. */
 export function FurnitureLayout() {
   return (
     <group>
       {FURNITURE.rugs.map((r) => (
         <Rug key={r.key} rug={r} />
-      ))}
-      {FURNITURE.benches.map((b) => (
-        <GalleryBench key={b.key} position={b.pos} rotY={b.rotY} />
       ))}
       {FURNITURE.models.map((m) => (
         <PlacedModel key={m.key} m={m} />

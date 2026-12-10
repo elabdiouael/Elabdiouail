@@ -6,16 +6,6 @@
 const PI = Math.PI;
 
 export const FURNITURE = {
-  bench: { length: 1.9, depth: 0.5, seatHeight: 0.44, cushion: 0.09, legInset: 0.16, legSize: 0.04 },
-  /** Leather gallery benches ~3 m in front of the screens they face. */
-  benches: [
-    { key: 'b-atelier', pos: [9.0, 0, 4.6], rotY: PI / 2 },
-    { key: 'b-meridian', pos: [9.0, 0, -1.4], rotY: PI / 2 },
-    { key: 'b-pulse', pos: [8.0, 0, -4.0], rotY: 0 },
-    { key: 'b-orbit', pos: [7.0, 0, 2.0], rotY: PI / 2 },
-    { key: 'a-timeline', pos: [-9.4, 0, -1.2], rotY: PI / 2 },
-  ],
-
   /** `planter` = the scan ships without a pot: seat it in a sculpted planter. */
   models: [
     // Lounge: two lounge chairs angled at the courtyard view around a low table
@@ -33,6 +23,34 @@ export const FURNITURE = {
     { key: 'plantWingA', slot: 'plantTall', height: 1.8, pos: [-4.65, 0, -6.35], rotY: 0.2, shadow: [0.8, 0.8] },
     { key: 'calatheaW', slot: 'plantCalathea', height: 0.55, pos: [-3.35, 0, 7.3], rotY: 0.6, shadow: [0.7, 0.7], planter: 'terracotta' },
     { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
+
+    // Cinema: black leather sofas ~2.7 m from the screen each one faces, with side tables
+    { key: 'sofaAtelier', slot: 'sofa', height: 0.78, pos: [9.2, 0, 4.6], rotY: PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sofaMeridian', slot: 'sofa', height: 0.78, pos: [9.2, 0, -1.4], rotY: PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sofaPulse', slot: 'sofa', height: 0.78, pos: [8.6, 0, -4.3], rotY: -2.91, shadow: [2.0, 0.95] },
+    { key: 'sofaGallery', slot: 'sofa', height: 0.78, pos: [6.9, 0, -2.45], rotY: -1.92, shadow: [2.0, 0.95] },
+    { key: 'sofaOrbit', slot: 'sofa', height: 0.78, pos: [7.0, 0, 2.0], rotY: -PI / 2, shadow: [2.0, 0.95] },
+    { key: 'sideAtelier', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 3.25], rotY: 0, shadow: [0.55, 0.55] },
+    { key: 'sideAtelierPlant', slot: 'succulent', height: 0.26, pos: [9.2, 0.5, 3.25], rotY: 0.4 },
+    { key: 'sideMeridian', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 0.0], rotY: 0, shadow: [0.55, 0.55] },
+    { key: 'sideMeridianVase', slot: 'brassVase', height: 0.4, pos: [9.2, 0.5, 0.0], rotY: 0 },
+    { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
+    { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
+    // Wing A: a sofa and round marble table facing the career timeline
+    { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-9.3, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
+    { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-10.55, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
+    { key: 'tableTimelineBooks', slot: 'books', height: 0.16, pos: [-10.6, 0.42, -1.4], rotY: 0.5 },
+    { key: 'tableTimelineVase', slot: 'vaseB', height: 0.3, pos: [-10.4, 0.42, -0.9], rotY: 0 },
+    // Wing A: oak sideboard on the east wall with brass, books and a succulent (art above)
+    { key: 'sideboardA', slot: 'sideboard', height: 0.7, pos: [-4.45, 0, -3.0], rotY: -PI / 2, shadow: [2.5, 0.55] },
+    { key: 'sideboardABrass', slot: 'brassVase', height: 0.52, pos: [-4.45, 0.7, -3.8], rotY: 0 },
+    { key: 'sideboardABooks', slot: 'books', height: 0.16, pos: [-4.45, 0.7, -2.95], rotY: 1.4 },
+    { key: 'sideboardAPlant', slot: 'succulent', height: 0.28, pos: [-4.45, 0.7, -2.25], rotY: 0 },
+    // Lounge: matching sideboard on the east wall, opposite the floor-lamp vignette
+    { key: 'sideboardL', slot: 'sideboard', height: 0.7, pos: [3.55, 0, -2.6], rotY: -PI / 2, shadow: [2.5, 0.55] },
+    { key: 'sideboardLPot', slot: 'ceramicPot', height: 0.24, pos: [3.55, 0.7, -3.35], rotY: 0.8 },
+    { key: 'sideboardLBooks', slot: 'books', height: 0.16, pos: [3.55, 0.7, -2.6], rotY: 1.7 },
+    { key: 'sideboardLPlant', slot: 'succulent', height: 0.28, pos: [3.55, 0.7, -1.9], rotY: 0.9 },
   ],
 
   /** Sculpted planters: tapered body (lathe), rolled lip and dark soil. */
@@ -47,7 +65,7 @@ export const FURNITURE = {
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
     { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
-    // Cinema: deep charcoal wool carpet under the benches (quiets the bright stone in the dark hall)
+    // Cinema: deep charcoal wool carpet under the sofas (quiets the bright stone in the dark hall)
     { key: 'cinema', center: [8.2, 0.2], size: [5.4, 11.0], rotY: 0, textureSize: 1024, palette: ['#3b3430', '#2a2420', '#7a6048'] },
   ],
   rugThickness: 0.012,

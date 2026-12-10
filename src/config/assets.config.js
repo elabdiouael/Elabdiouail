@@ -48,6 +48,13 @@ export const ASSETS_CONFIG = {
       nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
     },
     deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
+    sofa: { path: `${MODELS}/sofa_02.glb` },
+    sideTable: { path: `${MODELS}/side_table_01.glb` },
+    roundTable: { path: `${MODELS}/coffee_table_round_01.glb` },
+    sideboard: { path: `${MODELS}/modern_wooden_cabinet.glb` },
+    succulent: { path: `${MODELS}/potted_plant_04.glb`, nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'] },
+    ceramicPot: { path: `${MODELS}/ceramic_pot.glb` },
+    brassVase: { path: `${MODELS}/brass_vase_01.glb` },
   },
 
   /** Default envMapIntensity applied to every loaded glTF material. */

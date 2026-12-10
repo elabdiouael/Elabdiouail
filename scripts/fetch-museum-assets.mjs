@@ -51,6 +51,14 @@ const MODELS = [
   { slot: 'vaseB', candidates: ['ceramic_vase_04', 'ceramic_vase_02'] },
   { slot: 'books', candidates: ['decorative_book_set_01', 'book_encyclopedia_set_01'], simplify: 0.3 },
   { slot: 'deskLamp', candidates: ['desk_lamp_arm_01', 'modern_ceiling_lamp_01'], simplify: 0.4 },
+  // Screening lounge + richer furnishing (cinema sofas, side tables, sideboards, decor, art)
+  { slot: 'sofa', candidates: ['sofa_02'] },
+  { slot: 'sideTable', candidates: ['side_table_01'] },
+  { slot: 'roundTable', candidates: ['coffee_table_round_01', 'modern_coffee_table_02'] },
+  { slot: 'sideboard', candidates: ['modern_wooden_cabinet', 'drawer_cabinet'], simplify: 0.35 },
+  { slot: 'succulent', candidates: ['potted_plant_04', 'potted_plant_01'], simplify: 0.5 },
+  { slot: 'ceramicPot', candidates: ['ceramic_pot', 'planter_pot_clay'] },
+  { slot: 'brassVase', candidates: ['brass_vase_01', 'brass_vase_02'], simplify: 0.25, simplifyError: 0.01 },
 ];
 
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');

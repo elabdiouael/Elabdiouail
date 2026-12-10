@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T14:28:19.698Z",
+  "generatedAt": "2026-12-10T12:10:57.153Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
@@ -138,6 +138,55 @@
       "sizeKb": 376,
       "license": "CC0",
       "source": "https://polyhaven.com/a/desk_lamp_arm_01"
+    },
+    "sofa": {
+      "id": "sofa_02",
+      "path": "/assets/models/sofa_02.glb",
+      "sizeKb": 158,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/sofa_02"
+    },
+    "sideTable": {
+      "id": "side_table_01",
+      "path": "/assets/models/side_table_01.glb",
+      "sizeKb": 170,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/side_table_01"
+    },
+    "roundTable": {
+      "id": "coffee_table_round_01",
+      "path": "/assets/models/coffee_table_round_01.glb",
+      "sizeKb": 172,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/coffee_table_round_01"
+    },
+    "sideboard": {
+      "id": "modern_wooden_cabinet",
+      "path": "/assets/models/modern_wooden_cabinet.glb",
+      "sizeKb": 242,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/modern_wooden_cabinet"
+    },
+    "succulent": {
+      "id": "potted_plant_04",
+      "path": "/assets/models/potted_plant_04.glb",
+      "sizeKb": 359,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/potted_plant_04"
+    },
+    "ceramicPot": {
+      "id": "ceramic_pot",
+      "path": "/assets/models/ceramic_pot.glb",
+      "sizeKb": 219,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/ceramic_pot"
+    },
+    "brassVase": {
+      "id": "brass_vase_01",
+      "path": "/assets/models/brass_vase_01.glb",
+      "sizeKb": 144,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/brass_vase_01"
     }
   }
 }

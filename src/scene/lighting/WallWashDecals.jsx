@@ -3,9 +3,10 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
+import { DECOR } from '@/config/decor.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { CV_HEADER_EXHIBIT, PROJECTS, TIMELINE_EXHIBITS } from '@/data/exhibitRegistry';
-import { facingNormal } from '@/data/placements';
+import { facingNormal, wallMount } from '@/data/placements';
 import { getWallWashTexture } from '@/scene/lighting/lightTextures';
 
 const LIFT = 0.004;
@@ -13,6 +14,7 @@ const LIFT = 0.004;
 /** Distance from an exhibit's origin back to the surface its light pool falls on. */
 function surfaceOffset(e) {
   const { station, cvHeader, timeline } = SCENE_CONFIG;
+  if (e.kind === 'art') return 0;
   if (e.kind === 'project') return e.slats ? -(station.slats.standoff + station.slats.depth) : 0;
   // The CV pool falls on the dark-stone feature panel, not the wall behind it.
   return e.kind === 'cvHeader' ? cvHeader.panel.wallGap + cvHeader.panel.depth : timeline.standoff;
@@ -20,9 +22,10 @@ function surfaceOffset(e) {
 
 function buildDecals() {
   const { sizes } = LIGHTING_CONFIG.wallWash;
-  return [...PROJECTS, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS].map((e) => {
+  const art = DECOR.artworks.map((a) => ({ ...wallMount(a.wall, a.along, a.side, a.y), kind: 'art', w: a.w }));
+  return [...PROJECTS, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, ...art].map((e) => {
     const n = facingNormal(e.rotation);
-    const size = sizes[e.kind];
+    const size = e.kind === 'art' ? { w: e.w + sizes.art.pad, h: sizes.art.h, offsetY: sizes.art.offsetY } : sizes[e.kind];
     const back = LIFT - surfaceOffset(e);
     const pos = new THREE.Vector3(e.position[0] + n[0] * back, e.position[1] + size.offsetY, e.position[2] + n[2] * back);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, e.rotation[1], 0));

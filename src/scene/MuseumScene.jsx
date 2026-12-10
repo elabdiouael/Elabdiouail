@@ -9,6 +9,7 @@ import { AutoDoors } from '@/scene/architecture/doors/AutoDoors';
 import { MuseumShell } from '@/scene/architecture/MuseumShell';
 import { OakSlats } from '@/scene/architecture/OakSlats';
 import { Skylight } from '@/scene/architecture/Skylight';
+import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
 
@@ -27,6 +28,7 @@ export function MuseumScene() {
       <OakSlats />
       <ExhibitsManager />
       <FurnitureLayout />
+      <WallDecor />
     </>
   );
 }

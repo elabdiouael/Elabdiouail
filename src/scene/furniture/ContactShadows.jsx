@@ -9,9 +9,7 @@ import { getContactShadowTexture } from '@/scene/furniture/contactShadowTexture'
 /** Footprints (x, z, width, depth, rotY) of everything that sits on the floor. */
 function footprints() {
   const { reception, skills } = SCENE_CONFIG;
-  const b = FURNITURE.bench;
   const list = [
-    ...FURNITURE.benches.map((x) => [x.pos[0], x.pos[2], b.length + 0.35, b.depth + 0.35, x.rotY]),
     ...FURNITURE.models.filter((m) => m.shadow).map((m) => [m.pos[0], m.pos[2], m.shadow[0], m.shadow[1], m.rotY]),
     ...FURNITURE.plinths.map((p) => [p.pos[0], p.pos[2], p.size[0] + 0.3, p.size[2] + 0.3, 0]),
     [reception.position[0], reception.position[2], reception.w + 0.45, reception.d + 0.45, 0],
@@ -30,7 +28,7 @@ function decalY([x, z], baseY) {
 }
 
 /**
- * Baked soft contact-shadow decals (y = 3 mm) under benches, plinths, planters and
+ * Baked soft contact-shadow decals (y = 3 mm) under sofas, plinths, planters and
  * furniture — instant grounding at the cost of ONE instanced, depth-write-free draw.
  */
 export function ContactShadows() {

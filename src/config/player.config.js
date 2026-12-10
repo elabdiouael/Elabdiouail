@@ -13,6 +13,9 @@ export const PLAYER_CONFIG = {
     cinema: { pos: [5.4, 0.86, 6.2], yaw: -0.62, pitch: -0.02 },
     lounge: { pos: [1.1, 0.86, -1.1], yaw: 0.06, pitch: -0.02 },
     courtyard: { pos: [0.3, 0.86, -5.7], yaw: 0, pitch: 0.02 },
+    sofas: { pos: [5.0, 0.86, -5.9], yaw: -2.35, pitch: -0.08 },
+    wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
+    signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
   },
 
   walkSpeed: 3.6,

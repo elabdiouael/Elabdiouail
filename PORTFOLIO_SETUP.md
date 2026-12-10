@@ -101,6 +101,7 @@ same export from the browser.
 All numbers live in `src/config/`: floorplan (`museum.config.js`), lights
 (`lighting.config.js`), materials and post-processing (`scene.config.js`),
 quality presets (`quality.config.js`), furniture (`furniture.config.js`),
+room signs above the doors and framed art prints (`decor.config.js`),
 sky/wind/sound (`atmosphere.config.js`), GI and lightmap bake (`gi.config.js`),
 auto doors (`doors.config.js`), movement (`player.config.js`) and
 keys/video proximity (`interaction.config.js`).
