@@ -8,7 +8,7 @@
  * the procedural Architectural GI fallback).
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,6 +79,10 @@ if (manifest.status !== 'baked' || missing.length) {
   console.error(`✖ Bake incomplete. Missing: ${missing.join(', ') || 'status != baked'}`);
   process.exit(1);
 }
+// Stamp the shell geometry version this bake belongs to (checked by the runtime).
+const { GI_CONFIG } = await import('../src/config/gi.config.js');
+manifest.shellVersion = GI_CONFIG.baked.shellVersion;
+writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log('✔ Baked GI ready:');
 files.forEach((f) => console.log(`  public/assets/baked/${f}  (${(statSync(path.join(BAKED, f)).size / 1024).toFixed(0)} KB)`));
 console.log('Reload the app: the Esc menu now shows "Lighting: Baked GI".');

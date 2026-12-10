@@ -10,7 +10,10 @@ import { Planter } from '@/scene/furniture/Planter';
 import { Rug } from '@/scene/furniture/Rug';
 import { SculpturePlinth } from '@/scene/furniture/SculpturePlinth';
 import { WallNiche } from '@/scene/furniture/WallNiche';
+import { StaticMerge } from '@/scene/core/StaticMerge';
+import { ZoneBatches } from '@/scene/visibility/ZoneBatches';
 import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
+import { wallMount } from '@/data/placements';
 
 /** A scanned model, seated in a sculpted planter when the scan has no pot of its own. */
 function PlacedModel({ m }) {
@@ -33,6 +36,12 @@ function PlacedModel({ m }) {
   );
 }
 
+/** Floor point [x, z] just in front of a wall niche (decides its room). */
+const nicheFloor = (n) => {
+  const p = wallMount(n.wall, n.along, n.side, 0, 0.05).position;
+  return [p[0], p[2]];
+};
+
 /** Rugs, sofas, lounge & nook seating, planting, plinths and niches from furniture.config.js. */
 export function FurnitureLayout() {
   return (
@@ -42,23 +51,19 @@ export function FurnitureLayout() {
           <Rug rug={r} />
         </ZoneGroup>
       ))}
-      {FURNITURE.models.map((m) => (
-        <ZoneGroup key={m.key} at={[m.pos[0], m.pos[2]]}>
-          <PlacedModel m={m} />
-        </ZoneGroup>
-      ))}
+      <ZoneBatches items={FURNITURE.models} at={(m) => [m.pos[0], m.pos[2]]} render={(m) => <PlacedModel key={m.key} m={m} />} />
       <ZoneGroup at={[FURNITURE.nook.table.pos[0], FURNITURE.nook.table.pos[2]]}>
-        <NookSideTable />
+        <StaticMerge>
+          <NookSideTable />
+        </StaticMerge>
       </ZoneGroup>
       <ZoneGroup at={[FURNITURE.vignette.console.pos[0], FURNITURE.vignette.console.pos[2]]}>
-        <LoungeVignette />
+        <StaticMerge>
+          <LoungeVignette />
+        </StaticMerge>
       </ZoneGroup>
-      {FURNITURE.plinths.map((p) => (
-        <SculpturePlinth key={p.key} plinth={p} />
-      ))}
-      {FURNITURE.niches.map((n) => (
-        <WallNiche key={n.key} niche={n} />
-      ))}
+      <ZoneBatches items={FURNITURE.plinths} at={(p) => [p.pos[0], p.pos[2]]} render={(p) => <SculpturePlinth key={p.key} plinth={p} />} />
+      <ZoneBatches items={FURNITURE.niches} at={nicheFloor} render={(n) => <WallNiche key={n.key} niche={n} />} />
       <ContactShadows />
     </group>
   );

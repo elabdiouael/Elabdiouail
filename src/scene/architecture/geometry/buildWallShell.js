@@ -17,6 +17,30 @@ function wallPieces(wall, revealH) {
   return pieces;
 }
 
+const EPS = 1e-6;
+
+/**
+ * How far a wall run extends past its end point `end` (`dir` = -1 start, +1 end):
+ * - a collinear run continues it → 0 (no overlapping coplanar faces);
+ * - it butts into the middle of a perpendicular wall (T-junction) → -half, so it
+ *   stops at that wall's face (its end cap was coplanar with the face → z-fighting);
+ * - an L-corner or a free end → +half, so the corner closes.
+ */
+export function endExtension(wall, end, half) {
+  const others = MUSEUM.walls.filter((w) => w !== wall);
+  const collinear = others.some(
+    (w) => w.axis === wall.axis && Math.abs(w.at - wall.at) < EPS && (Math.abs(w.from - end) < EPS || Math.abs(w.to - end) < EPS),
+  );
+  if (collinear) return 0;
+  // Perpendicular runs at `end` (one wall, or two collinear ones meeting there)
+  // that pass on BOTH sides of this wall's line make a T-junction.
+  const cross = others.filter((w) => w.axis !== wall.axis && Math.abs(w.at - end) < EPS);
+  const tee =
+    cross.some((w) => w.from < wall.at - EPS && w.to > wall.at - EPS) &&
+    cross.some((w) => w.to > wall.at + EPS && w.from < wall.at + EPS);
+  return tee ? -half : half;
+}
+
 /**
  * Merges every wall run of the museum into one static geometry per finish
  * (plaster, concrete, charcoal) + the shadow-gap reveal, plus physics colliders.
@@ -38,10 +62,12 @@ export function buildWallShell() {
       return face === 'nz' ? neg : pos;
     };
 
+    const startExt = endExtension(wall, wall.from, half);
+    const endExt = endExtension(wall, wall.to, half);
     wallPieces(wall, reveal.height).forEach((p, i, arr) => {
-      // Extend the first/last piece by half a thickness so corners close.
-      const a = p.from - (i === 0 ? half : 0);
-      const b = p.to + (i === arr.length - 1 ? half : 0);
+      // Corners close, T-junctions stop at the face they meet (see endExtension).
+      const a = p.from - (i === 0 ? startExt : 0);
+      const b = p.to + (i === arr.length - 1 ? endExt : 0);
       const box = (lo, hi, inset) =>
         isZ
           ? [[wall.at - half + inset, lo, a], [wall.at + half - inset, hi, b]]

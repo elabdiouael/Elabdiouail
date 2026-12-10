@@ -56,6 +56,7 @@ export function PostProcessing() {
           luminanceSmoothing={pp.bloomSmoothing}
           intensity={pp.bloomIntensity}
           radius={pp.bloomRadius}
+          levels={pp.bloomLevels}
         />
       ) : (
         <></>

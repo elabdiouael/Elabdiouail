@@ -1,16 +1,15 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { DOORS_CONFIG } from '@/config/doors.config';
-import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { playDoorGlide } from '@/lib/doorSound';
 import { useGameStore } from '@/store/useGameStore';
 import { createDoorStates, updateDoors } from './autoDoors';
 import { buildDoorLayout } from './doorLayout';
-import { disposeDoorMaterials, getDoorMaterials, setDoorGlassMode } from './doorMaterials';
+import { disposeDoorMaterials, getDoorMaterials } from './doorMaterials';
 import { DoorFrames } from './DoorFrames';
 import { createDoorProbe } from './doorProbe';
 import { buildLeaves, leafColliderPosition, leafPartCounts, writeLeafMatrices } from './leafMatrices';
@@ -62,13 +61,6 @@ export function AutoDoors() {
     led.computeBoundingSphere();
     writeAll(0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const { doorTransmission } = useQualityPreset();
-  const gl = useThree((s) => s.gl);
-  useEffect(() => {
-    setDoorGlassMode(mats.glass, doorTransmission);
-    gl.transmissionResolutionScale = DOORS_CONFIG.frosted.resolutionScale; // eslint-disable-line react-hooks/immutability
-  }, [mats, doorTransmission, gl]);
 
   useEffect(() => () => {
     Object.values(geo).forEach((g) => g.dispose());

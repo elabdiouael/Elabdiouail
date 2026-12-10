@@ -31,6 +31,12 @@ export const GI_CONFIG = {
   /** Baked GI (Blender Cycles → lightmaps on uv1). */
   baked: {
     manifestUrl: '/assets/baked/bake-manifest.json',
+    /**
+     * Bump whenever the static shell geometry changes. A bake made for another
+     * version is stale (its geometry replaces the live one) and is ignored until
+     * `npm run bake:lightmaps` is re-run; the procedural GI is used meanwhile.
+     */
+    shellVersion: 2,
     lightMapIntensity: 0.42,
     /** Real-time fills scaled down when the baked lightmap supplies indirect light. */
     fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },

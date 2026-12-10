@@ -2,7 +2,7 @@
 
 import { DECOR } from '@/config/decor.config';
 import { wallMount } from '@/data/placements';
-import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
+import { ZoneBatches } from '@/scene/visibility/ZoneBatches';
 import { ArtFrame } from './ArtFrame';
 import { RoomSign } from './RoomSign';
 
@@ -16,16 +16,8 @@ const roomOf = (d) => {
 export function WallDecor() {
   return (
     <group>
-      {DECOR.signs.map((s) => (
-        <ZoneGroup key={s.key} at={roomOf(s)}>
-          <RoomSign sign={s} />
-        </ZoneGroup>
-      ))}
-      {DECOR.artworks.map((a) => (
-        <ZoneGroup key={a.key} at={roomOf(a)}>
-          <ArtFrame art={a} />
-        </ZoneGroup>
-      ))}
+      <ZoneBatches items={DECOR.signs} at={roomOf} render={(s) => <RoomSign key={s.key} sign={s} />} />
+      <ZoneBatches items={DECOR.artworks} at={roomOf} render={(a) => <ArtFrame key={a.key} art={a} />} />
     </group>
   );
 }

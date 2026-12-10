@@ -22,21 +22,52 @@ function fluteNormalMap() {
   return tex;
 }
 
+/** Fine sandblast (acid-etch) micro-noise as a tiling normal map. */
+function frostNoiseNormalMap(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d');
+  const img = g.createImageData(size, size);
+  // Deterministic hash noise so every load looks identical.
+  let seed = 1337;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  for (let i = 0; i < size * size; i += 1) {
+    img.data[i * 4] = Math.round(128 + (rnd() - 0.5) * 120);
+    img.data[i * 4 + 1] = Math.round(128 + (rnd() - 0.5) * 120);
+    img.data[i * 4 + 2] = 255;
+    img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.NoColorSpace;
+  return tex;
+}
+
 export function getDoorMaterials(leafWidth) {
   if (cache.metal) return cache;
   const { colors, glass, band } = DOORS_CONFIG;
   cache.metal = new THREE.MeshStandardMaterial({ color: colors.metal, metalness: 0.8, roughness: 0.38 });
   cache.bronze = new THREE.MeshStandardMaterial({ color: colors.bronze, metalness: 0.92, roughness: 0.28 });
-  // Leaf glass: frosted mode is applied by setDoorGlassMode() per quality preset.
+  // Leaf glass: acid-etched frosted sheet, no transmission pass.
+  const { frosted } = DOORS_CONFIG;
+  const frostMap = frostNoiseNormalMap(frosted.noiseSize);
+  frostMap.repeat.set(leafWidth * frosted.noiseRepeat, frosted.noiseRepeat * 2.2);
   cache.glass = new THREE.MeshPhysicalMaterial({
-    color: colors.glass,
+    color: frosted.color,
     transparent: true,
-    opacity: glass.opacity,
-    roughness: glass.roughness,
-    metalness: glass.metalness,
+    opacity: frosted.opacity,
+    roughness: frosted.roughness,
+    metalness: frosted.metalness,
+    transmission: 0,
     clearcoat: glass.clearcoat,
     clearcoatRoughness: glass.clearcoatRoughness,
-    envMapIntensity: glass.envMapIntensity,
+    envMapIntensity: frosted.envMapIntensity,
+    normalMap: frostMap,
+    normalScale: new THREE.Vector2(frosted.noiseScale, frosted.noiseScale),
     depthWrite: false,
     // FrontSide: a glass box shows ONE layer (DoubleSide stacked 2 layers → milky white).
     side: THREE.FrontSide,
@@ -58,23 +89,6 @@ export function getDoorMaterials(leafWidth) {
   });
   cache.led = new THREE.MeshBasicMaterial({ toneMapped: false });
   return cache;
-}
-
-/**
- * Switches the leaf glass between real frosted transmission (Ultra / High) and a
- * translucent frosted sheet (Performance). Changing modes recompiles one program.
- */
-export function setDoorGlassMode(glass, transmission) {
-  const f = DOORS_CONFIG.frosted;
-  glass.color.set(f.color);
-  glass.roughness = f.roughness;
-  glass.ior = f.ior;
-  glass.thickness = f.thickness;
-  glass.transmission = transmission ? 1 : 0;
-  glass.transparent = !transmission;
-  glass.opacity = transmission ? 1 : f.fallbackOpacity;
-  glass.depthWrite = transmission;
-  glass.needsUpdate = true;
 }
 
 /**

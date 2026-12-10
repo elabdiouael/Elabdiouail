@@ -18,7 +18,14 @@ export async function fetchBakeManifest() {
     const res = await fetch(GI_CONFIG.baked.manifestUrl, { cache: 'no-cache' });
     if (!res.ok) return null;
     const manifest = await res.json();
-    return manifest?.status === 'baked' ? manifest : null;
+    if (manifest?.status !== 'baked') return null;
+    if (manifest.shellVersion !== GI_CONFIG.baked.shellVersion) {
+      console.info(
+        `[gi] Baked lightmaps are for shell v${manifest.shellVersion ?? 1}, the museum is v${GI_CONFIG.baked.shellVersion}: using real-time GI. Run \`npm run bake:lightmaps\` to re-bake.`,
+      );
+      return null;
+    }
+    return manifest;
   } catch {
     return null;
   }

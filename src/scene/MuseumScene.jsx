@@ -12,6 +12,7 @@ import { Skylight } from '@/scene/architecture/Skylight';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
+import { StaticMerge } from '@/scene/core/StaticMerge';
 import { ZoneCuller } from '@/scene/visibility/ZoneCuller';
 
 /** Static architecture, exhibits and furniture (everything that owns colliders). */
@@ -20,12 +21,16 @@ export function MuseumScene() {
   return (
     <>
       <FloorSlab />
-      <BrassInlays />
+      <StaticMerge>
+        <BrassInlays />
+      </StaticMerge>
       <MuseumShell />
       <GlazingWall z={g.z} from={g.from} to={g.to} height={g.h} mullionSpacing={g.mullionSpacing} mullion={g.mullion} frameDepth={g.frameDepth} facing={1} />
       <AutoDoors />
-      <Skylight />
-      <CeilingDetails />
+      <StaticMerge>
+        <Skylight />
+        <CeilingDetails />
+      </StaticMerge>
       <OakSlats />
       <ExhibitsManager />
       <FurnitureLayout />

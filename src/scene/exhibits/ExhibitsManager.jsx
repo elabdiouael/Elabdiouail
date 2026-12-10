@@ -8,6 +8,8 @@ import { SkillsPedestal } from '@/scene/exhibits/SkillsPedestal';
 import { TimelineHardware } from '@/scene/exhibits/TimelineHardware';
 import { TimelinePlaque } from '@/scene/exhibits/TimelinePlaque';
 import { VideoExhibitDriver } from '@/scene/exhibits/VideoExhibitDriver';
+import { StaticMerge } from '@/scene/core/StaticMerge';
+import { ZoneBatches } from '@/scene/visibility/ZoneBatches';
 import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
 
 const at = (e) => [e.position[0], e.position[2]];
@@ -16,22 +18,24 @@ const at = (e) => [e.position[0], e.position[2]];
 export function ExhibitsManager() {
   return (
     <group>
-      <ReceptionPlinth />
+      <StaticMerge>
+        <ReceptionPlinth />
+      </StaticMerge>
       <ZoneGroup at={at(CV_HEADER_EXHIBIT)}>
-        <CvHeaderWall />
-        {TIMELINE_EXHIBITS.map((e, i) => (
-          <TimelinePlaque key={e.id} exhibit={e} index={i} total={TIMELINE_EXHIBITS.length} />
-        ))}
-        <TimelineHardware />
+        <StaticMerge>
+          <CvHeaderWall />
+          {TIMELINE_EXHIBITS.map((e, i) => (
+            <TimelinePlaque key={e.id} exhibit={e} index={i} total={TIMELINE_EXHIBITS.length} />
+          ))}
+          <TimelineHardware />
+        </StaticMerge>
       </ZoneGroup>
       <ZoneGroup at={at(SKILLS_EXHIBIT)}>
-        <SkillsPedestal />
+        <StaticMerge>
+          <SkillsPedestal />
+        </StaticMerge>
       </ZoneGroup>
-      {PROJECTS.map((p) => (
-        <ZoneGroup key={p.id} at={at(p)}>
-          <ProjectStation exhibit={p} />
-        </ZoneGroup>
-      ))}
+      <ZoneBatches items={PROJECTS} at={at} render={(p) => <ProjectStation key={p.id} exhibit={p} />} />
       <VideoExhibitDriver />
     </group>
   );

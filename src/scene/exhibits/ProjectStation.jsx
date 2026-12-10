@@ -45,7 +45,7 @@ export function ProjectStation({ exhibit }) {
         <planeGeometry args={[s.screenW, s.screenH]} />
         <meshPhysicalMaterial color="#ffffff" transparent opacity={s.coverGlassOpacity} roughness={s.coverGlassRoughness} metalness={0} clearcoat={1} depthWrite={false} envMapIntensity={1.6} />
       </mesh>
-      <mesh position={[0, -s.screenH / 2 - s.bezel - 0.012, front - 0.006]}>
+      <mesh position={[0, -s.screenH / 2 - s.bezel - 0.012, front - 0.006]} userData={{ noMerge: true }}>
         <boxGeometry args={[s.screenW * 0.6, 0.006, 0.006]} />
         <meshStandardMaterial ref={stripRef} color="#000000" emissive={exhibit.accentColor} emissiveIntensity={0.35} toneMapped={false} />
       </mesh>

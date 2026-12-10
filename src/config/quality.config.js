@@ -18,8 +18,6 @@ export const QUALITY_PRESETS = {
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 2,
-    /** Frosted door glass with a real (half-res) transmission pass. */
-    doorTransmission: true,
   },
   high: {
     label: 'High',
@@ -36,7 +34,6 @@ export const QUALITY_PRESETS = {
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 1,
-    doorTransmission: true,
   },
   performance: {
     label: 'Performance',
@@ -53,7 +50,6 @@ export const QUALITY_PRESETS = {
     dustCount: 60,
     maxPlayingVideos: 1,
     screenBounceLights: 0,
-    doorTransmission: false,
   },
 };
 

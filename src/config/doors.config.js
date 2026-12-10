@@ -28,11 +28,22 @@ export const DOORS_CONFIG = {
   },
   glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
   /**
-   * Acid-etched frosted glass. With `doorTransmission` (Ultra / High) it is real
-   * transmissive glass blurring the room behind (half-res transmission pass);
-   * Performance falls back to a translucent frosted sheet with no extra pass.
+   * Acid-etched frosted glass WITHOUT transmission: transmission makes three.js
+   * re-render every opaque mesh into a second target each frame (it doubled the
+   * draw calls whenever a door was on screen). This is a translucent sheet with a
+   * fine sandblast micro-noise normal map and a Fresnel sheen from the env map.
    */
-  frosted: { color: '#edf3f2', roughness: 0.38, thickness: 0.012, ior: 1.5, resolutionScale: 0.5, fallbackOpacity: 0.3 },
+  frosted: {
+    color: '#edf3f2',
+    opacity: 0.48,
+    roughness: 0.34,
+    metalness: 0.05,
+    envMapIntensity: 1.25,
+    /** Sandblast micro-noise normal map: texture size (px), repeats per metre, strength. */
+    noiseSize: 128,
+    noiseRepeat: 3,
+    noiseScale: 0.18,
+  },
   /** Etched privacy band (fluted, frosted) across each leaf. */
   band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
 
