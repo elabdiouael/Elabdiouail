@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { useGameStore } from '@/store/useGameStore';
+import { useMoodStore } from '@/store/useMoodStore';
+import { usePhotoStore } from '@/store/usePhotoStore';
 import { handleVisitorKey } from './visitorKeys';
 
 const INITIAL_INPUT = {
@@ -54,6 +56,14 @@ export function useKeyboardControls() {
       if (!event.repeat && !store.isClassicView) {
         if (matchesKey(code, keys.perfToggle)) store.togglePerf();
         if (matchesKey(code, keys.soundToggle)) store.toggleSound();
+        if (matchesKey(code, keys.moodToggle)) useMoodStore.getState().cycleMood();
+        if (matchesKey(code, keys.photoToggle) && (store.phase === 'explore' || store.phase === 'tour')) usePhotoStore.getState().toggle();
+      }
+
+      // Esc leaves Photo Mode before anything else.
+      if (matchesKey(code, keys.pause) && usePhotoStore.getState().active) {
+        usePhotoStore.getState().exit();
+        return;
       }
 
       if (store.phase === 'tour' && !store.isClassicView && !event.repeat) {

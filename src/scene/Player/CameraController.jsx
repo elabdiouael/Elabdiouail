@@ -7,6 +7,7 @@ import { PLAYER_CONFIG } from '@/config/player.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
 import { emitVisitorEvent } from '@/lib/visitorEvents';
+import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { useGameStore } from '@/store/useGameStore';
@@ -64,6 +65,15 @@ export function CameraController({ bodyRef }) {
     if (GUIDED.has(phase)) {
       updateGuidedCamera(store, { camera, delta, instant, s });
       return;
+    }
+
+    const tp = consumeTeleport();
+    if (tp) {
+      bodyRef.current?.setTranslation({ x: tp.pos[0], y: tp.pos[1], z: tp.pos[2] }, true);
+      bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      look.yaw.current = look.targetYaw.current = tp.yaw;
+      look.pitch.current = look.targetPitch.current = tp.pitch;
+      camera.position.set(tp.pos[0], tp.pos[1] - PLAYER_CONFIG.standingBodyY + r.eye, tp.pos[2]);
     }
 
     const seated = updateSeatCamera(r.seat, { camera, look, bodyRef, delta });

@@ -4,6 +4,13 @@ export const PLAYER_CONFIG = {
   initialPitch: -0.03,
 
   /** `?view=<name>&snap` camera presets used for screenshots / QA. pos = body position. */
+  /** Visitor Terminal quick teleports: body position, yaw, pitch, label. */
+  teleports: {
+    lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
+    career: { label: 'Career & Skills Wing', pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
+    courtyard: { label: 'Courtyard Lounge', pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
+    cinema: { label: 'Project Cinema', pos: [6.6, 0.86, 6.4], yaw: -0.7, pitch: -0.02 },
+  },
   viewPresets: {
     entrance: { pos: [0, 0.86, 7.0], yaw: 0, pitch: -0.03 },
     feature: { pos: [0.4, 0.86, 1.6], yaw: Math.PI, pitch: 0.02 },

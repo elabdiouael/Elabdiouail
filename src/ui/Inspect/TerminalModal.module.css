@@ -1,0 +1,53 @@
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(30, 58, 138, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.room:hover {
+  border-color: var(--modal-accent, #047857);
+  background: #ffffff;
+}
+
+.room:focus-visible {
+  outline: 2px solid var(--modal-accent, #047857);
+  outline-offset: 2px;
+}
+
+.roomLabel {
+  font-weight: 600;
+}
+
+.roomHint {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+@media (max-width: 520px) {
+  .rooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    transition: none;
+  }
+}

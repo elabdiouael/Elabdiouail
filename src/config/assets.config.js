@@ -59,6 +59,11 @@ export const ASSETS_CONFIG = {
     succulent: { path: `${MODELS}/potted_plant_04.glb`, nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'] },
     ceramicPot: { path: `${MODELS}/ceramic_pot.glb` },
     brassVase: { path: `${MODELS}/brass_vase_01.glb` },
+    ottoman: { path: `${MODELS}/Ottoman_01.glb`, physical: { sheen: 0.6, sheenRoughness: 0.6 } },
+    teaSet: { path: `${MODELS}/tea_set_01.glb` },
+    woodenBowl: { path: `${MODELS}/wooden_bowl_02.glb` },
+    rockMoss: { path: `${MODELS}/rock_moss_set_01.glb` },
+    boulder: { path: `${MODELS}/rock_07.glb` },
   },
 
   /** Default envMapIntensity applied to every loaded glTF material. */

@@ -31,7 +31,13 @@ function buildSeat(m) {
   };
 }
 
-export const SEATS = FURNITURE.models.filter((m) => S.slots.includes(m.slot)).map(buildSeat);
+const LOUNGE_SEATS = FURNITURE.cinemaLounge.seats.map((s) => ({
+  ...s,
+  slot: 'modularSofa',
+  height: FURNITURE.cinemaLounge.backHeight,
+}));
+
+export const SEATS = [...FURNITURE.models.filter((m) => S.slots.includes(m.slot)), ...LOUNGE_SEATS].map(buildSeat);
 const BY_ID = new Map(SEATS.map((s) => [s.id, s]));
 
 export const getSeat = (id) => (id && BY_ID.get(id)) || null;

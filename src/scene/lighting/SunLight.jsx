@@ -1,11 +1,12 @@
 'use client';
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
+import { moodState } from '@/lib/moodState';
 import { fitDirectionalShadow } from '@/utils/fitDirectionalShadow';
 
 /** Golden-hour ~5000K sun: tight fitted shadow frustum, calibrated bias, PCF soft radius. */
@@ -35,6 +36,18 @@ export function SunLight() {
     light.shadow.needsUpdate = true;
     invalidate();
   }, [quality.shadowMapSize, quality.shadowRadius, sun, position, invalidate]);
+
+  // Time-of-day: follow the live mood (direction, colour, strength) and refit the frustum.
+  const applied = useRef(-1);
+  useFrame(() => {
+    const light = lightRef.current;
+    if (!light || applied.current === moodState.version) return;
+    applied.current = moodState.version;
+    light.position.copy(moodState.sunDir).multiplyScalar(sun.distance).add(light.target.position);
+    light.color.copy(moodState.sunColor);
+    light.intensity = sun.intensity * bakedScale * moodState.sunK;
+    fitDirectionalShadow(light, sun.shadowBounds.min, sun.shadowBounds.max, sun.shadowMargin);
+  });
 
   return (
     <directionalLight

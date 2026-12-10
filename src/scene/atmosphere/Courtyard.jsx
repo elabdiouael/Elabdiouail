@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { BambooGrove } from '@/scene/exterior/BambooGrove';
 import { CourtyardPergola } from '@/scene/exterior/CourtyardPergola';
+import { CourtyardPlanting } from '@/scene/exterior/CourtyardPlanting';
 import { CourtyardEnclosure } from '@/scene/exterior/CourtyardEnclosure';
 import { CourtyardUplights } from '@/scene/exterior/CourtyardUplights';
 import { disposeCourtyardTextures } from '@/scene/exterior/courtyardTextures';
@@ -19,6 +20,7 @@ export function Courtyard() {
       <CourtyardPergola />
       <TreeCrowns />
       <BambooGrove />
+      <CourtyardPlanting />
       <CourtyardUplights />
     </group>
   );

@@ -1,11 +1,13 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { tierIncluded } from '@/config/quality.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
+import { moodState } from '@/lib/moodState';
 
 let uniformsReady = false;
 function ensureRectAreaUniforms() {
@@ -20,6 +22,10 @@ function Panel({ pos, normal, size, intensity, color }) {
     // RectAreaLight emits along its local -Z: aim it into the room.
     ref.current?.lookAt(pos[0] + normal[0], pos[1] + normal[1], pos[2] + normal[2]);
   }, [pos, normal]);
+  // Sky-bounce panels follow the time-of-day (dim at night).
+  useFrame(() => {
+    if (ref.current) ref.current.intensity = intensity * moodState.hemiK;
+  });
   return <rectAreaLight ref={ref} position={pos} width={size[0]} height={size[1]} intensity={intensity} color={color} />;
 }
 

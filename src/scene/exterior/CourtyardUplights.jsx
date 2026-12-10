@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ATMOSPHERE } from '@/config/atmosphere.config';
+import { MOOD_CONFIG } from '@/config/mood.config';
 import { MUSEUM } from '@/config/museum.config';
+import { moodState } from '@/lib/moodState';
 import { getUplightTexture } from '@/scene/lighting/lightTextures';
 
 /**
@@ -40,6 +43,18 @@ export function CourtyardUplights() {
       mesh.computeBoundingSphere();
     });
   }, [c]);
+
+  // Night moods bring the uplights up (fan opacity + lens brightness).
+  const applied = useRef(-1);
+  useFrame(() => {
+    const fan = fanRef.current;
+    const lens = lensRef.current;
+    if (!fan || !lens || applied.current === moodState.version) return;
+    applied.current = moodState.version;
+    const k = 1 + moodState.glow * MOOD_CONFIG.glowBoost.uplight;
+    fan.material.opacity = u.opacity * k;
+    lens.material.color.set(u.color).multiplyScalar(u.lensIntensity * k);
+  });
 
   return (
     <group>

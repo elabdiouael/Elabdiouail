@@ -18,6 +18,16 @@ export const ABOUT_EXHIBIT = {
   rotation: [0, 0, 0],
 };
 
+/** Visitor Terminal on the reception desk: teleport menu, CV overview, contact. */
+export const TERMINAL_EXHIBIT = {
+  id: 'terminal',
+  kind: 'terminal',
+  title: 'Visitor Terminal',
+  subtitle: 'Rooms · CV · Contact',
+  position: [reception.position[0] + reception.terminal.offset[0], reception.h + reception.terminal.size[1] / 2, reception.position[2] + reception.terminal.offset[1]],
+  rotation: [0, 0, 0],
+};
+
 export const CV_HEADER_EXHIBIT = {
   id: 'cv-header',
   kind: 'cvHeader',
@@ -49,7 +59,7 @@ export const PROJECTS = PROJECT_EXHIBITS.map((p) => ({ ...p, kind: 'project' }))
 /** Guided tour order: welcome → biography → career → skills → projects. */
 export const TOUR_STOPS = [ABOUT_EXHIBIT, CV_HEADER_EXHIBIT, TIMELINE_EXHIBITS[0], TIMELINE_EXHIBITS[TIMELINE_EXHIBITS.length - 1], SKILLS_EXHIBIT, ...PROJECTS];
 
-const ALL = [ABOUT_EXHIBIT, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT, ...PROJECTS];
+const ALL = [ABOUT_EXHIBIT, TERMINAL_EXHIBIT, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT, ...PROJECTS];
 const BY_ID = new Map(ALL.map((e) => [e.id, e]));
 
 export function getExhibitById(id) {

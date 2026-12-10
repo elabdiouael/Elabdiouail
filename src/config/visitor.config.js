@@ -38,7 +38,7 @@ export const VISITOR_CONFIG = {
     pitchMin: -25 * DEG,
     pitchMax: 40 * DEG,
     /** Seat point relative to the furniture origin, along its facing. */
-    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1 },
+    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, modularSofa: 0.12 },
     exitDistance: 0.95,
     /** Cinema seats cycle only the screens within reach of a head turn. */
     maxProjectDistance: 9,

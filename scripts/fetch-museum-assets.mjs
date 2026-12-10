@@ -59,6 +59,12 @@ const MODELS = [
   { slot: 'succulent', candidates: ['potted_plant_04', 'potted_plant_01'], simplify: 0.25, simplifyError: 0.01 },
   { slot: 'ceramicPot', candidates: ['ceramic_pot', 'planter_pot_clay'], simplify: 0.35, simplifyError: 0.01 },
   { slot: 'brassVase', candidates: ['brass_vase_01', 'brass_vase_02'], simplify: 0.12, simplifyError: 0.01 },
+  // Cinema screening lounge + courtyard (added for the boutique redesign).
+  { slot: 'ottoman', candidates: ['Ottoman_01', 'chinese_stool'] },
+  { slot: 'teaSet', candidates: ['tea_set_01', 'wooden_bowl_02'], simplify: 0.18, simplifyError: 0.01 },
+  { slot: 'woodenBowl', candidates: ['wooden_bowl_02', 'wooden_bowl_01'], simplify: 0.5, simplifyError: 0.01 },
+  { slot: 'rockMoss', candidates: ['rock_moss_set_01', 'rock_moss_set_02'], simplify: 0.12, simplifyError: 0.01 },
+  { slot: 'boulder', candidates: ['rock_07', 'rock_09'], simplify: 0.25, simplifyError: 0.01 },
 ];
 
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');

@@ -5,6 +5,7 @@ const VERBS = {
   cvHeader: 'Open CV',
   skills: 'View Skills',
   about: 'Meet the Engineer',
+  terminal: 'Open Visitor Terminal',
 };
 
 export const exhibitPrompt = (exhibit) => (exhibit ? VERBS[exhibit.kind] || 'Inspect' : '');

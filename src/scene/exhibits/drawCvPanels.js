@@ -74,11 +74,11 @@ export function drawSkills(ctx, w, h, { pillars, accent }) {
     ctx.fillStyle = accent;
     ctx.fillRect(x, h * 0.3, colW * 0.82, 5);
     ctx.fillStyle = '#e9eef7';
-    ctx.font = font(700, h * 0.07);
-    ctx.fillText(p.label, x, h * 0.42);
+    ctx.font = font(700, h * 0.066);
+    drawWrapped(ctx, p.label, x, h * 0.4, colW * 0.88, h * 0.075, 2);
     ctx.fillStyle = 'rgba(233,238,247,0.72)';
-    ctx.font = font(400, h * 0.058);
-    p.items.forEach((item, k) => ctx.fillText(item, x, h * 0.54 + k * h * 0.1));
+    ctx.font = font(400, h * 0.062);
+    drawWrapped(ctx, p.items.join(' · '), x, h * 0.56, colW * 0.88, h * 0.095, 5);
   });
 }
 

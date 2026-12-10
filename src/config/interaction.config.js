@@ -43,5 +43,7 @@ export const INTERACTION_CONFIG = {
     tourNext: ['ArrowRight'],
     perfToggle: ['KeyF'],
     soundToggle: ['KeyM'],
+    moodToggle: ['KeyL'],
+    photoToggle: ['KeyP'],
   },
 };

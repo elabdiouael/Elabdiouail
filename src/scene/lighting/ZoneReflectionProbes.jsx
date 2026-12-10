@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
+import { moodState } from '@/lib/moodState';
 import { tierIncluded } from '@/config/quality.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
@@ -67,7 +68,7 @@ export function ZoneReflectionProbes() {
     const probeZone = st.probes && Object.keys(st.probes).find((k) => st.probes[k].texture === st.current);
     const base = st.current === st.hdri ? LIGHTING_CONFIG.environment.intensity : cfg.zoneIntensity[probeZone] ?? cfg.intensity;
     scene.environment = st.current;
-    scene.environmentIntensity = base * envScale * dip;
+    scene.environmentIntensity = base * envScale * dip * moodState.envK;
   });
 
   return null;

@@ -144,4 +144,26 @@ export const LIGHTING_CONFIG = {
   // zones: rooms that use their captured probe; the dark cinema keeps the HDRI
   // (its probe is too dark and turns normal-mapped walls into black blotches).
   probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
+
+  /**
+   * Cinema up-down wall sconces (brushed bronze cylinders): each casts a soft
+   * scalloped wash up AND down the charcoal wall (additive, zero light cost) and
+   * dims with the cinema mood. Mounts: [wallId, along, side].
+   */
+  sconces: {
+    mounts: [
+      ['east', 1.6, -1], ['east', -4.4, -1],
+      ['loungeEast', -0.9, 1],
+      ['northB', 5.5, 1], ['northB', 10.6, 1],
+      ['southB', 6.2, -1], ['southB', 11.0, -1],
+    ],
+    y: 2.05,
+    radius: 0.045,
+    height: 0.3,
+    standoff: 0.06,
+    bodyColor: '#6a5236',
+    slotColor: '#ffcf96',
+    slotIntensity: 3.2,
+    wash: { w: 0.85, h: 1.35, gap: 0.02, color: '#ffc98e', opacity: 0.34, textureSize: 128 },
+  },
 };

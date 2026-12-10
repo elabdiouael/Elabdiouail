@@ -3,12 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { QUALITY_CONFIG } from '@/config/quality.config';
+import { shadowRefresh } from '@/lib/shadowRefresh';
 import { useGameStore } from '@/store/useGameStore';
 
 /**
  * The architecture and props never move, so the sun shadow map is re-rendered
  * only for a few frames after the scene becomes ready or the quality preset
- * changes, instead of re-drawing every caster every frame.
+ * changes (or while a time-of-day mood fades), instead of re-drawing every
+ * caster every frame.
  */
 export function StaticShadowBaker() {
   const get = useThree((s) => s.get);
@@ -30,6 +32,10 @@ export function StaticShadowBaker() {
   }, [sceneReady, quality]);
 
   useFrame((state) => {
+    if (shadowRefresh.frames > 0) {
+      shadowRefresh.frames -= 1;
+      state.gl.shadowMap.needsUpdate = true;
+    }
     if (framesLeft.current <= 0) return;
     framesLeft.current -= 1;
     state.gl.shadowMap.needsUpdate = true;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ATMOSPHERE } from '@/config/atmosphere.config';
@@ -8,10 +8,12 @@ import { MUSEUM } from '@/config/museum.config';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { freezeMatrix } from '@/utils/freezeMatrix';
 import { getGravelTextures, getRippleNormal } from './courtyardTextures';
+import { PoolSlabs } from './PoolSlabs';
+import { createWaterMaterial } from './waterMaterial';
 
 const STONE = [0.62, 0.06, 0.44];
 
-/** Raked basalt gravel, travertine stepping stones and a dark reflective water strip. */
+/** Raked basalt gravel, travertine stepping stones and the mirror reflecting pool. */
 export function ZenGround() {
   const c = MUSEUM.courtyard;
   const cfg = ATMOSPHERE.courtyard;
@@ -29,19 +31,13 @@ export function ZenGround() {
   const water = c.water;
   const ww = water.x[1] - water.x[0];
   const wd = water.z[1] - water.z[0];
-  const ripple = useMemo(() => {
+  const water3 = useMemo(() => {
     const t = getRippleNormal();
     t.repeat.set(ww / cfg.water.rippleTile, wd / cfg.water.rippleTile);
-    return t;
-  }, [ww, wd, cfg.water.rippleTile]);
-
-  const waterRef = useRef(null);
-  useFrame((_, dt) => {
-    const map = waterRef.current?.normalMap;
-    if (!map) return;
-    map.offset.x += cfg.water.rippleSpeed[0] * dt;
-    map.offset.y += cfg.water.rippleSpeed[1] * dt;
-  });
+    return createWaterMaterial({ ...cfg.water, normalMap: t });
+  }, [ww, wd, cfg.water]);
+  useEffect(() => () => water3.material.dispose(), [water3]);
+  useFrame((_, dt) => water3.tick(Math.min(dt, 0.1)));
 
   useLayoutEffect(() => {
     const mesh = stonesRef.current;
@@ -84,11 +80,10 @@ export function ZenGround() {
           <SurfaceMaterial finish="stone" color={cfg.copingColor} roughness={0.5} />
         </mesh>
       ))}
-      <mesh rotation-x={-Math.PI / 2} position={[wcx, water.y, wcz]} matrixAutoUpdate={false} onUpdate={freezeMatrix}>
+      <mesh rotation-x={-Math.PI / 2} position={[wcx, water.y, wcz]} material={water3.material} matrixAutoUpdate={false} onUpdate={freezeMatrix}>
         <planeGeometry args={[ww, wd]} />
-        <meshStandardMaterial ref={waterRef} color={cfg.water.color} roughness={cfg.water.roughness} metalness={0.1} envMapIntensity={cfg.water.envMapIntensity}
-          normalMap={ripple} normalScale={[cfg.water.normalScale, cfg.water.normalScale]} />
       </mesh>
+      <PoolSlabs />
     </group>
   );
 }

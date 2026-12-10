@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { ATMOSPHERE } from '@/config/atmosphere.config';
+import { moodState } from '@/lib/moodState';
 
 const VERTEX = /* glsl */ `
   varying vec3 vDir;
@@ -62,8 +64,23 @@ export function SkyDome() {
   );
   useEffect(() => () => material.dispose(), [material]);
 
+  // Time-of-day: the dome follows the live mood colours and sun position.
+  const applied = useRef(-1);
+  const meshRef = useRef(null);
+  useFrame(() => {
+    const u = meshRef.current?.material.uniforms;
+    if (!u || applied.current === moodState.version) return;
+    applied.current = moodState.version;
+    u.uZenith.value.copy(moodState.zenith);
+    u.uHorizon.value.copy(moodState.horizon);
+    u.uGround.value.copy(moodState.ground);
+    u.uSunColor.value.copy(moodState.skySun);
+    u.uSunDir.value.copy(moodState.sunDir);
+    u.uSunGlow.value = moodState.sunGlow;
+  });
+
   return (
-    <mesh material={material} renderOrder={-1} frustumCulled={false} raycast={() => null}>
+    <mesh ref={meshRef} material={material} renderOrder={-1} frustumCulled={false} raycast={() => null}>
       <sphereGeometry args={[sky.radius, 48, 24]} />
     </mesh>
   );

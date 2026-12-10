@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:33:41.870Z",
+  "generatedAt": "2026-12-10T15:48:09.251Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
@@ -187,6 +187,41 @@
       "sizeKb": 135,
       "license": "CC0",
       "source": "https://polyhaven.com/a/brass_vase_01"
+    },
+    "ottoman": {
+      "id": "Ottoman_01",
+      "path": "/assets/models/Ottoman_01.glb",
+      "sizeKb": 291,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/Ottoman_01"
+    },
+    "teaSet": {
+      "id": "tea_set_01",
+      "path": "/assets/models/tea_set_01.glb",
+      "sizeKb": 191,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/tea_set_01"
+    },
+    "woodenBowl": {
+      "id": "wooden_bowl_02",
+      "path": "/assets/models/wooden_bowl_02.glb",
+      "sizeKb": 388,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wooden_bowl_02"
+    },
+    "rockMoss": {
+      "id": "rock_moss_set_01",
+      "path": "/assets/models/rock_moss_set_01.glb",
+      "sizeKb": 307,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/rock_moss_set_01"
+    },
+    "boulder": {
+      "id": "rock_07",
+      "path": "/assets/models/rock_07.glb",
+      "sizeKb": 287,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/rock_07"
     }
   }
 }

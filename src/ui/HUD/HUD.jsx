@@ -8,10 +8,16 @@ import { ProjectOverlay } from '@/ui/HUD/ProjectOverlay';
 import { SoundToggle } from '@/ui/HUD/SoundToggle';
 import { TourNavigator } from '@/ui/HUD/TourNavigator';
 import { InspectLayer } from '@/ui/Inspect/InspectLayer';
+import { MoodPill } from '@/ui/HUD/MoodPill';
+import { PhotoMode } from '@/ui/HUD/PhotoMode';
+import { usePhotoStore } from '@/store/usePhotoStore';
 
 export function HUD({ isTouch }) {
+  const photo = usePhotoStore((s) => s.active);
+  if (photo) return <PhotoMode />;
   return (
     <>
+      <MoodPill />
       <Crosshair />
       <ProjectOverlay />
       <ControlsBar isTouch={isTouch} />

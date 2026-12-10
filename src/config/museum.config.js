@@ -117,11 +117,25 @@ export const MUSEUM = {
     z: [-12.6, -7.15],
     groundY: -0.06,
     wallHeight: 3.4,
-    water: { x: [-4.3, 4.3], z: [-8.25, -7.35], y: -0.03 },
+    /** Shallow mirror reflecting pool right outside the glazing. */
+    water: { x: [-4.3, 4.3], z: [-9.85, -7.35], y: -0.03 },
     fence: { z: -12.25, y: [0.25, 3.05], slat: 0.09, gap: 0.035, depth: 0.04 },
     steppingStones: [
-      [-1.2, -8.7, 0.1], [-0.6, -9.5, -0.2], [0.2, -10.3, 0.15], [0.9, -11.1, -0.1],
+      [0.75, -10.55, 0.15], [1.35, -11.35, -0.1],
     ],
+    /** Thick beveled limestone slabs floating just above the pool: [x, z, rotY]. */
+    poolSlabs: [
+      [-0.95, -7.95, 0.06], [-0.4, -8.75, -0.08], [0.2, -9.55, 0.05],
+    ],
+    /** Scanned rocks & boulders on the gravel: [slot, x, z, height, rotY]. */
+    rocks: [
+      ['boulder', -5.4, -9.0, 0.55, 0.4],
+      ['rockMoss', -3.4, -10.5, 0.35, 1.2],
+      ['boulder', 4.9, -10.9, 0.45, 2.1],
+      ['rockMoss', 2.6, -10.2, 0.3, 0.3],
+    ],
+    /** Sculptural feature tree in a dark stone planter, with a warm uplight. */
+    featureTree: { slot: 'plantBushy', pos: [-1.9, -11.0], height: 2.7, rotY: 0.8, planter: 'stone' },
     bamboo: [
       { center: [-5.6, -11.3], count: 9, radius: 0.85 },
       { center: [-2.6, -11.7], count: 6, radius: 0.6 },

@@ -2,6 +2,8 @@
 
 import { CoveStrips } from '@/scene/lighting/CoveStrips';
 import { CinemaMood } from '@/scene/lighting/CinemaMood';
+import { MoodDirector } from '@/scene/lighting/MoodDirector';
+import { CinemaSconces } from '@/scene/lighting/CinemaSconces';
 import { EyeAdaptation } from '@/scene/lighting/EyeAdaptation';
 import { FeatureWallGlow } from '@/scene/lighting/FeatureWallGlow';
 import { MonolithFloorGlow } from '@/scene/lighting/MonolithFloorGlow';
@@ -30,7 +32,9 @@ export function LightingRig() {
       <ScreenBounceLights />
       <ZoneReflectionProbes />
       <EyeAdaptation />
+      <MoodDirector />
       <CinemaMood />
+      <CinemaSconces />
       <TrackLighting />
       <WallWashDecals />
       <CoveStrips />

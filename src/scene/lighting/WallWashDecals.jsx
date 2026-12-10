@@ -11,6 +11,8 @@ import { facingNormal, wallMount } from '@/data/placements';
 import { getWallWashTexture } from '@/scene/lighting/lightTextures';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { cinemaMood } from './cinemaMood';
+import { MOOD_CONFIG } from '@/config/mood.config';
+import { moodState } from '@/lib/moodState';
 
 const LIFT = 0.004;
 
@@ -82,10 +84,11 @@ export function WallWashDecals() {
   useFrame(() => {
     const mesh = ref.current;
     const level = Math.round(cinemaMood.level * 100) / 100;
-    if (!mesh || level === applied.current) return;
-    applied.current = level;
-    tint.setScalar(1 - level);
-    decals.forEach((d, i) => d.cinema && mesh.setColorAt(i, tint));
+    const glow = 1 + Math.round(moodState.glow * 100) / 100 * MOOD_CONFIG.glowBoost.wallWash;
+    const key = level * 1000 + glow;
+    if (!mesh || key === applied.current) return;
+    applied.current = key;
+    decals.forEach((d, i) => mesh.setColorAt(i, tint.setScalar(glow * (d.cinema ? 1 - level : 1))));
     mesh.instanceColor.needsUpdate = true;
   });
   useLayoutEffect(

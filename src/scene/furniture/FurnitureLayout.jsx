@@ -4,6 +4,8 @@ import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { ContactShadows } from '@/scene/furniture/ContactShadows';
+import { CinemaTablet } from '@/scene/furniture/CinemaTablet';
+import { ModularSofa } from '@/scene/furniture/ModularSofa';
 import { LoungeVignette } from '@/scene/furniture/LoungeVignette';
 import { NookSideTable } from '@/scene/furniture/NookSideTable';
 import { Planter } from '@/scene/furniture/Planter';
@@ -52,6 +54,12 @@ export function FurnitureLayout() {
         </ZoneGroup>
       ))}
       <ZoneBatches items={FURNITURE.models} at={(m) => [m.pos[0], m.pos[2]]} render={(m) => <PlacedModel key={m.key} m={m} />} />
+      <ZoneGroup at={FURNITURE.cinemaLounge.sections[0].center}>
+        <StaticMerge>
+          <ModularSofa />
+          <CinemaTablet />
+        </StaticMerge>
+      </ZoneGroup>
       <ZoneGroup at={[FURNITURE.nook.table.pos[0], FURNITURE.nook.table.pos[2]]}>
         <StaticMerge>
           <NookSideTable />

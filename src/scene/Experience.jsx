@@ -19,6 +19,7 @@ import { LightingRig } from '@/scene/lighting/LightingRig';
 import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
 import { MuseumScene } from '@/scene/MuseumScene';
 import { PerfProbe } from '@/scene/core/PerfProbe';
+import { PhotoCapture } from '@/scene/core/PhotoCapture';
 import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
@@ -111,6 +112,7 @@ export default function Experience() {
         <StaticShadowBaker />
         <SceneWarmup />
         <PerfProbe />
+        <PhotoCapture />
         {isSnapMode && <SnapSettleController />}
       </Suspense>
     </Canvas>

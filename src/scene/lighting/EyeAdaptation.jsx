@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
+import { moodState } from '@/lib/moodState';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { seatContextNow } from '@/scene/interactions/seatContext';
 
@@ -36,7 +37,7 @@ export function EyeAdaptation() {
   );
   useFrame(({ gl, camera }, delta) => {
     const { adaptation: a, renderer } = LIGHTING_CONFIG;
-    const target = renderer.exposure * targetFactor(camera, apertures);
+    const target = renderer.exposure * targetFactor(camera, apertures) * moodState.exposureK;
     const current = gl.toneMappingExposure;
     const rate = target < current ? a.rateToBright : a.rateToDark;
     gl.toneMappingExposure = current + (target - current) * (1 - Math.exp(-rate * Math.min(delta, 0.1)));

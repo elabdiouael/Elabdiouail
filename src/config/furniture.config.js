@@ -25,15 +25,14 @@ export const FURNITURE = {
     { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
 
     // Cinema: black leather sofas ~2.7 m from the screen each one faces, with side tables
-    { key: 'sofaAtelier', slot: 'sofa', height: 0.78, pos: [9.2, 0, 4.6], rotY: PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sofaMeridian', slot: 'sofa', height: 0.78, pos: [9.2, 0, -1.4], rotY: PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sofaPulse', slot: 'sofa', height: 0.78, pos: [8.6, 0, -4.3], rotY: -2.91, shadow: [2.0, 0.95] },
-    { key: 'sofaGallery', slot: 'sofa', height: 0.78, pos: [6.9, 0, -2.45], rotY: -1.92, shadow: [2.0, 0.95] },
-    { key: 'sofaOrbit', slot: 'sofa', height: 0.78, pos: [7.0, 0, 2.0], rotY: -PI / 2, shadow: [2.0, 0.95] },
-    { key: 'sideAtelier', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 3.25], rotY: 0, shadow: [0.55, 0.55] },
-    { key: 'sideAtelierPlant', slot: 'succulent', height: 0.26, pos: [9.2, 0.5, 3.25], rotY: 0.4 },
-    { key: 'sideMeridian', slot: 'sideTable', height: 0.5, pos: [9.2, 0, 0.0], rotY: 0, shadow: [0.55, 0.55] },
-    { key: 'sideMeridianVase', slot: 'brassVase', height: 0.4, pos: [9.2, 0.5, 0.0], rotY: 0 },
+    // Cinema screening lounge: the modular L-sofa is procedural (cinemaLounge below);
+    // two accent armchairs face the west screens, a low table + ottoman serve the sofa.
+    { key: 'armCinemaGallery', slot: 'armChair', height: 0.9, pos: [6.3, 0, -3.3], rotY: -PI / 2 - 0.2, shadow: [0.95, 0.95] },
+    { key: 'armCinemaOrbit', slot: 'armChair', height: 0.9, pos: [6.3, 0, 3.9], rotY: -PI / 2 + 0.35, shadow: [0.95, 0.95] },
+    { key: 'cinemaTable', slot: 'coffeeTable', height: 0.38, pos: [9.95, 0, 1.25], rotY: 0, shadow: [0.8, 1.4] },
+    { key: 'cinemaTeaSet', slot: 'teaSet', height: 0.12, pos: [9.85, 0.38, 1.85], rotY: 0.4 },
+    { key: 'cinemaBooks', slot: 'books', height: 0.12, pos: [10.05, 0.38, 0.6], rotY: 1.3 },
+    { key: 'cinemaOttoman', slot: 'ottoman', height: 0.42, pos: [10.55, 0, 3.35], rotY: 0.3, shadow: [0.6, 0.6] },
     { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
     { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
     // Wing A: a sofa and round marble table facing the career timeline
@@ -52,6 +51,38 @@ export const FURNITURE = {
     { key: 'sideboardLBooks', slot: 'books', height: 0.16, pos: [3.55, 0.7, -2.6], rotY: 1.7 },
     { key: 'sideboardLPlant', slot: 'succulent', height: 0.28, pos: [3.55, 0.7, -1.9], rotY: 0.9 },
   ],
+
+  /**
+   * Cinema screening lounge: one modular upholstered L-sofa built from sections.
+   * Each section: center [x, z], length along its back, rotY (facing; 0 = +Z),
+   * arms at its local -x / +x ends. `seats` are sit anchors (pos = cushion center).
+   */
+  cinemaLounge: {
+    fabric: { color: '#6e6258', roughness: 0.92, sheen: 0.8, sheenRoughness: 0.55, sheenColor: '#d8c8b8' },
+    plinth: { color: '#1d1a17', height: 0.1, inset: 0.05 },
+    pillowColors: ['#b68a5c', '#3f4a55', '#cdbfa8'],
+    depth: 0.98,
+    seatHeight: 0.43,
+    cushionThickness: 0.17,
+    backHeight: 0.82,
+    backThickness: 0.24,
+    armWidth: 0.2,
+    armHeight: 0.62,
+    radius: 0.05,
+    sections: [
+      { key: 'main', center: [8.28, 1.4], length: 3.0, rotY: PI / 2, armLeft: true, armRight: false },
+      { key: 'return', center: [9.0, -0.55], length: 2.4, rotY: 0, armLeft: false, armRight: true },
+    ],
+    seats: [
+      { key: 'loungeMainA', pos: [8.3, 0, 0.45], rotY: PI / 2 },
+      { key: 'loungeMainB', pos: [8.3, 0, 1.45], rotY: PI / 2 },
+      { key: 'loungeMainC', pos: [8.3, 0, 2.4], rotY: PI / 2 },
+      { key: 'loungeReturn', pos: [9.6, 0, -0.5], rotY: 0 },
+    ],
+  },
+
+  /** Cinema control tablet on the screening-lounge coffee table. */
+  cinemaTablet: { pos: [10.1, 0.38, 1.3], rotY: -PI / 2, size: [0.3, 0.21], thickness: 0.008, bezel: 0.01, emissive: 1.4, canvas: [768, 538] },
 
   /** Sculpted planters: tapered body (lathe), rolled lip and dark soil. */
   planters: {

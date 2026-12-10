@@ -96,8 +96,29 @@ export const SCENE_CONFIG = {
   /** `backlight` = faint emissive glow of the printed acrylic (lit mostly by the track heads). */
   timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
-  skills: { position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#6b5f52' },
-  reception: { position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800 },
+  skills: {
+    position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#cdbd9f',
+    /** Angled illuminated skills display on the front half of the travertine plinth. */
+    displayDepth: 0.44,
+    /** Glass display vitrine on the back half with a rotating spatial-node artifact. */
+    vitrine: {
+      z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
+      frameColor: '#6a5236', glassOpacity: 0.12,
+      artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
+      uplightColor: '#ffc98e', lightIntensity: 0.6, lightDistance: 1.6, spinSpeed: 0.25,
+    },
+  },
+  reception: {
+    position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800,
+    /** Visitor Terminal display standing on the desk (offset [x, z] from the desk center). */
+    terminal: { offset: [0.72, -0.05], size: [0.46, 0.3], tilt: 0.2, standHeight: 0.07, emissive: 1.25, canvas: [920, 600] },
+    /** Desk dressing: [slot, x, z, height, rotY] relative to the desk center, on the top. */
+    props: [
+      ['deskLamp', -1.0, -0.12, 0.48, 0.6],
+      ['books', -0.45, -0.18, 0.12, 0.2],
+      ['woodenBowl', 0.2, -0.2, 0.08, 0],
+    ],
+  },
 
   contactShadow: { opacity: 0.42, y: 0.003, textureSize: 128 },
 
