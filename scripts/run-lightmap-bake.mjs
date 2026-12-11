@@ -64,6 +64,7 @@ run(process.execPath, [path.join(ROOT, 'scripts', 'export-museum-shell.mjs'), `-
 console.log(`▶ Baking with ${blender}`);
 console.log('  Cycles path tracing takes ~5–15 min on a GPU and 20–60 min on a CPU (128 spp).');
 console.log('  Quick preview: npm run bake:lightmaps -- --samples=32 --resolution=1024');
+console.log('  Keep the PC awake (no sleep). Interrupted? Re-run the same command with --resume to keep finished groups.');
 run(blender, [
   // --python-exit-code: a Python error fails the command instead of exiting 0.
   '--background', '--factory-startup', '--python-exit-code', '1', '--python', path.join(ROOT, 'scripts', 'bake_lightmaps.py'), '--',
