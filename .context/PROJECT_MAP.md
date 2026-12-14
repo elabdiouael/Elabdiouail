@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-10 17:04 · 50 files · ~14,517 tokens_
+_llm_extractor v3.0 · 2026-12-14 10:43 · 50 files · ~14,517 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 125, jsx 117, css 19, md 6, json 4, py 3, yaml 1
+**Files:** js 125, jsx 117, css 19, md 6, json 5, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -16,7 +16,7 @@ _llm_extractor v3.0 · 2026-12-10 17:04 · 50 files · ~14,517 tokens_
 ```
 Elabdiouail/
   .github/workflows/ (1 files omitted)
-  public/ (5 files omitted)
+  public/ (6 files omitted)
   scripts/ (8 files omitted)
   src/
     app/
@@ -1581,5 +1581,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 225 files — see `[omitted]` in Structure
+- omitted (budget): 226 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
