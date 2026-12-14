@@ -19,6 +19,7 @@ export function useStageDriver(ready) {
     if (!ready) return undefined;
     const parts = new Array(sections.length).fill(0);
     const triggers = sections.slice(1).map((s, i) =>
+      document.getElementById(s.id) &&
       ScrollTrigger.create({
         trigger: `#${s.id}`,
         start: 'top 92%',
@@ -43,7 +44,7 @@ export function useStageDriver(ready) {
       document.documentElement.addEventListener('pointerleave', onLeave);
     }
     return () => {
-      triggers.forEach((t) => t.kill());
+      triggers.forEach((t) => t && t.kill());
       page.kill();
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);

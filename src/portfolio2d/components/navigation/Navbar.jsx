@@ -7,6 +7,7 @@ import { usePortfolio } from '@/portfolio2d/context';
 import { KineticText } from '@/portfolio2d/components/animation/KineticText';
 import { Magnetic } from '@/portfolio2d/components/button/Magnetic';
 import { Monogram } from '@/portfolio2d/components/brand/Monogram';
+import { MenuIcon } from '@/portfolio2d/components/brand/icons';
 import { MoodSwitch } from '@/portfolio2d/components/button/MoodSwitch';
 import { SoundSwitch } from '@/portfolio2d/components/button/SoundSwitch';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
@@ -47,8 +48,9 @@ export function Navbar({ hasWebGL }) {
       <div className={styles.tools}>
         <MoodSwitch />
         <SoundSwitch />
-        <button type="button" className={styles.kbd} onClick={openPalette} aria-label="Open command palette (Ctrl or Command + K)" data-cursor="COMMANDS">
-          <span aria-hidden="true">⌘K</span>
+        <button type="button" className={styles.kbd} onClick={openPalette} aria-label="Open menu and command palette (Ctrl or Command + K)" data-cursor="COMMANDS">
+          <span className={styles.kbdKeys} aria-hidden="true">⌘K</span>
+          <span className={styles.kbdMenu} aria-hidden="true"><MenuIcon size={18} /></span>
         </button>
         {hasWebGL && (
           <Magnetic>

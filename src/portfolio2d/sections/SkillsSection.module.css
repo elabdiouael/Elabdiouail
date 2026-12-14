@@ -7,7 +7,11 @@
 
 .row {
   position: relative;
+  isolation: isolate;
   border-bottom: 1px solid var(--p2-line-strong);
+  background: color-mix(in srgb, var(--p2-bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
 }
 
 .row::before {

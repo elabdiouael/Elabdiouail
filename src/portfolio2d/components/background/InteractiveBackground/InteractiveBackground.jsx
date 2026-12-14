@@ -7,9 +7,11 @@ import { BackgroundField } from '@/portfolio2d/components/background/Interactive
 import { StageLights } from '@/portfolio2d/components/background/InteractiveBackground/StageLights';
 import { stageState } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
 import { ZelligeSwarm } from '@/portfolio2d/components/background/InteractiveBackground/ZelligeSwarm';
+import { useActiveSection } from '@/portfolio2d/hooks/useActiveSection';
 import styles from '@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground.module.css';
 
-const { stage } = PORTFOLIO2D_CONFIG;
+const { stage, sections } = PORTFOLIO2D_CONFIG;
+const SECTION_IDS = sections.map((s) => s.id);
 
 /** Gentle camera parallax toward the cursor. */
 function CameraRig() {
@@ -30,8 +32,9 @@ function CameraRig() {
  */
 export default function InteractiveBackground({ isTouch }) {
   const count = isTouch ? stage.tiles.mobile : stage.tiles.desktop;
+  const { active } = useActiveSection(SECTION_IDS);
   return (
-    <div className={styles.stage} aria-hidden="true">
+    <div className={styles.stage} data-calm={!stage.vividSections.includes(active)} aria-hidden="true">
       <Canvas
         dpr={[1, stage.maxDpr]}
         camera={{ fov: stage.camera.fov, position: [0, 0, stage.camera.z], near: 0.1, far: 60 }}

@@ -3,6 +3,12 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  transition: opacity 900ms ease;
+}
+
+/* Reading sections: the swarm steps back so copy stays crisp; hero, manifesto and finale stay vivid. */
+.stage[data-calm='true'] {
+  opacity: 0.62;
 }
 
 .stage canvas {
@@ -13,5 +19,15 @@
 @media (max-width: 899px) {
   .stage {
     opacity: 0.55;
+  }
+
+  .stage[data-calm='true'] {
+    opacity: 0.26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
   }
 }

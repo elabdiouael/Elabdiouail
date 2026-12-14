@@ -58,6 +58,13 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--p2-ink-3);
+  padding: 4px 9px;
+  border: 1px solid var(--p2-line);
+  border-radius: 999px;
+  background: var(--p2-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
   opacity: 0;
   transform: translateX(8px);
   transition: opacity 260ms ease, transform 400ms var(--ease-out-expo);

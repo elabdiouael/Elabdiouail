@@ -1,6 +1,11 @@
 .row {
   position: relative;
+  isolation: isolate;
   border-bottom: 1px solid var(--p2-line-strong);
+  /* Frosted plaster: the tile floor stays visible but blurred behind the copy. */
+  background: color-mix(in srgb, var(--p2-bg) 58%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
   transition: opacity 400ms ease;
 }
 

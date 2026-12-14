@@ -66,7 +66,7 @@ export function drawFallbackScreen(ctx, w, h, exhibit, t) {
     stroke: 'rgba(255,255,255,0.18)', color: '#e8eefa', size: h * 0.028,
   });
 
-  const badge = '▶  PLAY DEMO — Drop MP4 in /public/assets/videos/';
+  const badge = '▶  OPEN CASE STUDY';
   ctx.font = font(600, h * 0.026);
   const bw = ctx.measureText(badge).width + h * 0.06;
   const pulse = 0.75 + 0.25 * Math.sin(t * 2.4);

@@ -3,11 +3,14 @@
 import { ModalShell } from '@/ui/Inspect/ModalShell';
 import { useVideoAvailability } from '@/ui/Inspect/useVideoAvailability';
 import { VideoPlayer } from '@/ui/Inspect/VideoPlayer';
+import { ProjectPreview } from '@/portfolio2d/components/preview/ProjectPreview';
 import styles from './Modal.module.css';
 import playerStyles from './VideoPlayer.module.css';
 import theater from './TheaterModal.module.css';
 
-/** Full project breakdown with the real demo video (or a drop-in hint until the MP4 exists). */
+const IS_DEV = process.env.NODE_ENV !== 'production';
+
+/** Full project breakdown with the real demo video (or a coming-soon card until the MP4 exists). */
 export function TheaterModal({ exhibit }) {
   const status = useVideoAvailability(exhibit.videoUrl);
   const file = exhibit.videoUrl?.split('/').pop();
@@ -20,11 +23,12 @@ export function TheaterModal({ exhibit }) {
             <VideoPlayer src={exhibit.videoUrl} poster={exhibit.posterUrl} title={exhibit.title} />
           ) : (
             <div className={playerStyles.frame}>
-              <p className={playerStyles.placeholder}>
+              {status !== 'checking' && <ProjectPreview project={exhibit} active />}
+              <p className={`${playerStyles.placeholder} ${status === 'checking' ? '' : playerStyles.caption}`}>
                 {status === 'checking' ? 'Loading demo…' : (
                   <span>
-                    Demo video coming soon.<br />
-                    Drop <code>{file}</code> in <code>/public/assets/videos/</code> to play it here.
+                    Demo video coming soon — highlights and live links are right here.
+                    {IS_DEV && <><br />Drop <code>{file}</code> in <code>/public/assets/videos/</code> to play it here.</>}
                   </span>
                 )}
               </p>

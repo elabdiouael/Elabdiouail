@@ -25,7 +25,9 @@ export function CvDownload() {
       </div>
       {exists === false && (
         <p id="cv-hint" className={styles.hint}>
-          The PDF isn&apos;t published yet — add it at <code>/public/cv/cv.pdf</code> to enable the download.
+          {process.env.NODE_ENV !== 'production'
+            ? <>The PDF isn&apos;t published yet — add it at <code>/public/cv/cv.pdf</code> to enable the download.</>
+            : 'The full PDF is shared on request — the button above opens a pre-filled email.'}
         </p>
       )}
     </>

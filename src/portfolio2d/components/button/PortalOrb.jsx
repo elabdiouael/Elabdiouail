@@ -12,7 +12,7 @@ export function PortalOrb() {
   const mood = useMoodStore((s) => s.mood);
   const { goTo3D } = usePortfolio();
   return (
-    <div className={styles.portalWrap} data-fade>
+    <div id="finale" className={styles.portalWrap} data-fade>
       <p className={styles.portalLead}>Or step inside the living <em>3D museum</em> — walk the atrium, the career wing and the project cinema.</p>
       <Magnetic>
         <button type="button" className={styles.orb} onClick={() => goTo3D(null)} data-cursor="ENTER 3D">

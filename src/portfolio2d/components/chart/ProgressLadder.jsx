@@ -36,7 +36,7 @@ export function ProgressLadder({ overall, skills }) {
           return (
             <li key={t.id} style={{ left: `${t.min}%`, width: `${next - t.min}%` }} data-reached={overall >= t.min || undefined}>
               <span className={styles.tierName}>{t.label}</span>
-              <span className={styles.tierCount}>{count} skill{count === 1 ? '' : 's'}</span>
+              <span className={styles.tierCount}>{count ? `${count} skill${count === 1 ? '' : 's'}` : 'Behind me'}</span>
             </li>
           );
         })}

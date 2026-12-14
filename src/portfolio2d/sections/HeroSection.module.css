@@ -150,6 +150,21 @@
   .status {
     margin-left: 0;
   }
+
+  /* Phones: one tidy telemetry line (city + clock); coordinates and status pill go. */
+  .telemetry > span:nth-child(2) {
+    display: none;
+  }
+
+  .telemetry {
+    gap: 8px 18px;
+    font-size: 0.62rem;
+  }
+
+  .status {
+    flex-basis: 100%;
+    font-size: 0.64rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -90,6 +90,21 @@
   font-size: 0.72rem;
 }
 
+/* Touch / narrow screens have no ⌘K: the same button reads as a menu (the palette lists every section). */
+.kbdMenu {
+  display: none;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .kbdKeys {
+    display: none;
+  }
+
+  .kbdMenu {
+    display: grid;
+  }
+}
+
 .icon:hover,
 .kbd:hover {
   color: var(--p2-ink);

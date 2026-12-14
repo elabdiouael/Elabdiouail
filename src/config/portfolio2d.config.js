@@ -26,7 +26,8 @@ export const PORTFOLIO2D_CONFIG = {
     { id: 'lab', label: '3D Lab', formation: 'floor' },
     { id: 'timeline', label: 'Journey', formation: 'helix' },
     { id: 'exhibits', label: 'Work', formation: 'floor' },
-    { id: 'contact', label: 'Contact', formation: 'word' },
+    { id: 'contact', label: 'Contact', formation: 'storm' },
+    { id: 'finale', label: 'Museum portal', formation: 'word', nav: false },
   ],
 
   /**
@@ -195,23 +196,25 @@ export const PORTFOLIO2D_CONFIG = {
    */
   stage: {
     maxDpr: 1.5,
+    /** Sections where the swarm plays at full strength; elsewhere it steps back behind the copy. */
+    vividSections: ['atrium', 'manifesto', 'finale'],
     camera: { fov: 35, z: 11, parallax: 0.45 },
     tiles: { desktop: 520, mobile: 260, starShare: 0.34, size: 0.2, depth: 0.055 },
     morph: { scrub: 1.1, staggerPerTile: 0.35 },
     pointer: { radius: 1.6, push: 1.5, damp: 6 },
     spin: { velocityK: 0.004, decay: 3 },
     formations: {
-      rosette: { radius: 2.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 3.4, y: 0.35, mobileScale: 0.62 },
+      rosette: { radius: 2.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 3.4, y: 0.35, mobileY: 1.1, mobileScale: 0.55 },
       storm: { radius: 7.2, depth: 5, spin: 0.05 },
       sphere: { radius: 2.35, spin: 0.22, x: 3.1, mobileX: 0, mobileScale: 0.7 },
       helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
-      /** Contact: the tiles spell a word ("salam" = hello / peace). */
+      /** Finale (above the museum portal): the tiles spell a word ("salam" = hello / peace). */
       word: {
         text: 'SALAM',
         width: 8.2,
         y: 2.05,
-        mobileY: 1.2,
-        mobileScale: 0.42,
+        mobileY: 1.9,
+        mobileScale: 0.36,
         jitter: 0.08,
         tilt: 0.12,
         sway: 0.35,

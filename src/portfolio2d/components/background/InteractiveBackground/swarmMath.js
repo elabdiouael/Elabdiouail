@@ -33,7 +33,7 @@ export function groupTransform(name, f, t, ptr, narrow, out) {
   if (name === 'rosette') {
     e.set(ptr.y * 0.28, ptr.x * 0.4, t * f.spin);
     out.offset.x = narrow ? 0 : f.x;
-    out.offset.y = narrow ? 0 : f.y ?? 0;
+    out.offset.y = narrow ? f.mobileY ?? 0 : f.y ?? 0;
     out.scale = narrow ? f.mobileScale : 1;
   } else if (name === 'storm') {
     e.set(0, t * f.spin, 0);
