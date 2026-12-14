@@ -1,0 +1,136 @@
+/* Full museum map overlay (N). */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: rgba(244, 241, 234, 0.55);
+  backdrop-filter: blur(14px);
+  animation: fadeIn 0.28s ease both;
+}
+
+.sheet {
+  width: min(980px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 28px 32px 30px;
+  border: 1px solid rgba(43, 42, 40, 0.1);
+  border-radius: 22px;
+  background: #faf8f3;
+  box-shadow: 0 40px 90px -40px rgba(20, 18, 14, 0.55);
+  animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+}
+
+.title {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #1c1b19;
+}
+
+.close kbd {
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(43, 42, 40, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: #1c1b19;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+  border-color: #1e3a8a;
+  color: #1e3a8a;
+}
+
+.overlayPlan {
+  padding: 18px;
+  border-radius: 16px;
+  background: #efeae0;
+}
+
+.caption {
+  min-height: 1.5em;
+  margin: 14px 0 16px;
+  font-size: 15px;
+  color: #4d4840;
+}
+
+.caption strong {
+  color: #1c1b19;
+}
+
+.rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.room {
+  padding: 10px 16px;
+  border: 1px solid rgba(4, 120, 87, 0.35);
+  border-radius: 999px;
+  background: rgba(4, 120, 87, 0.06);
+  color: #035f45;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.room:hover,
+.room:focus-visible {
+  background: #047857;
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+
+@media (max-width: 760px) {
+  .sheet { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .sheet { animation: none; }
+  .room { transition: none; }
+}

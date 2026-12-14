@@ -25,7 +25,7 @@ export const PORTFOLIO2D_CONFIG = {
     { id: 'lab', label: '3D Lab', formation: 'floor' },
     { id: 'timeline', label: 'Journey', formation: 'helix' },
     { id: 'exhibits', label: 'Work', formation: 'floor' },
-    { id: 'contact', label: 'Contact', formation: 'rosette' },
+    { id: 'contact', label: 'Contact', formation: 'word' },
   ],
 
   /**
@@ -183,10 +183,22 @@ export const PORTFOLIO2D_CONFIG = {
     pointer: { radius: 1.6, push: 1.5, damp: 6 },
     spin: { velocityK: 0.004, decay: 3 },
     formations: {
-      rosette: { radius: 3.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 0, mobileScale: 0.62 },
+      rosette: { radius: 2.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 3.4, y: 0.35, mobileScale: 0.62 },
       storm: { radius: 7.2, depth: 5, spin: 0.05 },
       sphere: { radius: 2.35, spin: 0.22, x: 3.1, mobileX: 0, mobileScale: 0.7 },
       helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
+      /** Contact: the tiles spell a word ("salam" = hello / peace). */
+      word: {
+        text: 'SALAM',
+        width: 8.2,
+        y: 2.05,
+        mobileY: 1.2,
+        mobileScale: 0.42,
+        jitter: 0.08,
+        tilt: 0.12,
+        sway: 0.35,
+        sample: { font: '900 200px "Arial Black", "Helvetica Neue", Arial, sans-serif', canvasWidth: 1200, canvasHeight: 300, alphaCut: 128, minStep: 4 },
+      },
       floor: { cols: 26, spacing: 0.52, y: -3.1, tilt: 0.38, wave: 0.28, speed: 0.6 },
     },
     /** Tile palettes per mood: [red, green, travertine, brass, ink] weights → colors. */

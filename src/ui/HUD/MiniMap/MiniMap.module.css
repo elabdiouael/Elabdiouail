@@ -1,0 +1,83 @@
+/* Museum map: corner mini-map + full overlay. Matte plaster card, royal-blue / emerald pins. */
+
+.corner {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 20;
+  padding: 8px 8px 6px;
+  border: 1px solid rgba(43, 42, 40, 0.12);
+  border-radius: 14px;
+  background: rgba(250, 248, 243, 0.82);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 10px 30px -18px rgba(20, 18, 14, 0.5);
+  pointer-events: none;
+}
+
+.cornerHint {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6f685d;
+}
+
+.cornerHint kbd {
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.roomLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62px;
+  letter-spacing: 0.18px;
+  pointer-events: none;
+}
+
+.marker {
+  transition: opacity 0.4s ease;
+}
+
+.pin {
+  stroke: #faf8f3;
+  stroke-width: 0.08;
+}
+
+.pinHalo {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pinButton {
+  cursor: pointer;
+  outline: none;
+}
+
+.pinButton:hover .pinHalo,
+.pinButton:focus-visible .pinHalo,
+.pinActive .pinHalo {
+  opacity: 0.22;
+}
+
+@media (max-width: 760px) {
+  .corner { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  .pinHalo { transition: none; }
+}

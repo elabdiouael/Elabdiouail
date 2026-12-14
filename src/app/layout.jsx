@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from 'next/font/google';
+import { SITE_URL } from '@/config/site.config';
 import { PROFILE } from '@/data/cv';
 import './globals.css';
 
@@ -15,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${PROFILE.name} — Interactive Engineering Museum | 3D Portfolio`,
   description:
     'Walk through a photoreal contemporary museum: career timeline, CV and video exhibits of full-stack and real-time 3D engineering projects.',

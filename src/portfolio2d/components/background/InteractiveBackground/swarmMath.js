@@ -33,12 +33,17 @@ export function groupTransform(name, f, t, ptr, narrow, out) {
   if (name === 'rosette') {
     e.set(ptr.y * 0.28, ptr.x * 0.4, t * f.spin);
     out.offset.x = narrow ? 0 : f.x;
+    out.offset.y = narrow ? 0 : f.y ?? 0;
     out.scale = narrow ? f.mobileScale : 1;
   } else if (name === 'storm') {
     e.set(0, t * f.spin, 0);
   } else if (name === 'sphere') {
     e.set(0.35 + ptr.y * 0.2, t * f.spin + ptr.x * 0.5, 0);
     out.offset.x = narrow ? f.mobileX : f.x;
+    out.scale = narrow ? f.mobileScale : 1;
+  } else if (name === 'word') {
+    e.set(-ptr.y * f.tilt, ptr.x * f.tilt * 1.6 + Math.sin(t * f.sway) * f.tilt, 0);
+    out.offset.set(0, narrow ? f.mobileY : f.y, 0);
     out.scale = narrow ? f.mobileScale : 1;
   } else if (name === 'helix') {
     e.set(t * f.spin, 0, 0.12);

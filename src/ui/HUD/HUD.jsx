@@ -11,6 +11,8 @@ import { InspectLayer } from '@/ui/Inspect/InspectLayer';
 import { MoodPill } from '@/ui/HUD/MoodPill';
 import { PhotoMode } from '@/ui/HUD/PhotoMode';
 import { usePhotoStore } from '@/store/usePhotoStore';
+import { MapOverlay } from '@/ui/HUD/MiniMap/MapOverlay';
+import { MiniMap } from '@/ui/HUD/MiniMap/MiniMap';
 
 export function HUD({ isTouch }) {
   const photo = usePhotoStore((s) => s.active);
@@ -24,7 +26,9 @@ export function HUD({ isTouch }) {
       <TourNavigator isTouch={isTouch} />
       <SoundToggle />
       <PerfCounter />
+      <MiniMap />
       <PauseMenu />
+      <MapOverlay />
       <InspectLayer />
     </>
   );

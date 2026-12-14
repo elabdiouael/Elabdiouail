@@ -45,5 +45,6 @@ export const INTERACTION_CONFIG = {
     soundToggle: ['KeyM'],
     moodToggle: ['KeyL'],
     photoToggle: ['KeyP'],
+    mapToggle: ['KeyN'],
   },
 };

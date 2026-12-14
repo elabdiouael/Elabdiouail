@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { glyphPoints } from '@/portfolio2d/components/background/InteractiveBackground/glyphPoints';
 
 /**
  * Static target layouts for the zellige swarm. Each builder fills a position
@@ -97,7 +98,20 @@ function floor(n, f) {
   return out;
 }
 
-const BUILDERS = { rosette, storm, sphere, helix, floor };
+/** A word spelled in tiles (sampled from canvas type); falls back to the storm off-client. */
+function word(n, f) {
+  const glyphs = glyphPoints(f.text, n, f.sample);
+  if (!glyphs) return storm(n, { radius: f.width / 2, depth: 2 });
+  const out = alloc(n);
+  for (let i = 0; i < n; i += 1) {
+    v.set(glyphs.points[i * 2] * f.width, glyphs.points[i * 2 + 1] * f.width, (rand(i + 21) - 0.5) * f.jitter);
+    e.set((rand(i + 4) - 0.5) * f.jitter, (rand(i + 8) - 0.5) * f.jitter, i % 2 ? Math.PI / 4 : 0);
+    write(out, i, v, q.setFromEuler(e));
+  }
+  return out;
+}
+
+const BUILDERS = { rosette, storm, sphere, helix, floor, word };
 
 /** Builds every formation once for `n` tiles. */
 export function buildFormations(n, config) {
