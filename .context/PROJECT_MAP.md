@@ -1,33 +1,33 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-14 14:17 · 33 files · ~14,673 tokens_
+_llm_extractor v3.0 · 2026-12-14 14:31 · 31 files · ~14,087 tokens_
 
-> **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
+> **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 176, js 161, css 59, md 6, json 5, py 3, yaml 2
+**Files:** jsx 176, js 161, css 59, md 6, json 5, yaml 3, py 3
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
+- api: `/og.png [GET]`
 
 ## Structure
 ```
 Elabdiouail/
-  .github/workflows/ (2 files omitted)
+  .github/workflows/ (3 files omitted)
   public/ (6 files omitted)
   scripts/ (8 files omitted)
   src/
     app/
+      og.png/ (1 files omitted)
       layout.jsx
       page.jsx [sig]
       globals.css [omitted]
-      opengraph-image.js [omitted]
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
-      assets.config.js
       atmosphere.config.js
       audio.config.js
       decor.config.js
@@ -44,6 +44,7 @@ Elabdiouail/
       scene.config.js
       site.config.js
       visitor.config.js
+      assets.config.js [omitted]
       furniture.config.js [omitted]
       portfolio2d.config.js [omitted]
     data/ (7 files omitted)
@@ -114,8 +115,7 @@ Elabdiouail/
       normalizeAndGroundModel.js [sig]
       … +8 files omitted
   README.md
-  next.config.mjs
-  … +6 files omitted
+  … +7 files omitted
 ```
 
 ## Files
@@ -164,7 +164,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Sharing & CI
 
-- Open Graph and Twitter cards are generated at build time (`src/app/opengraph-image.js`, `src/lib/shareCard.js`, palette in `src/config/og.config.js`). Set `NEXT_PUBLIC_SITE_URL` in production so their URLs are absolute (Vercel's production domain is picked up automatically).
+- Open Graph and Twitter cards are generated at build time (`src/app/og.png/route.js`, `src/lib/shareCard.js`, palette in `src/config/og.config.js`). Set `NEXT_PUBLIC_SITE_URL` in production so their URLs are absolute (Vercel's production domain is picked up automatically).
 - `.github/workflows/ci.yml` runs `npm run lint` and `npm run build` on every push and pull request.
 - Textures are re-encoded JPEGs (4:4:4 for normal / ARM maps) and the HDRI is 1k (environment lighting only, never shown as a background), keeping `public/` around 15 MB.
 
@@ -179,6 +179,12 @@ npm install
 npm run dev
 ```
 
+GitHub Pages (static export under `/<repo>/`, deployed by `.github/workflows/pages.yml`; set *Settings → Pages → Source* to **GitHub Actions**):
+
+```bash
+npm run build:pages   # → out/
+```
+
 Production verification:
 
 ```bash
@@ -187,21 +193,12 @@ npm run build
 ```
 ````
 
-### next.config.mjs
-```js
-const nextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  devIndicators: false,
-};
-
-export default nextConfig;
-```
-
 ### src/app/layout.jsx
 ```jsx
 import { Geist, Geist_Mono } from 'next/font/google';
-import { SITE_URL } from '@/config/site.config';
+import { OG_CONFIG } from '@/config/og.config';
+import { SITE_URL, publicUrl } from '@/config/site.config';
+import { shareCardAlt } from '@/lib/shareCard';
 import { PROFILE } from '@/data/cv';
 import './globals.css';
 
@@ -216,6 +213,8 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
 });
+
+const shareImages = [{ url: publicUrl('/og.png'), ...OG_CONFIG.size, alt: shareCardAlt }];
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -238,12 +237,14 @@ export const metadata = {
       'Step inside a sunlit travertine-and-concrete museum where engineering projects play on museum-grade video walls.',
     type: 'website',
     locale: 'en_US',
+    images: shareImages,
   },
   twitter: {
     card: 'summary_large_image',
     title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:
       'Explorable first-person 3D portfolio built with Next.js App Router and React Three Fiber.',
+    images: shareImages,
   },
   robots: {
     index: true,
@@ -284,66 +285,6 @@ const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
 
 export default function GalleryPage() { … }
-```
-
-### src/config/assets.config.js
-```js
-const TEX = '/assets/textures';
-const MODELS = '/assets/models';
-
-const pbrSet = (id, res, albedoMean = null) => ({
-  albedoMean,
-  map: `${TEX}/${id}/${id}_diff_${res}.jpg`,
-  normalMap: `${TEX}/${id}/${id}_nor_gl_${res}.jpg`,
-  arm: `${TEX}/${id}/${id}_arm_${res}.jpg`,
-});
-
-export const ASSETS_CONFIG = {
-  dracoDecoderPath: '/draco/',
-  hdri: '/assets/hdri/kloofendal_43d_clear_1k.hdr',
-
-  textures: {
-    floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),
-    concrete: pbrSet('concrete_wall_008', '2k', [0.265, 0.236, 0.161]),
-    plaster: pbrSet('white_plaster_02', '1k', [0.27, 0.244, 0.197]),
-    oak: pbrSet('oak_veneer_01', '1k', [0.358, 0.21, 0.097]),
-    leather: pbrSet('brown_leather', '1k', [0.082, 0.027, 0.005]),
-  },
-
-  models: {
-    loungeChair: { path: `${MODELS}/mid_century_lounge_chair.glb`, physical: { clearcoat: 0.22, clearcoatRoughness: 0.45 } },
-    armChair: { path: `${MODELS}/modern_arm_chair_01.glb`, physical: { clearcoat: 0.2, clearcoatRoughness: 0.45 } },
-    coffeeTable: { path: `${MODELS}/modern_coffee_table_01.glb` },
-    plantTall: { path: `${MODELS}/potted_plant_02.glb` },
-    plantBushy: {
-      path: `${MODELS}/pachira_aquatica_01.glb`,
-      nodes: ['pachira_aquatica_01_bark_b', 'pachira_aquatica_01_leaves_b'],
-    },
-    plantCalathea: { path: `${MODELS}/calathea_orbifolia_01.glb`, nodes: ['calathea_orbifolia_01_a'] },
-    bust: { path: `${MODELS}/marble_bust_01.glb` },
-    vaseA: { path: `${MODELS}/ceramic_vase_03.glb` },
-    vaseB: { path: `${MODELS}/ceramic_vase_04.glb` },
-    books: {
-      path: `${MODELS}/book_encyclopedia_set_01.glb`,
-      nodes: Array.from({ length: 7 }, (_, i) => `book_encyclopedia_set_01_book${String(i + 1).padStart(2, '0')}`),
-    },
-    deskLamp: { path: `${MODELS}/desk_lamp_arm_01.glb` },
-    sofa: { path: `${MODELS}/sofa_02.glb`, physical: { clearcoat: 0.32, clearcoatRoughness: 0.4 } },
-    sideTable: { path: `${MODELS}/side_table_01.glb` },
-    roundTable: { path: `${MODELS}/coffee_table_round_01.glb` },
-    sideboard: { path: `${MODELS}/modern_wooden_cabinet.glb` },
-    succulent: { path: `${MODELS}/potted_plant_04.glb`, nodes: ['potted_plant_04_dirt', 'potted_plant_04_plant', 'potted_plant_04_pot'] },
-    ceramicPot: { path: `${MODELS}/ceramic_pot.glb` },
-    brassVase: { path: `${MODELS}/brass_vase_01.glb` },
-    ottoman: { path: `${MODELS}/Ottoman_01.glb`, physical: { sheen: 0.6, sheenRoughness: 0.6 } },
-    teaSet: { path: `${MODELS}/tea_set_01.glb` },
-    woodenBowl: { path: `${MODELS}/wooden_bowl_02.glb` },
-    rockMoss: { path: `${MODELS}/rock_moss_set_01.glb` },
-    boulder: { path: `${MODELS}/rock_07.glb` },
-  },
-
-  modelEnvMapIntensity: 1.0,
-};
 ```
 
 ### src/config/atmosphere.config.js
@@ -506,6 +447,8 @@ export const DOORS_CONFIG = {
 
 ### src/config/gi.config.js
 ```js
+import { publicUrl } from '@/config/site.config';
+
 export const GI_CONFIG = {
   procedural: {
     floorReach: 0.45,
@@ -528,7 +471,7 @@ export const GI_CONFIG = {
   },
 
   baked: {
-    manifestUrl: '/assets/baked/bake-manifest.json',
+    manifestUrl: publicUrl('/assets/baked/bake-manifest.json'),
     shellVersion: 2,
     lightMapIntensity: 0.42,
     fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },
@@ -539,6 +482,7 @@ export const GI_CONFIG = {
 
 ### src/config/interaction.config.js
 ```js
+import { publicUrl } from '@/config/site.config';
 export const INTERACTION_CONFIG = {
   focusDistance: 6.5,
   raycastIntervalMs: 100,
@@ -556,7 +500,7 @@ export const INTERACTION_CONFIG = {
   },
 
   cv: {
-    pdfUrl: '/cv/cv.pdf',
+    pdfUrl: publicUrl('/cv/cv.pdf'),
   },
 
   tour: {
@@ -1192,6 +1136,10 @@ export const SCENE_CONFIG = {
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000');
+
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export const publicUrl = (path) => `${BASE_PATH}${path}`;
 ```
 
 ### src/config/visitor.config.js
@@ -1457,5 +1405,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 379 files — see `[omitted]` in Structure
+- omitted (budget): 382 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
