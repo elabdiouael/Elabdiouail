@@ -36,7 +36,7 @@ export function groupTransform(name, f, t, ptr, narrow, out) {
     out.offset.y = narrow ? f.mobileY ?? 0 : f.y ?? 0;
     out.scale = narrow ? f.mobileScale : 1;
   } else if (name === 'storm') {
-    e.set(0, t * f.spin, 0);
+    e.set(ptr.y * 0.06, Math.sin(t * f.swingSpeed) * f.swing + ptr.x * 0.08, 0);
   } else if (name === 'sphere') {
     e.set(0.35 + ptr.y * 0.2, t * f.spin + ptr.x * 0.5, 0);
     out.offset.x = narrow ? f.mobileX : f.x;

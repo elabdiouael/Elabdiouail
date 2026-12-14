@@ -205,7 +205,8 @@ export const PORTFOLIO2D_CONFIG = {
     spin: { velocityK: 0.004, decay: 3 },
     formations: {
       rosette: { radius: 2.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 3.4, y: 0.35, mobileY: 1.1, mobileScale: 0.55 },
-      storm: { radius: 7.2, depth: 5, spin: 0.05 },
+      /** Sways (swing radians, speed) instead of spinning so tiles never sweep into the lens. */
+      storm: { radius: 7.2, depth: 5, swing: 0.28, swingSpeed: 0.22 },
       sphere: { radius: 2.35, spin: 0.22, x: 3.1, mobileX: 0, mobileScale: 0.7 },
       helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
       /** Finale (above the museum portal): the tiles spell a word ("salam" = hello / peace). */
