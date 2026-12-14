@@ -145,8 +145,25 @@ export const PORTFOLIO2D_CONFIG = {
     orbit: { minDistance: 3.6, maxDistance: 11, damping: 0.08, autoRotateSpeed: 1.4 },
     explodeDamp: 5,
     lightDefaultDeg: 40,
+    /** Base glazes of the built-in models (the swatches recolor the main shell only). */
+    modelColors: {
+      coreShell: '#2a2c31',
+      ledGreen: '#0a6b3b',
+      ledGreenGlow: '#1fbf6a',
+      ledRed: '#b3202a',
+      ledRedGlow: '#ff3b3f',
+      coreSpine: '#b3202a',
+      coreSpineGlow: '#e02a30',
+      medallionGlaze: '#b3202a',
+      medallionStone: '#e9e1d2',
+      medallionAccent: '#0a6b3b',
+      medallionBrass: '#c39a5a',
+    },
     maxDpr: 1.5,
   },
+
+  /** 2D accents alternate Moroccan red and green unless a project sets its own. */
+  workAccents: ['#b3202a', '#0a6b3b'],
 
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },

@@ -7,7 +7,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
 
-const { coreLayers, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+const { coreLayers, explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
 const GAP = 0.42;
 const SPREAD = 0.48;
 
@@ -20,10 +20,10 @@ export function EngineeringCore({ color, finish, wireframe, explode }) {
   const slabs = useRef([]);
   const spine = useRef(null);
   const [hover, setHover] = useState(null);
-  const shell = useLabMaterial({ color, base: '#2a2c31', finish, wireframe });
-  const led = useLabMaterial({ color: null, base: '#0a6b3b', finish: 'glaze', wireframe, emissive: '#1fbf6a' });
-  const ledHot = useLabMaterial({ color: null, base: '#b3202a', finish: 'glaze', wireframe, emissive: '#ff3b3f' });
-  const core = useLabMaterial({ color: null, base: '#b3202a', finish: 'glaze', wireframe, emissive: '#e02a30' });
+  const shell = useLabMaterial({ color, base: C.coreShell, finish, wireframe });
+  const led = useLabMaterial({ color: null, base: C.ledGreen, finish: 'glaze', wireframe, emissive: C.ledGreenGlow });
+  const ledHot = useLabMaterial({ color: null, base: C.ledRed, finish: 'glaze', wireframe, emissive: C.ledRedGlow });
+  const core = useLabMaterial({ color: null, base: C.coreSpine, finish: 'glaze', wireframe, emissive: C.coreSpineGlow });
   const mid = (coreLayers.length - 1) / 2;
 
   useFrame((_, delta) => {

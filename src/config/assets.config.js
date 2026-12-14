@@ -19,7 +19,7 @@ const pbrSet = (id, res, albedoMean = null) => ({
 
 export const ASSETS_CONFIG = {
   dracoDecoderPath: '/draco/',
-  hdri: '/assets/hdri/kloofendal_43d_clear_2k.hdr',
+  hdri: '/assets/hdri/kloofendal_43d_clear_1k.hdr',
 
   textures: {
     floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),

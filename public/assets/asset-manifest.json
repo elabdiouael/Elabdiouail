@@ -4,7 +4,7 @@
   "hdri": {
     "sky": {
       "id": "kloofendal_43d_clear",
-      "path": "/assets/hdri/kloofendal_43d_clear_2k.hdr",
+      "path": "/assets/hdri/kloofendal_43d_clear_1k.hdr",
       "license": "CC0",
       "source": "https://polyhaven.com/a/kloofendal_43d_clear"
     }
