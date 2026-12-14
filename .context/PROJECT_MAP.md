@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-14 10:43 · 50 files · ~14,517 tokens_
+_llm_extractor v3.0 · 2026-12-14 11:15 · 36 files · ~14,529 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand
-**Files:** js 125, jsx 117, css 19, md 6, json 5, py 3, yaml 1
+**Files:** jsx 159, js 143, css 41, md 6, json 5, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -37,30 +37,25 @@ Elabdiouail/
       mood.config.js
       museum.config.js
       player.config.js
+      portfolio2d.config.js
       quality.config.js
       scene.config.js
       visitor.config.js
       furniture.config.js [omitted]
     data/ (5 files omitted)
     hooks/ (6 files omitted)
-    lib/
-      audio/
-        audioCore.js [sig]
-        foley.js [sig]
-        footsteps.js [sig]
-        zoneAmbience.js [sig]
-      ambientSoundscape.js [sig]
-      doorSound.js [sig]
-      exhibitPrompt.js
-      getExhibitViewpoint.js [sig]
-      guidedTarget.js [sig]
-      moodState.js [sig]
-      pointerLock.js [sig]
-      shadowRefresh.js
-      teleport.js [sig]
-      viewPreset.js [sig]
-      visitorEvents.js [sig]
-      walkableArea.js [sig]
+    lib/ (16 files omitted)
+    portfolio2d/
+      components/ (28 files omitted)
+      hooks/ (11 files omitted)
+      sections/ (23 files omitted)
+      webgl/
+        ArtifactModel.jsx [sig]
+        … +10 files omitted
+      zellige/ (5 files omitted)
+      Portfolio2D.jsx [omitted]
+      Portfolio2D.module.css [omitted]
+      context.js [omitted]
     scene/
       Player/
         CameraController.jsx [sig]
@@ -282,12 +277,12 @@ import { ProjectsList } from '@/ui/Fallback/ProjectsList';
 import { HUD } from '@/ui/HUD/HUD';
 import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
+import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './page.module.css';
 
-const Experience = dynamic(() => import('@/scene/Experience'), {
-  ssr: false,
-});
+const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
+const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
 
 export default function GalleryPage() { … }
 ```
@@ -940,6 +935,106 @@ export const PLAYER_CONFIG = {
 };
 ```
 
+### src/config/portfolio2d.config.js
+```js
+export const PORTFOLIO2D_CONFIG = {
+  routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900 },
+
+  sections: [
+    { id: 'atrium', label: 'Atrium' },
+    { id: 'about', label: 'About' },
+    { id: 'exhibits', label: 'Exhibits' },
+    { id: 'timeline', label: 'Timeline' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'contact', label: 'Contact' },
+  ],
+
+  moods: {
+    morning: {
+      '--p2-bg': '#f4f1ea', '--p2-bg-deep': '#ebe5d8', '--p2-surface': '#fcfbf8',
+      '--p2-glass': 'rgba(252, 251, 248, 0.82)', '--p2-ink': '#17191c', '--p2-ink-2': '#4a5058',
+      '--p2-ink-3': '#737a84', '--p2-line': 'rgba(23, 25, 28, 0.12)', '--p2-line-strong': 'rgba(23, 25, 28, 0.26)',
+      '--p2-blue': '#1e3a8a', '--p2-emerald': '#047857', '--p2-brass': '#b8935a',
+      '--p2-glow': 'rgba(30, 58, 138, 0.16)', '--p2-shadow': '0 24px 60px rgba(20, 23, 28, 0.09)',
+      '--p2-on-accent': '#fcfbf8',
+    },
+    golden: {
+      '--p2-bg': '#f3eadb', '--p2-bg-deep': '#eadcc4', '--p2-surface': '#fbf5ea',
+      '--p2-glass': 'rgba(251, 245, 234, 0.8)', '--p2-ink': '#1d1914', '--p2-ink-2': '#54493c',
+      '--p2-ink-3': '#81725f', '--p2-line': 'rgba(60, 40, 20, 0.14)', '--p2-line-strong': 'rgba(60, 40, 20, 0.28)',
+      '--p2-blue': '#1e3a8a', '--p2-emerald': '#0f6b4f', '--p2-brass': '#b8823f',
+      '--p2-glow': 'rgba(196, 140, 66, 0.22)', '--p2-shadow': '0 24px 60px rgba(90, 58, 20, 0.13)',
+      '--p2-on-accent': '#fbf5ea',
+    },
+    night: {
+      '--p2-bg': '#121316', '--p2-bg-deep': '#0d0e10', '--p2-surface': '#1b1d22',
+      '--p2-glass': 'rgba(27, 29, 34, 0.78)', '--p2-ink': '#ede7dc', '--p2-ink-2': '#b9b1a4',
+      '--p2-ink-3': '#8a8378', '--p2-line': 'rgba(237, 231, 220, 0.12)', '--p2-line-strong': 'rgba(237, 231, 220, 0.26)',
+      '--p2-blue': '#8ea6ec', '--p2-emerald': '#3cb98f', '--p2-brass': '#dfb466',
+      '--p2-glow': 'rgba(223, 180, 102, 0.2)', '--p2-shadow': '0 24px 70px rgba(0, 0, 0, 0.45)',
+      '--p2-on-accent': '#121316',
+    },
+  },
+
+  motion: {
+    entranceMs: 650, entranceSessionKey: 'p2-entrance-seen',
+    wipeMs: 720, revealThreshold: 0.14,
+    paletteHotkey: 'k', toastMs: 2200, decodeMs: 360, decodeGlyphs: '◇◆✦✧+×/\\|=#',
+  },
+
+  hover: {
+    magnetStrength: 0.32,
+    tiltMaxDeg: 7, tiltPerspective: 1000,
+    cursorLerp: 0.18,
+    previewDelayMs: 140,
+  },
+
+  zellige: {
+    khatamPoints: 8, sixteenInner: 0.78,
+    friezeTile: 28, sebkaCell: 46, strokeWidth: 1,
+  },
+
+  arch: { spring: 0.42, segments: 28 },
+
+  telemetry: { coords: '34.68°N · 1.91°W', timeZone: 'Africa/Casablanca' },
+
+  metrics: [
+    { value: 100, suffix: 'k+', label: 'records per ETL run' },
+    { value: 7, suffix: '+', label: 'production platforms' },
+    { value: 70, suffix: '', label: 'table clinic migration' },
+    { value: 6, suffix: '', label: 'flagship exhibits' },
+  ],
+
+  track: { maxSkewDeg: 4, skewPerPx: 0.12, skewDamp: 0.18, cardWidth: 'min(78vw, 520px)' },
+
+  skills: {
+    nodes: [[33, 25], [83, 25], [17, 75], [67, 75]],
+    links: [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3]],
+  },
+
+  contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
+
+  timelineFilters: {
+    All: null,
+    Experience: ['Experience', 'Current', 'Internship', 'Milestone'],
+    Education: ['Education'],
+  },
+
+  webgl: {
+    maxDpr: 1.5,
+    hero: {
+      tiles: 16, ringRadius: 1.32, ringTube: 0.012, bevel: 0.035, depth: 0.09,
+      tiltMax: 0.35, damp: 4, spin: 0.08, fov: 34, cameraZ: 5.2,
+      colors: { blue: '#1e3a8a', emerald: '#047857', travertine: '#f1ebe0', brass: '#b8935a' },
+      brassGlow: { morning: 0, golden: 0.12, night: 0.55 },
+      envIntensity: { morning: 1.0, golden: 1.1, night: 0.45 },
+    },
+    relief: { cols: 36, rows: 6, tile: 0.22, gap: 0.018, waveHeight: 0.07, radius: 1.1, damp: 6 },
+    artifact: { slot: 'bust', height: 1.6, spinPerScroll: 3.2, idleSpin: 0.12 },
+  },
+};
+```
+
 ### src/config/quality.config.js
 ```js
 export const QUALITY_PRESETS = {
@@ -1199,192 +1294,23 @@ export const VISITOR_CONFIG = {
 };
 ```
 
-### src/lib/ambientSoundscape.js · signatures only
-```js
-import { ATMOSPHERE } from '@/config/atmosphere.config';
+### src/portfolio2d/webgl/ArtifactModel.jsx · signatures only
+```jsx
+'use client';
 
-let ctx = null;
-let master = null;
-
-function brownNoiseBuffer(context) { … }
-
-function build() { … }
-
-export function setAmbientSound(on) { … }
-
-export function getSharedAudioContext() { … }
-```
-
-### src/lib/doorSound.js · signatures only
-```js
-import { DOORS_CONFIG } from '@/config/doors.config';
-import { getSharedAudioContext } from '@/lib/ambientSoundscape';
-
-let noiseBuffer = null;
-
-function whiteNoise(ctx) { … }
-
-export function playDoorGlide(opening) { … }
-```
-
-### src/lib/exhibitPrompt.js
-```js
-const VERBS = {
-  project: 'Watch Project',
-  timeline: 'Read Milestone',
-  cvHeader: 'Open CV',
-  skills: 'View Skills',
-  about: 'Meet the Engineer',
-  terminal: 'Open Visitor Terminal',
-};
-
-export const exhibitPrompt = (exhibit) => (exhibit ? VERBS[exhibit.kind] || 'Inspect' : '');
-```
-
-### src/lib/getExhibitViewpoint.js · signatures only
-```js
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
-import { facingNormal } from '@/data/placements';
+import { ASSETS_CONFIG } from '@/config/assets.config';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { motionAllowed } from '../hooks/useMotionPrefs';
 
-export function getExhibitViewpoint(exhibit) { … }
-```
+const A = PORTFOLIO2D_CONFIG.webgl.artifact;
 
-### src/lib/guidedTarget.js · signatures only
-```js
-import { getExhibitById, TOUR_STOPS } from '@/data/exhibitRegistry';
+function grounded(object, height) { … }
 
-export const GUIDED_PHASES = new Set(['tour', 'inspect']);
-
-export function guidedExhibit({ phase, tourIndex, inspectId }) { … }
-```
-
-### src/lib/moodState.js · signatures only
-```js
-import * as THREE from 'three';
-import { MOOD_CONFIG } from '@/config/mood.config';
-
-function snapshot(m) { … }
-
-export const moodSnapshot = (key) => snapshot(MOOD_CONFIG.moods[key]);
-
-export const moodState = { ...snapshot(MOOD_CONFIG.moods[MOOD_CONFIG.defaultMood]), fading: false, version: 0 };
-
-export function blendMood(a, b, t) { … }
-
-export function currentMood() { … }
-```
-
-### src/lib/pointerLock.js · signatures only
-```js
-export function requestGalleryPointerLock() { … }
-
-export function releaseGalleryPointerLock() { … }
-```
-
-### src/lib/shadowRefresh.js
-```js
-export const shadowRefresh = { frames: 0 };
-
-export function requestShadowRefresh(frames = 2) {
-  shadowRefresh.frames = Math.max(shadowRefresh.frames, frames);
-}
-```
-
-### src/lib/teleport.js · signatures only
-```js
-import { PLAYER_CONFIG } from '@/config/player.config';
-
-let pending = null;
-
-export function requestTeleport(name) { … }
-
-export function consumeTeleport() { … }
-```
-
-### src/lib/viewPreset.js · signatures only
-```js
-import { PLAYER_CONFIG } from '@/config/player.config';
-
-export function readViewPreset() { … }
-```
-
-### src/lib/visitorEvents.js · signatures only
-```js
-const listeners = new Map();
-
-export function onVisitorEvent(type, fn) { … }
-
-export function emitVisitorEvent(type, payload) { … }
-```
-
-### src/lib/walkableArea.js · signatures only
-```js
-import * as THREE from 'three';
-import { MUSEUM } from '@/config/museum.config';
-import { PLAYER_CONFIG } from '@/config/player.config';
-
-const ZONES = Object.values(MUSEUM.zones);
-
-export function clampWalkableXZ(x, z) { … }
-```
-
-### src/lib/audio/audioCore.js · signatures only
-```js
-import { AUDIO_CONFIG } from '@/config/audio.config';
-import { getSharedAudioContext } from '@/lib/ambientSoundscape';
-
-let bus = null;
-let noise = null;
-
-export function noiseBuffer(ctx) { … }
-
-function impulse(ctx) { … }
-
-export function getAudioBus() { … }
-
-export function oneShot(b, gain, sendLevel, seconds) { … }
-```
-
-### src/lib/audio/foley.js · signatures only
-```js
-import { AUDIO_CONFIG } from '@/config/audio.config';
-import { getAudioBus, noiseBuffer, oneShot } from './audioCore';
-
-export function playLeatherCreak(sitting = true) { … }
-
-export function playInspectClick() { … }
-```
-
-### src/lib/audio/footsteps.js · signatures only
-```js
-import { AUDIO_CONFIG } from '@/config/audio.config';
-import { FURNITURE } from '@/config/furniture.config';
-import { getAudioBus, noiseBuffer, oneShot } from './audioCore';
-
-const inRect = (x, z, [x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
-
-export function surfaceAt(x, z) { … }
-
-export function playFootstep(surface, intensity = 1) { … }
-```
-
-### src/lib/audio/zoneAmbience.js · signatures only
-```js
-import { AUDIO_CONFIG } from '@/config/audio.config';
-import { getAudioBus, noiseBuffer } from './audioCore';
-
-let layers = null;
-
-function panner(ctx, [x, y, z], refDistance) { … }
-
-function chirp(ctx, out) { … }
-
-function build(b) { … }
-
-const set = (param, value, ctx, lambda) => param.setTargetAtTime(value, ctx.currentTime, 1 / lambda);
-
-export function updateAmbience(state) { … }
+export function ArtifactModel({ host }) { … }
 ```
 
 ### src/scene/Player/CameraController.jsx · signatures only
@@ -1495,6 +1421,7 @@ import { create } from 'zustand';
 import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
+import { requestExhibitTeleport } from '@/lib/teleport';
 
 function readStoredQuality() { … }
 
@@ -1581,5 +1508,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 226 files — see `[omitted]` in Structure
+- omitted (budget): 322 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
