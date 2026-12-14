@@ -1,3 +1,4 @@
+import { publicUrl } from '@/config/site.config';
 /**
  * The 2D Architectural Portfolio (src/portfolio2d): mode routing, mood tokens,
  * motion timings, hover strengths, zellige geometry and the WebGL accents.
@@ -117,8 +118,8 @@ export const PORTFOLIO2D_CONFIG = {
     models: [
       { id: 'core', label: 'Engineering Core', note: 'Hover a layer: the stack I ship with', kind: 'core' },
       { id: 'medallion', label: 'Zellige Medallion', note: 'Hand-cut khatam rings, glazed', kind: 'medallion' },
-      { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: '/assets/models/marble_bust_01.glb', height: 2.2 },
-      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: '/assets/models/ceramic_vase_03.glb', height: 2 },
+      { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: publicUrl('/assets/models/marble_bust_01.glb'), height: 2.2 },
+      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: publicUrl('/assets/models/ceramic_vase_03.glb'), height: 2 },
     ],
     swatches: [
       { id: 'original', label: 'Original', color: null },

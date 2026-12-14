@@ -1,6 +1,7 @@
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROJECTS_CONTENT } from '@/data/museumContent';
 import { wallMount } from '@/data/placements';
+import { publicUrl } from '@/config/site.config';
 
 const { station, colors } = SCENE_CONFIG;
 // Origin = point on the finished wall face at screen-center height; local +Z points into the room.
@@ -25,7 +26,7 @@ const MOUNTS = [
  */
 const toExhibit = (p, i) => ({
   ...p,
-  videoUrl: `/assets/videos/project-${i + 1}.mp4`,
+  videoUrl: publicUrl(`/assets/videos/project-${i + 1}.mp4`),
   posterUrl: null,
   liveUrl: p.liveUrl ?? null,
   githubUrl: p.githubUrl ?? 'https://github.com/elabdiouael',

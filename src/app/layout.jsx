@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from 'next/font/google';
-import { SITE_URL } from '@/config/site.config';
+import { OG_CONFIG } from '@/config/og.config';
+import { SITE_URL, publicUrl } from '@/config/site.config';
+import { shareCardAlt } from '@/lib/shareCard';
 import { PROFILE } from '@/data/cv';
 import './globals.css';
 
@@ -14,6 +16,9 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
 });
+
+/** Share card from the /og.png route; publicUrl keeps it right under a sub-path (GitHub Pages). */
+const shareImages = [{ url: publicUrl('/og.png'), ...OG_CONFIG.size, alt: shareCardAlt }];
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,12 +41,14 @@ export const metadata = {
       'Step inside a sunlit travertine-and-concrete museum where engineering projects play on museum-grade video walls.',
     type: 'website',
     locale: 'en_US',
+    images: shareImages,
   },
   twitter: {
     card: 'summary_large_image',
     title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:
       'Explorable first-person 3D portfolio built with Next.js App Router and React Three Fiber.',
+    images: shareImages,
   },
   robots: {
     index: true,

@@ -40,7 +40,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Sharing & CI
 
-- Open Graph and Twitter cards are generated at build time (`src/app/opengraph-image.js`, `src/lib/shareCard.js`, palette in `src/config/og.config.js`). Set `NEXT_PUBLIC_SITE_URL` in production so their URLs are absolute (Vercel's production domain is picked up automatically).
+- Open Graph and Twitter cards are generated at build time (`src/app/og.png/route.js`, `src/lib/shareCard.js`, palette in `src/config/og.config.js`). Set `NEXT_PUBLIC_SITE_URL` in production so their URLs are absolute (Vercel's production domain is picked up automatically).
 - `.github/workflows/ci.yml` runs `npm run lint` and `npm run build` on every push and pull request.
 - Textures are re-encoded JPEGs (4:4:4 for normal / ARM maps) and the HDRI is 1k (environment lighting only, never shown as a background), keeping `public/` around 15 MB.
 
@@ -53,6 +53,12 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 ```bash
 npm install
 npm run dev
+```
+
+GitHub Pages (static export under `/<repo>/`, deployed by `.github/workflows/pages.yml`; set *Settings → Pages → Source* to **GitHub Actions**):
+
+```bash
+npm run build:pages   # → out/
 ```
 
 Production verification:
