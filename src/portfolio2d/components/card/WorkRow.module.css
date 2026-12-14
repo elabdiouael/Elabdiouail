@@ -1,0 +1,142 @@
+.row {
+  position: relative;
+  border-bottom: 1px solid var(--p2-line-strong);
+  transition: opacity 400ms ease;
+}
+
+.row[data-dimmed] {
+  opacity: 0.28;
+}
+
+/* Accent wash that rises from the baseline on hover. */
+.row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.row:hover::before,
+.row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.rowMain {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: clamp(20px, 2.6vw, 36px) 0 8px;
+  text-align: left;
+}
+
+.rowMain:focus-visible {
+  outline: 2px solid var(--p2-brass);
+  outline-offset: 4px;
+}
+
+.rowIndex {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--p2-brass);
+}
+
+.rowTitle {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowTitleInner {
+  font-size: clamp(1.8rem, 5vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  transition: transform 800ms var(--ease-out-expo), color 400ms ease;
+}
+
+.rowSub {
+  max-width: 60ch;
+  color: var(--p2-ink-2);
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+
+.row:hover .rowTitleInner,
+.row:focus-within .rowTitleInner {
+  transform: translateX(clamp(10px, 2.4vw, 36px));
+  color: var(--accent, var(--p2-red));
+}
+
+.rowMeta {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+}
+
+.rowArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--p2-line-strong);
+  border-radius: 50%;
+  transform: rotate(-45deg);
+  transition: transform 600ms var(--ease-out-expo), background-color 300ms ease, color 300ms ease;
+}
+
+.row:hover .rowArrow {
+  transform: none;
+  color: var(--p2-on-accent);
+  background: var(--p2-ink);
+}
+
+.rowFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 0 clamp(16px, 2vw, 26px) 76px;
+}
+
+.rowStack {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--p2-ink-3);
+}
+
+.rowVisit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--p2-green);
+}
+
+.rowVisit:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .rowMain {
+    grid-template-columns: 32px minmax(0, 1fr) 36px;
+  }
+
+  .rowMeta {
+    display: none;
+  }
+
+  .rowFoot {
+    padding-left: 52px;
+  }
+}

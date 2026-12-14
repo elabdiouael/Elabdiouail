@@ -8,7 +8,7 @@ import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
-import styles from './page.module.css';
+import styles from '@/portfolio2d/../app/page.module.css';
 
 const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });

@@ -1,8 +1,8 @@
 'use client';
 
 import { useLayoutEffect } from 'react';
-import { motionAllowed } from '../hooks/useMotionPrefs';
-import { gsap, ScrollTrigger, SplitText } from './gsap';
+import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
+import { gsap, ScrollTrigger, SplitText } from '@/portfolio2d/motion/gsap';
 
 /**
  * Declarative scroll motion inside a section (scoped GSAP context, reverted

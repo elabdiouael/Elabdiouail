@@ -180,10 +180,10 @@ html.p2-cursor * {
 @property --p2-ink-3 { syntax: '<color>'; inherits: true; initial-value: #737a84; }
 @property --p2-line { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 28, 0.12); }
 @property --p2-line-strong { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 28, 0.26); }
-@property --p2-blue { syntax: '<color>'; inherits: true; initial-value: #1e3a8a; }
-@property --p2-emerald { syntax: '<color>'; inherits: true; initial-value: #047857; }
+@property --p2-red { syntax: '<color>'; inherits: true; initial-value: #b3202a; }
+@property --p2-green { syntax: '<color>'; inherits: true; initial-value: #0a6b3b; }
 @property --p2-brass { syntax: '<color>'; inherits: true; initial-value: #b8935a; }
-@property --p2-glow { syntax: '<color>'; inherits: true; initial-value: rgba(30, 58, 138, 0.16); }
+@property --p2-glow { syntax: '<color>'; inherits: true; initial-value: rgba(179, 32, 42, 0.16); }
 @property --p2-on-accent { syntax: '<color>'; inherits: true; initial-value: #fcfbf8; }
 
 /* Border-beam angle for 2D project cards (registered so it can animate). */

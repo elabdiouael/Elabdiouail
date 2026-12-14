@@ -1,0 +1,172 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.pick {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--p2-line);
+  border-radius: 16px;
+  background: var(--p2-glass);
+  color: var(--p2-ink);
+  text-align: left;
+  transition: border-color 300ms ease, background 300ms ease, transform 400ms var(--ease-out-expo);
+}
+
+.pick:hover {
+  transform: translateY(-3px);
+}
+
+.pick[aria-checked='true'] {
+  border-color: var(--p2-red);
+  background: color-mix(in srgb, var(--p2-red) 9%, var(--p2-glass));
+}
+
+.pickIndex {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--p2-red);
+}
+
+.pickName {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pickNote {
+  font-size: 0.76rem;
+  color: var(--p2-ink-3);
+}
+
+.group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  border: 0;
+}
+
+.group legend,
+.rangeLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+}
+
+.rangeLabel {
+  margin-bottom: 0;
+}
+
+.rangeLabel output {
+  color: var(--p2-ink);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--p2-surface);
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: 0 0 0 1px var(--p2-line-strong);
+  transition: transform 300ms var(--ease-out-expo), box-shadow 300ms ease;
+}
+
+.swatch[data-original] {
+  background: conic-gradient(#b3202a 0 25%, #0a6b3b 0 50%, #c39a5a 0 75%, #e9e1d2 0);
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--p2-ink);
+  transform: scale(1.12);
+}
+
+.range {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  appearance: none;
+  background: linear-gradient(90deg, var(--p2-red) var(--p), var(--p2-line) var(--p));
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--p2-surface);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--p2-red);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--p2-surface);
+  border-radius: 50%;
+  background: var(--p2-red);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--p2-red);
+  outline-offset: 4px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid var(--p2-line);
+  border-radius: 999px;
+  background: var(--p2-glass);
+  color: var(--p2-ink);
+  font-size: 0.86rem;
+}
+
+.knob {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--p2-line-strong);
+  transition: background 250ms ease;
+}
+
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--p2-surface);
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.toggle[aria-checked='true'] .knob {
+  background: var(--p2-green);
+}
+
+.toggle[aria-checked='true'] .knob::after {
+  transform: translateX(14px);
+}

@@ -3,16 +3,16 @@
 import { useLayoutEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROFILE } from '@/data/cv';
-import { ArrowRightIcon } from '../components/icons';
-import { CvLink } from '../components/CvLink';
-import { LiveClock } from '../components/LiveClock';
-import { Magnetic } from '../components/Magnetic';
-import { usePortfolio } from '../context';
-import { motionAllowed } from '../hooks/useMotionPrefs';
-import { gsap, SplitText } from '../motion/gsap';
-import { scrollToTarget } from '../motion/scrollBus';
-import ui from './section.module.css';
-import styles from './HeroSection.module.css';
+import { ArrowRightIcon } from '@/portfolio2d/components/brand/icons';
+import { CvLink } from '@/portfolio2d/components/button/CvLink';
+import { LiveClock } from '@/portfolio2d/components/brand/LiveClock';
+import { Magnetic } from '@/portfolio2d/components/button/Magnetic';
+import { usePortfolio } from '@/portfolio2d/context';
+import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
+import { gsap, SplitText } from '@/portfolio2d/motion/gsap';
+import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
+import ui from '@/portfolio2d/sections/section.module.css';
+import styles from '@/portfolio2d/sections/HeroSection.module.css';
 
 const [FIRST, ...REST] = PROFILE.name.split(' ');
 

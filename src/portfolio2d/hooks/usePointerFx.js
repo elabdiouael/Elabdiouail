@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { finePointer, motionAllowed } from './useMotionPrefs';
+import { finePointer, motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
 
 const { hover } = PORTFOLIO2D_CONFIG;
 

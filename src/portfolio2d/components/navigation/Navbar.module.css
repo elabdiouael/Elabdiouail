@@ -1,0 +1,125 @@
+.bar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  width: min(1240px, calc(100% - 28px));
+  padding: 8px 10px 8px 16px;
+  transform: translateX(-50%);
+  background: var(--p2-glass);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--p2-shadow);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.bar[data-hidden='true'] {
+  transform: translate(-50%, calc(-100% - 24px));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--p2-ink);
+}
+
+.brandName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  display: flex;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin-left: auto;
+}
+
+.link {
+  font-size: var(--text-sm);
+  color: var(--p2-ink-2);
+  transition: color 200ms ease;
+}
+
+.link:hover {
+  color: var(--p2-ink);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon,
+.kbd {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  color: var(--p2-ink-2);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+  background: var(--p2-surface);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.icon {
+  padding: 0;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon[aria-pressed='true'] {
+  color: var(--p2-green);
+  border-color: var(--p2-green);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.icon:hover,
+.kbd:hover {
+  color: var(--p2-ink);
+  border-color: var(--p2-line-strong);
+}
+
+.portal {
+  height: 34px;
+  padding: 0 16px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--p2-on-accent);
+  background: var(--p2-red);
+  border-radius: var(--radius-pill);
+  transition: background-color 300ms ease;
+}
+
+@media (max-width: 1080px) {
+  .links {
+    display: none;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .brandName,
+  .portal {
+    display: none;
+  }
+}

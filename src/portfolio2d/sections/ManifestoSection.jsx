@@ -2,10 +2,10 @@
 
 import { useLayoutEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { motionAllowed } from '../hooks/useMotionPrefs';
-import { gsap } from '../motion/gsap';
-import { KhatamStar } from '../zellige/KhatamStar';
-import styles from './ManifestoSection.module.css';
+import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
+import { gsap } from '@/portfolio2d/motion/gsap';
+import { KhatamStar } from '@/portfolio2d/components/brand/zellige/KhatamStar';
+import styles from '@/portfolio2d/sections/ManifestoSection.module.css';
 
 /** `*word*` marks an accent word (serif italic); punctuation stays glued. */
 const WORDS = PORTFOLIO2D_CONFIG.manifesto.split(' ').map((raw) => {

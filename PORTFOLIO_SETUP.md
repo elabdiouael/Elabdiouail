@@ -141,7 +141,7 @@ freed while you browse in 2D.
 
 | URL | Opens |
 |---|---|
-| `/?mode=2d` | 2D portfolio (default on touch screens and windows < 900 px) |
+| `/` or `/?mode=2d` | 2D portfolio (the default — set `routing.default2D: false` to open on the museum) |
 | `/?mode=3d` | 3D museum |
 | `/?mode=3d&exhibit=kyntus-nexus` | 3D museum, standing in front of that exhibit |
 | `/?mode=2d&exhibit=safevision` | 2D portfolio with that case study open |
@@ -179,3 +179,39 @@ not get a screen in the 3D museum, so their "View in 3D" button is hidden.
   `src/config/portfolio2d.config.js`.
 
 Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning).
+
+### Your skill levels
+
+The **Level** section (ladder, radar, gauge cards, sortable table) reads
+`src/data/skillLevels.js`. The numbers there are a starting guess: set each
+skill's `level` (0–100) and `since` (first year you used it) to how you rate
+yourself. Tiers (Learning / Working / Advanced / Expert) and their thresholds
+are in the same file; years and project counts are computed.
+
+### 3D Lab
+
+The **3D Lab** section lets visitors orbit, recolor, explode, relight and
+save a PNG of a model. Models, swatches, finishes and the Engineering Core's
+layer labels are in `lab` in `src/config/portfolio2d.config.js`; a GLB
+entry only needs `kind: 'glb'`, a `path` and a `height` in meters.
+
+### Where the code lives
+
+```
+src/portfolio2d/
+  Portfolio2D.jsx            page composition
+  sections/                  one file per section (Hero, About, Skills, Level, Lab, Journey, Work, Contact…)
+  components/
+    animation/               Preloader, Marquee, SmoothScroll, KineticText, ArchIris
+    background/InteractiveBackground/   the fixed 3D zellige stage
+    brand/                   Monogram, icons, LiveClock, zellige/KhatamStar
+    button/                  Magnetic, MoodSwitch, SoundSwitch, SegmentedControl, CvLink, PortalOrb
+    card/                    WorkRow, JourneyCard, SkillLevelCard
+    chart/                   RadarChart, LevelGauge, ProgressLadder
+    table/                   SkillMatrixTable
+    model3d/                 ModelLab, LabCanvas, models/, controls/
+    navigation/              Navbar, CompassRail, CommandPalette
+    feedback/  form/  modal/  preview/
+  motion/                    GSAP + Lenis setup, scroll bus, section motion hook
+  hooks/  utils/
+```

@@ -1,0 +1,128 @@
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.summary dt {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+.summary dd {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.summary small {
+  font-size: 0.4em;
+  color: var(--p2-ink-3);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin: clamp(40px, 6vw, 72px) 0 32px;
+}
+
+.radarView {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.radarBox {
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid var(--p2-line);
+  border-radius: 32px;
+  background: var(--p2-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.pillars {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.pillars button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 1fr) 40px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--p2-line);
+  border-radius: 18px;
+  background: var(--p2-glass);
+  color: var(--p2-ink);
+  text-align: left;
+  transition: border-color 300ms ease, transform 400ms var(--ease-out-expo);
+}
+
+.pillars button:hover,
+.pillars li[data-on] button {
+  border-color: var(--accent);
+  transform: translateX(8px);
+}
+
+.pillarName {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pillarBar {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--p2-line);
+}
+
+.pillarBar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.pillarNum {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.hint {
+  padding: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .radarView {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, auto);
+  }
+}

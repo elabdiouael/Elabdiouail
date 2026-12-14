@@ -1,0 +1,153 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--card-w, 42vw);
+  min-width: 380px;
+  max-width: 620px;
+  padding: clamp(24px, 3vw, 40px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--p2-surface) 70%, transparent);
+  border: 1px solid var(--p2-line);
+  border-radius: 26px;
+  box-shadow: var(--p2-shadow);
+  backdrop-filter: blur(22px) saturate(1.15);
+  transform-style: preserve-3d;
+  transition: border-color 400ms ease;
+}
+
+.card:hover {
+  border-color: var(--p2-brass);
+}
+
+.card[data-kind='Education'] {
+  --tone: var(--p2-red);
+}
+
+.card[data-kind='Current'] {
+  --tone: var(--p2-green);
+}
+
+.year {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.18em;
+  font-size: clamp(6rem, 13vw, 12rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--p2-line-strong);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 500ms ease, transform 900ms var(--ease-out-expo);
+}
+
+.card:hover .year {
+  -webkit-text-stroke-color: var(--p2-brass);
+  transform: translateY(-10px);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+}
+
+.kind {
+  padding: 4px 10px;
+  color: var(--p2-on-accent);
+  background: var(--tone, var(--p2-brass));
+  border-radius: var(--radius-pill);
+}
+
+.step {
+  margin-left: auto;
+}
+
+.role {
+  margin-top: 26px;
+  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.org {
+  margin-top: 8px;
+  color: var(--p2-ink-2);
+}
+
+.highlights {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.55;
+  color: var(--p2-ink-2);
+}
+
+.highlights li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--p2-brass);
+  transform: rotate(45deg);
+}
+
+.foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 70%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teleport {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--p2-green);
+}
+
+.teleport:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .card {
+    width: var(--card-w-m, 82vw);
+    min-width: 0;
+  }
+}

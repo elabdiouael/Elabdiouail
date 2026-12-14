@@ -1,0 +1,40 @@
+/* Cursor-following preview. */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: clamp(260px, 26vw, 420px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 400ms ease, scale 700ms var(--ease-out-expo);
+}
+
+.preview[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.previewLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 300ms ease, clip-path 700ms var(--ease-out-expo);
+}
+
+.previewLayer[data-on] {
+  opacity: 1;
+  clip-path: inset(0);
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .preview {
+    display: none;
+  }
+}

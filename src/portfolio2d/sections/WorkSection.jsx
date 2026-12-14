@@ -3,16 +3,16 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { getExhibitById } from '@/data/exhibitRegistry';
 import { WORK, WORK_CATEGORIES } from '@/data/projects2d';
-import { SegmentedControl } from '../components/SegmentedControl';
-import { usePortfolio } from '../context';
-import { motionAllowed } from '../hooks/useMotionPrefs';
-import { Flip, gsap } from '../motion/gsap';
-import { useSectionMotion } from '../motion/useSectionMotion';
-import { projectUsesSkill } from './projectFilters';
-import { WorkPreview } from './WorkPreview';
-import { WorkRow } from './WorkRow';
-import ui from './section.module.css';
-import styles from './WorkSection.module.css';
+import { SegmentedControl } from '@/portfolio2d/components/button/SegmentedControl';
+import { usePortfolio } from '@/portfolio2d/context';
+import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
+import { Flip, gsap } from '@/portfolio2d/motion/gsap';
+import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { projectUsesSkill } from '@/portfolio2d/utils/projectFilters';
+import { WorkPreview } from '@/portfolio2d/components/preview/WorkPreview';
+import { WorkRow } from '@/portfolio2d/components/card/WorkRow';
+import ui from '@/portfolio2d/sections/section.module.css';
+import styles from '@/portfolio2d/sections/WorkSection.module.css';
 
 const OPTIONS = WORK_CATEGORIES.map((c) => ({ value: c, label: c === 'All' ? `All ${WORK.length}` : `${c} ${WORK.filter((p) => p.category === c).length}` }));
 
@@ -48,7 +48,7 @@ export function WorkSection() {
       <div className={ui.inner}>
         <header className={ui.head}>
           <div>
-            <span className={ui.index} data-fade>04 — Selected work</span>
+            <span className={ui.index} data-fade>06 — Selected work</span>
             <h2 id="p2-work-title" className={ui.title} data-split="words">Things I <em>shipped.</em></h2>
           </div>
           <p className={styles.count} data-fade aria-hidden="true">({String(WORK.length).padStart(2, '0')})</p>

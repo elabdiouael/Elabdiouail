@@ -5,7 +5,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { getExhibitById } from '@/data/exhibitRegistry';
 import { useGameStore } from '@/store/useGameStore';
 
-const { modeParam, exhibitParam, narrowMaxWidth } = PORTFOLIO2D_CONFIG.routing;
+const { modeParam, exhibitParam, narrowMaxWidth, default2D } = PORTFOLIO2D_CONFIG.routing;
 
 /** Exhibit requested by `?exhibit=` while landing in 2D (read once by the 2D site). */
 let pendingExhibit2D = null;
@@ -17,7 +17,7 @@ export function takePendingExhibit2D() {
 
 /**
  * Resolves the starting mode once device capabilities are known:
- * `?mode=2d|3d` wins; otherwise touch or narrow screens start in 2D.
+ * `?mode=2d|3d` wins; otherwise 2D (config default2D), or touch / narrow screens.
  * `?exhibit=<id>` deep-links to that exhibit in either mode. Afterwards the
  * URL's `mode` follows the store (replaceState, no history spam).
  */
@@ -31,7 +31,7 @@ export function useModeRouting({ isReady, hasWebGL, isTouch }) {
     const asked = params.get(modeParam);
     const exhibit = getExhibitById(params.get(exhibitParam)) ? params.get(exhibitParam) : null;
     const narrow = window.innerWidth < narrowMaxWidth;
-    const want2D = !hasWebGL || asked === '2d' || (asked !== '3d' && (isTouch || narrow));
+    const want2D = !hasWebGL || asked === '2d' || (asked !== '3d' && (default2D || isTouch || narrow));
     const { openClassicView, enterMuseumAt } = useGameStore.getState();
     if (want2D) {
       pendingExhibit2D = exhibit;

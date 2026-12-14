@@ -56,7 +56,7 @@
 }
 
 .email:hover .emailText {
-  color: var(--p2-blue);
+  color: var(--p2-red);
   background-size: 100% 2px;
 }
 
@@ -89,7 +89,7 @@
 .socials a:hover,
 .cv:hover {
   padding-left: 14px;
-  color: var(--p2-blue);
+  color: var(--p2-red);
 }
 
 .socials a:hover > svg:last-child {
@@ -142,9 +142,9 @@
   width: clamp(180px, 22vw, 260px);
   aspect-ratio: 1;
   color: var(--p2-on-accent);
-  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--p2-blue) 70%, #fff), var(--p2-blue) 55%, color-mix(in srgb, var(--p2-blue) 60%, #000));
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--p2-red) 70%, #fff), var(--p2-red) 55%, color-mix(in srgb, var(--p2-red) 60%, #000));
   border-radius: 50%;
-  box-shadow: 0 30px 80px color-mix(in srgb, var(--p2-blue) 45%, transparent);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--p2-red) 45%, transparent);
   transition: transform 700ms var(--ease-out-expo);
 }
 

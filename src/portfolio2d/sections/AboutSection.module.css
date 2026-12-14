@@ -56,7 +56,7 @@
 
 .focus li:hover .focusLabel {
   transform: translateX(16px);
-  color: var(--p2-blue);
+  color: var(--p2-red);
 }
 
 .focus li:hover .focusBar {
@@ -115,7 +115,7 @@
 }
 
 .bandText:hover {
-  color: var(--p2-blue);
+  color: var(--p2-red);
   -webkit-text-stroke-color: transparent;
 }
 

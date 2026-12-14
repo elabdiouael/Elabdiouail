@@ -3,12 +3,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROFILE, SKILL_PILLARS } from '@/data/cv';
-import { motionAllowed } from '../hooks/useMotionPrefs';
-import { gsap } from '../motion/gsap';
-import { Marquee } from '../motion/Marquee';
-import { useSectionMotion } from '../motion/useSectionMotion';
-import ui from './section.module.css';
-import styles from './AboutSection.module.css';
+import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
+import { gsap } from '@/portfolio2d/motion/gsap';
+import { Marquee } from '@/portfolio2d/components/animation/Marquee';
+import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import ui from '@/portfolio2d/sections/section.module.css';
+import styles from '@/portfolio2d/sections/AboutSection.module.css';
 
 const ALL_SKILLS = SKILL_PILLARS.flatMap((p) => p.items);
 

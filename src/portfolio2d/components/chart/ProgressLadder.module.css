@@ -1,0 +1,107 @@
+.ladder {
+  position: relative;
+  padding-top: 46px;
+}
+
+.rail {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--p2-line);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--level) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--p2-green), var(--p2-brass) 60%, var(--p2-red));
+  transform-origin: left;
+}
+
+.pin {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 3px solid var(--p2-surface);
+  border-radius: 50%;
+  background: var(--p2-red);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--p2-red) 22%, transparent);
+  transform: translateY(-50%);
+}
+
+.pinLabel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p2-on-accent);
+  background: var(--p2-ink);
+  transform: translateX(-50%);
+}
+
+.tiers {
+  position: relative;
+  height: 52px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.tiers li {
+  position: absolute;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 1px solid var(--p2-line-strong);
+  opacity: 0.55;
+}
+
+.tiers li[data-reached] {
+  opacity: 1;
+  border-left-color: var(--p2-brass);
+}
+
+.tierName {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tierCount {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+@media (max-width: 640px) {
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    height: auto;
+  }
+
+  .tiers li {
+    position: static;
+    width: auto !important;
+    padding-left: 6px;
+  }
+
+  .tierName {
+    font-size: 0.78rem;
+  }
+
+  .tierCount {
+    font-size: 0.56rem;
+  }
+}

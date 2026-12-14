@@ -1,18 +1,19 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { SKILL_PILLARS } from '@/data/cv';
 import { WORK } from '@/data/projects2d';
-import { ArrowRightIcon } from '../components/icons';
-import { usePortfolio } from '../context';
-import { scrollToTarget } from '../motion/scrollBus';
-import { useSectionMotion } from '../motion/useSectionMotion';
-import { setStageHighlight } from '../stage/stageState';
-import { projectUsesSkill } from './projectFilters';
-import ui from './section.module.css';
-import styles from './SkillsSection.module.css';
+import { ArrowRightIcon } from '@/portfolio2d/components/brand/icons';
+import { usePortfolio } from '@/portfolio2d/context';
+import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
+import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { setStageHighlight } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { projectUsesSkill } from '@/portfolio2d/utils/projectFilters';
+import ui from '@/portfolio2d/sections/section.module.css';
+import styles from '@/portfolio2d/sections/SkillsSection.module.css';
 
-const ACCENTS = ['#1e3a8a', '#0f7a5a', '#c08a45', '#a4532d'];
+const ACCENTS = PORTFOLIO2D_CONFIG.skillAccents;
 const usage = (skill) => WORK.filter((p) => projectUsesSkill(p, skill)).length;
 
 /**

@@ -1,0 +1,42 @@
+.canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.loading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--p2-ink-2);
+}
+
+.tag {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: 220px;
+  padding: 10px 14px;
+  border: 1px solid var(--p2-line-strong);
+  border-radius: 14px;
+  background: var(--p2-surface);
+  box-shadow: var(--p2-shadow);
+  color: var(--p2-ink);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.tag strong {
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+}
+
+.tag span {
+  font-size: 0.78rem;
+  color: var(--p2-ink-2);
+}

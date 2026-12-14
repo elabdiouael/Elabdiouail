@@ -118,7 +118,7 @@
 }
 
 .btn::before {
-  background: var(--p2-blue);
+  background: var(--p2-red);
 }
 
 .btnGhost {
@@ -145,7 +145,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--p2-blue);
+  color: var(--p2-red);
   font-size: var(--text-sm);
   font-weight: 600;
 }

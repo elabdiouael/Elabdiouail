@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { lockScroll } from '../motion/scrollBus';
+import { lockScroll } from '@/portfolio2d/motion/scrollBus';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, video[controls], [tabindex]:not([tabindex="-1"])';
 

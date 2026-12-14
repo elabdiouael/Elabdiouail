@@ -4,31 +4,33 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { useGameStore } from '@/store/useGameStore';
-import { PortfolioContext } from './context';
-import { ArchIris } from './components/ArchIris';
-import { CommandPalette } from './components/CommandPalette';
-import { CompassRail } from './components/CompassRail';
-import { CustomCursor } from './components/CustomCursor';
-import { Navbar } from './components/Navbar';
-import { Toast } from './components/Toast';
-import { takePendingExhibit2D } from './hooks/useModeRouting';
-import { useMoodTheme } from './hooks/useMoodTheme';
-import { useSiteKeys } from './hooks/useSiteKeys';
-import { ScrollTrigger } from './motion/gsap';
-import { Preloader } from './motion/Preloader';
-import { SmoothScroll } from './motion/SmoothScroll';
-import { AboutSection } from './sections/AboutSection';
-import { ContactSection } from './sections/ContactSection';
-import { HeroSection } from './sections/HeroSection';
-import { JourneySection } from './sections/JourneySection';
-import { ManifestoSection } from './sections/ManifestoSection';
-import { ProjectCaseModal } from './sections/ProjectCaseModal';
-import { SkillsSection } from './sections/SkillsSection';
-import { WorkSection } from './sections/WorkSection';
-import { useStageDriver } from './stage/useStageDriver';
-import styles from './Portfolio2D.module.css';
+import { PortfolioContext } from '@/portfolio2d/context';
+import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
+import { CommandPalette } from '@/portfolio2d/components/navigation/CommandPalette';
+import { CompassRail } from '@/portfolio2d/components/navigation/CompassRail';
+import { CustomCursor } from '@/portfolio2d/components/feedback/CustomCursor';
+import { Navbar } from '@/portfolio2d/components/navigation/Navbar';
+import { Toast } from '@/portfolio2d/components/feedback/Toast';
+import { takePendingExhibit2D } from '@/portfolio2d/hooks/useModeRouting';
+import { useMoodTheme } from '@/portfolio2d/hooks/useMoodTheme';
+import { useSiteKeys } from '@/portfolio2d/hooks/useSiteKeys';
+import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
+import { Preloader } from '@/portfolio2d/components/animation/Preloader';
+import { SmoothScroll } from '@/portfolio2d/components/animation/SmoothScroll';
+import { AboutSection } from '@/portfolio2d/sections/AboutSection';
+import { ContactSection } from '@/portfolio2d/sections/ContactSection';
+import { HeroSection } from '@/portfolio2d/sections/HeroSection';
+import { LabSection } from '@/portfolio2d/sections/LabSection';
+import { LevelSection } from '@/portfolio2d/sections/LevelSection';
+import { JourneySection } from '@/portfolio2d/sections/JourneySection';
+import { ManifestoSection } from '@/portfolio2d/sections/ManifestoSection';
+import { ProjectCaseModal } from '@/portfolio2d/components/modal/ProjectCaseModal';
+import { SkillsSection } from '@/portfolio2d/sections/SkillsSection';
+import { WorkSection } from '@/portfolio2d/sections/WorkSection';
+import { useStageDriver } from '@/portfolio2d/components/background/InteractiveBackground/useStageDriver';
+import styles from '@/portfolio2d/Portfolio2D.module.css';
 
-const Stage = dynamic(() => import('./stage/Stage'), { ssr: false });
+const InteractiveBackground = dynamic(() => import('@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground'), { ssr: false });
 
 /**
  * The 2D portfolio: a fixed 3D stage (shader + morphing zellige swarm) behind
@@ -78,7 +80,7 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
   return (
     <PortfolioContext.Provider value={actions}>
       <div ref={rootRef} className={styles.root}>
-        {hasWebGL && <Stage isTouch={isTouch} />}
+        {hasWebGL && <InteractiveBackground isTouch={isTouch} />}
         <SmoothScroll />
         <a href="#exhibits" className={styles.skip}>Skip to work</a>
         <Navbar hasWebGL={hasWebGL} />
@@ -88,6 +90,8 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
           <ManifestoSection />
           <AboutSection />
           <SkillsSection />
+          <LevelSection />
+          <LabSection hasWebGL={hasWebGL} />
           <JourneySection />
           <WorkSection />
           <ContactSection hasWebGL={hasWebGL} />

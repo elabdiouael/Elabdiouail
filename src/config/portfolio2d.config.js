@@ -4,8 +4,12 @@
  * Every tunable lives here so the whole site can be re-tuned from one file.
  */
 export const PORTFOLIO2D_CONFIG = {
-  /** Mode routing: `?mode=2d|3d`, `?exhibit=<id>`; narrow / touch screens open in 2D. */
-  routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900 },
+  /**
+   * Mode routing: `?mode=2d|3d`, `?exhibit=<id>`. With default2D the site
+   * opens on the 2D portfolio (the 3D museum is one click away or `?mode=3d`);
+   * otherwise only touch / narrow screens start in 2D.
+   */
+  routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900, default2D: true },
 
   /**
    * Sections in scroll order. `formation` = what the 3D zellige swarm becomes
@@ -17,6 +21,8 @@ export const PORTFOLIO2D_CONFIG = {
     { id: 'manifesto', label: 'Manifesto', formation: 'storm', nav: false },
     { id: 'about', label: 'About', formation: 'sphere' },
     { id: 'skills', label: 'Skills', formation: 'sphere' },
+    { id: 'level', label: 'Level', formation: 'helix' },
+    { id: 'lab', label: '3D Lab', formation: 'floor' },
     { id: 'timeline', label: 'Journey', formation: 'helix' },
     { id: 'exhibits', label: 'Work', formation: 'floor' },
     { id: 'contact', label: 'Contact', formation: 'rosette' },
@@ -31,15 +37,15 @@ export const PORTFOLIO2D_CONFIG = {
       '--p2-bg': '#f4f1ea', '--p2-bg-deep': '#ebe5d8', '--p2-surface': '#fcfbf8',
       '--p2-glass': 'rgba(252, 251, 248, 0.82)', '--p2-ink': '#17191c', '--p2-ink-2': '#4a5058',
       '--p2-ink-3': '#737a84', '--p2-line': 'rgba(23, 25, 28, 0.12)', '--p2-line-strong': 'rgba(23, 25, 28, 0.26)',
-      '--p2-blue': '#1e3a8a', '--p2-emerald': '#047857', '--p2-brass': '#b8935a',
-      '--p2-glow': 'rgba(30, 58, 138, 0.16)', '--p2-shadow': '0 24px 60px rgba(20, 23, 28, 0.09)',
+      '--p2-red': '#b3202a', '--p2-green': '#0a6b3b', '--p2-brass': '#b8935a',
+      '--p2-glow': 'rgba(179, 32, 42, 0.16)', '--p2-shadow': '0 24px 60px rgba(20, 23, 28, 0.09)',
       '--p2-on-accent': '#fcfbf8',
     },
     golden: {
       '--p2-bg': '#f3eadb', '--p2-bg-deep': '#eadcc4', '--p2-surface': '#fbf5ea',
       '--p2-glass': 'rgba(251, 245, 234, 0.8)', '--p2-ink': '#1d1914', '--p2-ink-2': '#54493c',
       '--p2-ink-3': '#81725f', '--p2-line': 'rgba(60, 40, 20, 0.14)', '--p2-line-strong': 'rgba(60, 40, 20, 0.28)',
-      '--p2-blue': '#1e3a8a', '--p2-emerald': '#0f6b4f', '--p2-brass': '#b8823f',
+      '--p2-red': '#b02a22', '--p2-green': '#14623a', '--p2-brass': '#b8823f',
       '--p2-glow': 'rgba(196, 140, 66, 0.22)', '--p2-shadow': '0 24px 60px rgba(90, 58, 20, 0.13)',
       '--p2-on-accent': '#fbf5ea',
     },
@@ -47,11 +53,14 @@ export const PORTFOLIO2D_CONFIG = {
       '--p2-bg': '#121316', '--p2-bg-deep': '#0d0e10', '--p2-surface': '#1b1d22',
       '--p2-glass': 'rgba(27, 29, 34, 0.78)', '--p2-ink': '#ede7dc', '--p2-ink-2': '#b9b1a4',
       '--p2-ink-3': '#8a8378', '--p2-line': 'rgba(237, 231, 220, 0.12)', '--p2-line-strong': 'rgba(237, 231, 220, 0.26)',
-      '--p2-blue': '#8ea6ec', '--p2-emerald': '#3cb98f', '--p2-brass': '#dfb466',
+      '--p2-red': '#ec5b5f', '--p2-green': '#3fc47f', '--p2-brass': '#dfb466',
       '--p2-glow': 'rgba(223, 180, 102, 0.2)', '--p2-shadow': '0 24px 70px rgba(0, 0, 0, 0.45)',
       '--p2-on-accent': '#121316',
     },
   },
+
+  /** Accent per skill pillar (red, green, brass, deep red) — also flashed on the 3D swarm. */
+  skillAccents: ['#b3202a', '#0a6b3b', '#c08a45', '#7a1f24'],
 
   /** Motion (ms unless noted). */
   motion: {
@@ -87,6 +96,57 @@ export const PORTFOLIO2D_CONFIG = {
     { value: 70, suffix: '', label: 'table clinic migration' },
     { value: 6, suffix: '', label: 'flagship projects' },
   ],
+
+  /** Level section: radar web, arc gauges, how many skills the radar shows in "All". */
+  level: {
+    radar: { size: 420, radius: 150, rings: 4, labelAt: 120, morphSec: 1.2 },
+    gauge: { sweepDeg: 270, fillSec: 1.8 },
+    radarTopN: 8,
+    views: [
+      { value: 'radar', label: 'Radar' },
+      { value: 'cards', label: 'Cards' },
+      { value: 'table', label: 'Table' },
+    ],
+  },
+
+  /**
+   * 3D Lab: models the visitor can orbit, recolor, explode and photograph.
+   * `kind` picks the renderer; GLB paths come from the museum's Poly Haven set.
+   */
+  lab: {
+    models: [
+      { id: 'core', label: 'Engineering Core', note: 'Hover a layer: the stack I ship with', kind: 'core' },
+      { id: 'medallion', label: 'Zellige Medallion', note: 'Hand-cut khatam rings, glazed', kind: 'medallion' },
+      { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: '/assets/models/marble_bust_01.glb', height: 2.2 },
+      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: '/assets/models/ceramic_vase_03.glb', height: 2 },
+    ],
+    swatches: [
+      { id: 'original', label: 'Original', color: null },
+      { id: 'red', label: 'Majorelle red', color: '#b3202a' },
+      { id: 'green', label: 'Zellige green', color: '#0a6b3b' },
+      { id: 'brass', label: 'Brass', color: '#c39a5a' },
+      { id: 'travertine', label: 'Travertine', color: '#e9e1d2' },
+      { id: 'ink', label: 'Basalt', color: '#24262b' },
+    ],
+    finishes: {
+      glaze: { label: 'Glaze', roughness: 0.14, metalness: 0, clearcoat: 1 },
+      matte: { label: 'Matte', roughness: 0.85, metalness: 0, clearcoat: 0 },
+      metal: { label: 'Metal', roughness: 0.28, metalness: 1, clearcoat: 0.3 },
+    },
+    /** The core's layers, bottom → top, with the tech each one stands for. */
+    coreLayers: [
+      { label: 'Linux · Docker', detail: 'Containers, hosts, Jenkins pipelines' },
+      { label: 'PostgreSQL · PostGIS', detail: 'Schemas built for 100k+ row ETL runs' },
+      { label: 'Spring Boot · FastAPI', detail: 'Domain services, billing engines, ML APIs' },
+      { label: 'Next.js · React', detail: 'Interfaces people actually want to touch' },
+      { label: 'Three.js · GLSL', detail: 'Real-time 3D, like this lab' },
+    ],
+    camera: { fov: 35, position: [4.2, 2.4, 6.2] },
+    orbit: { minDistance: 3.6, maxDistance: 11, damping: 0.08, autoRotateSpeed: 1.4 },
+    explodeDamp: 5,
+    lightDefaultDeg: 40,
+    maxDpr: 1.5,
+  },
 
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
@@ -129,11 +189,11 @@ export const PORTFOLIO2D_CONFIG = {
       helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
       floor: { cols: 26, spacing: 0.52, y: -3.1, tilt: 0.38, wave: 0.28, speed: 0.6 },
     },
-    /** Tile palettes per mood: [blue, emerald, travertine, brass, ink] weights → colors. */
+    /** Tile palettes per mood: [red, green, travertine, brass, ink] weights → colors. */
     palettes: {
-      morning: { colors: ['#1e3a8a', '#047857', '#efe9dd', '#b8935a', '#26324d'], weights: [0.32, 0.24, 0.24, 0.12, 0.08] },
-      golden: { colors: ['#1e3a8a', '#0f6b4f', '#f3e6cf', '#c08a45', '#3a2c1f'], weights: [0.3, 0.22, 0.24, 0.16, 0.08] },
-      night: { colors: ['#3554b8', '#1f9a72', '#d8cfbf', '#dfb466', '#1b1d22'], weights: [0.3, 0.24, 0.16, 0.2, 0.1] },
+      morning: { colors: ['#b3202a', '#0a6b3b', '#efe9dd', '#b8935a', '#3a1c1c'], weights: [0.32, 0.28, 0.2, 0.12, 0.08] },
+      golden: { colors: ['#b02a22', '#14623a', '#f3e6cf', '#c08a45', '#3a2c1f'], weights: [0.3, 0.26, 0.2, 0.16, 0.08] },
+      night: { colors: ['#d63a3f', '#1f9a5c', '#d8cfbf', '#dfb466', '#1b1d22'], weights: [0.3, 0.28, 0.12, 0.2, 0.1] },
     },
     envIntensity: { morning: 0.9, golden: 1.0, night: 0.55 },
     keyLight: { morning: 2.2, golden: 2.4, night: 0.9 },
