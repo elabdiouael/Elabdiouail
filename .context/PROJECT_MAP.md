@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-14 11:39 · 32 files · ~14,327 tokens_
+_llm_extractor v3.0 · 2026-12-14 12:45 · 37 files · ~14,486 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 154, js 150, css 45, md 6, json 5, py 3, yaml 1
+**Files:** jsx 171, js 152, css 57, md 6, json 5, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -37,15 +37,51 @@ Elabdiouail/
       mood.config.js
       museum.config.js
       player.config.js
-      portfolio2d.config.js
       quality.config.js
       scene.config.js
       visitor.config.js
       furniture.config.js [omitted]
-    data/ (6 files omitted)
+      portfolio2d.config.js [omitted]
+    data/ (7 files omitted)
     hooks/ (6 files omitted)
     lib/ (16 files omitted)
-    portfolio2d/ (86 files omitted)
+    portfolio2d/
+      components/
+        animation/ (10 files omitted)
+        background/InteractiveBackground/ (13 files omitted)
+        brand/ (6 files omitted)
+        button/ (8 files omitted)
+        card/ (6 files omitted)
+        chart/ (6 files omitted)
+        feedback/ (4 files omitted)
+        form/ (2 files omitted)
+        modal/ (2 files omitted)
+        model3d/
+          controls/
+            ColorSwatches.jsx [sig]
+            ModelPicker.jsx [sig]
+            RangeControl.jsx [sig]
+            ToggleControl.jsx [sig]
+            controls.module.css [omitted]
+          models/
+            EngineeringCore.jsx [sig]
+            GlbModel.jsx [sig]
+            ZelligeMedallion.jsx [sig]
+          LabCanvas.jsx [sig]
+          ModelLab.jsx [sig]
+          useLabMaterial.js [sig]
+          LabCanvas.module.css [omitted]
+          ModelLab.module.css [omitted]
+        navigation/ (7 files omitted)
+        preview/ (4 files omitted)
+        table/ (2 files omitted)
+      hooks/ (8 files omitted)
+      motion/ (3 files omitted)
+      sections/ (18 files omitted)
+      utils/ (1 files omitted)
+      Portfolio2D.jsx [omitted]
+      Portfolio2D.module.css [omitted]
+      context.js [omitted]
     scene/
       Player/
         CameraController.jsx [sig]
@@ -56,19 +92,12 @@ Elabdiouail/
       audio/ (1 files omitted)
       core/ (7 files omitted)
       decor/ (5 files omitted)
-      exhibits/
-        useScreenTexture.js [sig]
-        … +20 files omitted
+      exhibits/ (21 files omitted)
       exterior/ (11 files omitted)
       furniture/ (16 files omitted)
-      interactions/
-        seatContext.js [sig]
-        SeatGaze.jsx [omitted]
-        seatRegistry.js [omitted]
+      interactions/ (3 files omitted)
       lighting/ (22 files omitted)
-      materials/
-        usePBRTextureSet.js [sig]
-        … +5 files omitted
+      materials/ (6 files omitted)
       postprocessing/ (1 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
@@ -76,11 +105,11 @@ Elabdiouail/
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
     store/
-      useGameStore.js [sig]
       useLightingStore.js [sig]
       useMoodStore.js [sig]
       usePhotoStore.js [sig]
       useVisitorStore.js [sig]
+      useGameStore.js [omitted]
     ui/
       Fallback/ (4 files omitted)
       HUD/ (24 files omitted)
@@ -266,7 +295,7 @@ import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
-import styles from './page.module.css';
+import styles from '@/portfolio2d/../app/page.module.css';
 
 const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
@@ -922,119 +951,6 @@ export const PLAYER_CONFIG = {
 };
 ```
 
-### src/config/portfolio2d.config.js
-```js
-export const PORTFOLIO2D_CONFIG = {
-  routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900 },
-
-  sections: [
-    { id: 'atrium', label: 'Atrium', formation: 'rosette' },
-    { id: 'manifesto', label: 'Manifesto', formation: 'storm', nav: false },
-    { id: 'about', label: 'About', formation: 'sphere' },
-    { id: 'skills', label: 'Skills', formation: 'sphere' },
-    { id: 'timeline', label: 'Journey', formation: 'helix' },
-    { id: 'exhibits', label: 'Work', formation: 'floor' },
-    { id: 'contact', label: 'Contact', formation: 'rosette' },
-  ],
-
-  moods: {
-    morning: {
-      '--p2-bg': '#f4f1ea', '--p2-bg-deep': '#ebe5d8', '--p2-surface': '#fcfbf8',
-      '--p2-glass': 'rgba(252, 251, 248, 0.82)', '--p2-ink': '#17191c', '--p2-ink-2': '#4a5058',
-      '--p2-ink-3': '#737a84', '--p2-line': 'rgba(23, 25, 28, 0.12)', '--p2-line-strong': 'rgba(23, 25, 28, 0.26)',
-      '--p2-blue': '#1e3a8a', '--p2-emerald': '#047857', '--p2-brass': '#b8935a',
-      '--p2-glow': 'rgba(30, 58, 138, 0.16)', '--p2-shadow': '0 24px 60px rgba(20, 23, 28, 0.09)',
-      '--p2-on-accent': '#fcfbf8',
-    },
-    golden: {
-      '--p2-bg': '#f3eadb', '--p2-bg-deep': '#eadcc4', '--p2-surface': '#fbf5ea',
-      '--p2-glass': 'rgba(251, 245, 234, 0.8)', '--p2-ink': '#1d1914', '--p2-ink-2': '#54493c',
-      '--p2-ink-3': '#81725f', '--p2-line': 'rgba(60, 40, 20, 0.14)', '--p2-line-strong': 'rgba(60, 40, 20, 0.28)',
-      '--p2-blue': '#1e3a8a', '--p2-emerald': '#0f6b4f', '--p2-brass': '#b8823f',
-      '--p2-glow': 'rgba(196, 140, 66, 0.22)', '--p2-shadow': '0 24px 60px rgba(90, 58, 20, 0.13)',
-      '--p2-on-accent': '#fbf5ea',
-    },
-    night: {
-      '--p2-bg': '#121316', '--p2-bg-deep': '#0d0e10', '--p2-surface': '#1b1d22',
-      '--p2-glass': 'rgba(27, 29, 34, 0.78)', '--p2-ink': '#ede7dc', '--p2-ink-2': '#b9b1a4',
-      '--p2-ink-3': '#8a8378', '--p2-line': 'rgba(237, 231, 220, 0.12)', '--p2-line-strong': 'rgba(237, 231, 220, 0.26)',
-      '--p2-blue': '#8ea6ec', '--p2-emerald': '#3cb98f', '--p2-brass': '#dfb466',
-      '--p2-glow': 'rgba(223, 180, 102, 0.2)', '--p2-shadow': '0 24px 70px rgba(0, 0, 0, 0.45)',
-      '--p2-on-accent': '#121316',
-    },
-  },
-
-  motion: {
-    entranceMs: 650, entranceSessionKey: 'p2-entrance-seen',
-    wipeMs: 720, revealThreshold: 0.14,
-    paletteHotkey: 'k', toastMs: 2200, decodeMs: 360, decodeGlyphs: '◇◆✦✧+×/\\|=#',
-  },
-
-  hover: {
-    magnetStrength: 0.32,
-    tiltMaxDeg: 7, tiltPerspective: 1000,
-    cursorLerp: 0.18,
-    previewDelayMs: 140,
-  },
-
-  zellige: {
-    khatamPoints: 8, sixteenInner: 0.78,
-    friezeTile: 28, sebkaCell: 46, strokeWidth: 1,
-  },
-
-  arch: { spring: 0.42, segments: 28 },
-
-  telemetry: { coords: '34.68°N · 1.91°W', timeZone: 'Africa/Casablanca' },
-
-  metrics: [
-    { value: 100, suffix: 'k+', label: 'records per ETL run' },
-    { value: 7, suffix: '+', label: 'production platforms' },
-    { value: 70, suffix: '', label: 'table clinic migration' },
-    { value: 6, suffix: '', label: 'flagship projects' },
-  ],
-
-  contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
-
-  intro: { minMs: 1300, maxMs: 4200, sessionKey: 'p2-intro-seen', repeatMinMs: 450 },
-
-  scroll: { lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.4 },
-
-  manifesto:
-    'I build *systems* that swallow a hundred thousand rows before breakfast — and *interfaces* people actually want to touch. From the PostgreSQL schema to the last *pixel*, one engineer, one standard: it has to be *solid*, and it has to feel *alive*.',
-
-  marquee: { speed: 60, velocityBoost: 0.9, maxBoost: 6 },
-
-  journey: { cardWidthVw: 42, mobileCardWidthVw: 82, gapPx: 32 },
-
-  work: { previewLerp: 0.14, maxTiltDeg: 10, tiltPerPx: 0.06 },
-
-  stage: {
-    maxDpr: 1.5,
-    camera: { fov: 35, z: 11, parallax: 0.45 },
-    tiles: { desktop: 520, mobile: 260, starShare: 0.34, size: 0.2, depth: 0.055 },
-    morph: { scrub: 1.1, staggerPerTile: 0.35 },
-    pointer: { radius: 1.6, push: 1.5, damp: 6 },
-    spin: { velocityK: 0.004, decay: 3 },
-    formations: {
-      rosette: { radius: 3.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 0, mobileScale: 0.62 },
-      storm: { radius: 7.2, depth: 5, spin: 0.05 },
-      sphere: { radius: 2.35, spin: 0.22, x: 3.1, mobileX: 0, mobileScale: 0.7 },
-      helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
-      floor: { cols: 26, spacing: 0.52, y: -3.1, tilt: 0.38, wave: 0.28, speed: 0.6 },
-    },
-    palettes: {
-      morning: { colors: ['#1e3a8a', '#047857', '#efe9dd', '#b8935a', '#26324d'], weights: [0.32, 0.24, 0.24, 0.12, 0.08] },
-      golden: { colors: ['#1e3a8a', '#0f6b4f', '#f3e6cf', '#c08a45', '#3a2c1f'], weights: [0.3, 0.22, 0.24, 0.16, 0.08] },
-      night: { colors: ['#3554b8', '#1f9a72', '#d8cfbf', '#dfb466', '#1b1d22'], weights: [0.3, 0.24, 0.16, 0.2, 0.1] },
-    },
-    envIntensity: { morning: 0.9, golden: 1.0, night: 0.55 },
-    keyLight: { morning: 2.2, golden: 2.4, night: 0.9 },
-    pointerLight: { color: '#ffcf8a', intensity: { morning: 6, golden: 8, night: 14 } },
-    background: { latticeScale: 7.5, latticeReveal: 0.22, latticeBase: 0.035, grain: 0.035, warp: 1.6 },
-  },
-};
-```
-
 ### src/config/quality.config.js
 ```js
 export const QUALITY_PRESETS = {
@@ -1294,6 +1210,166 @@ export const VISITOR_CONFIG = {
 };
 ```
 
+### src/portfolio2d/components/model3d/LabCanvas.jsx · signatures only
+```jsx
+'use client';
+
+import { Suspense, useEffect, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { ContactShadows, Html, OrbitControls } from '@react-three/drei';
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { EngineeringCore } from '@/portfolio2d/components/model3d/models/EngineeringCore';
+import { GlbModel } from '@/portfolio2d/components/model3d/models/GlbModel';
+import { ZelligeMedallion } from '@/portfolio2d/components/model3d/models/ZelligeMedallion';
+import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
+
+const { lab } = PORTFOLIO2D_CONFIG;
+
+function LabLights({ lightDeg }) { … }
+
+function Bridge({ onReady }) { … }
+
+function Model({ model, ...rest }) { … }
+
+export function LabCanvas({ model, settings, active, controlsRef, onReady }) { … }
+```
+
+### src/portfolio2d/components/model3d/ModelLab.jsx · signatures only
+```jsx
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useCallback, useRef, useState } from 'react';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { SegmentedControl } from '@/portfolio2d/components/button/SegmentedControl';
+import { ColorSwatches } from '@/portfolio2d/components/model3d/controls/ColorSwatches';
+import { ModelPicker } from '@/portfolio2d/components/model3d/controls/ModelPicker';
+import { RangeControl } from '@/portfolio2d/components/model3d/controls/RangeControl';
+import { ToggleControl } from '@/portfolio2d/components/model3d/controls/ToggleControl';
+import { useInView } from '@/portfolio2d/hooks/useInView';
+import styles from '@/portfolio2d/components/model3d/ModelLab.module.css';
+
+const LabCanvas = dynamic(() => import('@/portfolio2d/components/model3d/LabCanvas').then((m) => m.LabCanvas), { ssr: false });
+const { lab } = PORTFOLIO2D_CONFIG;
+const FINISHES = Object.entries(lab.finishes).map(([value, f]) => ( … ));
+const DEFAULTS = { color: null, finish: 'glaze', wireframe: false, explode: 0, autoRotate: true, light: lab.lightDefaultDeg, zoom: false };
+
+export function ModelLab({ hasWebGL, notify }) { … }
+```
+
+### src/portfolio2d/components/model3d/useLabMaterial.js · signatures only
+```js
+'use client';
+
+import { useEffect, useMemo } from 'react';
+import * as THREE from 'three';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+
+const { finishes } = PORTFOLIO2D_CONFIG.lab;
+
+export function useLabMaterial({ color, base, finish, wireframe, emissive }) { … }
+
+export const damp = (current, target, lambda, delta) => current + (target - current) * (1 - Math.exp(-lambda * Math.min(delta, 0.05)));
+```
+
+### src/portfolio2d/components/model3d/controls/ColorSwatches.jsx · signatures only
+```jsx
+'use client';
+
+import styles from '@/portfolio2d/components/model3d/controls/controls.module.css';
+
+export function ColorSwatches({ swatches, value, onChange }) { … }
+```
+
+### src/portfolio2d/components/model3d/controls/ModelPicker.jsx · signatures only
+```jsx
+'use client';
+
+import styles from '@/portfolio2d/components/model3d/controls/controls.module.css';
+
+export function ModelPicker({ models, value, onChange }) { … }
+```
+
+### src/portfolio2d/components/model3d/controls/RangeControl.jsx · signatures only
+```jsx
+'use client';
+
+import { useId } from 'react';
+import styles from '@/portfolio2d/components/model3d/controls/controls.module.css';
+
+export function RangeControl({ label, value, min, max, step, onChange, format = (v) => v }) { … }
+```
+
+### src/portfolio2d/components/model3d/controls/ToggleControl.jsx · signatures only
+```jsx
+'use client';
+
+import styles from '@/portfolio2d/components/model3d/controls/controls.module.css';
+
+export function ToggleControl({ label, checked, onChange }) { … }
+```
+
+### src/portfolio2d/components/model3d/models/EngineeringCore.jsx · signatures only
+```jsx
+'use client';
+
+import { useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { Html, RoundedBox } from '@react-three/drei';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
+import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
+
+const { coreLayers, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+const GAP = 0.42;
+const SPREAD = 0.48;
+
+export function EngineeringCore({ color, finish, wireframe, explode }) { … }
+```
+
+### src/portfolio2d/components/model3d/models/GlbModel.jsx · signatures only
+```jsx
+'use client';
+
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
+import * as THREE from 'three';
+import { ASSETS_CONFIG } from '@/config/assets.config';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { damp } from '@/portfolio2d/components/model3d/useLabMaterial';
+
+const { finishes, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+
+function prepare(scene, height) { … }
+
+export function GlbModel({ path, height, color, finish, wireframe, explode }) { … }
+```
+
+### src/portfolio2d/components/model3d/models/ZelligeMedallion.jsx · signatures only
+```jsx
+'use client';
+
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { buildTileGeometries } from '@/portfolio2d/components/background/InteractiveBackground/tileGeometry';
+import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
+
+const { explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+
+const RINGS = [
+  { tile: 'star', count: 1, radius: 0, scale: 4.2, mat: 'glaze' },
+  { tile: 'star', count: 8, radius: 1.05, scale: 1.7, mat: 'stone' },
+  { tile: 'square', count: 16, radius: 1.6, scale: 1.2, mat: 'glaze' },
+  { tile: 'star', count: 24, radius: 2.1, scale: 0.95, mat: 'accent' },
+];
+
+export function ZelligeMedallion({ color, finish, wireframe, explode }) { … }
+```
+
 ### src/scene/Player/CameraController.jsx · signatures only
 ```jsx
 'use client';
@@ -1319,58 +1395,6 @@ const { damp } = THREE.MathUtils;
 const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 
 export function CameraController({ bodyRef }) { … }
-```
-
-### src/scene/exhibits/useScreenTexture.js · signatures only
-```js
-'use client';
-
-import { useEffect, useSyncExternalStore } from 'react';
-import {
-  ensureScreen,
-  getScreenTexture,
-  releaseScreen,
-  retainScreen,
-  subscribeScreen,
-} from '@/scene/exhibits/videoExhibitManager';
-
-export function useScreenTexture(exhibit) { … }
-```
-
-### src/scene/interactions/seatContext.js · signatures only
-```js
-import { useVisitorStore } from '@/store/useVisitorStore';
-import { getSeat } from './seatRegistry';
-
-export function seatContextNow() { … }
-```
-
-### src/scene/materials/usePBRTextureSet.js · signatures only
-```js
-'use client';
-
-import { useEffect, useMemo } from 'react';
-import { useTexture } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
-import * as THREE from 'three';
-import { ASSETS_CONFIG } from '@/config/assets.config';
-
-export function usePBRTextureSet(slot, repeatX = 1, repeatY = 1) { … }
-
-export function preloadPBRTextures() { … }
-```
-
-### src/store/useGameStore.js · signatures only
-```js
-import { create } from 'zustand';
-import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
-import { TOUR_STOPS } from '@/data/exhibitRegistry';
-import { releaseGalleryPointerLock } from '@/lib/pointerLock';
-import { requestExhibitTeleport } from '@/lib/teleport';
-
-function readStoredQuality() { … }
-
-export const useGameStore = create((set, get) => ( … ));
 ```
 
 ### src/store/useLightingStore.js · signatures only
@@ -1453,5 +1477,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 332 files — see `[omitted]` in Structure
+- omitted (budget): 358 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
