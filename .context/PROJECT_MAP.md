@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-14 12:50 · 37 files · ~14,486 tokens_
+_llm_extractor v3.0 · 2026-12-14 14:17 · 33 files · ~14,673 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 171, js 152, css 57, md 6, json 5, py 3, yaml 1
+**Files:** jsx 176, js 161, css 59, md 6, json 5, py 3, yaml 2
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -15,7 +15,7 @@ _llm_extractor v3.0 · 2026-12-14 12:50 · 37 files · ~14,486 tokens_
 ## Structure
 ```
 Elabdiouail/
-  .github/workflows/ (1 files omitted)
+  .github/workflows/ (2 files omitted)
   public/ (6 files omitted)
   scripts/ (8 files omitted)
   src/
@@ -23,6 +23,7 @@ Elabdiouail/
       layout.jsx
       page.jsx [sig]
       globals.css [omitted]
+      opengraph-image.js [omitted]
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
@@ -34,21 +35,24 @@ Elabdiouail/
       gi.config.js
       interaction.config.js
       lighting.config.js
+      minimap.config.js
       mood.config.js
       museum.config.js
+      og.config.js
       player.config.js
       quality.config.js
       scene.config.js
+      site.config.js
       visitor.config.js
       furniture.config.js [omitted]
       portfolio2d.config.js [omitted]
     data/ (7 files omitted)
     hooks/ (6 files omitted)
-    lib/ (16 files omitted)
+    lib/ (18 files omitted)
     portfolio2d/
       components/
         animation/ (10 files omitted)
-        background/InteractiveBackground/ (13 files omitted)
+        background/InteractiveBackground/ (14 files omitted)
         brand/ (6 files omitted)
         button/ (8 files omitted)
         card/ (6 files omitted)
@@ -90,7 +94,7 @@ Elabdiouail/
       assets/ (2 files omitted)
       atmosphere/ (6 files omitted)
       audio/ (1 files omitted)
-      core/ (7 files omitted)
+      core/ (8 files omitted)
       decor/ (5 files omitted)
       exhibits/ (21 files omitted)
       exterior/ (11 files omitted)
@@ -104,28 +108,14 @@ Elabdiouail/
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/
-      useLightingStore.js [sig]
-      useMoodStore.js [sig]
-      usePhotoStore.js [sig]
-      useVisitorStore.js [sig]
-      useGameStore.js [omitted]
-    ui/
-      Fallback/ (4 files omitted)
-      HUD/ (24 files omitted)
-      Inspect/
-        useFileExists.js [sig]
-        useVideoAvailability.js [sig]
-        … +11 files omitted
-      Loading/ (2 files omitted)
-      StartScreen/ (2 files omitted)
+    store/ (6 files omitted)
+    ui/ (52 files omitted)
     utils/
       normalizeAndGroundModel.js [sig]
       … +8 files omitted
   README.md
-  eslint.config.mjs
   next.config.mjs
-  … +5 files omitted
+  … +6 files omitted
 ```
 
 ## Files
@@ -154,7 +144,11 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Controls
 
-`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance presets).
+`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance presets).
+
+**Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
+
+**2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
 
 ## Rendering & performance design
 
@@ -167,6 +161,12 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 - **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → contrast curve → film grain → vignette.
 - **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); when `public/assets/baked/bake-manifest.json` reports a bake, the runtime mounts the baked shell geometry (lightmap UVs on `uv1`), binds `material.lightMap`, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
 - **Presets:** pixel ratio 1.5 / 1.25 / 1.0; N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. High is the default. The composer uses `multisampling = 0`.
+
+## Sharing & CI
+
+- Open Graph and Twitter cards are generated at build time (`src/app/opengraph-image.js`, `src/lib/shareCard.js`, palette in `src/config/og.config.js`). Set `NEXT_PUBLIC_SITE_URL` in production so their URLs are absolute (Vercel's production domain is picked up automatically).
+- `.github/workflows/ci.yml` runs `npm run lint` and `npm run build` on every push and pull request.
+- Textures are re-encoded JPEGs (4:4:4 for normal / ARM maps) and the HDRI is 1k (environment lighting only, never shown as a background), keeping `public/` around 15 MB.
 
 ## Code map
 
@@ -187,25 +187,6 @@ npm run build
 ```
 ````
 
-### eslint.config.mjs
-```js
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  globalIgnores([
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    "public/**",
-  ]),
-]);
-
-export default eslintConfig;
-```
-
 ### next.config.mjs
 ```js
 const nextConfig = {
@@ -220,6 +201,7 @@ export default nextConfig;
 ### src/app/layout.jsx
 ```jsx
 import { Geist, Geist_Mono } from 'next/font/google';
+import { SITE_URL } from '@/config/site.config';
 import { PROFILE } from '@/data/cv';
 import './globals.css';
 
@@ -236,6 +218,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${PROFILE.name} — Interactive Engineering Museum | 3D Portfolio`,
   description:
     'Walk through a photoreal contemporary museum: career timeline, CV and video exhibits of full-stack and real-time 3D engineering projects.',
@@ -295,7 +278,7 @@ import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
-import styles from '@/portfolio2d/../app/page.module.css';
+import styles from './page.module.css';
 
 const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
@@ -317,7 +300,7 @@ const pbrSet = (id, res, albedoMean = null) => ({
 
 export const ASSETS_CONFIG = {
   dracoDecoderPath: '/draco/',
-  hdri: '/assets/hdri/kloofendal_43d_clear_2k.hdr',
+  hdri: '/assets/hdri/kloofendal_43d_clear_1k.hdr',
 
   textures: {
     floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),
@@ -599,6 +582,7 @@ export const INTERACTION_CONFIG = {
     soundToggle: ['KeyM'],
     moodToggle: ['KeyL'],
     photoToggle: ['KeyP'],
+    mapToggle: ['KeyN'],
   },
 };
 ```
@@ -727,6 +711,40 @@ export const LIGHTING_CONFIG = {
     slotIntensity: 3.2,
     wash: { w: 0.85, h: 1.35, gap: 0.02, color: '#ffc98e', opacity: 0.34, textureSize: 128 },
   },
+};
+```
+
+### src/config/minimap.config.js
+```js
+export const MINIMAP_CONFIG = {
+  viewBox: [-12.6, -7.6, 25.2, 16.2],
+  cornerWidth: 208,
+  arrow: { size: 0.9, coneLength: 3.4, coneHalfAngle: 0.5 },
+  pinRadius: { corner: 0.32, overlay: 0.42 },
+  labels: [
+    { text: 'ATRIUM', x: 0, z: 1.3 },
+    { text: 'LOUNGE', x: 0, z: -4.4 },
+    { text: 'CAREER', x: -8, z: -5.4 },
+    { text: 'CINEMA', x: 8, z: -5.4 },
+  ],
+  kindColors: {
+    about: '#1e3a8a',
+    terminal: '#1e3a8a',
+    cvHeader: '#1e3a8a',
+    timeline: '#2f4fae',
+    skills: '#1e3a8a',
+    project: '#047857',
+  },
+  colors: {
+    floor: '#f4f1ea',
+    floorDark: '#e7e1d6',
+    wall: '#2b2a28',
+    label: '#8a8378',
+    player: '#b3202a',
+    cone: 'rgba(179, 32, 42, 0.16)',
+  },
+  darkZones: ['wingB'],
+  wallStroke: 0.22,
 };
 ```
 
@@ -888,6 +906,25 @@ export const MUSEUM = {
     pergola: { x: [-4.3, 4.3], z: [-10.2, -7.2], y: 3.25, beam: [0.09, 0.2], slat: [0.05, 0.11], slatPitch: 0.3, posts: [[-4.3, -10.2], [4.3, -10.2]] },
     crowns: { count: 16, z: [-13.6, -15.8], y: [3.7, 5.4], radius: [0.9, 1.7], x: [-8.5, 8.5] },
   },
+};
+```
+
+### src/config/og.config.js
+```js
+export const OG_CONFIG = {
+  size: { width: 1200, height: 630 },
+  padding: 72,
+  colors: {
+    plaster: '#f4f1ea',
+    ink: '#16233f',
+    muted: '#5d574d',
+    brass: '#b8935a',
+    tiles: ['#b3202a', '#0a6b3b', '#b8935a', '#1e3a8a', '#efe9dd'],
+  },
+  mosaic: { cols: 6, rows: 8, tile: 58, gap: 12 },
+  font: { name: 72, title: 30, eyebrow: 18, footer: 20 },
+  eyebrow: 'INTERACTIVE 3D PORTFOLIO',
+  footer: 'Walk the museum · Next.js · React Three Fiber · WebGL',
 };
 ```
 
@@ -1150,6 +1187,13 @@ export const SCENE_CONFIG = {
 };
 ```
 
+### src/config/site.config.js
+```js
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000');
+```
+
 ### src/config/visitor.config.js
 ```js
 const DEG = Math.PI / 180;
@@ -1322,7 +1366,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
 
-const { coreLayers, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+const { coreLayers, explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
 const GAP = 0.42;
 const SPREAD = 0.48;
 
@@ -1358,7 +1402,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { buildTileGeometries } from '@/portfolio2d/components/background/InteractiveBackground/tileGeometry';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 
-const { explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+const { explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
 
 const RINGS = [
   { tile: 'star', count: 1, radius: 0, scale: 4.2, mat: 'glaze' },
@@ -1397,70 +1441,6 @@ const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 export function CameraController({ bodyRef }) { … }
 ```
 
-### src/store/useLightingStore.js · signatures only
-```js
-import { create } from 'zustand';
-
-const STORAGE_KEY = 'gallery-lighting-mode';
-
-function readPreference() { … }
-
-export const useLightingStore = create((set, get) => ( … ));
-
-export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
-```
-
-### src/store/useMoodStore.js · signatures only
-```js
-'use client';
-
-import { create } from 'zustand';
-import { MOOD_CONFIG } from '@/config/mood.config';
-
-const readStored = () => { … };
-
-export const useMoodStore = create((set, get) => ( … ));
-```
-
-### src/store/usePhotoStore.js · signatures only
-```js
-'use client';
-
-import { create } from 'zustand';
-
-export const usePhotoStore = create((set, get) => ( … ));
-```
-
-### src/store/useVisitorStore.js · signatures only
-```js
-import { create } from 'zustand';
-
-export const useVisitorStore = create((set, get) => ( … ));
-
-export function visitorState(phase, seatStage, seatContext) { … }
-```
-
-### src/ui/Inspect/useFileExists.js · signatures only
-```js
-'use client';
-
-import { useEffect, useState } from 'react';
-
-const cache = new Map();
-
-export function useFileExists(url) { … }
-```
-
-### src/ui/Inspect/useVideoAvailability.js · signatures only
-```js
-'use client';
-
-import { useEffect, useState } from 'react';
-import { probeVideo } from '@/scene/exhibits/videoExhibitManager';
-
-export function useVideoAvailability(url) { … }
-```
-
 ### src/utils/normalizeAndGroundModel.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -1477,5 +1457,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 358 files — see `[omitted]` in Structure
+- omitted (budget): 379 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
