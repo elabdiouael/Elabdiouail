@@ -13,3 +13,10 @@
   width: 100%;
   height: 100%;
 }
+
+/* 2D Architectural Portfolio: normal document scrolling (see html.mode2d in globals.css). */
+.page2d {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}

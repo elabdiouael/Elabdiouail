@@ -1,0 +1,84 @@
+.khatam {
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Draw-on-reveal: hidden until an ancestor is revealed (or `draw` is set). */
+:global([data-reveal]) .line {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-out-expo);
+}
+
+:global([data-revealed]) .line,
+.drawNow .line {
+  stroke-dashoffset: 0;
+}
+
+.late {
+  transition-delay: 180ms;
+}
+
+.later {
+  transition-delay: 360ms;
+}
+
+.drawNow .line {
+  animation: draw 1.2s var(--ease-out-expo) both;
+}
+
+.drawNow .late {
+  animation-delay: 150ms;
+}
+
+.drawNow .later {
+  animation-delay: 300ms;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.frieze {
+  display: block;
+  color: var(--p2-brass);
+}
+
+.sebka {
+  position: absolute;
+  inset: 0;
+  color: var(--p2-line-strong);
+  pointer-events: none;
+}
+
+.patternLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+
+.patternAccent {
+  fill: var(--p2-emerald);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  :global([data-reveal]) .line {
+    stroke-dashoffset: 0;
+    transition: none;
+    animation: none;
+  }
+}

@@ -41,7 +41,7 @@ export function PauseMenu() {
         </h2>
         <p className={styles.caption}>
           Resume walking freely through the museum, switch to the guided
-          tour, or browse the classic CV &amp; project index.
+          tour, or open the 2D architectural portfolio.
         </p>
 
         <div className={styles.menuList}>
@@ -70,9 +70,9 @@ export function PauseMenu() {
             id="btn-pause-classic"
             className={styles.secondaryBtn}
             onClick={openClassicView}
-            aria-label="Open classic HTML portfolio view"
+            aria-label="Open the 2D architectural portfolio"
           >
-            Classic HTML View
+            2D Portfolio
           </button>
         </div>
 

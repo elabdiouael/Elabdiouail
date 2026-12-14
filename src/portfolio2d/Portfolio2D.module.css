@@ -1,0 +1,42 @@
+.root {
+  position: relative;
+  min-height: 100dvh;
+  color: var(--p2-ink);
+  background: var(--p2-bg);
+}
+
+.root[data-ready] {
+  transition-property: --p2-bg, --p2-bg-deep, --p2-surface, --p2-glass, --p2-ink, --p2-ink-2, --p2-ink-3, --p2-line, --p2-line-strong, --p2-blue, --p2-emerald, --p2-brass, --p2-glow, --p2-on-accent;
+  transition-duration: 1200ms;
+  transition-timing-function: ease;
+}
+
+.root ::selection {
+  color: var(--p2-on-accent);
+  background: var(--p2-blue);
+}
+
+.main {
+  position: relative;
+}
+
+.skip {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 14px;
+  color: var(--p2-on-accent);
+  background: var(--p2-blue);
+  border-radius: var(--radius-sm);
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

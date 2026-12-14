@@ -1,0 +1,307 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.cv,
+.contact {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.cardTitle {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cvRole {
+  margin-top: 6px;
+  color: var(--p2-ink-2);
+  font-size: var(--text-sm);
+}
+
+.cvList {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--p2-line);
+}
+
+.cvList li {
+  display: grid;
+  gap: 2px;
+}
+
+.cvList span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--p2-brass);
+}
+
+.cvList strong {
+  font-weight: 500;
+}
+
+.cvList em {
+  font-style: normal;
+  font-size: var(--text-sm);
+  color: var(--p2-ink-2);
+}
+
+/* Re-skin the shared museum CvDownload with the current 2D mood tokens. */
+.cvActions {
+  --modal-accent: var(--p2-blue);
+  --color-ink-inverse: var(--p2-on-accent);
+  --color-ink-primary: var(--p2-ink);
+  --color-ink-secondary: var(--p2-ink-2);
+  --color-ink-tertiary: var(--p2-ink-3);
+  --color-border-strong: var(--p2-line-strong);
+  --color-surface-muted: var(--p2-bg-deep);
+}
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+
+.copy,
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: var(--text-sm);
+  color: var(--p2-ink);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+  transition: border-color 300ms ease;
+}
+
+.copy {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.copy:hover,
+.social:hover {
+  border-color: var(--p2-brass);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--p2-ink);
+  background: color-mix(in srgb, var(--p2-bg) 80%, transparent);
+  border: 1px solid var(--p2-line-strong);
+  border-radius: 12px;
+  resize: vertical;
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--p2-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p2-blue) 22%, transparent);
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b4412f;
+}
+
+.error {
+  font-size: 0.8rem;
+  color: #b4412f;
+}
+
+:global([data-mood='night']) .error,
+:global([data-mood='night']) .field [aria-invalid='true'] {
+  color: #ef9a85;
+  border-color: #ef9a85;
+}
+
+.submit {
+  justify-self: start;
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 28px 0 8px;
+  animation: pop 600ms var(--ease-out-expo) both;
+}
+
+.sentIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--p2-on-accent);
+  background: var(--p2-emerald);
+  border-radius: 50%;
+}
+
+.frieze {
+  margin: clamp(56px, 8vw, 96px) 0 clamp(32px, 5vw, 56px);
+}
+
+/* Closing portal card. */
+.portal {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  width: 100%;
+  padding: clamp(28px, 5vw, 64px);
+  text-align: left;
+  color: var(--p2-on-accent);
+  background: linear-gradient(135deg, var(--p2-blue), color-mix(in srgb, var(--p2-blue) 60%, var(--p2-emerald)));
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--p2-shadow);
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+.portal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.18), transparent 70%);
+}
+
+.portal:not(:disabled):hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.portal:focus-visible {
+  outline: 3px solid var(--p2-brass);
+  outline-offset: 4px;
+}
+
+.portal:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.4);
+}
+
+.portalStar {
+  color: var(--p2-brass);
+  opacity: 0.9;
+}
+
+.portalCopy {
+  display: grid;
+  gap: 12px;
+}
+
+.portalMood {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.portalTitle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.portalHint {
+  max-width: 60ch;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  opacity: 0.82;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1240px, 100%);
+  margin: clamp(48px, 7vw, 88px) auto 0;
+  padding-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--p2-ink-3);
+  border-top: 1px solid var(--p2-line);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .portal {
+    grid-template-columns: 1fr;
+  }
+
+  .portalStar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal,
+  .sent {
+    transition: none;
+    animation: none;
+  }
+}

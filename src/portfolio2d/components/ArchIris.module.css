@@ -1,0 +1,18 @@
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  color: var(--p2-brass);
+  background:
+    radial-gradient(circle at 50% 45%, var(--p2-surface), var(--p2-bg-deep) 70%);
+  transition-property: clip-path;
+  transition-timing-function: var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.star {
+  width: min(26vw, 128px);
+  height: auto;
+}

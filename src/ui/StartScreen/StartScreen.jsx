@@ -2,6 +2,7 @@
 
 import { LoadingProgress } from '@/ui/Loading/LoadingProgress';
 import { PROFILE } from '@/data/cv';
+import { getExhibitById } from '@/data/exhibitRegistry';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './StartScreen.module.css';
@@ -12,6 +13,7 @@ export function StartScreen({ isTouch }) {
   const enterExplore = useGameStore((s) => s.enterExplore);
   const startTour = useGameStore((s) => s.startTour);
   const openClassicView = useGameStore((s) => s.openClassicView);
+  const arrival = getExhibitById(useGameStore((s) => s.arrivalId));
 
   const sceneReady = useGameStore((s) => s.sceneReady);
   const notReady = !sceneReady;
@@ -49,6 +51,12 @@ export function StartScreen({ isTouch }) {
           Press E at any exhibit to inspect it, or T for the guided tour.
         </p>
 
+        {arrival && (
+          <p className={styles.arrival}>
+            Arriving in front of <strong>{arrival.title}</strong>
+          </p>
+        )}
+
         <LoadingProgress />
 
         <div className={styles.actions}>
@@ -70,9 +78,9 @@ export function StartScreen({ isTouch }) {
                 id="btn-classic-secondary"
                 className={styles.secondaryBtn}
                 onClick={openClassicView}
-                aria-label="Open classic HTML portfolio view"
+                aria-label="Open the 2D architectural portfolio"
               >
-                Classic View
+                2D Portfolio
               </button>
             </>
           ) : (
@@ -114,9 +122,9 @@ export function StartScreen({ isTouch }) {
             id="btn-start-classic-link"
             className={styles.classicBtn}
             onClick={openClassicView}
-            aria-label="Switch to classic HTML list of projects"
+            aria-label="Open the 2D architectural portfolio"
           >
-            Classic HTML view →
+            2D Portfolio →
           </button>
         </div>
       </div>

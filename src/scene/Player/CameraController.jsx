@@ -67,7 +67,8 @@ export function CameraController({ bodyRef }) {
       return;
     }
 
-    const tp = consumeTeleport();
+    // Wait for the physics body (a 2D → 3D deep link arrives before Rapier is up).
+    const tp = bodyRef.current ? consumeTeleport() : null;
     if (tp) {
       bodyRef.current?.setTranslation({ x: tp.pos[0], y: tp.pos[1], z: tp.pos[2] }, true);
       bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);

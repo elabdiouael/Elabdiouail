@@ -1,0 +1,155 @@
+/* Asymmetric bento: wide / narrow over narrow / wide (matches config skills.nodes). */
+.bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.pillar:nth-of-type(1),
+.pillar:nth-of-type(4) {
+  grid-column: span 2;
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire {
+  stroke: var(--p2-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 0.012 0.012;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 400ms ease, stroke-dasharray 600ms var(--ease-out-expo);
+}
+
+.wire[data-lit] {
+  stroke: var(--p2-emerald);
+  stroke-dasharray: 1 0;
+}
+
+.pillar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+  padding: clamp(20px, 2.6vw, 32px);
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-line);
+  border-radius: 20px;
+  box-shadow: var(--p2-shadow);
+  transition: border-color 400ms ease;
+}
+
+.pillar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), var(--p2-glow), transparent 70%);
+}
+
+.pillar:hover,
+.pillar:focus-within {
+  border-color: var(--p2-line-strong);
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--p2-brass);
+}
+
+.label {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  color: var(--p2-ink);
+  background: color-mix(in srgb, var(--p2-bg) 70%, transparent);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+  transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease, transform 400ms var(--ease-out-expo);
+}
+
+.chip:hover {
+  border-color: var(--p2-emerald);
+  transform: translate3d(0, -2px, 0);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--p2-brass);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--p2-on-accent);
+  background: var(--p2-emerald);
+  border-color: var(--p2-emerald);
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--p2-emerald);
+  border: 1px solid currentColor;
+  border-radius: 9px;
+}
+
+.chip[aria-pressed='true'] .count {
+  color: inherit;
+}
+
+@media (max-width: 860px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar:nth-of-type(1),
+  .pillar:nth-of-type(4) {
+    grid-column: auto;
+  }
+
+  .wires {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire,
+  .chip {
+    transition: none;
+  }
+}

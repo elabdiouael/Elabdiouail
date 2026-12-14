@@ -94,10 +94,11 @@ export const SKILLS = [
   { label: 'AI & Vision', items: ['YOLOv8', 'EasyOCR', 'FastAPI ML', 'Pandas'] },
 ];
 
-/** The six Project Cinema flagship exhibits (order = cinema wall order). */
+/** The six Project Cinema flagship exhibits (order = cinema wall order); `category` drives the 2D filter bar. */
 export const PROJECTS_CONTENT = [
   {
     id: 'kyntus-nexus',
+    category: 'Enterprise',
     title: 'KyntusOS / Nexus',
     subtitle: 'Enterprise workflow, pilot ranking & high-volume billing engine',
     year: '2026',
@@ -107,6 +108,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'k-qualite',
+    category: 'Enterprise',
     title: 'K-Qualité (ContratQ)',
     subtitle: 'Enterprise quality governance, penalty & bonus analytics',
     year: '2026',
@@ -116,6 +118,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'diagblood',
+    category: 'Real-time & 3D',
     title: 'DiagBlood',
     subtitle: 'Emergency blood donation & hospital IoT cold-chain spatial radar',
     year: '2025',
@@ -125,6 +128,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'voice-governance',
+    category: 'Real-time & 3D',
     title: 'Biometric Voice Governance OS',
     subtitle: 'Audio-reactive 3D HUD & multimodal voice attendance system',
     year: '2025',
@@ -134,6 +138,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'safevision',
+    category: 'AI & Vision',
     title: 'SafeVision AI',
     subtitle: 'Automated PPE compliance & industrial data validation',
     year: '2025',
@@ -143,6 +148,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'meca-sanaati',
+    category: 'Web Platforms',
     title: 'Meca Travel & Sanaati',
     subtitle: 'Travel booking engine & vocational LMS with video gating',
     year: '2024',

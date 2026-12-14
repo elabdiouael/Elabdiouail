@@ -13,6 +13,7 @@ import own from './TerminalModal.module.css';
 /** Reception Visitor Terminal: quick room teleport, CV overview and contact links. */
 export function TerminalModal({ exhibit }) {
   const closeInspect = useGameStore((s) => s.closeInspect);
+  const openClassicView = useGameStore((s) => s.openClassicView);
 
   const go = (key) => {
     requestTeleport(key);
@@ -41,6 +42,9 @@ export function TerminalModal({ exhibit }) {
         ))}
       </ul>
       <CvDownload />
+      <button type="button" className={own.portfolioLink} onClick={openClassicView}>
+        Open the 2D Architectural Portfolio →
+      </button>
     </ModalShell>
   );
 }

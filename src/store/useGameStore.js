@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
+import { requestExhibitTeleport } from '@/lib/teleport';
 
 function readStoredQuality() {
   if (typeof window === 'undefined') return QUALITY_CONFIG.defaultPreset;
@@ -27,11 +28,14 @@ export const useGameStore = create((set, get) => ({
   phaseBeforeInspect: 'explore',
   showPerf: false,
   soundOn: false,
+  /** Exhibit a 2D → 3D deep link lands in front of (shown on the start screen). */
+  arrivalId: null,
 
   enterExplore: () =>
     set({
       phase: 'explore',
       isClassicView: false,
+      arrivalId: null,
     }),
 
   startTour: (startIndex = 0) => {
@@ -99,11 +103,31 @@ export const useGameStore = create((set, get) => ({
       isClassicView: false,
     }),
 
+  /**
+   * Switch to the 2D Architectural Portfolio. The 3D museum (renderer, physics,
+   * post-processing) unmounts, so the next visit reloads from the start screen.
+   */
   openClassicView: () => {
     releaseGalleryPointerLock();
     set({
       isClassicView: true,
       isPointerLocked: false,
+      phase: 'start',
+      inspectId: null,
+      focusedId: null,
+      sceneReady: false,
+    });
+  },
+
+  /** 2D → 3D: mount the museum, optionally standing in front of `exhibitId`. */
+  enterMuseumAt: (exhibitId = null) => {
+    const arrives = exhibitId ? requestExhibitTeleport(exhibitId) : false;
+    set({
+      isClassicView: false,
+      phase: 'start',
+      inspectId: null,
+      focusedId: null,
+      arrivalId: arrives ? exhibitId : null,
     });
   },
 
@@ -148,8 +172,5 @@ export const useGameStore = create((set, get) => ({
     set({ sceneReady: ready });
   },
 
-  closeClassicView: () =>
-    set({
-      isClassicView: false,
-    }),
+  closeClassicView: () => get().enterMuseumAt(null),
 }));

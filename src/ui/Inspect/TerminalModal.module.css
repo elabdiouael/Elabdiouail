@@ -51,3 +51,15 @@
     transition: none;
   }
 }
+
+.portfolioLink {
+  margin-top: var(--space-4);
+  color: var(--color-accent-blue);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+}
+
+.portfolioLink:hover {
+  text-decoration: underline;
+}

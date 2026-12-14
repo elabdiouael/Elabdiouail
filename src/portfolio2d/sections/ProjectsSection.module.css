@@ -1,0 +1,91 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--text-sm);
+  color: var(--p2-ink-2);
+}
+
+.skill strong {
+  color: var(--p2-emerald);
+}
+
+/* Bento: the first exhibit spans two columns on wide screens. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.grid > .cell:first-child {
+  grid-column: span 2;
+}
+
+.cell {
+  display: flex;
+}
+
+.cell > * {
+  flex: 1;
+}
+
+/* Horizontal cinema track with scroll-snap and velocity skew (--skew). */
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-w);
+  gap: 24px;
+  margin: 0 calc(-1 * clamp(20px, 6vw, 96px));
+  padding: 12px clamp(20px, 6vw, 96px) 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(20px, 6vw, 96px);
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--p2-line-strong) transparent;
+}
+
+.track .cell {
+  scroll-snap-align: start;
+  transform: skewX(var(--skew, 0deg));
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--p2-brass);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid > .cell:first-child {
+    grid-column: auto;
+  }
+}
+
+/* The wide bento lead card gets a cinema-proportioned preview. */
+.grid > .cell:first-child :global([data-frame]) {
+  aspect-ratio: 21 / 9;
+}
+
+@media (max-width: 680px) {
+  .grid > .cell:first-child :global([data-frame]) {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -154,3 +154,41 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* 2D portfolio mode: let the document scroll (the 3D museum keeps body locked). */
+html.mode2d,
+html.mode2d body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Custom architectural cursor (2D portfolio, fine pointers only). */
+html.p2-cursor,
+html.p2-cursor * {
+  cursor: none !important;
+}
+
+/* Mood tokens animate smoothly when the atmosphere changes (2D portfolio). */
+@property --p2-bg { syntax: '<color>'; inherits: true; initial-value: #f4f1ea; }
+@property --p2-bg-deep { syntax: '<color>'; inherits: true; initial-value: #ebe5d8; }
+@property --p2-surface { syntax: '<color>'; inherits: true; initial-value: #fcfbf8; }
+@property --p2-glass { syntax: '<color>'; inherits: true; initial-value: rgba(252, 251, 248, 0.82); }
+@property --p2-ink { syntax: '<color>'; inherits: true; initial-value: #17191c; }
+@property --p2-ink-2 { syntax: '<color>'; inherits: true; initial-value: #4a5058; }
+@property --p2-ink-3 { syntax: '<color>'; inherits: true; initial-value: #737a84; }
+@property --p2-line { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 28, 0.12); }
+@property --p2-line-strong { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 28, 0.26); }
+@property --p2-blue { syntax: '<color>'; inherits: true; initial-value: #1e3a8a; }
+@property --p2-emerald { syntax: '<color>'; inherits: true; initial-value: #047857; }
+@property --p2-brass { syntax: '<color>'; inherits: true; initial-value: #b8935a; }
+@property --p2-glow { syntax: '<color>'; inherits: true; initial-value: rgba(30, 58, 138, 0.16); }
+@property --p2-on-accent { syntax: '<color>'; inherits: true; initial-value: #fcfbf8; }
+
+/* Border-beam angle for 2D project cards (registered so it can animate). */
+@property --p2-beam {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}

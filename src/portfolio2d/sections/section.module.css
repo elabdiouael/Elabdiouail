@@ -1,0 +1,123 @@
+/* Shared editorial layout for every 2D section. */
+.section {
+  position: relative;
+  padding: clamp(88px, 12vw, 160px) clamp(20px, 6vw, 96px);
+  scroll-margin-top: 72px;
+}
+
+.inner {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p2-brass);
+}
+
+.index::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--p2-emerald);
+  transform: rotate(45deg);
+}
+
+.title {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: var(--p2-ink-2);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.card {
+  position: relative;
+  background: var(--p2-surface);
+  border: 1px solid var(--p2-line);
+  border-radius: 18px;
+  box-shadow: var(--p2-shadow);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--p2-ink-2);
+  background: color-mix(in srgb, var(--p2-bg) 70%, transparent);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+}
+
+.btn,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+.btn {
+  color: var(--p2-on-accent);
+  background: var(--p2-blue);
+}
+
+.btnGhost {
+  color: var(--p2-ink);
+  border: 1px solid var(--p2-line-strong);
+}
+
+.btnGhost:hover {
+  border-color: var(--p2-brass);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--p2-blue);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}

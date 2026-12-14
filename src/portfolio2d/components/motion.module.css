@@ -1,0 +1,57 @@
+/* Masked viewport reveals (IntersectionObserver → data-revealed, see useScrollReveal). */
+.reveal [data-stagger],
+.revealSelf {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 28px, 0);
+  opacity: 0;
+  transition:
+    clip-path 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo),
+    opacity 600ms ease;
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
+}
+
+.reveal[data-revealed] [data-stagger],
+.revealSelf[data-revealed] {
+  clip-path: inset(-60px -60px -60px -60px);
+  transform: none;
+  opacity: 1;
+}
+
+/* Magnetic pull (useMagnetic writes --tx / --ty). */
+.magnetic {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition: transform 520ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+/* Glaze spotlight (useSpotlight writes --mx / --my). */
+.glaze {
+  position: relative;
+  isolation: isolate;
+}
+
+.glaze::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), var(--p2-glow), transparent 70%);
+  transition: opacity 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal [data-stagger],
+  .revealSelf {
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .magnetic {
+    transform: none;
+  }
+}

@@ -130,3 +130,28 @@ footsteps, foley, reverb and room ambience in `audio.config.js`.
   `visitor.config.js` to a `.glb` with the clips `idle`, `walk`, `sit_down`,
   `sit_idle` and `stand_up` (rename them under `avatar.clips` if needed).
   With no model set, V does nothing.
+
+## 8. The 2D architectural portfolio (`src/portfolio2d/`)
+
+The 2D site is the editorial twin of the museum: it reads the same data
+(`src/data/museumContent.js` → `cv.js` / `exhibits.js`) and the same
+atmosphere (`useMoodStore` — Morning / Golden Hour / Night Museum, also `L`).
+Only one of the two is mounted at a time, so the 3D museum's GPU memory is
+freed while you browse in 2D.
+
+| URL | Opens |
+|---|---|
+| `/?mode=2d` | 2D portfolio (default on touch screens and windows < 900 px) |
+| `/?mode=3d` | 3D museum |
+| `/?mode=3d&exhibit=kyntus-nexus` | 3D museum, standing in front of that exhibit |
+| `/?mode=2d&exhibit=safevision` | 2D portfolio with that case study open |
+
+Exhibit ids: the project ids in `PROJECTS_CONTENT`, the timeline ids in
+`CAREER` (`tl-…`), `skills` and `cv-header`.
+
+Keys in 2D: `Ctrl/⌘ + K` command palette, `L` cycle the atmosphere, `M`
+sound, `← / →` browse case studies, `Esc` close.
+
+Every timing, colour per mood, hover strength and zellige parameter is in
+`src/config/portfolio2d.config.js`. A project's filter category is the
+`category` field of its entry in `PROJECTS_CONTENT`.

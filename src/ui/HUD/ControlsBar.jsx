@@ -48,9 +48,9 @@ export function ControlsBar({ isTouch }) {
             id="btn-hud-classic-view"
             className={styles.classicBtn}
             onClick={openClassicView}
-            aria-label="Open classic HTML portfolio list"
+            aria-label="Open the 2D architectural portfolio"
           >
-            Classic view
+            2D Portfolio
           </button>
         </>
       )}

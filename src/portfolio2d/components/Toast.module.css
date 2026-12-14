@@ -1,0 +1,41 @@
+.region {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 95;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  font-size: var(--text-sm);
+  color: var(--p2-ink);
+  background: var(--p2-glass);
+  border: 1px solid var(--p2-line);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--p2-shadow);
+  backdrop-filter: blur(18px);
+  animation: rise 420ms var(--ease-out-expo);
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--p2-emerald);
+  transform: rotate(45deg);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

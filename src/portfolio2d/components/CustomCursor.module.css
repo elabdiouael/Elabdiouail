@@ -1,0 +1,75 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+:global(html:not(.p2-cursor)) .layer {
+  display: none;
+}
+
+.dot,
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--p2-blue);
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+}
+
+.diamond {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--p2-ink-2);
+  transform: translate(-50%, -50%) rotate(45deg);
+  left: 0;
+  top: 0;
+  transition: width 360ms var(--ease-out-expo), height 360ms var(--ease-out-expo), border-color 200ms ease, border-radius 360ms var(--ease-out-expo);
+}
+
+.ring[data-state='hover'] .diamond {
+  width: 44px;
+  height: 44px;
+  border-color: var(--p2-brass);
+  border-radius: 50%;
+}
+
+.ring[data-state='label'] .diamond {
+  opacity: 0;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 12px;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--p2-on-accent);
+  background: var(--p2-blue);
+  border-radius: var(--radius-pill);
+  transition: transform 360ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.ring[data-state='label'] .label {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
