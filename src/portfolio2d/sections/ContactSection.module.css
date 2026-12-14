@@ -1,0 +1,226 @@
+.contact {
+  position: relative;
+  padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 80px) 28px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shout {
+  margin: 0 calc(-1 * clamp(20px, 5vw, 80px)) clamp(56px, 8vw, 120px);
+}
+
+.shoutText {
+  font-size: clamp(3.6rem, 12vw, 12rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.shoutStar {
+  margin: 0 0.4em;
+  font-size: clamp(2rem, 6vw, 6rem);
+  color: var(--p2-brass);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  color: var(--p2-ink);
+  text-align: left;
+}
+
+.emailText {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.6rem, 3.6vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 2px no-repeat;
+  transition: background-size 700ms var(--ease-out-expo), color 300ms ease;
+}
+
+.email:hover .emailText {
+  color: var(--p2-blue);
+  background-size: 100% 2px;
+}
+
+.socials {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--p2-line-strong);
+}
+
+.socials a,
+.cv {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  letter-spacing: -0.02em;
+  color: var(--p2-ink);
+  border-bottom: 1px solid var(--p2-line-strong);
+  transition: padding 600ms var(--ease-out-expo), color 300ms ease;
+}
+
+.socials a > svg:last-child {
+  margin-left: auto;
+  transform: rotate(-45deg);
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+.socials a:hover,
+.cv:hover {
+  padding-left: 14px;
+  color: var(--p2-blue);
+}
+
+.socials a:hover > svg:last-child {
+  transform: none;
+}
+
+.formCard {
+  padding: clamp(22px, 3vw, 40px);
+}
+
+.formTitle {
+  margin-bottom: 22px;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.portalWrap {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  margin: clamp(96px, 14vw, 200px) auto 0;
+  text-align: center;
+}
+
+.portalLead {
+  max-width: 34ch;
+  margin-bottom: 28px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--p2-bg) 72%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.portalLead em {
+  font-family: ui-serif, Georgia, serif;
+  color: var(--p2-brass);
+}
+
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: clamp(180px, 22vw, 260px);
+  aspect-ratio: 1;
+  color: var(--p2-on-accent);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--p2-blue) 70%, #fff), var(--p2-blue) 55%, color-mix(in srgb, var(--p2-blue) 60%, #000));
+  border-radius: 50%;
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--p2-blue) 45%, transparent);
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.orb:hover {
+  transform: scale(1.06);
+}
+
+.orb:focus-visible {
+  outline: 3px solid var(--p2-brass);
+  outline-offset: 6px;
+}
+
+.orbStar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--p2-brass);
+  opacity: 0.35;
+  animation: orbit 14s linear infinite;
+}
+
+.orbLabel {
+  position: relative;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.orbMood {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(1320px, 100%);
+  margin: clamp(80px, 12vw, 160px) auto 0;
+  padding-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--p2-ink-2);
+  border-top: 1px solid var(--p2-line-strong);
+}
+
+.top {
+  padding: 10px 16px;
+  font: inherit;
+  color: var(--p2-ink);
+  border: 1px solid var(--p2-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbStar {
+    animation: none;
+  }
+}

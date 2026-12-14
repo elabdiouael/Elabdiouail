@@ -155,3 +155,27 @@ sound, `← / →` browse case studies, `Esc` close.
 Every timing, colour per mood, hover strength and zellige parameter is in
 `src/config/portfolio2d.config.js`. A project's filter category is the
 `category` field of its entry in `PROJECTS_CONTENT`.
+
+### Adding your projects (2D only)
+
+The 2D "Work" list shows the museum's six exhibits **plus** everything in
+`EXTRA_PROJECTS` in `src/data/projects2d.js`. Copy the commented template
+there once per project: give it a unique `id`, a `category` (new categories
+appear in the filter bar automatically), and point `videoUrl` at your clip,
+e.g. `/assets/videos/my-project.mp4` (H.264, 720p/1080p, < 8 MB). Until the
+file exists the card shows the animated preview instead. Extra projects do
+not get a screen in the 3D museum, so their "View in 3D" button is hidden.
+
+### What drives the motion
+
+- **GSAP** (ScrollTrigger, SplitText, Flip) — text reveals, pinned manifesto
+  and journey track, counters, filter animation.
+- **Lenis** — smooth scroll, fed into ScrollTrigger.
+- **The stage** (`src/portfolio2d/stage/`) — one fixed Three.js canvas behind
+  the whole page: a shader background and ~500 glazed zellige tiles that
+  re-form into a rosette, a storm, a sphere, a helix and a floor as you
+  scroll, part around the cursor and spin with scroll speed. Formation sizes,
+  tile counts and palettes per mood are in `stage` in
+  `src/config/portfolio2d.config.js`.
+
+Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning).

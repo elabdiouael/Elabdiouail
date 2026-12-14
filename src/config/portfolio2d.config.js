@@ -7,14 +7,19 @@ export const PORTFOLIO2D_CONFIG = {
   /** Mode routing: `?mode=2d|3d`, `?exhibit=<id>`; narrow / touch screens open in 2D. */
   routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900 },
 
-  /** Section ids, compass labels and the scroll order. */
+  /**
+   * Sections in scroll order. `formation` = what the 3D zellige swarm becomes
+   * while this section is on screen (see stage.formations). `nav: false` keeps
+   * a section out of the navbar / compass rail.
+   */
   sections: [
-    { id: 'atrium', label: 'Atrium' },
-    { id: 'about', label: 'About' },
-    { id: 'exhibits', label: 'Exhibits' },
-    { id: 'timeline', label: 'Timeline' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'atrium', label: 'Atrium', formation: 'rosette' },
+    { id: 'manifesto', label: 'Manifesto', formation: 'storm', nav: false },
+    { id: 'about', label: 'About', formation: 'sphere' },
+    { id: 'skills', label: 'Skills', formation: 'sphere' },
+    { id: 'timeline', label: 'Journey', formation: 'helix' },
+    { id: 'exhibits', label: 'Work', formation: 'floor' },
+    { id: 'contact', label: 'Contact', formation: 'rosette' },
   ],
 
   /**
@@ -80,42 +85,60 @@ export const PORTFOLIO2D_CONFIG = {
     { value: 100, suffix: 'k+', label: 'records per ETL run' },
     { value: 7, suffix: '+', label: 'production platforms' },
     { value: 70, suffix: '', label: 'table clinic migration' },
-    { value: 6, suffix: '', label: 'flagship exhibits' },
+    { value: 6, suffix: '', label: 'flagship projects' },
   ],
-
-  /** Timeline filter tabs → CAREER `kind` values. */
-  /** Horizontal cinema track (Projects → "Track" view). */
-  track: { maxSkewDeg: 4, skewPerPx: 0.12, skewDamp: 0.18, cardWidth: 'min(78vw, 520px)' },
-
-  /**
-   * Skills bento: centre of each pillar card in a 0–100 box (desktop layout:
-   * wide / narrow over narrow / wide) and which pillars are wired together.
-   */
-  skills: {
-    nodes: [[33, 25], [83, 25], [17, 75], [67, 75]],
-    links: [[0, 1], [0, 2], [0, 3], [1, 3], [2, 3]],
-  },
 
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
 
-  timelineFilters: {
-    All: null,
-    Experience: ['Experience', 'Current', 'Internship', 'Milestone'],
-    Education: ['Education'],
-  },
+  /** Intro preloader: minimum on-screen time, hard cap if the stage is slow. */
+  intro: { minMs: 1300, maxMs: 4200, sessionKey: 'p2-intro-seen', repeatMinMs: 450 },
 
-  /** Lightweight 2D WebGL accents (paused off-screen). */
-  webgl: {
+  /** Lenis smooth scroll (disabled under prefers-reduced-motion). */
+  scroll: { lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.4 },
+
+  /** Manifesto: words light up as they scroll past; `*word*` = accent serif. */
+  manifesto:
+    'I build *systems* that swallow a hundred thousand rows before breakfast — and *interfaces* people actually want to touch. From the PostgreSQL schema to the last *pixel*, one engineer, one standard: it has to be *solid*, and it has to feel *alive*.',
+
+  /** Infinite marquees (px / s; scroll velocity adds a boost). */
+  marquee: { speed: 60, velocityBoost: 0.9, maxBoost: 6 },
+
+  /** Pinned horizontal journey (timeline). */
+  journey: { cardWidthVw: 42, mobileCardWidthVw: 82, gapPx: 32 },
+
+  /** Work list: cursor-following preview card. */
+  work: { previewLerp: 0.14, maxTiltDeg: 10, tiltPerPx: 0.06 },
+
+  /**
+   * Fixed full-screen 3D stage behind the whole site: a domain-warped
+   * background shader and a swarm of glazed zellige tiles that morphs between
+   * formations as you scroll and parts around the cursor.
+   */
+  stage: {
     maxDpr: 1.5,
-    hero: {
-      tiles: 16, ringRadius: 1.32, ringTube: 0.012, bevel: 0.035, depth: 0.09,
-      tiltMax: 0.35, damp: 4, spin: 0.08, fov: 34, cameraZ: 5.2,
-      colors: { blue: '#1e3a8a', emerald: '#047857', travertine: '#f1ebe0', brass: '#b8935a' },
-      brassGlow: { morning: 0, golden: 0.12, night: 0.55 },
-      envIntensity: { morning: 1.0, golden: 1.1, night: 0.45 },
+    camera: { fov: 35, z: 11, parallax: 0.45 },
+    tiles: { desktop: 520, mobile: 260, starShare: 0.34, size: 0.2, depth: 0.055 },
+    morph: { scrub: 1.1, staggerPerTile: 0.35 },
+    pointer: { radius: 1.6, push: 1.5, damp: 6 },
+    spin: { velocityK: 0.004, decay: 3 },
+    formations: {
+      rosette: { radius: 3.1, rings: 11, dome: 0.16, petal: 0.13, spin: 0.06, x: 0, mobileScale: 0.62 },
+      storm: { radius: 7.2, depth: 5, spin: 0.05 },
+      sphere: { radius: 2.35, spin: 0.22, x: 3.1, mobileX: 0, mobileScale: 0.7 },
+      helix: { length: 15, radius: 1.6, turns: 4.5, spin: 0.18 },
+      floor: { cols: 26, spacing: 0.52, y: -3.1, tilt: 0.38, wave: 0.28, speed: 0.6 },
     },
-    relief: { cols: 36, rows: 6, tile: 0.22, gap: 0.018, waveHeight: 0.07, radius: 1.1, damp: 6 },
-    artifact: { slot: 'bust', height: 1.6, spinPerScroll: 3.2, idleSpin: 0.12 },
+    /** Tile palettes per mood: [blue, emerald, travertine, brass, ink] weights → colors. */
+    palettes: {
+      morning: { colors: ['#1e3a8a', '#047857', '#efe9dd', '#b8935a', '#26324d'], weights: [0.32, 0.24, 0.24, 0.12, 0.08] },
+      golden: { colors: ['#1e3a8a', '#0f6b4f', '#f3e6cf', '#c08a45', '#3a2c1f'], weights: [0.3, 0.22, 0.24, 0.16, 0.08] },
+      night: { colors: ['#3554b8', '#1f9a72', '#d8cfbf', '#dfb466', '#1b1d22'], weights: [0.3, 0.24, 0.16, 0.2, 0.1] },
+    },
+    envIntensity: { morning: 0.9, golden: 1.0, night: 0.55 },
+    keyLight: { morning: 2.2, golden: 2.4, night: 0.9 },
+    pointerLight: { color: '#ffcf8a', intensity: { morning: 6, golden: 8, night: 14 } },
+    /** Background shader: lattice reveal radius around the cursor, grain amount. */
+    background: { latticeScale: 7.5, latticeReveal: 0.22, latticeBase: 0.035, grain: 0.035, warp: 1.6 },
   },
 };

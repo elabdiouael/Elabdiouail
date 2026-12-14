@@ -4,7 +4,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { useActiveSection } from '../hooks/useActiveSection';
 import styles from './CompassRail.module.css';
 
-const SECTIONS = PORTFOLIO2D_CONFIG.sections;
+const SECTIONS = PORTFOLIO2D_CONFIG.sections.filter((s) => s.nav !== false);
 const IDS = SECTIONS.map((s) => s.id);
 
 /** Fixed vertical compass: diamond node per section, a brass spine filling with scroll. */

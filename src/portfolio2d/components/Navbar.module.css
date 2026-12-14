@@ -15,6 +15,11 @@
   box-shadow: var(--p2-shadow);
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.bar[data-hidden='true'] {
+  transform: translate(-50%, calc(-100% - 24px));
 }
 
 .brand {

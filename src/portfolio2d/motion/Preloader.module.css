@@ -1,0 +1,52 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--i) * 25%);
+  width: 25.2%;
+  background: var(--p2-ink);
+}
+
+.meta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  color: var(--p2-bg);
+}
+
+.star {
+  color: var(--p2-brass);
+  animation: spin 6s linear infinite;
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.count {
+  font-size: clamp(4rem, 14vw, 11rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

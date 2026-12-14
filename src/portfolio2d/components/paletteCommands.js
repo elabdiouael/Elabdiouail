@@ -1,17 +1,19 @@
+import { scrollToTarget } from '../motion/scrollBus';
 import { MOOD_CONFIG } from '@/config/mood.config';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROFILE, TIMELINE } from '@/data/cv';
 import { PROJECTS, SKILLS_EXHIBIT, CV_HEADER_EXHIBIT } from '@/data/exhibitRegistry';
+import { WORK } from '@/data/projects2d';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
 
-const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const jump = (id) => scrollToTarget(`#${id}`);
 
 /** Every command the ⌘K palette can run, grouped; built from the shared data. */
 export function buildCommands({ openCase, goTo3D, notify, hasWebGL }) {
   const cmds = [
     ...PORTFOLIO2D_CONFIG.sections.map((s) => ({ group: 'Jump to', label: s.label, run: () => jump(s.id) })),
-    ...PROJECTS.map((p) => ({ group: 'Open case study', label: p.title, hint: p.techStack.join(' · '), run: () => openCase(p.id) })),
+    ...WORK.map((p) => ({ group: 'Open case study', label: p.title, hint: p.techStack.join(' · '), run: () => openCase(p.id) })),
     ...MOOD_CONFIG.order.map((m) => ({ group: 'Atmosphere', label: MOOD_CONFIG.moods[m].label, run: () => useMoodStore.getState().setMood(m) })),
     {
       group: 'Actions', label: 'Copy email address', hint: PROFILE.email,

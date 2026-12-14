@@ -1,10 +1,10 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from './context';
-import { ArchEntrance } from './components/ArchEntrance';
 import { ArchIris } from './components/ArchIris';
 import { CommandPalette } from './components/CommandPalette';
 import { CompassRail } from './components/CompassRail';
@@ -14,22 +14,31 @@ import { Toast } from './components/Toast';
 import { takePendingExhibit2D } from './hooks/useModeRouting';
 import { useMoodTheme } from './hooks/useMoodTheme';
 import { useSiteKeys } from './hooks/useSiteKeys';
+import { ScrollTrigger } from './motion/gsap';
+import { Preloader } from './motion/Preloader';
+import { SmoothScroll } from './motion/SmoothScroll';
 import { AboutSection } from './sections/AboutSection';
-import { CvContactSection } from './sections/CvContactSection';
+import { ContactSection } from './sections/ContactSection';
 import { HeroSection } from './sections/HeroSection';
+import { JourneySection } from './sections/JourneySection';
+import { ManifestoSection } from './sections/ManifestoSection';
 import { ProjectCaseModal } from './sections/ProjectCaseModal';
-import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
-import { TimelineSection } from './sections/TimelineSection';
+import { WorkSection } from './sections/WorkSection';
+import { useStageDriver } from './stage/useStageDriver';
 import styles from './Portfolio2D.module.css';
 
+const Stage = dynamic(() => import('./stage/Stage'), { ssr: false });
+
 /**
- * The 2D Architectural Portfolio — the editorial twin of the 3D museum: same
- * data, same atmosphere (useMoodStore), deep links into the museum.
+ * The 2D portfolio: a fixed 3D stage (shader + morphing zellige swarm) behind
+ * smooth-scrolled editorial sections. Same data and atmosphere as the 3D
+ * museum, with deep links into it.
  */
-export default function Portfolio2D({ hasWebGL }) {
+export default function Portfolio2D({ hasWebGL, isTouch }) {
   const rootRef = useRef(null);
   useMoodTheme(rootRef);
+  const [introDone, setIntroDone] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [caseId, setCaseId] = useState(null);
   const [toast, setToast] = useState(null);
@@ -39,11 +48,16 @@ export default function Portfolio2D({ hasWebGL }) {
   const notify = useCallback((text) => setToast({ text, id: Date.now() }), []);
   const goTo3D = useCallback((id) => (hasWebGL ? setPortal(id ?? null) : notify('3D needs WebGL — not available on this device')), [hasWebGL, notify]);
   const togglePalette = useCallback(() => setPaletteOpen((o) => !o), []);
+  const finishIntro = useCallback(() => {
+    setIntroDone(true);
+    ScrollTrigger.refresh();
+  }, []);
   const actions = useMemo(
-    () => ({ goTo3D, notify, openCase: setCaseId, openPalette: () => setPaletteOpen(true), skill, setSkillFilter: setSkill }),
-    [goTo3D, notify, skill],
+    () => ({ goTo3D, notify, introDone, openCase: setCaseId, openPalette: () => setPaletteOpen(true), skill, setSkillFilter: setSkill }),
+    [goTo3D, notify, introDone, skill],
   );
   useSiteKeys({ togglePalette });
+  useStageDriver(true);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -53,6 +67,7 @@ export default function Portfolio2D({ hasWebGL }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     const id = takePendingExhibit2D();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot ?exhibit= deep link
     if (id) setCaseId(id);
@@ -63,22 +78,25 @@ export default function Portfolio2D({ hasWebGL }) {
   return (
     <PortfolioContext.Provider value={actions}>
       <div ref={rootRef} className={styles.root}>
-        <a href="#exhibits" className={styles.skip}>Skip to exhibits</a>
+        {hasWebGL && <Stage isTouch={isTouch} />}
+        <SmoothScroll />
+        <a href="#exhibits" className={styles.skip}>Skip to work</a>
         <Navbar hasWebGL={hasWebGL} />
         <CompassRail />
         <main className={styles.main}>
           <HeroSection hasWebGL={hasWebGL} />
-          <AboutSection hasWebGL={hasWebGL} />
-          <ProjectsSection />
-          <TimelineSection />
+          <ManifestoSection />
+          <AboutSection />
           <SkillsSection />
-          <CvContactSection hasWebGL={hasWebGL} />
+          <JourneySection />
+          <WorkSection />
+          <ContactSection hasWebGL={hasWebGL} />
         </main>
         <ProjectCaseModal id={caseId} onChange={setCaseId} />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} hasWebGL={hasWebGL} />
         <Toast message={toast} />
         <CustomCursor />
-        <ArchEntrance />
+        <Preloader onDone={finishIntro} />
         {portal !== undefined && <ArchIris direction="close" onDone={enter} />}
       </div>
     </PortfolioContext.Provider>

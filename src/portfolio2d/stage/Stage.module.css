@@ -1,0 +1,17 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stage canvas {
+  display: block;
+}
+
+/* On narrow screens the swarm sits under body copy: soften it so text stays readable. */
+@media (max-width: 899px) {
+  .stage {
+    opacity: 0.55;
+  }
+}

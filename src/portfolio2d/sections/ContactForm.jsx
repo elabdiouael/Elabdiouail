@@ -5,7 +5,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROFILE } from '@/data/cv';
 import { CheckIcon, MailIcon } from '../components/icons';
 import ui from './section.module.css';
-import styles from './CvContactSection.module.css';
+import styles from './ContactForm.module.css';
 
 const { contact } = PORTFOLIO2D_CONFIG;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

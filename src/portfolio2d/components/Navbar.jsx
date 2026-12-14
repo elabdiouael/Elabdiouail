@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROFILE } from '@/data/cv';
 import { usePortfolio } from '../context';
@@ -8,15 +9,30 @@ import { Magnetic } from './Magnetic';
 import { Monogram } from './Monogram';
 import { MoodSwitch } from './MoodSwitch';
 import { SoundSwitch } from './SoundSwitch';
+import { ScrollTrigger } from '../motion/gsap';
 import styles from './Navbar.module.css';
 
-const LINKS = PORTFOLIO2D_CONFIG.sections.slice(1);
+const LINKS = PORTFOLIO2D_CONFIG.sections.slice(1).filter((s) => s.nav !== false);
 
-/** Floating frosted-glass navbar: monogram, kinetic links, atmosphere, sound, ⌘K and the 3D portal. */
+/** Floating frosted-glass navbar (hides on scroll down): monogram, kinetic links, atmosphere, sound, ⌘K and the 3D portal. */
 export function Navbar({ hasWebGL }) {
   const { openPalette, goTo3D } = usePortfolio();
+  const bar = useRef(null);
+
+  // Slides away while scrolling down, comes back on the way up.
+  useEffect(() => {
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        if (bar.current) bar.current.dataset.hidden = self.direction === 1 && self.scroll() > 240 && !bar.current.contains(document.activeElement) ? 'true' : '';
+      },
+    });
+    return () => st.kill();
+  }, []);
+
   return (
-    <header className={styles.bar}>
+    <header ref={bar} className={styles.bar}>
       <a href="#atrium" className={styles.brand} aria-label={`${PROFILE.name} — back to top`}>
         <Monogram />
         <span className={styles.brandName}>{PROFILE.name}</span>

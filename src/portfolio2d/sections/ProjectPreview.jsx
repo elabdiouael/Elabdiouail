@@ -5,7 +5,7 @@ import { drawFallbackScreen } from '@/scene/exhibits/fallbackScreenCanvas';
 import { useVideoAvailability } from '@/ui/Inspect/useVideoAvailability';
 import { useInView } from '../hooks/useInView';
 import { motionAllowed } from '../hooks/useMotionPrefs';
-import styles from './ProjectCard.module.css';
+import styles from './ProjectPreview.module.css';
 
 const W = 960;
 const H = 540;

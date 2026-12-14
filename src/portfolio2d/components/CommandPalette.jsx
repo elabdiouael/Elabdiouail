@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { lockScroll } from '../motion/scrollBus';
 import { usePortfolio } from '../context';
 import { buildCommands, fuzzyScore } from './paletteCommands';
 import styles from './CommandPalette.module.css';
@@ -23,7 +24,11 @@ export function CommandPalette({ open, onClose, hasWebGL }) {
     if (!open) return undefined;
     const previous = document.activeElement;
     inputRef.current?.focus();
-    return () => previous?.focus?.();
+    lockScroll(true);
+    return () => {
+      lockScroll(false);
+      previous?.focus?.();
+    };
   }, [open]);
 
   useEffect(() => {
@@ -49,7 +54,7 @@ export function CommandPalette({ open, onClose, hasWebGL }) {
   };
 
   return (
-    <div className={styles.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={styles.backdrop} data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={styles.dialog} role="dialog" aria-modal="true" aria-label="Command palette">
         <input
           ref={inputRef}

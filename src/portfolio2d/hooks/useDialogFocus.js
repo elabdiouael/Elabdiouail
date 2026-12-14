@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { lockScroll } from '../motion/scrollBus';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, video[controls], [tabindex]:not([tabindex="-1"])';
 
@@ -17,6 +18,7 @@ export function useDialogFocus(ref, open, onClose) {
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = 'hidden';
+    lockScroll(true);
     el?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
 
     const onKey = (e) => {
@@ -42,6 +44,7 @@ export function useDialogFocus(ref, open, onClose) {
     return () => {
       window.removeEventListener('keydown', onKey);
       html.style.overflow = prevOverflow;
+      lockScroll(false);
       if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
   }, [ref, open, onClose]);
