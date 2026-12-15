@@ -47,7 +47,7 @@ export function JourneySection() {
     <section id="timeline" ref={ref} className={styles.journey} aria-labelledby="p2-journey-title">
       <div className={styles.headRow}>
         <div>
-          <span className={ui.index}>05 — Journey</span>
+          <span className={ui.index}>07 — Journey</span>
           <h2 id="p2-journey-title" className={styles.title}>Career <em>&amp;</em> education</h2>
         </div>
         <span className={styles.rail} aria-hidden="true"><span className={styles.fill} /></span>

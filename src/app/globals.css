@@ -27,6 +27,7 @@
   /* Typography */
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-instrument-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --text-xs: 0.72rem;
   --text-sm: 0.84rem;

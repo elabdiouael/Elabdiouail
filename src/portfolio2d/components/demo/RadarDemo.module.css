@@ -1,0 +1,89 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.radar { width: 100%; overflow: visible; }
+
+.ring { fill: none; stroke: var(--p2-line-strong); stroke-dasharray: 2 4; }
+
+.range {
+  fill: color-mix(in srgb, var(--p2-green) 8%, transparent);
+  stroke: var(--p2-green);
+  stroke-width: 1;
+  transition: r 400ms var(--ease-out-expo);
+}
+
+.sweep {
+  fill: color-mix(in srgb, var(--p2-green) 18%, transparent);
+  transform-origin: 0 0;
+  animation: sweep 3.2s linear infinite;
+}
+
+.dot { transition: r 300ms ease, fill 300ms ease; }
+.dot[data-state='hit'] { fill: var(--p2-green); filter: drop-shadow(0 0 4px var(--p2-green)); }
+.dot[data-state='far'] { fill: color-mix(in srgb, var(--p2-green) 40%, transparent); }
+.dot[data-state='no'] { fill: color-mix(in srgb, var(--p2-red) 45%, transparent); }
+
+.hospital { fill: var(--p2-ink); }
+
+.side { display: grid; gap: 16px; min-width: 0; }
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+}
+
+.types legend { width: 100%; margin-bottom: 8px; }
+
+.list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--p2-ink-2);
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--p2-line);
+}
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.chain [data-alert='true'] { border-color: var(--p2-red); animation: alarm 1s ease-in-out infinite; }
+
+.fix {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p2-red);
+  text-decoration: underline;
+}
+
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes alarm { 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--p2-red) 25%, transparent); } }
+
+@media (max-width: 560px) {
+  .layout { grid-template-columns: 1fr; }
+  .radar { max-width: 220px; margin: 0 auto; }
+  .chain { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep, .chain [data-alert='true'] { animation: none; }
+}

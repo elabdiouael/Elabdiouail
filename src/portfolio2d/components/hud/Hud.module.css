@@ -1,0 +1,219 @@
+/* Fixed cinema HUD: four corners over the shard stage. */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  color: var(--p2-ink);
+}
+
+.corner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.tl { top: clamp(14px, 2.4vw, 28px); left: clamp(14px, 2.6vw, 34px); }
+.tr { top: clamp(14px, 2.4vw, 28px); right: clamp(14px, 2.6vw, 34px); }
+.bl { bottom: clamp(14px, 2.4vw, 28px); left: clamp(14px, 2.6vw, 34px); flex-direction: column; align-items: flex-start; gap: 10px; }
+.br { bottom: clamp(14px, 2.4vw, 28px); right: clamp(14px, 2.6vw, 34px); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--p2-ink);
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.key kbd {
+  display: inline-grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 9px;
+  font: inherit;
+  font-size: 0.66rem;
+  color: var(--p2-ink-2);
+  border: 1px solid var(--p2-line-strong);
+  border-radius: 6px;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.key:hover kbd { color: var(--p2-ink); border-color: var(--p2-brass); }
+
+.persona {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+.personaLabel {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.personaNote {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 30px;
+}
+
+.bar {
+  width: 4px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--bar);
+  opacity: 0.3;
+  transition: height 700ms var(--ease-out-expo), opacity 400ms ease, box-shadow 400ms ease;
+}
+
+.bar[data-on='true'] {
+  height: 100%;
+  opacity: 1;
+  box-shadow: 0 0 14px var(--bar);
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+}
+
+.countNum {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--p2-ink);
+  animation: rise 600ms var(--ease-out-expo);
+}
+
+.countOf { color: var(--p2-ink-3); }
+
+.countTitle {
+  margin-left: 6px;
+  animation: rise 600ms var(--ease-out-expo) 80ms both;
+}
+
+.dashes { display: flex; gap: 5px; }
+
+.dash {
+  width: 18px;
+  height: 14px;
+  position: relative;
+}
+
+.dash::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--p2-line-strong);
+  transition: background 300ms ease, transform 500ms var(--ease-out-expo);
+}
+
+.dash[data-past='true']::before { background: var(--p2-ink-3); }
+.dash[data-on='true']::before { background: var(--p2-red); transform: scaleY(2); }
+.dash:hover::before { background: var(--p2-brass); }
+
+.dont,
+.write {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out-expo);
+}
+
+.dont {
+  color: var(--p2-ink);
+  border: 1px solid color-mix(in srgb, var(--p2-red) 55%, transparent);
+  background: color-mix(in srgb, var(--p2-red) 10%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.dont:hover { background: color-mix(in srgb, var(--p2-red) 24%, transparent); }
+.dont:active { transform: scale(0.94); }
+
+.dontDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p2-red);
+  box-shadow: 0 0 10px var(--p2-red);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.dontLabel { display: inline-block; animation: rise 450ms var(--ease-out-expo); }
+
+.write {
+  color: var(--p2-on-accent);
+  background: var(--p2-ink);
+}
+
+.write:hover { background: var(--p2-brass); }
+
+@keyframes rise {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes blink {
+  50% { opacity: 0.35; }
+}
+
+@media (max-width: 720px) {
+  .brandName, .personaNote, .countTitle, .write, .key { display: none; }
+  .persona { display: none; }
+  .dashes { gap: 3px; }
+  .dash { width: 11px; }
+  .dont { height: 36px; padding: 0 13px; font-size: 0.62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countNum, .countTitle, .dontLabel, .dontDot { animation: none; }
+}
+
+/* Mobile: a soft fade under the bottom HUD so copy never collides with it. */
+@media (max-width: 720px) {
+  .hud::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 86px;
+    background: linear-gradient(to top, var(--p2-bg) 30%, transparent);
+    z-index: -1;
+  }
+}

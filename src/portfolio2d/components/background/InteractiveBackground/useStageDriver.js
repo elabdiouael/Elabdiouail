@@ -4,12 +4,14 @@ import { useEffect } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
 import { finePointer } from '@/portfolio2d/hooks/useMotionPrefs';
-import { stageState } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { sendStageShock, stageState } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+
+const CALM = 'a, button, input, textarea, select, label, canvas, [role="button"], [role="dialog"], [data-no-shock]';
 
 const { sections, stage } = PORTFOLIO2D_CONFIG;
 
 /**
- * Feeds the 3D stage from the DOM: each section boundary scrubs the swarm
+ * Feeds the 3D stage from the DOM: each chapter boundary scrubs the shards
  * from the previous formation to the next (morph = sum of the boundary
  * progresses), page progress drives the background, the pointer drives
  * parting / glints.
@@ -38,6 +40,12 @@ export function useStageDriver(ready) {
       stageState.pointer.active = true;
     };
     const onLeave = () => (stageState.pointer.active = false);
+    // A click on empty space sends a shockwave through the shards.
+    const onDown = (e) => {
+      if (e.button !== 0 || e.target.closest?.(CALM)) return;
+      sendStageShock((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
+    };
+    window.addEventListener('pointerdown', onDown, { passive: true });
     if (finePointer()) {
       window.addEventListener('pointermove', onMove, { passive: true });
       document.documentElement.addEventListener('pointerleave', onLeave);
@@ -46,6 +54,7 @@ export function useStageDriver(ready) {
       triggers.forEach((t) => t.kill());
       page.kill();
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       stageState.morph = 0;
     };

@@ -224,3 +224,8 @@
     animation: none;
   }
 }
+
+.faq {
+  margin-top: clamp(60px, 8vw, 110px);
+  max-width: 900px;
+}

@@ -25,6 +25,7 @@ uniform float uLatticeScale;
 uniform float uReveal;
 uniform float uBase;
 uniform float uGrain;
+uniform float uWash;
 uniform float uWarp;
 varying vec2 vUv;
 
@@ -64,8 +65,8 @@ void main() {
   float drift = uScroll * 6.2831;
   float wb = smoothstep(0.52, 0.98, q.x) * (0.5 + 0.5 * cos(drift));
   float we = smoothstep(0.55, 0.98, q.y) * (0.5 + 0.5 * sin(drift + 1.3));
-  col = mix(col, uBlue, wb * 0.16);
-  col = mix(col, uEmerald, we * 0.12);
+  col = mix(col, uBlue, wb * uWash);
+  col = mix(col, uEmerald, we * uWash * 0.75);
   col = mix(col, uBrass, smoothstep(0.6, 0.95, r) * 0.1);
 
   vec2 m = (uPointer - 0.5) * vec2(aspect, 1.0);

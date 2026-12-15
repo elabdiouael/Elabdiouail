@@ -2,10 +2,8 @@
 
 import { useLayoutEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { PROFILE } from '@/data/cv';
+import { HERO } from '@/data/chapterContent';
 import { ArrowRightIcon } from '@/portfolio2d/components/brand/icons';
-import { CvLink } from '@/portfolio2d/components/button/CvLink';
-import { LiveClock } from '@/portfolio2d/components/brand/LiveClock';
 import { Magnetic } from '@/portfolio2d/components/button/Magnetic';
 import { usePortfolio } from '@/portfolio2d/context';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
@@ -14,12 +12,12 @@ import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/HeroSection.module.css';
 
-const [FIRST, ...REST] = PROFILE.name.split(' ');
+const { personas } = PORTFOLIO2D_CONFIG;
 
 /**
- * Atrium: a monumental split name (difference-blended over the 3D rosette),
- * telemetry, role and CTAs. Plays its entrance once the preloader lifts, then
- * the two name lines drift apart and fade as you scroll away.
+ * Chapter 00: a serif statement beside the armillary sculpture (three rings =
+ * the three disciplines). Lines rise out of masks once the preloader lifts,
+ * then drift and fade as the first chapter takes over.
  */
 export function HeroSection({ hasWebGL }) {
   const ref = useRef(null);
@@ -29,58 +27,52 @@ export function HeroSection({ hasWebGL }) {
     const root = ref.current;
     if (!motionAllowed()) return undefined;
     const ctx = gsap.context(() => {
-      const splits = gsap.utils.toArray('[data-name]', root).map((el) => SplitText.create(el, { type: 'chars', mask: 'chars' }));
-      const chars = splits.flatMap((s) => s.chars);
+      const split = SplitText.create('[data-statement]', { type: 'lines', mask: 'lines' });
       if (!introDone) {
-        gsap.set(chars, { yPercent: 115 });
-        gsap.set('[data-intro]', { autoAlpha: 0, y: 30 });
+        gsap.set(split.lines, { yPercent: 110 });
+        gsap.set('[data-intro]', { autoAlpha: 0, y: 24 });
         return;
       }
       gsap.timeline({ defaults: { ease: 'expo.out' } })
-        .fromTo(chars, { yPercent: 115, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.6, stagger: 0.045 })
-        .fromTo('[data-intro]', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.5);
-      const out = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 };
-      gsap.to('[data-line="0"]', { xPercent: -18, autoAlpha: 0.15, ease: 'none', scrollTrigger: out });
-      gsap.to('[data-line="1"]', { xPercent: 18, autoAlpha: 0.15, ease: 'none', scrollTrigger: out });
-      gsap.to('[data-hero-foot]', { yPercent: -60, autoAlpha: 0, ease: 'none', scrollTrigger: out });
+        .fromTo(split.lines, { yPercent: 110 }, { yPercent: 0, duration: 1.5, stagger: 0.12 })
+        .fromTo('[data-intro]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.07 }, 0.45);
+      gsap.to('[data-statement]', { yPercent: -30, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom 20%', scrub: 0.6 } });
     }, root);
     return () => ctx.revert();
   }, [introDone]);
 
   return (
     <section id="atrium" ref={ref} className={styles.hero} aria-labelledby="p2-hero-title">
-      <div className={styles.telemetry} data-intro>
-        <span>{PROFILE.location}</span>
-        <span>{PORTFOLIO2D_CONFIG.telemetry.coords}</span>
-        <LiveClock />
-        <span className={styles.status}><span className={styles.pulse} aria-hidden="true" />{PROFILE.availability}</span>
-      </div>
-
-      <h1 id="p2-hero-title" className={styles.name} aria-label={PROFILE.name}>
-        <span className={styles.line} data-line="0" data-name aria-hidden="true">{FIRST}</span>
-        <span className={`${styles.line} ${styles.lineEnd}`} data-line="1" data-name aria-hidden="true">{REST.join(' ')}</span>
-      </h1>
-
-      <div className={styles.foot} data-hero-foot>
-        <div className={styles.copy}>
-          <p className={styles.role} data-intro>{PROFILE.title}</p>
-          <p className={styles.summary} data-intro>{PROFILE.summary}</p>
-        </div>
+      <div className={styles.copy}>
+        <p className={styles.kicker} data-intro>
+          <span className={styles.pulse} aria-hidden="true" />{HERO.kicker}
+        </p>
+        <h1 id="p2-hero-title" className={styles.statement} data-statement>
+          {HERO.lines.map((l, i) => <span key={l} className={i % 2 ? styles.em : undefined}>{l} </span>)}
+        </h1>
+        <p className={styles.lead} data-intro>{HERO.lead}</p>
         <div className={styles.ctas} data-intro>
           <Magnetic>
-            <button type="button" className={ui.btn} onClick={() => scrollToTarget('#exhibits')} data-cursor="SCROLL">
-              See the work <ArrowRightIcon />
+            <button type="button" className={ui.btn} onClick={() => scrollToTarget('#kyntus')} data-cursor="ENTER">
+              {HERO.ctaWork} <ArrowRightIcon />
             </button>
           </Magnetic>
           {hasWebGL && (
             <Magnetic>
-              <button type="button" className={ui.btnGhost} onClick={() => goTo3D(null)} data-cursor="ENTER 3D">Walk the 3D museum</button>
+              <button type="button" className={ui.btnGhost} onClick={() => goTo3D(null)} data-cursor="ENTER 3D">{HERO.ctaMuseum}</button>
             </Magnetic>
           )}
-          <CvLink className={ui.link} />
+          <button type="button" className={ui.link} onClick={() => scrollToTarget('#contact')} data-cursor="WRITE">{HERO.ctaWrite} →</button>
         </div>
-        <span className={styles.cue} aria-hidden="true" data-intro><span className={styles.cueLine} />Scroll</span>
       </div>
+      <ul className={styles.minds} data-intro aria-label="Three disciplines">
+        {Object.values(personas).map((p) => (
+          <li key={p.label} style={{ '--c': p.color }}>
+            <span className={styles.mindName}>{p.label}</span>
+            <span className={styles.mindNote}>{p.note}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

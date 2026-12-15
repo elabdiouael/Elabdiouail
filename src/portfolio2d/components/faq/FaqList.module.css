@@ -1,0 +1,31 @@
+.list { display: grid; }
+
+.item { border-bottom: 1px solid var(--p2-line); }
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 0;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--p2-ink);
+}
+
+.q svg { flex: none; color: var(--p2-brass); transition: transform 400ms var(--ease-out-expo); }
+.item[data-open='true'] .q svg { transform: rotate(45deg); }
+.q:hover { color: var(--p2-brass); }
+
+.a p {
+  padding-bottom: 18px;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--p2-ink-2);
+  animation: open 500ms var(--ease-out-expo);
+}
+
+@keyframes open { from { opacity: 0; transform: translateY(-6px); } }

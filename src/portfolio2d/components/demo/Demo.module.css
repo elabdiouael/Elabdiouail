@@ -1,0 +1,122 @@
+/* Shared chrome for the live project demos (glass panel on the dark stage). */
+.panel {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 2.4vw, 30px);
+  background: var(--p2-glass);
+  border: 1px solid var(--p2-line);
+  border-radius: 24px;
+  box-shadow: var(--p2-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+.note {
+  margin-top: -12px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--p2-ink-2);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--p2-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--p2-bg) 45%, transparent);
+}
+
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p2-ink-3);
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--p2-ink);
+}
+
+.run {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--p2-on-accent);
+  background: var(--p2-ink);
+  border-radius: var(--radius-pill);
+  transition: background 300ms ease, transform 300ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.run:hover { background: var(--p2-brass); }
+.run:active { transform: scale(0.96); }
+.run:disabled { opacity: 0.5; cursor: progress; }
+
+.ghost {
+  height: 34px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p2-ink-2);
+  border: 1px solid var(--p2-line-strong);
+  border-radius: var(--radius-pill);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.ghost:hover, .ghost[aria-pressed='true'] { color: var(--p2-ink); border-color: var(--p2-brass); }
+
+.good { color: var(--p2-green); }
+.bad { color: var(--p2-red); }
+.warn { color: var(--p2-brass); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

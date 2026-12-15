@@ -1,0 +1,86 @@
+.doors { min-height: 100svh; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(40px, 6vw, 80px);
+}
+
+.door {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 460px;
+  padding: 150px 28px 30px;
+  overflow: hidden;
+  background: var(--p2-glass);
+  border: 1px solid var(--p2-line);
+  /* Horseshoe arch silhouette. */
+  border-radius: 999px 999px 20px 20px / 260px 260px 20px 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms var(--ease-out-expo), border-color 400ms ease;
+}
+
+.door:hover { border-color: var(--c); }
+
+.arch {
+  position: absolute;
+  inset: 14px 14px auto;
+  height: 120px;
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 100%), color-mix(in srgb, var(--c) 30%, transparent), transparent 65%);
+}
+
+.who {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.8vw, 2.8rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+}
+
+.line { color: var(--p2-ink); }
+
+.points {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  list-style: none;
+  font-size: 0.86rem;
+  color: var(--p2-ink-2);
+}
+
+.points li::before { content: '— '; color: var(--c); }
+
+.cta {
+  justify-self: start;
+  margin-top: 14px;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--p2-on-accent);
+  background: var(--c);
+  border-radius: var(--radius-pill);
+  transition: transform 300ms var(--ease-out-expo), filter 200ms ease;
+}
+
+.cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .door { min-height: 0; }
+}

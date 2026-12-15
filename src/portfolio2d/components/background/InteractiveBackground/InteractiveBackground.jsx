@@ -4,9 +4,8 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { BackgroundField } from '@/portfolio2d/components/background/InteractiveBackground/BackgroundField';
-import { StageLights } from '@/portfolio2d/components/background/InteractiveBackground/StageLights';
 import { stageState } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
-import { ZelligeSwarm } from '@/portfolio2d/components/background/InteractiveBackground/ZelligeSwarm';
+import { ShardField } from '@/portfolio2d/components/background/ShardField/ShardField';
 import styles from '@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground.module.css';
 
 const { stage } = PORTFOLIO2D_CONFIG;
@@ -25,21 +24,21 @@ function CameraRig() {
 }
 
 /**
- * The fixed full-screen 3D stage behind the whole 2D site. Default export so
+ * The fixed full-screen 3D stage behind the whole 2D site: background shader + GPU shard field. Default export so
  * it can be code-split with next/dynamic.
  */
 export default function InteractiveBackground({ isTouch }) {
-  const count = isTouch ? stage.tiles.mobile : stage.tiles.desktop;
+  const { shards } = PORTFOLIO2D_CONFIG;
+  const count = isTouch ? shards.count.mobile : shards.count.desktop;
   return (
     <div className={styles.stage} aria-hidden="true">
       <Canvas
         dpr={[1, stage.maxDpr]}
         camera={{ fov: stage.camera.fov, position: [0, 0, stage.camera.z], near: 0.1, far: 60 }}
-        gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.AgXToneMapping }}
+        gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.NoToneMapping }}
       >
         <BackgroundField />
-        <StageLights />
-        <ZelligeSwarm count={count} />
+        <ShardField count={count} compact={isTouch} />
         <CameraRig />
       </Canvas>
     </div>

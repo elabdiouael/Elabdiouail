@@ -48,7 +48,7 @@ export function WorkSection() {
       <div className={ui.inner}>
         <header className={ui.head}>
           <div>
-            <span className={ui.index} data-fade>06 — Selected work</span>
+            <span className={ui.index} data-fade>08 — All work</span>
             <h2 id="p2-work-title" className={ui.title} data-split="words">Things I <em>shipped.</em></h2>
           </div>
           <p className={styles.count} data-fade aria-hidden="true">({String(WORK.length).padStart(2, '0')})</p>

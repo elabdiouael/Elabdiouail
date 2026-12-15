@@ -5,12 +5,13 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { useMoodStore } from '@/store/useMoodStore';
 
 /**
- * Writes the active mood's tokens as CSS custom properties on the 2D root
+ * Writes the 2D theme's tokens (the fixed `theme`, else the museum mood) as CSS custom properties on the 2D root
  * (registered with @property in globals.css, so they cross-fade), and keeps
  * <html> in 2D scroll mode while the portfolio is mounted.
  */
 export function useMoodTheme(rootRef) {
-  const mood = useMoodStore((s) => s.mood);
+  const stored = useMoodStore((s) => s.mood);
+  const mood = PORTFOLIO2D_CONFIG.theme ?? stored;
 
   useEffect(() => {
     useMoodStore.getState().hydrate();

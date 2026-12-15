@@ -149,7 +149,7 @@ freed while you browse in 2D.
 Exhibit ids: the project ids in `PROJECTS_CONTENT`, the timeline ids in
 `CAREER` (`tl-…`), `skills` and `cv-header`.
 
-Keys in 2D: `Ctrl/⌘ + K` command palette, `L` cycle the atmosphere, `M`
+Keys in 2D: `Ctrl/⌘ + K` command palette, `M`
 sound, `← / →` browse case studies, `Esc` close.
 
 Every timing, colour per mood, hover strength and zellige parameter is in
@@ -166,17 +166,47 @@ e.g. `/assets/videos/my-project.mp4` (H.264, 720p/1080p, < 8 MB). Until the
 file exists the card shows the animated preview instead. Extra projects do
 not get a screen in the 3D museum, so their "View in 3D" button is hidden.
 
+### The chapters
+
+The 2D site plays like a film in eleven chapters (order, HUD titles,
+sculpture, discipline and cursor verb are in `sections` in
+`src/config/portfolio2d.config.js`):
+
+| # | Chapter | Sculpture | What you can do |
+|---|---|---|---|
+| 00 | Hello | armillary (three rings) | — |
+| 01 | KyntusOS | ledger | run the ETL on 10k–250k rows |
+| 02 | K-Qualité | gauge | score a contract, see penalty / bonus |
+| 03 | DiagBlood | radar | find compatible donors, watch the cold chain |
+| 04 | SafeVision | iris | take PPE off a worker and scan |
+| 05 | Level | galaxy | radar / cards / table of skills |
+| 06 | 3D Lab | dust | orbit and restyle models |
+| 07 | Journey | helix | career cards |
+| 08 | All work | archive | filters, case studies, videos |
+| 09 | Three doors | arches | each door prefills the contact form |
+| 10 | In sync | braid | contact form + FAQ |
+
+The words (hero statement, project stories, doors, FAQ, the "Don't press"
+lines) are in `src/data/chapterContent.js` — the doors and FAQ answers are
+drafts, rewrite them. The demos are simulations; their numbers (volumes,
+scoring rules, radius, scan time) are in `demos` in the config.
+
+The HUD: brand + ⌘K top-left, the leading discipline top-right, the chapter
+counter with clickable dashes bottom-left, **Don't press** (explodes the
+shards) and **Write to me** bottom-right. Clicking empty space sends a
+shockwave through the shards.
+
 ### What drives the motion
 
-- **GSAP** (ScrollTrigger, SplitText, Flip) — text reveals, pinned manifesto
-  and journey track, counters, filter animation.
+- **GSAP** (ScrollTrigger, SplitText, Flip) — text reveals, the pinned
+  journey track, counters, filter animation.
 - **Lenis** — smooth scroll, fed into ScrollTrigger.
-- **The stage** (`src/portfolio2d/stage/`) — one fixed Three.js canvas behind
-  the whole page: a shader background and ~500 glazed zellige tiles that
-  re-form into a rosette, a storm, a sphere, a helix and a floor as you
-  scroll, part around the cursor and spin with scroll speed. Formation sizes,
-  tile counts and palettes per mood are in `stage` in
-  `src/config/portfolio2d.config.js`.
+- **The shard field** (`components/background/ShardField/`) — ~4000 thin
+  glowing shards (1500 on phones) drawn in one instanced draw call. Every
+  sculpture is computed once into a float texture; the vertex shader blends
+  chapter A into chapter B as you scroll, spins each ring, parts the shards
+  around the cursor, rings out the click shockwave and explodes on "Don't
+  press". Sizes, colors, placement and spins are in `shards` in the config.
 
 Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning).
 
@@ -200,17 +230,21 @@ entry only needs `kind: 'glb'`, a `path` and a `height` in meters.
 ```
 src/portfolio2d/
   Portfolio2D.jsx            page composition
-  sections/                  one file per section (Hero, About, Skills, Level, Lab, Journey, Work, Contact…)
+  sections/                  Hero, ProjectChapter, Level, Lab, Journey, Work, Doors, Contact
   components/
-    animation/               Preloader, Marquee, SmoothScroll, KineticText, ArchIris
-    background/InteractiveBackground/   the fixed 3D zellige stage
+    animation/               Preloader, Marquee, SmoothScroll, ArchIris
+    background/InteractiveBackground/   the fixed 3D stage (canvas, background shader, scroll driver)
+    background/ShardField/   the GPU shard field and its sculptures
+    hud/                     the four-corner HUD and Don't press
+    demo/                    live project demos (ETL, quality, radar, vision)
+    faq/                     FAQ accordion
     brand/                   Monogram, icons, LiveClock, zellige/KhatamStar
-    button/                  Magnetic, MoodSwitch, SoundSwitch, SegmentedControl, CvLink, PortalOrb
+    button/                  Magnetic, SegmentedControl, CvLink, PortalOrb
     card/                    WorkRow, JourneyCard, SkillLevelCard
     chart/                   RadarChart, LevelGauge, ProgressLadder
     table/                   SkillMatrixTable
     model3d/                 ModelLab, LabCanvas, models/, controls/
-    navigation/              Navbar, CompassRail, CommandPalette
+    navigation/              CommandPalette
     feedback/  form/  modal/  preview/
   motion/                    GSAP + Lenis setup, scroll bus, section motion hook
   hooks/  utils/

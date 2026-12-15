@@ -7,25 +7,25 @@ import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from '@/portfolio2d/context';
 import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
 import { CommandPalette } from '@/portfolio2d/components/navigation/CommandPalette';
-import { CompassRail } from '@/portfolio2d/components/navigation/CompassRail';
 import { CustomCursor } from '@/portfolio2d/components/feedback/CustomCursor';
-import { Navbar } from '@/portfolio2d/components/navigation/Navbar';
 import { Toast } from '@/portfolio2d/components/feedback/Toast';
 import { takePendingExhibit2D } from '@/portfolio2d/hooks/useModeRouting';
+import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useMoodTheme } from '@/portfolio2d/hooks/useMoodTheme';
 import { useSiteKeys } from '@/portfolio2d/hooks/useSiteKeys';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
 import { Preloader } from '@/portfolio2d/components/animation/Preloader';
 import { SmoothScroll } from '@/portfolio2d/components/animation/SmoothScroll';
-import { AboutSection } from '@/portfolio2d/sections/AboutSection';
 import { ContactSection } from '@/portfolio2d/sections/ContactSection';
+import { DoorsSection } from '@/portfolio2d/sections/DoorsSection';
+import { ProjectChapter } from '@/portfolio2d/sections/ProjectChapter';
+import { Hud } from '@/portfolio2d/components/hud/Hud';
+import { PROJECT_CHAPTERS } from '@/data/chapterContent';
 import { HeroSection } from '@/portfolio2d/sections/HeroSection';
 import { LabSection } from '@/portfolio2d/sections/LabSection';
 import { LevelSection } from '@/portfolio2d/sections/LevelSection';
 import { JourneySection } from '@/portfolio2d/sections/JourneySection';
-import { ManifestoSection } from '@/portfolio2d/sections/ManifestoSection';
 import { ProjectCaseModal } from '@/portfolio2d/components/modal/ProjectCaseModal';
-import { SkillsSection } from '@/portfolio2d/sections/SkillsSection';
 import { WorkSection } from '@/portfolio2d/sections/WorkSection';
 import { useStageDriver } from '@/portfolio2d/components/background/InteractiveBackground/useStageDriver';
 import styles from '@/portfolio2d/Portfolio2D.module.css';
@@ -33,9 +33,10 @@ import styles from '@/portfolio2d/Portfolio2D.module.css';
 const InteractiveBackground = dynamic(() => import('@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground'), { ssr: false });
 
 /**
- * The 2D portfolio: a fixed 3D stage (shader + morphing zellige swarm) behind
- * smooth-scrolled editorial sections. Same data and atmosphere as the 3D
- * museum, with deep links into it.
+ * The 2D portfolio as a film in chapters: a fixed GPU shard field that
+ * rebuilds into one sculpture per chapter, a cinema HUD in the corners, live
+ * demos for the flagship projects. Same data as the 3D museum, with deep
+ * links into it.
  */
 export default function Portfolio2D({ hasWebGL, isTouch }) {
   const rootRef = useRef(null);
@@ -46,17 +47,22 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
   const [toast, setToast] = useState(null);
   const [skill, setSkill] = useState(null);
   const [portal, setPortal] = useState(undefined); // exhibit id (or null) while the arch wipe closes
+  const [draft, setDraft] = useState(null); // { id, subject } from a door, prefills the contact form
 
   const notify = useCallback((text) => setToast({ text, id: Date.now() }), []);
   const goTo3D = useCallback((id) => (hasWebGL ? setPortal(id ?? null) : notify('3D needs WebGL — not available on this device')), [hasWebGL, notify]);
   const togglePalette = useCallback(() => setPaletteOpen((o) => !o), []);
+  const openDoor = useCallback((subject) => {
+    setDraft({ id: Date.now(), subject });
+    scrollToTarget('#contact');
+  }, []);
   const finishIntro = useCallback(() => {
     setIntroDone(true);
     ScrollTrigger.refresh();
   }, []);
   const actions = useMemo(
-    () => ({ goTo3D, notify, introDone, openCase: setCaseId, openPalette: () => setPaletteOpen(true), skill, setSkillFilter: setSkill }),
-    [goTo3D, notify, introDone, skill],
+    () => ({ goTo3D, notify, introDone, openCase: setCaseId, openPalette: () => setPaletteOpen(true), skill, setSkillFilter: setSkill, draft, openDoor }),
+    [goTo3D, notify, introDone, skill, draft, openDoor],
   );
   useSiteKeys({ togglePalette });
   useStageDriver(true);
@@ -83,17 +89,15 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
         {hasWebGL && <InteractiveBackground isTouch={isTouch} />}
         <SmoothScroll />
         <a href="#exhibits" className={styles.skip}>Skip to work</a>
-        <Navbar hasWebGL={hasWebGL} />
-        <CompassRail />
+        <Hud />
         <main className={styles.main}>
           <HeroSection hasWebGL={hasWebGL} />
-          <ManifestoSection />
-          <AboutSection />
-          <SkillsSection />
+          {PROJECT_CHAPTERS.map((c) => <ProjectChapter key={c.id} chapter={c} hasWebGL={hasWebGL} />)}
           <LevelSection />
           <LabSection hasWebGL={hasWebGL} />
           <JourneySection />
           <WorkSection />
+          <DoorsSection />
           <ContactSection hasWebGL={hasWebGL} />
         </main>
         <ProjectCaseModal id={caseId} onChange={setCaseId} />

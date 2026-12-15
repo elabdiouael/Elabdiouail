@@ -23,8 +23,8 @@ function validate(v) {
  * Contact form: validates on blur, clears an error as soon as it is fixed and
  * opens the visitor's mail app with a prefilled message (no backend needed).
  */
-export function ContactForm() {
-  const [values, setValues] = useState(EMPTY);
+export function ContactForm({ initialSubject }) {
+  const [values, setValues] = useState(() => (initialSubject ? { ...EMPTY, message: `About: ${initialSubject}\n\n` } : EMPTY));
   const [touched, setTouched] = useState({});
   const [sent, setSent] = useState(false);
   const errors = validate(values);
@@ -47,7 +47,7 @@ export function ContactForm() {
       document.getElementById(`p2-${Object.keys(errors)[0]}`)?.focus();
       return;
     }
-    const subject = encodeURIComponent(`${contact.subjectPrefix}${values.name.trim()}`);
+    const subject = encodeURIComponent(`${contact.subjectPrefix}${initialSubject ? `${initialSubject} — ` : ''}${values.name.trim()}`);
     const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`);
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
     setSent(true);

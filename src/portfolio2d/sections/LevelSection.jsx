@@ -52,7 +52,7 @@ export function LevelSection() {
       <div className={ui.inner}>
         <div className={ui.head}>
           <div>
-            <span className={ui.index} data-fade>03 — Level</span>
+            <span className={ui.index} data-fade>05 — Level</span>
             <h2 id="p2-level-title" className={ui.title} data-split="words">Where my craft <em>stands.</em></h2>
           </div>
           <dl className={styles.summary} data-fade>

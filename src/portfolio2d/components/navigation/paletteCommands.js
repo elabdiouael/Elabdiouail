@@ -6,6 +6,7 @@ import { PROJECTS, SKILLS_EXHIBIT, CV_HEADER_EXHIBIT } from '@/data/exhibitRegis
 import { WORK } from '@/data/projects2d';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
+import { setStageChaos } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
 
 const jump = (id) => scrollToTarget(`#${id}`);
 
@@ -14,13 +15,14 @@ export function buildCommands({ openCase, goTo3D, notify, hasWebGL }) {
   const cmds = [
     ...PORTFOLIO2D_CONFIG.sections.map((s) => ({ group: 'Jump to', label: s.label, run: () => jump(s.id) })),
     ...WORK.map((p) => ({ group: 'Open case study', label: p.title, hint: p.techStack.join(' · '), run: () => openCase(p.id) })),
-    ...MOOD_CONFIG.order.map((m) => ({ group: 'Atmosphere', label: MOOD_CONFIG.moods[m].label, run: () => useMoodStore.getState().setMood(m) })),
+    ...MOOD_CONFIG.order.map((m) => ({ group: '3D museum atmosphere', label: MOOD_CONFIG.moods[m].label, run: () => useMoodStore.getState().setMood(m) })),
     {
       group: 'Actions', label: 'Copy email address', hint: PROFILE.email,
       run: () => navigator.clipboard?.writeText(PROFILE.email).then(() => notify('Email copied to clipboard')),
     },
     { group: 'Actions', label: 'Download CV (PDF)', hint: 'CV studio', run: () => jump('contact') },
     { group: 'Actions', label: 'Toggle ambient sound', hint: 'M', run: () => useGameStore.getState().toggleSound() },
+    { group: 'Actions', label: "Press the button you shouldn't", hint: 'Explodes the shards', run: () => { setStageChaos(1); setTimeout(() => setStageChaos(0), 1700); } },
   ];
   if (hasWebGL) {
     const visits = [CV_HEADER_EXHIBIT, SKILLS_EXHIBIT, ...PROJECTS].map((e) => ({ group: 'Teleport into the 3D museum', label: e.title, run: () => goTo3D(e.id) }));

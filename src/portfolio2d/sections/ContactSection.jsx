@@ -11,6 +11,7 @@ import { Marquee } from '@/portfolio2d/components/animation/Marquee';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import { ContactForm } from '@/portfolio2d/components/form/ContactForm';
+import { FaqList } from '@/portfolio2d/components/faq/FaqList';
 import { PortalOrb } from '@/portfolio2d/components/button/PortalOrb';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/ContactSection.module.css';
@@ -21,7 +22,7 @@ const SHOUT = ["Let's build", 'something solid', 'and alive'];
 export function ContactSection({ hasWebGL }) {
   const ref = useRef(null);
   const [copied, setCopied] = useState(false);
-  const { notify } = usePortfolio();
+  const { notify, draft } = usePortfolio();
   useSectionMotion(ref);
 
   const copy = async () => {
@@ -41,7 +42,7 @@ export function ContactSection({ hasWebGL }) {
       <Marquee className={styles.shout} items={SHOUT} renderItem={(s) => <><span className={styles.shoutText}>{s}</span><span className={styles.shoutStar} aria-hidden="true">✦</span></>} />
       <div className={`${ui.inner} ${styles.grid}`}>
         <div className={styles.left}>
-          <span className={ui.index} data-fade>07 — Contact</span>
+          <span className={ui.index} data-fade>10 — In sync</span>
           <button type="button" className={styles.email} onClick={copy} data-cursor="COPY" data-fade>
             <span className={styles.emailText}>{copied ? 'Copied to clipboard' : PROFILE.email}</span>
             <CopyIcon size={22} />
@@ -55,8 +56,12 @@ export function ContactSection({ hasWebGL }) {
         </div>
         <div className={`${ui.card} ${styles.formCard}`} data-fade="0.1">
           <h3 className={styles.formTitle}>Write to me</h3>
-          <ContactForm />
+          <ContactForm key={draft?.id ?? 'blank'} initialSubject={draft?.subject} />
         </div>
+      </div>
+      <div className={`${ui.inner} ${styles.faq}`}>
+        <h3 className={styles.formTitle} data-fade>Questions people ask</h3>
+        <div data-fade><FaqList /></div>
       </div>
       {hasWebGL && <PortalOrb />}
       <footer className={styles.footer}>

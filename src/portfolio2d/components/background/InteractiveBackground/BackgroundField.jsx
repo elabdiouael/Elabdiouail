@@ -15,7 +15,8 @@ const KEYS = { uBg: '--p2-bg', uDeep: '--p2-bg-deep', uBlue: '--p2-red', uEmeral
 export function BackgroundField() {
   const mesh = useRef(null);
   const goal = useRef({});
-  const mood = useMoodStore((s) => s.mood);
+  const stored = useMoodStore((s) => s.mood);
+  const mood = PORTFOLIO2D_CONFIG.theme ?? stored;
   const geo = useMemo(() => new THREE.PlaneGeometry(2, 2), []);
   const mat = useMemo(() => {
     const b = stage.background;
@@ -23,9 +24,9 @@ export function BackgroundField() {
       uTime: { value: 0 }, uScroll: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
       uPointer: { value: new THREE.Vector2(0.5, 0.5) }, uPointerOn: { value: 0 },
       uLatticeScale: { value: b.latticeScale }, uReveal: { value: b.latticeReveal }, uBase: { value: b.latticeBase },
-      uGrain: { value: b.grain }, uWarp: { value: b.warp },
+      uGrain: { value: b.grain }, uWarp: { value: b.warp }, uWash: { value: b.wash },
     };
-    Object.keys(KEYS).forEach((k) => (uniforms[k] = { value: new THREE.Color(moods.golden[KEYS[k]]) }));
+    Object.keys(KEYS).forEach((k) => (uniforms[k] = { value: new THREE.Color(moods[PORTFOLIO2D_CONFIG.theme ?? 'golden'][KEYS[k]]) }));
     return new THREE.ShaderMaterial({ uniforms, vertexShader: backgroundVertex, fragmentShader: backgroundFragment, depthWrite: false, depthTest: false, toneMapped: false });
   }, []);
 
