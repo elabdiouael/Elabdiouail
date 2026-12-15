@@ -1,4 +1,6 @@
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { PROJECTS } from '@/data/exhibitRegistry';
+import { UNMOUNTED_PROJECTS } from '@/data/exhibits';
 
 /**
  * The work list of the 2D portfolio. It starts from the six Project Cinema
@@ -28,11 +30,10 @@ const EXTRA_PROJECTS = [
   // },
 ];
 
-/** 2D accents alternate Moroccan red and green unless a project sets its own. */
-const ACCENTS_2D = ['#b3202a', '#0a6b3b'];
+const ACCENTS_2D = PORTFOLIO2D_CONFIG.workAccents;
 const isOwnAccent = (p) => EXTRA_PROJECTS.includes(p) && p.accentColor;
 
-export const WORK = [...PROJECTS, ...EXTRA_PROJECTS].map((p, i) => (isOwnAccent(p) ? p : { ...p, accentColor: ACCENTS_2D[i % 2] }));
+export const WORK = [...PROJECTS, ...UNMOUNTED_PROJECTS, ...EXTRA_PROJECTS].map((p, i) => (isOwnAccent(p) ? p : { ...p, accentColor: ACCENTS_2D[i % 2] }));
 
 export const WORK_CATEGORIES = ['All', ...new Set(WORK.map((p) => p.category).filter(Boolean))];
 

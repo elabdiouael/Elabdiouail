@@ -59,8 +59,8 @@ export const PROJECTS = PROJECT_EXHIBITS.map((p) => ({ ...p, kind: 'project' }))
 /** Guided tour order: welcome → biography → career → skills → projects. */
 export const TOUR_STOPS = [ABOUT_EXHIBIT, CV_HEADER_EXHIBIT, TIMELINE_EXHIBITS[0], TIMELINE_EXHIBITS[TIMELINE_EXHIBITS.length - 1], SKILLS_EXHIBIT, ...PROJECTS];
 
-const ALL = [ABOUT_EXHIBIT, TERMINAL_EXHIBIT, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT, ...PROJECTS];
-const BY_ID = new Map(ALL.map((e) => [e.id, e]));
+export const ALL_EXHIBITS = [ABOUT_EXHIBIT, TERMINAL_EXHIBIT, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT, ...PROJECTS];
+const BY_ID = new Map(ALL_EXHIBITS.map((e) => [e.id, e]));
 
 export function getExhibitById(id) {
   return (id && BY_ID.get(id)) || null;

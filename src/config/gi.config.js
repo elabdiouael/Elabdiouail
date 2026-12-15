@@ -1,3 +1,5 @@
+import { publicUrl } from '@/config/site.config';
+
 /**
  * Global-illumination tuning: the zero-extra-pass procedural Architectural GI
  * shader (real-time fallback) and the Blender Cycles lightmap bake / runtime.
@@ -30,7 +32,7 @@ export const GI_CONFIG = {
 
   /** Baked GI (Blender Cycles → lightmaps on uv1). */
   baked: {
-    manifestUrl: '/assets/baked/bake-manifest.json',
+    manifestUrl: publicUrl('/assets/baked/bake-manifest.json'),
     /**
      * Bump whenever the static shell geometry changes. A bake made for another
      * version is stale (its geometry replaces the live one) and is ignored until

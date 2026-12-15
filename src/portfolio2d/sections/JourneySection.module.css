@@ -47,7 +47,7 @@
 
 .track {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: var(--gap, 32px);
   width: max-content;
   margin: 0;

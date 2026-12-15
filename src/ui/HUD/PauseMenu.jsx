@@ -4,6 +4,7 @@ import { LightingToggle } from '@/ui/HUD/LightingToggle';
 import { QualityToggle } from '@/ui/HUD/QualityToggle';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
+import { useMapStore } from '@/store/useMapStore';
 import styles from './PauseMenu.module.css';
 
 export function PauseMenu() {
@@ -16,8 +17,10 @@ export function PauseMenu() {
   const togglePerf = useGameStore((s) => s.togglePerf);
   const soundOn = useGameStore((s) => s.soundOn);
   const toggleSound = useGameStore((s) => s.toggleSound);
+  const mapOpen = useMapStore((s) => s.open);
+  const openMap = useMapStore((s) => s.openMap);
 
-  if (phase !== 'paused' || isClassicView) {
+  if (phase !== 'paused' || isClassicView || mapOpen) {
     return null;
   }
 
@@ -63,6 +66,16 @@ export function PauseMenu() {
             aria-label="Start guided gallery tour"
           >
             Guided Tour
+          </button>
+
+          <button
+            type="button"
+            id="btn-pause-map"
+            className={styles.secondaryBtn}
+            onClick={openMap}
+            aria-label="Open the museum map and teleport to an exhibit"
+          >
+            Museum Map <kbd>N</kbd>
           </button>
 
           <button

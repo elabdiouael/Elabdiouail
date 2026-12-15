@@ -6,7 +6,7 @@ import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { buildTileGeometries } from '@/portfolio2d/components/background/InteractiveBackground/tileGeometry';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 
-const { explodeDamp } = PORTFOLIO2D_CONFIG.lab;
+const { explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
 
 /** Rings of the medallion: tile type, count, radius, tile scale, which material. */
 const RINGS = [
@@ -24,10 +24,10 @@ export function ZelligeMedallion({ color, finish, wireframe, explode }) {
   const geos = useMemo(() => buildTileGeometries(0.4, 0.12), []);
   useEffect(() => () => { geos.square.dispose(); geos.star.dispose(); }, [geos]);
   const mats = {
-    glaze: useLabMaterial({ color, base: '#b3202a', finish, wireframe }),
-    stone: useLabMaterial({ color: null, base: '#e9e1d2', finish: finish === 'metal' ? 'glaze' : finish, wireframe }),
-    accent: useLabMaterial({ color: null, base: '#0a6b3b', finish, wireframe }),
-    brass: useLabMaterial({ color: null, base: '#c39a5a', finish: 'metal', wireframe }),
+    glaze: useLabMaterial({ color, base: C.medallionGlaze, finish, wireframe }),
+    stone: useLabMaterial({ color: null, base: C.medallionStone, finish: finish === 'metal' ? 'glaze' : finish, wireframe }),
+    accent: useLabMaterial({ color: null, base: C.medallionAccent, finish, wireframe }),
+    brass: useLabMaterial({ color: null, base: C.medallionBrass, finish: 'metal', wireframe }),
   };
   const rings = useRef([]);
   const root = useRef(null);

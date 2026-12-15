@@ -1,7 +1,7 @@
 'use client';
 
-import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { SKILL_PILLARS, TIMELINE } from '@/data/cv';
+import { CvLink } from '@/portfolio2d/components/button/CvLink';
 import styles from './ProjectsList.module.css';
 
 /** Semantic HTML career timeline + skills (SEO / no-WebGL / classic view). */
@@ -35,7 +35,7 @@ export function CareerSection({ tabIndex }) {
         ))}
       </div>
       <p className={styles.heroBio}>
-        <a className={styles.contactLink} href={INTERACTION_CONFIG.cv.pdfUrl} download tabIndex={tabIndex}>Download full CV (PDF)</a>
+        <CvLink className={styles.contactLink} tabIndex={tabIndex}>Download full CV (PDF)</CvLink>
       </p>
     </section>
   );

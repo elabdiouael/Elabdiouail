@@ -1,3 +1,4 @@
+import { publicUrl } from '@/config/site.config';
 /**
  * The 2D Architectural Portfolio (src/portfolio2d): mode routing, mood tokens,
  * motion timings, hover strengths, zellige geometry and the WebGL accents.
@@ -130,8 +131,8 @@ export const PORTFOLIO2D_CONFIG = {
     models: [
       { id: 'core', label: 'Engineering Core', note: 'Hover a layer: the stack I ship with', kind: 'core' },
       { id: 'medallion', label: 'Zellige Medallion', note: 'Hand-cut khatam rings, glazed', kind: 'medallion' },
-      { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: '/assets/models/marble_bust_01.glb', height: 2.2 },
-      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: '/assets/models/ceramic_vase_03.glb', height: 2 },
+      { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: publicUrl('/assets/models/marble_bust_01.glb'), height: 2.2 },
+      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: publicUrl('/assets/models/ceramic_vase_03.glb'), height: 2 },
     ],
     swatches: [
       { id: 'original', label: 'Original', color: null },
@@ -158,8 +159,28 @@ export const PORTFOLIO2D_CONFIG = {
     orbit: { minDistance: 3.6, maxDistance: 11, damping: 0.08, autoRotateSpeed: 1.4 },
     explodeDamp: 5,
     lightDefaultDeg: 40,
+    /** Base glazes of the built-in models (the swatches recolor the main shell only). */
+    modelColors: {
+      coreShell: '#2a2c31',
+      ledGreen: '#0a6b3b',
+      ledGreenGlow: '#1fbf6a',
+      ledRed: '#b3202a',
+      ledRedGlow: '#ff3b3f',
+      coreSpine: '#b3202a',
+      coreSpineGlow: '#e02a30',
+      medallionGlaze: '#b3202a',
+      medallionStone: '#e9e1d2',
+      medallionAccent: '#0a6b3b',
+      medallionBrass: '#c39a5a',
+    },
     maxDpr: 1.5,
   },
+
+  /** 2D accents alternate Moroccan red and green unless a project sets its own. */
+  workAccents: ['#b3202a', '#0a6b3b'],
+
+  /** 2D accents alternate Moroccan red and green unless a project sets its own. */
+  workAccents: ['#b3202a', '#0a6b3b'],
 
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
@@ -291,6 +312,8 @@ export const PORTFOLIO2D_CONFIG = {
    */
   stage: {
     maxDpr: 1.5,
+    /** Sections where the swarm plays at full strength; elsewhere it steps back behind the copy. */
+    vividSections: ['atrium', 'manifesto', 'finale'],
     camera: { fov: 35, z: 11, parallax: 0.45 },
     morph: { scrub: 1.1 },
     /** Background shader: lattice reveal radius around the cursor, resting lattice, grain, color wash. */

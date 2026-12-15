@@ -5,6 +5,7 @@ import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
 import { usePhotoStore } from '@/store/usePhotoStore';
+import { useMapStore } from '@/store/useMapStore';
 import { handleVisitorKey } from './visitorKeys';
 
 const INITIAL_INPUT = {
@@ -58,6 +59,11 @@ export function useKeyboardControls() {
         if (matchesKey(code, keys.soundToggle)) store.toggleSound();
         if (matchesKey(code, keys.moodToggle)) useMoodStore.getState().cycleMood();
         if (matchesKey(code, keys.photoToggle) && (store.phase === 'explore' || store.phase === 'tour')) usePhotoStore.getState().toggle();
+        if (matchesKey(code, keys.mapToggle) && store.phase === 'explore' && !usePhotoStore.getState().active) {
+          useMapStore.getState().openMap();
+          store.pause();
+          return;
+        }
       }
 
       // Esc leaves Photo Mode before anything else.

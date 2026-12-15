@@ -22,7 +22,7 @@ const FORCE = process.argv.includes('--force');
 const SKIP_OPTIMIZE = process.argv.includes('--skip-optimize');
 
 /** Each slot lists candidates in order of preference; the first one live in the API wins. */
-const HDRI = { slot: 'sky', res: '2k', candidates: ['kloofendal_43d_clear', 'homecoming_center_rooftop', 'hochsal_field'] };
+const HDRI = { slot: 'sky', res: '1k', candidates: ['kloofendal_43d_clear', 'homecoming_center_rooftop', 'hochsal_field'] };
 
 const TEXTURES = [
   // Honed warm stone for the museum floor (travertine-like veining, matte sheen).

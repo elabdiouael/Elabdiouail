@@ -1,3 +1,4 @@
+import { publicUrl } from '@/config/site.config';
 export const INTERACTION_CONFIG = {
   focusDistance: 6.5,
   raycastIntervalMs: 100,
@@ -18,7 +19,7 @@ export const INTERACTION_CONFIG = {
   },
 
   cv: {
-    pdfUrl: '/cv/cv.pdf',
+    pdfUrl: publicUrl('/cv/cv.pdf'),
   },
 
   tour: {
@@ -45,5 +46,6 @@ export const INTERACTION_CONFIG = {
     soundToggle: ['KeyM'],
     moodToggle: ['KeyL'],
     photoToggle: ['KeyP'],
+    mapToggle: ['KeyN'],
   },
 };

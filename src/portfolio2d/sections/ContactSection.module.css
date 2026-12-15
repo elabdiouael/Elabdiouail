@@ -110,8 +110,12 @@
 .portalWrap {
   display: grid;
   justify-items: center;
+  align-content: end;
   gap: 32px;
+  /* A full-height stage: the top half stays empty for the tiles spelling the finale word. */
+  min-height: 86svh;
   margin: clamp(96px, 14vw, 200px) auto 0;
+  padding-bottom: clamp(24px, 4vw, 56px);
   text-align: center;
 }
 

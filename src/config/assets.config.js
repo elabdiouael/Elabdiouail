@@ -1,9 +1,11 @@
+import { publicUrl } from '@/config/site.config';
+
 /**
  * Real CC0 Poly Haven assets downloaded by `npm run fetch-assets`
  * (see public/assets/asset-manifest.json for provenance & licenses).
  */
-const TEX = '/assets/textures';
-const MODELS = '/assets/models';
+const TEX = publicUrl('/assets/textures');
+const MODELS = publicUrl('/assets/models');
 
 /**
  * `albedoMean` = measured mean linear albedo of the scan. When present, the
@@ -18,8 +20,8 @@ const pbrSet = (id, res, albedoMean = null) => ({
 });
 
 export const ASSETS_CONFIG = {
-  dracoDecoderPath: '/draco/',
-  hdri: '/assets/hdri/kloofendal_43d_clear_2k.hdr',
+  dracoDecoderPath: publicUrl('/draco/'),
+  hdri: publicUrl('/assets/hdri/kloofendal_43d_clear_1k.hdr'),
 
   textures: {
     floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),

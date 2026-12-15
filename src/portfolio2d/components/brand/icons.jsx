@@ -22,4 +22,5 @@ export const GithubIcon = (p) => <Icon {...p}><path d="M9 19c-4.3 1.4-4.3-2.5-6-
 export const LinkedinIcon = (p) => <Icon {...p}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></Icon>;
 export const MailIcon = (p) => <Icon {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5L12 13l8.5-6.5" /></Icon>;
 export const CheckIcon = (p) => <Icon {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></Icon>;
+export const MenuIcon = (p) => <Icon {...p}><path d="M4 7h16M4 12h16M4 17h10" /></Icon>;
 export const PlusIcon = (p) => <Icon {...p}><path d="M12 5v14M5 12h14" /></Icon>;

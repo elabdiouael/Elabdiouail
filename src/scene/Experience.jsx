@@ -21,6 +21,7 @@ import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
 import { MuseumScene } from '@/scene/MuseumScene';
 import { PerfProbe } from '@/scene/core/PerfProbe';
 import { PhotoCapture } from '@/scene/core/PhotoCapture';
+import { PoseTracker } from '@/scene/core/PoseTracker';
 import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
@@ -114,6 +115,7 @@ export default function Experience() {
         <SceneWarmup />
         <PerfProbe />
         <PhotoCapture />
+        <PoseTracker />
         {isSnapMode && <SnapSettleController />}
       </Suspense>
     </Canvas>
