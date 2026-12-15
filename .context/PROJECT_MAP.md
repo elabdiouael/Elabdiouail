@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-14 12:45 · 37 files · ~14,486 tokens_
+_llm_extractor v3.0 · 2026-12-15 18:00 · 36 files · ~14,479 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget).
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 171, js 152, css 57, md 6, json 5, py 3, yaml 1
+**Files:** jsx 177, js 157, css 59, md 6, json 5, py 3, yaml 1
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -42,19 +42,22 @@ Elabdiouail/
       visitor.config.js
       furniture.config.js [omitted]
       portfolio2d.config.js [omitted]
-    data/ (7 files omitted)
+    data/ (8 files omitted)
     hooks/ (6 files omitted)
     lib/ (16 files omitted)
     portfolio2d/
       components/
-        animation/ (10 files omitted)
-        background/InteractiveBackground/ (13 files omitted)
+        animation/ (8 files omitted)
+        background/ (13 files omitted)
         brand/ (6 files omitted)
-        button/ (8 files omitted)
+        button/ (5 files omitted)
         card/ (6 files omitted)
         chart/ (6 files omitted)
+        demo/ (15 files omitted)
+        faq/ (2 files omitted)
         feedback/ (4 files omitted)
         form/ (2 files omitted)
+        hud/ (6 files omitted)
         modal/ (2 files omitted)
         model3d/
           controls/
@@ -72,12 +75,12 @@ Elabdiouail/
           useLabMaterial.js [sig]
           LabCanvas.module.css [omitted]
           ModelLab.module.css [omitted]
-        navigation/ (7 files omitted)
+        navigation/ (3 files omitted)
         preview/ (4 files omitted)
         table/ (2 files omitted)
       hooks/ (8 files omitted)
       motion/ (3 files omitted)
-      sections/ (18 files omitted)
+      sections/ (16 files omitted)
       utils/ (1 files omitted)
       Portfolio2D.jsx [omitted]
       Portfolio2D.module.css [omitted]
@@ -105,11 +108,11 @@ Elabdiouail/
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
     store/
-      useLightingStore.js [sig]
       useMoodStore.js [sig]
       usePhotoStore.js [sig]
       useVisitorStore.js [sig]
       useGameStore.js [omitted]
+      useLightingStore.js [omitted]
     ui/
       Fallback/ (4 files omitted)
       HUD/ (24 files omitted)
@@ -219,7 +222,7 @@ export default nextConfig;
 
 ### src/app/layout.jsx
 ```jsx
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { PROFILE } from '@/data/cv';
 import './globals.css';
 
@@ -232,6 +235,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: '--font-instrument-serif',
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
   display: 'swap',
 });
 
@@ -276,7 +287,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
       <body>{children}</body>
     </html>
   );
@@ -1397,19 +1408,6 @@ const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 export function CameraController({ bodyRef }) { … }
 ```
 
-### src/store/useLightingStore.js · signatures only
-```js
-import { create } from 'zustand';
-
-const STORAGE_KEY = 'gallery-lighting-mode';
-
-function readPreference() { … }
-
-export const useLightingStore = create((set, get) => ( … ));
-
-export const selectBakedActive = (s) => s.bakeStatus === 'ready' && s.preferBaked;
-```
-
 ### src/store/useMoodStore.js · signatures only
 ```js
 'use client';
@@ -1477,5 +1475,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 358 files — see `[omitted]` in Structure
+- omitted (budget): 372 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
