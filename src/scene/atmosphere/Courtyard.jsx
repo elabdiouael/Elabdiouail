@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Butterflies } from '@/scene/atmosphere/Butterflies';
 import { BambooGrove } from '@/scene/exterior/BambooGrove';
 import { CourtyardPergola } from '@/scene/exterior/CourtyardPergola';
 import { CourtyardPlanting } from '@/scene/exterior/CourtyardPlanting';
@@ -22,6 +23,7 @@ export function Courtyard() {
       <BambooGrove />
       <CourtyardPlanting />
       <CourtyardUplights />
+      <Butterflies />
     </group>
   );
 }

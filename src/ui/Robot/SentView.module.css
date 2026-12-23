@@ -5,6 +5,7 @@
   gap: var(--space-3);
   padding: var(--space-6) var(--space-5);
   overflow-y: auto;
+  overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
 

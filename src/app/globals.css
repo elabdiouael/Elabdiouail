@@ -165,6 +165,19 @@ html.mode2d body {
   overflow-y: auto;
 }
 
+/* Museum on iPhone: a page long enough to scroll lets a swipe tuck Safari's bars away (FocusGate). */
+html.focus-runway,
+html.focus-runway body {
+  height: auto;
+  overflow: visible;
+}
+
+html.focus-runway body::after {
+  content: '';
+  display: block;
+  height: 150vh;
+}
+
 /* Custom architectural cursor (2D portfolio, fine pointers only). */
 html.p2-cursor,
 html.p2-cursor * {

@@ -1,4 +1,5 @@
 import { CINEMA } from '@/config/cinema.config';
+import { DETAILS } from '@/config/details.config';
 import { FURNITURE } from '@/config/furniture.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { PROJECTS } from '@/data/exhibitRegistry';
@@ -49,3 +50,11 @@ export const CINEMA_PROJECTS = PROJECTS;
 
 /** Center of the picture every recliner looks at. */
 export const STAGE_CENTER = [CINEMA.screen.x, CINEMA.screen.y, PROJECTS.find((p) => p.hero)?.position[2] ?? 0];
+
+/** What the head turns to while sitting down: the film, or the tea being poured. null = straight ahead. */
+export function seatSight(seat) {
+  if (seat.context === 'cinema') return STAGE_CENTER;
+  if (seat.zone !== 'lounge') return null;
+  const [x, y, z] = DETAILS.tea.position;
+  return [x, y + DETAILS.tea.pour.height, z];
+}

@@ -2,12 +2,14 @@
 
 import { useEffect } from 'react';
 import { ROBOT } from '@/config/robot.config';
-import { GREETING, ROOM_LINES, ROOM_LINES_TOUCH } from '@/data/robot/persona';
+import { GREETING, ROOM_LINES, ROOM_LINES_TOUCH, TEA_LINE } from '@/data/robot/persona';
 import { playRobotChirp } from '@/lib/robot/robotSound';
 import { visitorPose } from '@/lib/visitorPose';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { useGameStore } from '@/store/useGameStore';
 import { useRobotStore } from '@/store/useRobotStore';
+import { useVisitorStore } from '@/store/useVisitorStore';
+import { getSeat } from '@/scene/interactions/seatRegistry';
 
 const ROOM_CHECK_MS = 700;
 /** Lines already said in this visit. */
@@ -42,6 +44,10 @@ export function useRobotLines(isTouch) {
       clearInterval(rooms);
     };
   }, [walking, roomLines]);
+
+  useEffect(() => useVisitorStore.subscribe((s, prev) => {
+    if (s.seatStage === 'seated' && prev.seatStage !== 'seated' && getSeat(s.seatId)?.zone === 'lounge') sayOnce('tea', TEA_LINE);
+  }), []);
 
   useEffect(() => useRobotStore.subscribe((s, prev) => {
     if (!useGameStore.getState().soundOn) return;

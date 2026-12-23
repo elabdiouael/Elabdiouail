@@ -8,7 +8,7 @@ export const FIRST_MESSAGE =
 
 /** Said once, the first time the visitor enters each room. */
 export const ROOM_LINES = {
-  lounge: 'The courtyard lounge. Try a chair: look at it and press E.',
+  lounge: 'The courtyard lounge. Look at a chair and press E: I will pour you a mint tea.',
   wingA: 'The career wing. Every plaque on the long wall is a step of the journey.',
   wingB: 'The cinema foyer. Five projects here, and the big screen behind the curtain.',
   auditorium: 'Take a seat, then use the arrow keys to change the film.',
@@ -17,9 +17,12 @@ export const ROOM_LINES = {
 /** The same, where there is no keyboard. */
 export const ROOM_LINES_TOUCH = {
   ...ROOM_LINES,
-  lounge: 'The courtyard lounge. Try a chair: look at it, then tap the button.',
+  lounge: 'The courtyard lounge. Look at a chair and tap the button: I will pour you a mint tea.',
   auditorium: 'Take a seat, then change the film with the arrows.',
 };
+
+/** Said while the first glass is poured in the lounge. */
+export const TEA_LINE = 'Bismillah! A real atay is poured from high up, so that it foams.';
 
 /** The floor medallion: one star turns gold for each stop of the visit. */
 export const JOURNEY_LINES = {

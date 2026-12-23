@@ -1,13 +1,14 @@
 'use client';
 
 import { LightingToggle } from '@/ui/HUD/LightingToggle';
+import { LookSpeedToggle } from '@/ui/HUD/LookSpeedToggle';
 import { QualityToggle } from '@/ui/HUD/QualityToggle';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import { useMapStore } from '@/store/useMapStore';
 import styles from './PauseMenu.module.css';
 
-export function PauseMenu() {
+export function PauseMenu({ isTouch }) {
   const phase = useGameStore((s) => s.phase);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const resume = useGameStore((s) => s.resume);
@@ -91,6 +92,7 @@ export function PauseMenu() {
 
         <QualityToggle />
         <LightingToggle />
+        {isTouch && <LookSpeedToggle />}
 
         <div className={styles.switchRow}>
           <button type="button" className={styles.switchBtn} aria-pressed={showPerf} onClick={togglePerf}>

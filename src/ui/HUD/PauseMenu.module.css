@@ -139,6 +139,7 @@
     max-height: 100%;
     padding: var(--space-5);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .eyebrow,

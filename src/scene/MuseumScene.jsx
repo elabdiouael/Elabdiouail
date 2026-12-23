@@ -12,6 +12,8 @@ import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
 import { Cinema } from '@/scene/cinema/Cinema';
 import { ZelligeFloor } from '@/scene/decor/zellige/ZelligeFloor';
+import { StarLanterns } from '@/scene/decor/lantern/StarLanterns';
+import { TeaService } from '@/scene/decor/tea/TeaService';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
@@ -41,6 +43,8 @@ export function MuseumScene() {
       <FurnitureLayout />
       <WallDecor />
       <ZelligeFloor />
+      <TeaService />
+      <StarLanterns />
       <ZoneCuller />
     </>
   );
