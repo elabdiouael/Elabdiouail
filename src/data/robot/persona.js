@@ -17,7 +17,5 @@ export const ROOM_LINES = {
 /** One-tap questions under an empty conversation. */
 export const SUGGESTIONS = ['Who is Ouael?', 'Show me the best project', 'I want a website', 'Wach kay3ref Docker?'];
 
-export const PHOTO_LINE = 'Cheese!';
-
 /** Room names sent along with a question, so "what is this?" makes sense. */
 export const ROOM_NAMES = { atrium: 'Atrium', lounge: 'Courtyard lounge', wingA: 'Career wing', wingB: 'Cinema foyer', auditorium: 'Cinema auditorium' };
