@@ -2,7 +2,6 @@
 
 import {
   Bloom,
-  BrightnessContrast,
   EffectComposer,
   N8AO,
   Noise,
@@ -15,11 +14,12 @@ import { GI_CONFIG } from '@/config/gi.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { useGameStore } from '@/store/useGameStore';
+import { FilmGrade } from './FilmGrade';
 import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 /**
  * Half-res N8AO → selective Bloom → SMAA → AgX tone mapping → filmic grade
- * (gentle contrast curve, photographic grain, vignette).
+ * (white balance, S-curve, photographic grain, vignette).
  *
  * EffectComposer sets the renderer to NoToneMapping while mounted, so the AgX
  * ToneMapping effect is the single tone-mapping step. Grading runs after it,
@@ -63,7 +63,7 @@ export function PostProcessing() {
       )}
       <SMAA />
       <ToneMapping mode={ToneMappingMode.AGX} />
-      <BrightnessContrast brightness={pp.brightness} contrast={pp.contrast} />
+      <FilmGrade />
       {quality.grain ? (
         <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={pp.grain} />
       ) : (

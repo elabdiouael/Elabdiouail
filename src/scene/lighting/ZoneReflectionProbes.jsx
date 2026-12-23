@@ -5,70 +5,66 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { moodState } from '@/lib/moodState';
-import { tierIncluded } from '@/config/quality.config';
-import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { useGameStore } from '@/store/useGameStore';
-import { captureZoneProbes } from './zoneProbes';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
+import { environmentMap } from './environmentMap';
+import { probeQueue, requestProbeRefresh } from './probeRequest';
+import { bindFloorProbes, createProbeRig, PROBE_ZONES, ROOM_PROBES } from './roomProbes';
 
-const CAPTURE_DELAY_FRAMES = 2;
+/** `dip` = share of the IBL kept in the middle of a room change. */
+const DIP = 0.55;
 
 /**
- * Room reflection probes: captured once after loading (after the sun shadow is
- * baked), then the room the visitor stands in drives scene.environment. A
- * switch dips the IBL intensity, swaps the probe and fades back in, so dark
- * rooms never reflect the bright atrium.
+ * The room the visitor stands in drives scene.environment through its own probe
+ * (captured by SceneWarmup), so dark rooms never reflect the bright atrium. A change
+ * of room dips the IBL, swaps the probe and fades back in. Lighting changes re-capture
+ * the probes one room at a time.
  */
 export function ZoneReflectionProbes() {
-  const { portalTier } = useQualityPreset();
-  const enabled = tierIncluded(portalTier, LIGHTING_CONFIG.probes.tier);
-  const sceneReady = useGameStore((s) => s.sceneReady);
+  const baked = useLightingStore(selectBakedActive);
   const envScale = useBakedScale('environment');
   const get = useThree((s) => s.get);
-  const state = useRef({ probes: null, hdri: null, frames: 0, current: null, fade: 1, pending: null });
+  const state = useRef({ current: null, fade: 1, rig: null, wait: 0, mood: false, baked: null });
 
-  useEffect(() => {
-    const st = state.current;
-    st.frames = 0;
-    return () => {
-      if (st.hdri) get().scene.environment = st.hdri;
-      if (st.probes) Object.values(st.probes).forEach((p) => p.dispose());
-      st.probes = null;
-      st.current = null;
-      st.pending = null;
-    };
-  }, [enabled, sceneReady, get]);
+  useEffect(() => () => state.current.rig?.dispose(), []);
 
-  useFrame(({ gl, camera, scene }, delta) => {
+  useFrame(({ camera, scene }, delta) => {
     const st = state.current;
     const cfg = LIGHTING_CONFIG.probes;
-    if (!enabled || !sceneReady) return;
-    if (!st.probes) {
-      st.frames += 1;
-      if (st.frames < CAPTURE_DELAY_FRAMES || !scene.environment) return;
-      st.hdri = scene.environment;
-      st.probes = captureZoneProbes(gl, scene);
-      st.current = st.hdri;
+    const mode = baked ? 'baked' : 'realtime';
+    if (!useGameStore.getState().sceneReady) return;
+
+    // Re-capture once a mood has settled or the lighting mode has changed.
+    if ((st.mood && !moodState.fading) || (st.baked !== null && st.baked !== baked)) requestProbeRefresh(PROBE_ZONES);
+    st.mood = moodState.fading;
+    st.baked = baked;
+    st.wait -= 1;
+    if (probeQueue.length && st.wait <= 0) {
+      const { gl } = get();
+      st.rig ??= createProbeRig(gl, scene);
+      st.rig.capture(probeQueue.shift());
+      bindFloorProbes(scene);
+      st.wait = cfg.refreshEvery;
     }
+
     const zone = zoneAt(camera.position.x, camera.position.z);
-    const useProbe = zone && cfg.zones.includes(zone);
-    const desired = useProbe ? st.probes[zone]?.texture || st.current : st.hdri;
-    if (desired !== st.current && desired !== st.pending) st.pending = desired;
+    const desired = zone ? (cfg.zones[mode].includes(zone) && ROOM_PROBES[zone].target ? zone : 'hdri') : st.current ?? 'hdri';
+    st.current ??= desired;
     const step = delta / Math.max(0.05, cfg.fadeSeconds / 2);
-    if (st.pending) {
+    if (desired !== st.current) {
       st.fade = Math.max(0, st.fade - step);
-      if (st.fade === 0) {
-        st.current = st.pending;
-        st.pending = null;
-      }
+      if (st.fade === 0) st.current = desired;
     } else {
       st.fade = Math.min(1, st.fade + step);
     }
-    const dip = 0.55 + 0.45 * st.fade;
-    const probeZone = st.probes && Object.keys(st.probes).find((k) => st.probes[k].texture === st.current);
-    const base = st.current === st.hdri ? LIGHTING_CONFIG.environment.intensity : cfg.zoneIntensity[probeZone] ?? cfg.intensity;
-    scene.environment = st.current;
-    scene.environmentIntensity = base * envScale * dip * moodState.envK;
+    const probe = ROOM_PROBES[st.current]?.target;
+    const { environment: env } = LIGHTING_CONFIG;
+    const base = probe ? cfg.zoneIntensity[mode][st.current] ?? cfg.intensity[mode] : env.intensity * moodState.envK;
+    scene.environment = probe ? probe.texture : environmentMap.texture;
+    // Probes are captured in world space; only the HDRI is turned to match the sun.
+    scene.environmentRotation.set(0, probe ? 0 : env.rotationY, 0);
+    scene.environmentIntensity = base * envScale * (DIP + (1 - DIP) * st.fade) * (probe && !baked ? moodState.envK : 1);
   });
 
   return null;

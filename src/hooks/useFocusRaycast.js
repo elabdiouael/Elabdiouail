@@ -9,17 +9,19 @@ import { useGameStore } from '@/store/useGameStore';
 const exhibitMeshRegistry = new Map();
 const CENTER_NDC = new THREE.Vector2(0, 0);
 
-export function registerExhibitMesh(id, mesh) {
-  if (!id || !mesh) return;
+/** Makes `mesh` focusable under a unique `key` as exhibit `id`, up to `distance` meters away. */
+export function registerExhibitMesh(key, mesh, { id = key, distance = INTERACTION_CONFIG.focusDistance } = {}) {
+  if (!key || !mesh) return;
   mesh.userData.exhibitId = id;
-  exhibitMeshRegistry.set(id, mesh);
+  mesh.userData.focusDistance = distance;
+  exhibitMeshRegistry.set(key, mesh);
 }
 
-export function unregisterExhibitMesh(id, mesh) {
-  if (!id) return;
-  const current = exhibitMeshRegistry.get(id);
+export function unregisterExhibitMesh(key, mesh) {
+  if (!key) return;
+  const current = exhibitMeshRegistry.get(key);
   if (!mesh || current === mesh) {
-    exhibitMeshRegistry.delete(id);
+    exhibitMeshRegistry.delete(key);
   }
 }
 
@@ -64,7 +66,7 @@ export function useFocusRaycast() {
     const hits = raycaster.intersectObjects(targets, false);
     const closest = hits[0];
     const nextId =
-      closest && closest.distance <= INTERACTION_CONFIG.focusDistance
+      closest && closest.distance <= closest.object.userData.focusDistance
         ? closest.object.userData.exhibitId || null
         : null;
 

@@ -10,11 +10,12 @@ import { MUSEUM } from '@/config/museum.config';
  * satin frame.
  */
 function buildParts() {
-  const { zones, wallThickness: T, ceilingDetail: cd } = MUSEUM;
+  const { zones, skylights, wallThickness: T, ceilingDetail: cd } = MUSEUM;
   const g = cd.gap;
   const inset = T / 2 + g.width / 2;
   const gaps = Object.entries(zones).flatMap(([key, z]) => {
     if (key === 'lounge') return []; // the oak soffit already reads as a floating plane
+    const slot = skylights.find((s) => s.zone === key && s.x[0] <= z.x[0] + T / 2 + 0.01); // the light slot replaces the west gap
     const y = z.h - g.depth / 2 + 0.001;
     const w = z.x[1] - z.x[0] - T;
     const d = z.z[1] - z.z[0] - T;
@@ -23,7 +24,7 @@ function buildParts() {
     return [
       { pos: [cx, y, z.z[0] + inset], size: [w, g.depth, g.width] },
       { pos: [cx, y, z.z[1] - inset], size: [w, g.depth, g.width] },
-      { pos: [z.x[0] + inset, y, cz], size: [g.width, g.depth, d] },
+      ...(slot ? [] : [{ pos: [z.x[0] + inset, y, cz], size: [g.width, g.depth, d] }]),
       { pos: [z.x[1] - inset, y, cz], size: [g.width, g.depth, d] },
     ];
   });

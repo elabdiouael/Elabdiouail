@@ -35,6 +35,11 @@ const TEXTURES = [
   { slot: 'oak', res: '1k', candidates: ['oak_veneer_01', 'oak_veneer_02', 'white_oak_veneer'] },
   // Dark leather for gallery benches.
   { slot: 'leather', res: '1k', candidates: ['brown_leather', 'fabric_leather_02', 'leather_white'] },
+  // Oak herringbone parquet for the career gallery.
+  { slot: 'parquet', res: '2k', candidates: ['herringbone_parquet', 'rectangular_parquet'] },
+  // Cinema: seat / curtain velvet and the woven wool of the carpet and acoustic panels.
+  { slot: 'velvet', res: '1k', candidates: ['velour_velvet', 'terry_cloth'] },
+  { slot: 'wool', res: '1k', candidates: ['wool_boucle', 'poly_wool_herringbone'] },
 ];
 const TEXTURE_MAPS = { Diffuse: 'diff', nor_gl: 'nor_gl', arm: 'arm' };
 
@@ -65,6 +70,10 @@ const MODELS = [
   { slot: 'woodenBowl', candidates: ['wooden_bowl_02', 'wooden_bowl_01'], simplify: 0.5, simplifyError: 0.01 },
   { slot: 'rockMoss', candidates: ['rock_moss_set_01', 'rock_moss_set_02'], simplify: 0.12, simplifyError: 0.01 },
   { slot: 'boulder', candidates: ['rock_07', 'rock_09'], simplify: 0.25, simplifyError: 0.01 },
+  // Museum pieces: cinema-history objects in the foyer and a sculpture for the career gallery.
+  { slot: 'filmProjector', candidates: ['filmstrip_projector_8mm', 'Camera_01'], simplify: 0.4, simplifyError: 0.006 },
+  { slot: 'filmCamera', candidates: ['vintage_video_camera', 'Camera_01'], simplify: 0.4, simplifyError: 0.006 },
+  { slot: 'horse', candidates: ['horse_statue_01', 'horse_head'], simplify: 0.4, simplifyError: 0.006 },
 ];
 
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');

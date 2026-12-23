@@ -59,19 +59,18 @@ export const QUALITY_TIERS = ['performance', 'high', 'ultra'];
 export const QUALITY_CONFIG = {
   defaultPreset: 'high',
   storageKey: 'museum-quality-preset',
-  /** PerformanceMonitor decline floor regardless of preset. */
-  degradedDpr: 1,
   /**
    * The museum is static, so the sun shadow map is rendered only for a few frames
    * after the scene (or a quality change) is ready instead of every frame.
    */
   shadowBakeFrames: 3,
   /**
-   * Auto-quality: drei PerformanceMonitor samples FPS; on a sustained decline the
-   * DPR drops to `degradedDpr` first, then (after `stepAfterDeclines` more declines,
-   * spaced by `cooldownMs`) the preset steps down one tier for this session.
+   * Dynamic resolution (AutoQuality): after `badWindows` measuring windows below
+   * `lowRatio` of the target, the pixel ratio drops (never by more than `maxDrop` at
+   * once); after `goodWindows` smooth ones it climbs back. At `minDpr` the preset
+   * itself steps down one tier for this session.
    */
-  auto: { enabled: true, stepAfterDeclines: 2, cooldownMs: 6000, monitorMs: 250, iterations: 12 },
+  auto: { enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75, badWindows: 2, goodWindows: 6, minDpr: 0.7, maxDrop: 0.75, climb: 1.12, ignoreAbove: 0.4 },
 };
 
 /** True when `featureTier` is included by the active preset's tier. */

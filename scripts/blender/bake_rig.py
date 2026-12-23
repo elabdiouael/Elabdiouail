@@ -1,13 +1,13 @@
-"""Cycles light rig + device setup for the museum lightmap bake (Blender 4.x).
+"""Cycles light rig + device setup for the museum lightmap bake.
 
-Rebuilds the real-time lighting from bake-lights.json (three.js Y-up meters):
-Nishita sky (sun disc off), golden sun lamp, window/skylight area portals,
-~3000K gallery spots, 2700K practicals and toe-kick LED strips.
+Rebuilds the lighting from bake-lights.json (three.js Y-up meters) as switchable
+light sets: fixtures (spots, coves, LED strips, lamps), sky (physical sky aimed
+through window portals), sun, and the cinema screen.
 """
 import math
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 def to_blender(v):
@@ -63,11 +63,8 @@ def configure_cycles(samples):
     c.transparent_max_bounces = 4
     c.caustics_reflective = False
     c.caustics_refractive = False
-    # Render denoiser settings (the baked images are denoised separately with OIDN).
-    c.use_denoising = True
-    c.denoiser = 'OPENIMAGEDENOISE'
-    if hasattr(c, 'denoising_input_passes'):
-        c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+    c.use_denoising = False  # lightmaps are denoised on their own (bake_denoise.py)
+    c.sample_clamp_indirect = 8.0
     # Never bake AgX/Filmic into a lightmap: three.js applies AgX once at display.
     bpy.context.scene.view_settings.view_transform = 'Standard'
     bpy.context.scene.view_settings.look = 'None'
@@ -75,10 +72,11 @@ def configure_cycles(samples):
 
 
 def build_world(sky):
+    """Physical sky without its sun disc. Returns the Background node (its strength is the switch)."""
     world = bpy.data.worlds.new('MuseumSky')
     bpy.context.scene.world = world
     if bpy.app.version < (5, 0, 0):
-        world.use_nodes = True  # always on (deprecated) in Blender 5
+        world.use_nodes = True  # always on in Blender 5
     nodes, links = world.node_tree.nodes, world.node_tree.links
     nodes.clear()
     tex = nodes.new('ShaderNodeTexSky')
@@ -89,24 +87,24 @@ def build_world(sky):
             break
         except TypeError:
             continue
-    if hasattr(tex, 'sun_disc'):
-        tex.sun_disc = False  # direct sun comes from the sun lamp only
     d = to_blender(sky['sunDirection']).normalized()
     settings = {
+        'sun_disc': False,
         'sun_elevation': math.asin(max(-1.0, min(1.0, d.z))),
         'sun_rotation': math.atan2(d.x, d.y) % (2 * math.pi),
         'air_density': sky.get('airDensity', 1.0),
         'dust_density': sky.get('dustDensity', 1.0),
+        'aerosol_density': sky.get('dustDensity', 1.0),
         'ozone_density': sky.get('ozoneDensity', 1.0),
     }
     for key, value in settings.items():
         if hasattr(tex, key):
             setattr(tex, key, value)
     bg = nodes.new('ShaderNodeBackground')
-    bg.inputs['Strength'].default_value = sky.get('strength', 0.35)
     out = nodes.new('ShaderNodeOutputWorld')
     links.new(tex.outputs['Color'], bg.inputs['Color'])
     links.new(bg.outputs['Background'], out.inputs['Surface'])
+    return bg
 
 
 def _aim(obj, direction):
@@ -115,51 +113,62 @@ def _aim(obj, direction):
     obj.rotation_quaternion = to_blender(direction).normalized().to_track_quat('-Z', 'Y')
 
 
-def _add_light(name, kind, data_setup, position=None, direction=None):
-    light = bpy.data.lights.new(name, kind)
-    data_setup(light)
-    obj = bpy.data.objects.new(name, light)
+def _aim_strip(obj, direction, length_axis):
+    """Area light shining along `direction` with its long side along a world axis."""
+    axes = {'x': (1, 0, 0), 'y': (0, 1, 0), 'z': (0, 0, 1)}
+    x = to_blender(axes[length_axis]).normalized()
+    z = -to_blender(direction).normalized()
+    z = (z - x * z.dot(x)).normalized()
+    obj.rotation_mode = 'QUATERNION'
+    obj.rotation_quaternion = Matrix((x, z.cross(x), z)).transposed().to_quaternion()
+
+
+def _build_light(l):
+    kind = l['type']
+    light = bpy.data.lights.new(f"bake_{kind}_{l['key']}", {'area': 'AREA'}.get(kind, kind.upper()))
+    light.energy = l['strength']
+    light.color = hex_to_linear(l['color'])
+    obj = bpy.data.objects.new(light.name, light)
     bpy.context.scene.collection.objects.link(obj)
-    if position is not None:
-        obj.location = to_blender(position)
-    if direction is not None:
-        _aim(obj, direction)
+    if 'position' in l:
+        obj.location = to_blender(l['position'])
+    if kind == 'sun':
+        light.angle = math.radians(l.get('angleDeg', 0.6))
+        _aim(obj, [-c for c in l['direction']])  # the JSON direction points toward the sun
+    elif kind == 'area':
+        light.shape = 'RECTANGLE'
+        light.size, light.size_y = l['size']
+        light.cycles.is_portal = bool(l.get('portal'))
+        if 'lengthAxis' in l:
+            _aim_strip(obj, l['direction'], l['lengthAxis'])
+        else:
+            _aim(obj, l['direction'])
+    elif kind == 'spot':
+        light.spot_size = math.radians(l.get('angleDeg', 38))
+        light.spot_blend = l.get('blend', 0.65)
+        light.shadow_soft_size = 0.035
+        _aim(obj, l['direction'])
+    else:
+        light.shadow_soft_size = l.get('radius', 0.05)
     return obj
 
 
-def build_lights(rig):
-    counts = {}
-    for i, l in enumerate(rig['lights']):
-        kind = l['type']
-        counts[kind] = counts.get(kind, 0) + 1
-        color = hex_to_linear(l['color'])
-        name = f"bake_{kind}_{l.get('key', i)}"
-        if kind == 'sun':
-            # Sun lamps shine along -Z; the JSON direction points toward the sun.
-            def setup(li, l=l, color=color):
-                li.energy = l['strength']
-                li.color = color
-                li.angle = math.radians(l.get('angleDeg', 0.6))
-            _add_light(name, 'SUN', setup, direction=[-c for c in l['direction']])
-        elif kind == 'area':
-            def setup(li, l=l, color=color):
-                li.shape = 'RECTANGLE'
-                li.size, li.size_y = l['size'][0], l['size'][1]
-                li.energy = l['strength']
-                li.color = color
-            _add_light(name, 'AREA', setup, l['position'], l['direction'])
-        elif kind == 'spot':
-            def setup(li, l=l, color=color):
-                li.energy = l['strength']
-                li.color = color
-                li.spot_size = math.radians(l.get('angleDeg', 38))
-                li.spot_blend = l.get('blend', 0.65)
-                li.shadow_soft_size = 0.03
-            _add_light(name, 'SPOT', setup, l['position'], l['direction'])
-        elif kind == 'point':
-            def setup(li, l=l, color=color):
-                li.energy = l['strength']
-                li.color = color
-                li.shadow_soft_size = l.get('radius', 0.05)
-            _add_light(name, 'POINT', setup, l['position'])
-    return counts
+class LightRig:
+    """All lights of the museum, one set switched on at a time."""
+
+    def __init__(self, spec):
+        self.sky = spec['sky']
+        self.background = build_world(spec['sky'])
+        self.sets = {}
+        for l in spec['lights']:
+            name = 'sky' if l['layer'] == 'daylight' else l['layer']
+            self.sets.setdefault(name, []).append(_build_light(l))
+
+    def summary(self):
+        return {name: len(objs) for name, objs in self.sets.items()}
+
+    def enable(self, name):
+        for key, objs in self.sets.items():
+            for o in objs:
+                o.hide_render = key != name
+        self.background.inputs['Strength'].default_value = self.sky['strength'] if name == 'sky' else 0.0

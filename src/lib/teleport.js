@@ -12,6 +12,11 @@ export function requestTeleport(name) {
   pending = PLAYER_CONFIG.teleports[name] || null;
 }
 
+/** Jump to a QA view preset of player.config. */
+export function requestViewTeleport(name) {
+  pending = PLAYER_CONFIG.viewPresets[name] || null;
+}
+
 /** Stand in front of an exhibit, facing it (yaw 0 looks toward -Z). */
 export function requestExhibitTeleport(exhibitId) {
   const exhibit = getExhibitById(exhibitId);

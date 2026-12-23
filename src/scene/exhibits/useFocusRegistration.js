@@ -3,8 +3,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { registerExhibitMesh, unregisterExhibitMesh } from '@/hooks/useFocusRaycast';
 
-/** Ref for the mesh the center-screen raycast should treat as exhibit `id`. */
-export function useFocusRegistration(id) {
+/**
+ * Ref for the mesh the center-screen raycast should treat as exhibit `id`. `key` tells
+ * apart several meshes showing the same exhibit; `distance` overrides the focus reach.
+ */
+export function useFocusRegistration(id, key = id, distance = undefined) {
   const ref = useRef(null);
   // Raycast targets must stay individual meshes (StaticMerge runs in a parent layout effect).
   useLayoutEffect(() => {
@@ -12,8 +15,8 @@ export function useFocusRegistration(id) {
   }, []);
   useEffect(() => {
     const mesh = ref.current;
-    registerExhibitMesh(id, mesh);
-    return () => unregisterExhibitMesh(id, mesh);
-  }, [id]);
+    registerExhibitMesh(key, mesh, { id, distance });
+    return () => unregisterExhibitMesh(key, mesh);
+  }, [id, key, distance]);
   return ref;
 }

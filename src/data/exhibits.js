@@ -1,3 +1,4 @@
+import { CINEMA } from '@/config/cinema.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROJECTS_CONTENT } from '@/data/museumContent';
 import { wallMount } from '@/data/placements';
@@ -5,16 +6,21 @@ import { publicUrl } from '@/config/site.config';
 
 const { station, colors } = SCENE_CONFIG;
 // Origin = point on the finished wall face at screen-center height; local +Z points into the room.
-const screenMount = (wall, along, side) => wallMount(wall, along, side, station.centerY);
+const { foyer, screen: hero } = CINEMA;
+const screenMount = (wall, along, side) => ({ screen: foyer.screen, viewDistance: foyer.viewDistance, ...wallMount(wall, along, side, station.centerY) });
 
-/** Where each cinema exhibit hangs, in PROJECTS_CONTENT order. */
+/**
+ * Where each cinema exhibit hangs, in PROJECTS_CONTENT order. The first one opens
+ * the programme on the auditorium's hero screen (`hero`), which can then show any
+ * of the others; the rest play in the foyer.
+ */
 const MOUNTS = [
-  { accentColor: colors.accentBlue, slats: true, ...screenMount('east', 4.6, -1) },
-  { accentColor: colors.accentEmerald, slats: false, ...screenMount('east', -1.4, -1) },
-  { accentColor: colors.accentEmerald, slats: true, ...screenMount('northB', 8, 1) },
-  { accentColor: colors.accentBlue, slats: false, ...screenMount('southB', 8.6, -1) },
-  { accentColor: colors.accentBlue, slats: true, ...screenMount('loungeEast', -3.6, 1) },
-  { accentColor: colors.accentEmerald, slats: false, ...screenMount('atriumEast', 2.0, 1) },
+  { accentColor: colors.accentBlue, slats: false, hero: true, screen: { w: hero.w, h: hero.h }, viewDistance: hero.viewDistance, ...wallMount('northB', hero.x, 1, hero.y) },
+  { accentColor: colors.accentEmerald, slats: false, ...screenMount('cinemaDivide', 7.1, 1) },
+  { accentColor: colors.accentEmerald, slats: false, ...screenMount('cinemaDivide', 10.1, 1) },
+  { accentColor: colors.accentBlue, slats: true, ...screenMount('east', 5.1, -1) },
+  { accentColor: colors.accentBlue, slats: false, ...screenMount('southB', 9.6, -1) },
+  { accentColor: colors.accentEmerald, slats: false, ...screenMount('southB', 6.2, -1) },
 ];
 
 /**

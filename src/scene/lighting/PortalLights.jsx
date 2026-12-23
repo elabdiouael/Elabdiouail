@@ -3,11 +3,11 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
-import { useBakedScale } from '@/baking/useBakedScale';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { tierIncluded } from '@/config/quality.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { moodState } from '@/lib/moodState';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 let uniformsReady = false;
 function ensureRectAreaUniforms() {
@@ -29,18 +29,19 @@ function Panel({ pos, normal, size, intensity, color }) {
   return <rectAreaLight ref={ref} position={pos} width={size[0]} height={size[1]} intensity={intensity} color={color} />;
 }
 
-/** Soft ~6200K sky-bounce panels at the skylight and glazing + a warm floor bounce (tiered by preset). */
+/** Soft ~6200K sky-bounce panels at the skylight and glazing + a warm floor bounce (tiered by preset; the lightmaps replace them in baked mode). */
 export function PortalLights() {
   const { portalTier } = useQualityPreset();
   const { portals } = LIGHTING_CONFIG;
-  const scale = useBakedScale('portals');
+  const baked = useLightingStore(selectBakedActive);
+  if (baked) return null;
   ensureRectAreaUniforms();
   return (
     <group>
       {portals.panels
         .filter((p) => tierIncluded(portalTier, p.tier))
         .map(({ key, ...panel }) => (
-          <Panel key={key} {...panel} intensity={panel.intensity * scale} color={panel.color || portals.color} />
+          <Panel key={key} {...panel} intensity={panel.intensity} color={panel.color || portals.color} />
         ))}
     </group>
   );

@@ -29,6 +29,9 @@ export const ASSETS_CONFIG = {
     plaster: pbrSet('white_plaster_02', '1k', [0.27, 0.244, 0.197]),
     oak: pbrSet('oak_veneer_01', '1k', [0.358, 0.21, 0.097]),
     leather: pbrSet('brown_leather', '1k', [0.082, 0.027, 0.005]),
+    parquet: pbrSet('herringbone_parquet', '2k', [0.294, 0.163, 0.075]),
+    velvet: pbrSet('velour_velvet', '1k'),
+    wool: pbrSet('wool_boucle', '1k', [0.236, 0.199, 0.159]),
   },
 
   /**
@@ -66,6 +69,9 @@ export const ASSETS_CONFIG = {
     woodenBowl: { path: `${MODELS}/wooden_bowl_02.glb` },
     rockMoss: { path: `${MODELS}/rock_moss_set_01.glb` },
     boulder: { path: `${MODELS}/rock_07.glb` },
+    filmProjector: { path: `${MODELS}/filmstrip_projector_8mm.glb` },
+    filmCamera: { path: `${MODELS}/vintage_video_camera.glb` },
+    horse: { path: `${MODELS}/horse_statue_01.glb` },
   },
 
   /** Default envMapIntensity applied to every loaded glTF material. */

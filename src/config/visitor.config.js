@@ -38,18 +38,16 @@ export const VISITOR_CONFIG = {
     pitchMin: -25 * DEG,
     pitchMax: 40 * DEG,
     /** Seat point relative to the furniture origin, along its facing. */
-    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, modularSofa: 0.12 },
+    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, recliner: 0.06 },
     exitDistance: 0.95,
-    /** Cinema seats cycle only the screens within reach of a head turn. */
-    maxProjectDistance: 9,
     /** Which furniture slots are seats, and which room gives a context. */
     slots: ['sofa', 'armChair', 'loungeChair'],
-    zoneContext: { wingB: 'cinema', lounge: 'courtyard' },
+    zoneContext: { auditorium: 'cinema', lounge: 'courtyard' },
     breathing: { amplitude: 0.0035, period: 4.8 },
   },
 
   /** Seated in the cinema: perimeter wall-wash dims, screens dominate. */
-  cinemaMood: { dim: 0.35, lambda: 2.2, lookLambda: 4 },
+  cinemaMood: { dim: 0.35, lambda: 2.2 },
 
   /** Optional rigged avatar (V). Leave modelPath null to keep first person only. */
   avatar: {

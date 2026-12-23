@@ -14,18 +14,21 @@ export const SCENE_CONFIG = {
   albedoCap: '#e2e0da',
 
   colors: {
-    plaster: '#e2d8c6',
-    concrete: '#d2b893',
-    charcoal: '#3a332d',
-    floorStone: '#cfbc9c',
+    plaster: '#e4ded3',
+    concrete: '#cbbfab',
+    /** Deep ink plaster of the cinema. */
+    charcoal: '#2c2d31',
+    floorStone: '#d3c5ab',
+    parquet: '#a88058',
     oak: '#b98352',
     leather: '#3b2b21',
     steel: '#1d1f23',
     /** Champagne-bronze anodized picture frames (CV plaques). */
     frame: '#8a7458',
-    reveal: '#26241f',
+    /** Shadow gap at the foot of the walls (unlit: it is always in the dark). */
+    reveal: '#0c0b0a',
     ceiling: '#e2ddd4',
-    ceilingDark: '#2e2925',
+    ceilingDark: '#1d1d20',
     accentBlue: '#1E3A8A',
     accentEmerald: '#047857',
     trunk: '#5b4b3d',
@@ -33,11 +36,19 @@ export const SCENE_CONFIG = {
 
   /** Scanned PBR surfaces: `tile` = meters per texture repeat. */
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.34, 0.46], jointRoughness: 0.86, normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
-    plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
-    concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
-    /** Deep warm limewash for the cinema hall: low IBL so the screens pop. */
-    charcoal: { tile: 2.2, roughness: 0.92, normalScale: 0.35, envMapIntensity: 0.55 },
+    /** Polished travertine: sharp enough to mirror the room probe, matte at the joints. */
+    floor: { tile: 3.2, roughness: 0.3, roughnessRange: [0.16, 0.3], jointRoughness: 0.8, normalScale: 0.12, envMapIntensity: 0.95, joint: [1.2, 1.2], jointWidth: 0.0025, jointDarken: 0.72, tileVariation: 0.035 },
+    /** Oiled oak herringbone. */
+    parquet: { tile: 2.4, roughness: 0.62, normalScale: 0.55 },
+    /** Smooth gallery plaster: only the scan's relief is used, never its stains. */
+    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12 },
+    concrete: { tile: 3.2, roughness: 0.86, normalScale: 0.5 },
+    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, envMapIntensity: 0.4 },
+    /** Cinema textiles and timber. */
+    carpet: { tile: 0.42, useAlbedo: false, roughness: 1, normalScale: 1.5, envMapIntensity: 0.15 },
+    acoustic: { tile: 0.7, roughness: 1, normalScale: 0.8, envMapIntensity: 0.15 },
+    velvet: { tile: 0.6, roughness: 0.85, normalScale: 0.6, sheen: 0.6, sheenRoughness: 0.4, envMapIntensity: 0.2 },
+    timber: { tile: 1.4, roughness: 0.5, normalScale: 0.4, envMapIntensity: 0.5 },
     /** `toneRange` = per-slat brightness spread (instance colors). */
     oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5, toneRange: [0.84, 1.06] },
     /** Dark acoustic felt behind slatted walls. */
@@ -66,8 +77,6 @@ export const SCENE_CONFIG = {
 
   /** Museum-grade 16:9 video displays. */
   station: {
-    screenW: 2.4,
-    screenH: 1.35,
     centerY: 1.75,
     bezel: 0.03,
     depth: 0.045,
@@ -79,8 +88,9 @@ export const SCENE_CONFIG = {
     coverGlassOpacity: 0.07,
     coverGlassRoughness: 0.08,
     plaque: { w: 0.42, h: 0.3, y: 1.32, gap: 0.18, tilt: 0.12, depth: 0.018 },
-    slats: { w: 3.4, h: 3.5, slat: 0.045, gap: 0.035, depth: 0.04, standoff: 0.015 },
-    canvas: { width: 1280, height: 720, fps: 14 },
+    slats: { w: 3.4, h: 3.24, slat: 0.045, gap: 0.035, depth: 0.04, standoff: 0.015 },
+    /** Static title card; its motion is drawn by the screen shader (no uploads). */
+    canvas: { width: 1280, height: 720, anisotropy: 8 },
   },
 
   /**
@@ -147,8 +157,10 @@ export const SCENE_CONFIG = {
     bloomRadius: 0.6,
     /** Mip levels of the bloom blur (8 by default; 5 = 6 fewer full-screen passes). */
     bloomLevels: 5,
-    contrast: 0.06,
-    brightness: 0.0,
+    /** Film grade: S-curve amount 0..1, saturation, RGB white balance (cools the warm fixtures a touch). */
+    contrast: 0.3,
+    saturation: 1.08,
+    whiteBalance: [0.985, 1.0, 1.03],
     grain: 0.02,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,

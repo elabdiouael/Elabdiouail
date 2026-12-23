@@ -7,6 +7,7 @@ import { FURNITURE } from '@/config/furniture.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { GroundedMonolith } from '@/scene/architecture/GroundedMonolith';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
+import { KeyLit } from '@/scene/lighting/KeyLit';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { MuseumLabel } from './MuseumLabel';
 
@@ -53,8 +54,12 @@ export function SculpturePlinth({ plinth }) {
         <SurfaceMaterial finish="stone" color={FURNITURE.plinthColor} />
       </GroundedMonolith>
       <Flutes w={w} d={d} y0={g.toeHeight} h={bodyH} />
-      {object && <ArchvizModel slot={object.slot} height={object.height} position={[0, h, 0]} rotation={[0, object.rotY, 0]} />}
-      {label && <MuseumLabel label={label} position={[Math.sign(pos[0] || 1) * lbl.offset[0], 0, lbl.offset[1] + d / 2]} />}
+      {object && (
+        <KeyLit head={plinth.key}>
+          <ArchvizModel slot={object.slot} height={object.height} position={[0, h, 0]} rotation={[0, object.rotY, 0]} />
+        </KeyLit>
+      )}
+      {label && <MuseumLabel label={label} position={plinth.labelAt ? [plinth.labelAt[0], 0, plinth.labelAt[1]] : [Math.sign(pos[0] || 1) * lbl.offset[0], 0, lbl.offset[1] + d / 2]} />}
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[w / 2, h / 2, d / 2]} position={[0, h / 2, 0]} />
       </RigidBody>

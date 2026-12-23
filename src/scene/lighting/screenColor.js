@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 
 let ctx = null;
+/** Title cards never change: read each one back from the GPU-side canvas only once. */
+const still = new WeakMap();
 
 /**
  * Average color of a screen source (video or canvas), sampled on an 8×8 canvas.
@@ -9,6 +11,7 @@ let ctx = null;
 export function sampleScreenColor(source, target = new THREE.Color()) {
   if (!source || typeof document === 'undefined') return null;
   if (source.readyState !== undefined && source.readyState < 2) return null;
+  if (still.has(source)) return target.copy(still.get(source));
   if (!ctx) {
     const c = document.createElement('canvas');
     c.width = 8;
@@ -27,7 +30,9 @@ export function sampleScreenColor(source, target = new THREE.Color()) {
       b += d[i + 2];
     }
     const n = (d.length / 4) * 255;
-    return target.setRGB(r / n, g / n, b / n, THREE.SRGBColorSpace);
+    target.setRGB(r / n, g / n, b / n, THREE.SRGBColorSpace);
+    if (source instanceof HTMLCanvasElement) still.set(source, target.clone());
+    return target;
   } catch {
     return null; // tainted / not ready
   }

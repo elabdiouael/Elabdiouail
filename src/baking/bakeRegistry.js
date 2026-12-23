@@ -5,16 +5,17 @@
  * Dynamic / transparent / emissive things (door leaves, video screens, glass,
  * foliage, dust, LED strips) are never registered, so they stay interactive.
  */
-export const BAKE_GROUPS = ['walls_ceilings', 'floors', 'architecture_accents'];
+export const BAKE_GROUPS = ['walls_ceilings', 'floors', 'architecture_accents', 'cinema'];
 
-/** How the runtime rebuilds tiled-PBR uv0 if the baked GLB only carries the lightmap UVs. */
-export const UV_MODES = { quad: 'quad', box: 'box' };
+/** What the second lightmap layer of a group holds (the first is always the fixtures). */
+export const LAYER_B = { default: 'daylight', cinema: 'film' };
 
 export const SHELL_NAMES = {
   wall: (finish) => `shell_walls_${finish}`,
   reveal: 'shell_reveal',
   ceiling: (tone) => `shell_ceiling_${tone}`,
-  floor: 'shell_floor_main',
+  floor: (section) => `shell_floor_${section}`,
+  hall: (part) => `shell_hall_${part}`,
 };
 
 /** userData for a bakeable mesh (spread onto the mesh's `userData`). */

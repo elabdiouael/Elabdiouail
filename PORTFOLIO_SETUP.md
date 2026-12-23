@@ -68,36 +68,39 @@ IDs listed at the top of `scripts/fetch-museum-assets.mjs`, verifies every file,
 optimizes heavy `.glb` files with `npx @gltf-transform/cli` (Draco + WebP
 ≤ 1024 px) and writes `public/assets/asset-manifest.json`.
 
-## 5. Baked global illumination (optional, needs Blender 4.x)
+## 5. Baked global illumination
 
-> The wall geometry changed (wall junctions were fixed), so an older bake is
-> ignored automatically. Re-run `npm run bake:lightmaps` to get Baked GI back.
+The museum's light is path traced offline with Blender Cycles and shipped as
+lightmaps in `public/assets/baked/`. Every bake group has two layers the site
+tints live, so the time of day and the film on screen still change the rooms:
 
-The museum ships with a real-time **Architectural GI** shader (crevice and
-corner occlusion + warm floor bounce, zero extra render passes). For true
-multi-bounce ray-traced light, bake lightmaps with Blender Cycles:
+- **A**: the museum's own fixtures (spots, coves, LEDs, lamps);
+- **B**: daylight (sky + sunlight bounced indoors), or, for the cinema, the
+  light of the big screen.
+
+Re-bake after changing the floorplan, walls, furniture or lights, and bump
+`shellVersion` in `src/config/gi.config.js` when the shell geometry changes (an
+older bake is then ignored and the real-time GI takes over until you re-bake):
 
 ```bash
 npm run bake:lightmaps
 ```
 
-Pass options after `--`, e.g. `npm run bake:lightmaps -- --samples=256`
-(64 = quick preview, 128 = default, 256 = final). The command:
+Quick preview:
 
-1. exports the static shell + light rig (`scripts/export-museum-shell.mjs`
-   → `/tmp/museum-shell-raw.glb`, `/tmp/bake-lights.json`),
-2. runs `blender --background --python scripts/bake_lightmaps.py` (Cycles,
-   GPU if available, OIDN denoise, one 2048² lightmap per bake group),
-3. checks `public/assets/baked/` (`museum-shell-baked.glb`, `lightmaps/*`,
-   `bake-manifest.json`).
+```bash
+npm run bake:lightmaps -- --samples=8 --resolution=1024
+```
 
-Reload the app: the Esc menu gets a **Lighting: Baked GI / Real-Time** switch.
-Without Blender the command prints install instructions and exits; the app keeps
-the real-time GI. If Blender is installed somewhere unusual, set `BLENDER_PATH`.
-Re-bake after changing the floorplan, walls or lights. Bake tuning (light unit
-factors, lightmap intensity, which fills dim in baked mode) is in
-`src/config/gi.config.js`. In dev, `window.__exportMuseumToGLB()` downloads the
-same export from the browser.
+It needs Blender 4.2+ (`BLENDER_PATH` if it is installed somewhere unusual), or
+no Blender at all: `pip install bpy`, then set `BPY_PYTHON` to that Python. The
+command exports the shell, furniture and light rig, traces each light set,
+denoises it (OIDN) and checks the result. `--resume` keeps passes already
+traced; `--groups=cinema` bakes only some groups while testing (its manifest
+then lists only those, so finish with a full run).
+
+The Esc menu has a **Lighting: Baked GI / Real-Time** switch. Exposure of each
+layer, white balance and light units are in `src/config/gi.config.js`.
 
 ## 6. Tuning
 
@@ -114,8 +117,9 @@ footsteps, foley, reverb and room ambience in `audio.config.js`.
 ## 7. Living in the space
 
 - **E** on a sofa or armchair sits down; **E**, **Space** or **WASD** stands
-  back up. In the cinema, **← / →** switch between the screens you can see
-  from that seat and **Enter** opens the project.
+  back up. In the cinema auditorium, **← / →** change the
+  film on the big screen (its light changes the whole room) and **Enter** opens
+  the project.
 - **C** crouches. **M** turns on sound: footsteps change between stone and
   rugs, leather creaks when you sit, the cinema hums and the courtyard
   carries wind and birdsong.

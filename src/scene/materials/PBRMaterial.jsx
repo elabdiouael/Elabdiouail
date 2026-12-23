@@ -54,7 +54,11 @@ export function PBRMaterial({
     [meanInv, joints, gi]
   );
 
-  const cacheKey = `pbr-${meanInv ? 'n' : 'r'}-${joints ? 'j' : 'p'}-${gi ? 'g' : 'x'}`;
+  // Stable identity: the baked-light patch wraps this function on the live material.
+  const customProgramCacheKey = useMemo(() => {
+    const key = `pbr-${meanInv ? 'n' : 'r'}-${joints ? 'j' : 'p'}-${gi ? 'g' : 'x'}`;
+    return () => key;
+  }, [meanInv, joints, gi]);
   const shared = {
     ref: materialRef,
     map: useAlbedo ? tex.map : null,
@@ -66,7 +70,7 @@ export function PBRMaterial({
     roughness,
     metalness,
     onBeforeCompile,
-    customProgramCacheKey: () => cacheKey,
+    customProgramCacheKey,
     ...rest,
   };
   return physical ? <meshPhysicalMaterial {...shared} /> : <meshStandardMaterial {...shared} />;

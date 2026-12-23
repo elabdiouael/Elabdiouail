@@ -71,6 +71,8 @@ export const LIGHTING_CONFIG = {
     color: '#141518',
     lensColor: '#ffd9ae',
     lensEmissive: 3.2,
+    /** What a head throws on the sculpture under it, in candela (its plinth is lightmapped). */
+    key: { color: '#ffe2c4', intensity: 26 },
   },
 
   /** Baked ~2900K light-cone pools on the walls (additive decals, zero lighting cost). */
@@ -89,7 +91,7 @@ export const LIGHTING_CONFIG = {
   },
 
   /** Concealed warm LED coves (instanced emissive strips, bloom catches them). */
-  cove: { color: '#ffc78a', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
+  cove: { color: '#ffdcb6', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
 
   /** Warm ~2700K practicals with physical falloff (no shadows). */
   practicals: {
@@ -129,7 +131,7 @@ export const LIGHTING_CONFIG = {
    * raised in the dark cinema). Eyes adapt to light faster than to darkness.
    */
   adaptation: {
-    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.18 },
+    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.22, auditorium: 1.3 },
     apertures: [{ zone: 'lounge', dir: [0, 0, -1], factor: 0.84, sharpness: 2.5 }],
     /** Seated in the cinema / facing the courtyard (Phase 2 reactions). */
     seated: { cinema: 1.08, courtyard: 0.92 },
@@ -141,9 +143,19 @@ export const LIGHTING_CONFIG = {
   screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
 
   /** Per-room reflection probes (PMREM cube captures at eye height, baked once after loading). */
-  // zones: rooms that use their captured probe; the dark cinema keeps the HDRI
-  // (its probe is too dark and turns normal-mapped walls into black blotches).
-  probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
+  probes: {
+    /** Rooms lit by their own probe; without lightmaps the dark cinema keeps the HDRI. */
+    zones: { baked: ['atrium', 'lounge', 'wingA', 'wingB', 'auditorium'], realtime: ['atrium', 'lounge', 'wingA'] },
+    /** Shared by the HDRI and every probe, so entering a room never recompiles a shader. */
+    resolution: 256,
+    height: 1.6, near: 0.05, far: 40,
+    /** IBL strength of each room's probe: a captured room is already at its true brightness. */
+    intensity: { baked: 1, realtime: 0.8 },
+    zoneIntensity: { baked: {}, realtime: { lounge: 0.55 } },
+    fadeSeconds: 0.45,
+    /** Frames between two rooms when probes are re-captured live (mood / lighting change). */
+    refreshEvery: 3,
+  },
 
   /**
    * Cinema up-down wall sconces (brushed bronze cylinders): each casts a soft
@@ -152,10 +164,8 @@ export const LIGHTING_CONFIG = {
    */
   sconces: {
     mounts: [
-      ['east', 1.6, -1], ['east', -4.4, -1],
-      ['loungeEast', -0.9, 1],
-      ['northB', 5.5, 1], ['northB', 10.6, 1],
-      ['southB', 6.2, -1], ['southB', 11.0, -1],
+      ['atriumEast', 3.3, 1], ['east', 7.3, -1],
+      ['cinemaDivide', 8.62, 1], ['southB', 7.9, -1],
     ],
     y: 2.05,
     radius: 0.045,

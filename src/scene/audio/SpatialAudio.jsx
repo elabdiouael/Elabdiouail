@@ -7,11 +7,10 @@ import { playInspectClick, playLeatherCreak } from '@/lib/audio/foley';
 import { playFootstep, surfaceAt } from '@/lib/audio/footsteps';
 import { updateAmbience } from '@/lib/audio/zoneAmbience';
 import { onVisitorEvent } from '@/lib/visitorEvents';
-import { CINEMA_PROJECTS } from '@/scene/interactions/seatRegistry';
+import { STAGE_CENTER } from '@/scene/interactions/seatRegistry';
 import { seatContextNow } from '@/scene/interactions/seatContext';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { useGameStore } from '@/store/useGameStore';
-import { useVisitorStore } from '@/store/useVisitorStore';
 
 const TICK_SECONDS = 0.1;
 const forward = new THREE.Vector3();
@@ -50,13 +49,12 @@ export function SpatialAudio() {
     if (tick.current < TICK_SECONDS) return;
     tick.current = 0;
     const seat = seatContextNow();
-    const project = seat?.context === 'cinema' ? CINEMA_PROJECTS[useVisitorStore.getState().cinemaIndex] : null;
     camera.getWorldDirection(forward);
     updateAmbience({
       on: useGameStore.getState().soundOn,
       zone: zoneAt(camera.position.x, camera.position.z),
       seatContext: seat?.context,
-      focus: project?.position || null,
+      focus: seat?.context === 'cinema' ? STAGE_CENTER : null,
       position: [camera.position.x, camera.position.y, camera.position.z],
       forward: [forward.x, forward.y, forward.z],
     });
