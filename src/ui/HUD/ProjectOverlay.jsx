@@ -5,14 +5,15 @@ import { exhibitPrompt } from '@/lib/exhibitPrompt';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './ProjectOverlay.module.css';
 
-/** Wall-label style card for the exhibit in focus; the full story opens with E. */
-export function ProjectOverlay() {
+/** Wall-label style card for the exhibit in focus; the full story opens with E (or the button). */
+export function ProjectOverlay({ isTouch }) {
   const phase = useGameStore((s) => s.phase);
   const focusedId = useGameStore((s) => s.focusedId);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const openInspect = useGameStore((s) => s.openInspect);
 
-  const isActivePhase = (phase === 'explore' || phase === 'tour') && !isClassicView;
+  // Walking on a phone, the thumb button already names the exhibit.
+  const isActivePhase = (phase === 'tour' || (phase === 'explore' && !isTouch)) && !isClassicView;
   const exhibit = isActivePhase ? getExhibitById(focusedId) : null;
   const isVisible = Boolean(exhibit);
   const tags = exhibit?.techStack || exhibit?.stack || [];
@@ -42,7 +43,7 @@ export function ProjectOverlay() {
           {phase === 'tour' && (
             <div className={styles.actions}>
               <button type="button" className={styles.primaryLink} onClick={() => openInspect(exhibit.id)}>
-                {exhibitPrompt(exhibit)} (E)
+                {exhibitPrompt(exhibit)}{isTouch ? '' : ' (E)'}
               </button>
             </div>
           )}

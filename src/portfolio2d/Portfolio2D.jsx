@@ -3,6 +3,8 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { prefetchMuseum } from '@/lib/prefetchMuseum';
+import { useBootStore } from '@/store/useBootStore';
 import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from '@/portfolio2d/context';
 import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
@@ -28,9 +30,13 @@ import { JourneySection } from '@/portfolio2d/sections/JourneySection';
 import { ProjectCaseModal } from '@/portfolio2d/components/modal/ProjectCaseModal';
 import { WorkSection } from '@/portfolio2d/sections/WorkSection';
 import { useStageDriver } from '@/portfolio2d/components/background/InteractiveBackground/useStageDriver';
+import { MuseumNotice } from '@/ui/Fallback/MuseumNotice';
 import styles from '@/portfolio2d/Portfolio2D.module.css';
 
 const InteractiveBackground = dynamic(() => import('@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground'), { ssr: false });
+
+/** Pointing at any door to the museum starts downloading it. */
+const prefetchOnHover = (event) => event.target.closest?.('[data-cursor="ENTER 3D"], [data-cursor="TELEPORT"]') && prefetchMuseum();
 
 /**
  * The 2D portfolio as a film in chapters: a fixed GPU shard field that
@@ -50,7 +56,11 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
   const [draft, setDraft] = useState(null); // { id, subject } from a door, prefills the contact form
 
   const notify = useCallback((text) => setToast({ text, id: Date.now() }), []);
-  const goTo3D = useCallback((id) => (hasWebGL ? setPortal(id ?? null) : notify('3D needs WebGL — not available on this device')), [hasWebGL, notify]);
+  const goTo3D = useCallback((id) => {
+    if (!hasWebGL) return useBootStore.getState().setProblem('unsupported');
+    prefetchMuseum(); // the arch wipe is a head start
+    return setPortal(id ?? null);
+  }, [hasWebGL]);
   const togglePalette = useCallback(() => setPaletteOpen((o) => !o), []);
   const openDoor = useCallback((subject) => {
     setDraft({ id: Date.now(), subject });
@@ -85,7 +95,7 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
 
   return (
     <PortfolioContext.Provider value={actions}>
-      <div ref={rootRef} className={styles.root}>
+      <div ref={rootRef} className={styles.root} onPointerOver={prefetchOnHover} onFocus={prefetchOnHover}>
         {hasWebGL && <InteractiveBackground isTouch={isTouch} />}
         <SmoothScroll />
         <a href="#exhibits" className={styles.skip}>Skip to work</a>
@@ -102,6 +112,7 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
         </main>
         <ProjectCaseModal id={caseId} onChange={setCaseId} />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} hasWebGL={hasWebGL} />
+        <MuseumNotice hasWebGL={hasWebGL} />
         <Toast message={toast} />
         <CustomCursor />
         <Preloader onDone={finishIntro} />

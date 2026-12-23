@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
@@ -8,6 +8,16 @@ import { useGameStore } from '@/store/useGameStore';
 
 const exhibitMeshRegistry = new Map();
 const CENTER_NDC = new THREE.Vector2(0, 0);
+const picker = { camera: null, ray: new THREE.Raycaster(), ndc: new THREE.Vector2() };
+
+/** Exhibit under a finger, or null. x / y in normalized device coordinates (-1..1). */
+export function pickExhibitAt(x, y) {
+  if (!picker.camera) return null;
+  picker.ray.setFromCamera(picker.ndc.set(x, y), picker.camera);
+  picker.ray.far = INTERACTION_CONFIG.focusDistance;
+  const [hit] = picker.ray.intersectObjects([...exhibitMeshRegistry.values()].filter((m) => m?.parent), false);
+  return hit && hit.distance <= hit.object.userData.focusDistance ? hit.object.userData.exhibitId : null;
+}
 
 /** Makes `mesh` focusable under a unique `key` as exhibit `id`, up to `distance` meters away. */
 export function registerExhibitMesh(key, mesh, { id = key, distance = INTERACTION_CONFIG.focusDistance } = {}) {
@@ -30,6 +40,11 @@ export function useFocusRaycast() {
   const raycasterRef = useRef(null);
   const targetsBufferRef = useRef([]);
   const elapsedMsRef = useRef(0);
+
+  useEffect(() => {
+    picker.camera = camera;
+    return () => { picker.camera = null; };
+  }, [camera]);
 
   useFrame((_, delta) => {
     const state = useGameStore.getState();

@@ -4,7 +4,9 @@ import { useEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { ASSETS_CONFIG } from '@/config/assets.config';
+import { ASSETS_CONFIG, fullModelPath } from '@/config/assets.config';
+import { bootPreset } from '@/lib/bootPreset';
+import { trackModelUpgrade } from '@/scene/assets/textureUpgrade';
 import { batchByMaterial } from '@/utils/batchByMaterial';
 import { disposeObject3D } from '@/utils/disposeObject3D';
 import { normalizeAndGroundModel } from '@/utils/normalizeAndGroundModel';
@@ -28,7 +30,7 @@ function batchedTemplate(gltf, slot, def) {
     });
     const batch = batchByMaterial(picked);
     batch.materials = [];
-    if (def.physical) {
+    if (def.physical && bootPreset().physical) {
       batch.root.traverse((m) => {
         if (!m.isMesh) return;
         m.material = upgradeToPhysical(m.material, def.physical);
@@ -80,12 +82,13 @@ export function useArchvizModel(slot, { height, surfaceY = 0, envMapIntensity } 
     const root = batchedTemplate(gltf, slot, def).root.clone(true);
     return normalizeAndGroundModel(root, height, surfaceY, {
       envMapIntensity: envMapIntensity ?? ASSETS_CONFIG.modelEnvMapIntensity,
-      anisotropy: Math.min(8, maxAnisotropy),
+      anisotropy: Math.min(8, bootPreset().anisotropy, maxAnisotropy),
     });
   }, [gltf, def, slot, height, surfaceY, envMapIntensity, maxAnisotropy]);
 
   useEffect(() => {
     retain(def.path);
+    if (refCounts.get(def.path) === 1) trackModelUpgrade(fullModelPath(def.path), gltf);
     return () => release(def.path, gltf.scene);
   }, [def.path, gltf]);
 

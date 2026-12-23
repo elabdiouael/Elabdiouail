@@ -4,12 +4,14 @@ import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
+import { onLook } from '@/lib/touchInput';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { sitOnGazedSeat } from '@/hooks/visitorKeys';
 import { useGameStore } from '@/store/useGameStore';
 
 /**
- * Pointer-lock mouse look (writes target yaw/pitch refs), click-to-lock,
+ * Mouse look (writes target yaw/pitch refs): with the pointer locked, or by dragging where
+ * the browser refuses the lock; finger look from TouchControls. Click-to-lock,
  * click-to-inspect the focused exhibit, and pause on pointer-lock loss.
  */
 export function usePointerLookInput(targetYawRef, targetPitchRef) {
@@ -25,15 +27,20 @@ export function usePointerLookInput(targetYawRef, targetPitchRef) {
       if (!locked && store.phase === 'explore' && !store.isClassicView) store.pause();
     };
 
+    /** Radians to turn right and look down. */
+    const turn = (right, down) => {
+      targetYawRef.current -= right;
+      targetPitchRef.current = THREE.MathUtils.clamp(targetPitchRef.current - down, PLAYER_CONFIG.minPitch, PLAYER_CONFIG.maxPitch);
+    };
+    const offLook = onLook(turn);
+
     const onMouseMove = (event) => {
       const store = useGameStore.getState();
-      if (store.phase !== 'explore' || !store.isPointerLocked || store.isClassicView) return;
-      targetYawRef.current -= event.movementX * PLAYER_CONFIG.mouseSensitivity;
-      targetPitchRef.current = THREE.MathUtils.clamp(
-        targetPitchRef.current - event.movementY * PLAYER_CONFIG.mouseSensitivity,
-        PLAYER_CONFIG.minPitch,
-        PLAYER_CONFIG.maxPitch
-      );
+      if (store.phase !== 'explore' || store.isClassicView) return;
+      const dragging = event.buttons === 1 && event.target === domElement;
+      if (!store.isPointerLocked && !dragging) return;
+      const k = store.isPointerLocked ? PLAYER_CONFIG.mouseSensitivity : -PLAYER_CONFIG.dragSensitivity;
+      turn(event.movementX * k, event.movementY * k);
     };
 
     const onCanvasMouseDown = (event) => {
@@ -49,6 +56,7 @@ export function usePointerLookInput(targetYawRef, targetPitchRef) {
     document.addEventListener('mousemove', onMouseMove);
     domElement.addEventListener('mousedown', onCanvasMouseDown);
     return () => {
+      offLook();
       document.removeEventListener('pointerlockchange', onPointerLockChange);
       document.removeEventListener('mousemove', onMouseMove);
       domElement.removeEventListener('mousedown', onCanvasMouseDown);

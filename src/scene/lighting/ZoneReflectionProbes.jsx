@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useBakedScale } from '@/baking/useBakedScale';
+import { bootPreset } from '@/lib/bootPreset';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { moodState } from '@/lib/moodState';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
@@ -35,8 +36,10 @@ export function ZoneReflectionProbes() {
     const mode = baked ? 'baked' : 'realtime';
     if (!useGameStore.getState().sceneReady) return;
 
+    // Baked probes keep their light; the mood only scales them (below).
+    const live = bootPreset().probes === 'live';
     // Re-capture once a mood has settled or the lighting mode has changed.
-    if ((st.mood && !moodState.fading) || (st.baked !== null && st.baked !== baked)) requestProbeRefresh(PROBE_ZONES);
+    if (live && ((st.mood && !moodState.fading) || (st.baked !== null && st.baked !== baked))) requestProbeRefresh(PROBE_ZONES);
     st.mood = moodState.fading;
     st.baked = baked;
     st.wait -= 1;
@@ -64,7 +67,7 @@ export function ZoneReflectionProbes() {
     scene.environment = probe ? probe.texture : environmentMap.texture;
     // Probes are captured in world space; only the HDRI is turned to match the sun.
     scene.environmentRotation.set(0, probe ? 0 : env.rotationY, 0);
-    scene.environmentIntensity = base * envScale * (DIP + (1 - DIP) * st.fade) * (probe && !baked ? moodState.envK : 1);
+    scene.environmentIntensity = base * envScale * (DIP + (1 - DIP) * st.fade) * (probe && (!baked || !live) ? moodState.envK : 1);
   });
 
   return null;

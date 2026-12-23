@@ -5,19 +5,20 @@ import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 import { requestExhibitTeleport } from '@/lib/teleport';
 
+/** The preset the visitor chose in the Esc menu, or null. */
 function readStoredQuality() {
-  if (typeof window === 'undefined') return QUALITY_CONFIG.defaultPreset;
+  if (typeof window === 'undefined') return null;
   try {
     const stored = window.localStorage.getItem(QUALITY_CONFIG.storageKey);
-    return stored && QUALITY_PRESETS[stored] ? stored : QUALITY_CONFIG.defaultPreset;
+    return stored && QUALITY_PRESETS[stored] ? stored : null;
   } catch {
-    return QUALITY_CONFIG.defaultPreset;
+    return null;
   }
 }
 
 export const useGameStore = create((set, get) => ({
   phase: 'start',
-  quality: readStoredQuality(),
+  quality: readStoredQuality() ?? QUALITY_CONFIG.defaultPreset,
   /** True once assets are loaded, shaders compiled and the first frame rendered. */
   sceneReady: false,
   focusedId: null,
@@ -143,6 +144,13 @@ export const useGameStore = create((set, get) => ({
     }
     set({ quality: preset });
   },
+
+  /** Starting preset for this machine; the visitor's own choice wins. */
+  suggestQuality: (preset) => {
+    if (!readStoredQuality() && QUALITY_PRESETS[preset]) set({ quality: preset });
+  },
+  /** Crash recovery: this session runs on `preset` whatever was chosen (not persisted). */
+  forceQuality: (preset) => set({ quality: preset }),
 
   /** Auto-quality: step one preset down for this session (not persisted). */
   stepQualityDown: () => {

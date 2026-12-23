@@ -6,6 +6,7 @@ import { CapsuleCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
+import { touchMove } from '@/lib/touchInput';
 import { readViewPreset } from '@/lib/viewPreset';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { useGameStore } from '@/store/useGameStore';
@@ -56,20 +57,19 @@ export function Player({ bodyRef }) {
     right.y = 0;
     if (right.lengthSq() > 0) right.normalize();
 
-    const moveZ = Number(input.forward) - Number(input.backward);
-    const moveX = Number(input.right) - Number(input.left);
+    const moveZ = Number(input.forward) - Number(input.backward) - touchMove.y;
+    const moveX = Number(input.right) - Number(input.left) + touchMove.x;
 
     const moveDir = moveVecRef.current.set(0, 0, 0);
     moveDir.addScaledVector(forward, moveZ);
     moveDir.addScaledVector(right, moveX);
 
     const hasInput = moveDir.lengthSq() > 0;
-    if (hasInput) {
-      moveDir.normalize();
-    }
+    // Keys are all or nothing; the joystick walks as slowly as it is pushed.
+    if (moveDir.lengthSq() > 1) moveDir.normalize();
 
     const crouched = stance === 'crouch';
-    const targetSpeed = input.sprint && !crouched
+    const targetSpeed = (input.sprint || touchMove.sprint) && !crouched
       ? PLAYER_CONFIG.sprintSpeed
       : PLAYER_CONFIG.walkSpeed * (crouched ? VISITOR_CONFIG.crouchSpeedScale : 1);
 

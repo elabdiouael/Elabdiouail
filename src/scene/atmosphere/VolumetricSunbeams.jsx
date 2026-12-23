@@ -33,6 +33,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Fade out when the camera walks into the shaft (no flat additive wall in the face)
     float nearFade = smoothstep(0.4, 2.2, vViewDepth);
     gl_FragColor = vec4(uColor, verticalFade * fresnel * nearFade * uOpacity);
+  #include <colorspace_fragment>
   }
 `;
 

@@ -1,0 +1,41 @@
+.surface {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Resting place shows where the thumb goes; it jumps under the finger when touched. */
+.stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+  border-radius: 50%;
+  background: rgba(252, 251, 248, 0.3);
+  border: 1.5px solid rgba(252, 251, 248, 0.75);
+  box-shadow: 0 2px 14px rgba(20, 23, 28, 0.22);
+  transform: translate3d(calc(100px + env(safe-area-inset-left)), calc(100dvh - 98px), 0);
+}
+
+.stick[data-held] {
+  background: rgba(252, 251, 248, 0.42);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: var(--color-surface-solid);
+  border: 3px solid var(--color-accent-blue);
+  box-shadow: 0 3px 10px rgba(20, 23, 28, 0.3);
+}

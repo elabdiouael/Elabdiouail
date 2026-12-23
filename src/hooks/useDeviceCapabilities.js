@@ -1,29 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { getDeviceProfile } from '@/lib/deviceProfile';
+import { useGameStore } from '@/store/useGameStore';
 
-function detectWebGLSupport() {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return true;
-  }
-  try {
-    const canvas = document.createElement('canvas');
-    const gl =
-      canvas.getContext('webgl2') ||
-      canvas.getContext('webgl') ||
-      canvas.getContext('experimental-webgl');
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-}
-
-function detectTouchDevice() {
-  if (typeof window === 'undefined') return false;
-  const coarse = window.matchMedia?.('(pointer: coarse)')?.matches;
-  return Boolean(coarse || navigator.maxTouchPoints > 0);
-}
-
+/** What this device can run. `hasWebGL` = WebGL 2, the minimum of the 3D museum. */
 export function useDeviceCapabilities() {
   const [capabilities, setCapabilities] = useState({
     isReady: false,
@@ -34,26 +15,13 @@ export function useDeviceCapabilities() {
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pointerQuery = window.matchMedia('(pointer: coarse)');
+    const { webgl2, isTouch, tier } = getDeviceProfile();
+    useGameStore.getState().suggestQuality(tier);
 
-    const sync = () => {
-      setCapabilities({
-        isReady: true,
-        hasWebGL: detectWebGLSupport(),
-        isTouch: detectTouchDevice(),
-        prefersReducedMotion: motionQuery.matches,
-      });
-    };
-
+    const sync = () => setCapabilities({ isReady: true, hasWebGL: webgl2, isTouch, prefersReducedMotion: motionQuery.matches });
     sync();
-
     motionQuery.addEventListener('change', sync);
-    pointerQuery.addEventListener('change', sync);
-
-    return () => {
-      motionQuery.removeEventListener('change', sync);
-      pointerQuery.removeEventListener('change', sync);
-    };
+    return () => motionQuery.removeEventListener('change', sync);
   }, []);
 
   return capabilities;

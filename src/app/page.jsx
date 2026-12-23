@@ -1,16 +1,13 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { SceneErrorBoundary } from '@/ui/Fallback/SceneErrorBoundary';
+import { MuseumStage } from '@/ui/MuseumStage';
 import { ProjectsList } from '@/ui/Fallback/ProjectsList';
-import { HUD } from '@/ui/HUD/HUD';
-import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './page.module.css';
 
-const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
 
 /**
@@ -28,18 +25,7 @@ export default function GalleryPage() {
 
   return (
     <main className={show2D ? styles.page2d : styles.viewport}>
-      {show3D && (
-        <>
-          <div className={styles.canvasStage} aria-hidden="true">
-            <SceneErrorBoundary>
-              <Experience />
-            </SceneErrorBoundary>
-          </div>
-          <StartScreen isTouch={caps.isTouch} />
-          <HUD isTouch={caps.isTouch} />
-        </>
-      )}
-
+      {show3D && <MuseumStage isTouch={caps.isTouch} />}
       {show2D ? <Portfolio2D hasWebGL={caps.hasWebGL} isTouch={caps.isTouch} /> : <ProjectsList isVisible={false} hasWebGL={caps.hasWebGL} />}
     </main>
   );

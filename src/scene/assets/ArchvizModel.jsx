@@ -1,6 +1,11 @@
 'use client';
 
+import { AssetBoundary } from '@/scene/assets/AssetBoundary';
 import { useArchvizModel } from '@/scene/assets/useArchvizModel';
+
+function LoadedModel({ slot, height, envMapIntensity }) {
+  return <primitive object={useArchvizModel(slot, { height, surfaceY: 0, envMapIntensity })} />;
+}
 
 /**
  * Declarative placement of a real scanned model:
@@ -8,10 +13,11 @@ import { useArchvizModel } from '@/scene/assets/useArchvizModel';
  * `position[1]` is the surface the model rests on (it is grounded flush on it).
  */
 export function ArchvizModel({ slot, height, position = [0, 0, 0], rotation = [0, 0, 0], envMapIntensity }) {
-  const object = useArchvizModel(slot, { height, surfaceY: 0, envMapIntensity });
   return (
     <group position={position} rotation={rotation}>
-      <primitive object={object} />
+      <AssetBoundary>
+        <LoadedModel slot={slot} height={height} envMapIntensity={envMapIntensity} />
+      </AssetBoundary>
     </group>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Tiny event bus between the visitor rig and the audio engine, so the camera
- * never imports audio code: footstep strikes and seat foley.
+ * never imports audio code: footstep strikes, seat foley, and the arrival in the museum.
  */
 const listeners = new Map();
 

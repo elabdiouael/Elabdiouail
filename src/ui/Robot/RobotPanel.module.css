@@ -95,7 +95,7 @@
   }
 }
 
-@media (max-width: 859px) {
+@media (max-width: 859px) and (orientation: portrait) {
   .stage {
     align-items: flex-end;
     padding: 0;
@@ -117,5 +117,28 @@
       opacity: 0;
       transform: translateY(24px);
     }
+  }
+}
+
+/* Phone held sideways: beside the robot, using the full height. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage {
+    padding: var(--space-2) max(var(--space-2), env(safe-area-inset-right)) var(--space-2) 0;
+  }
+
+  .panel {
+    width: min(440px, 56vw);
+  }
+
+  .header {
+    padding: var(--space-2) var(--space-3) 0 var(--space-4);
+  }
+
+  .name {
+    font-size: 1.4rem;
+  }
+
+  .close kbd {
+    display: none;
   }
 }

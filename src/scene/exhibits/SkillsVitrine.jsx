@@ -50,7 +50,7 @@ export function SkillsVitrine({ width }) {
       {/* Low-iron glass hood (no transmission pass). */}
       <mesh position={[0, frame + h / 2, 0]} renderOrder={2}>
         <boxGeometry args={[w, h, v.depth]} />
-        <meshPhysicalMaterial color="#eef3f2" transparent opacity={v.glassOpacity} roughness={0.05} clearcoat={1} envMapIntensity={1.7} depthWrite={false} />
+        <meshStandardMaterial color="#eef3f2" transparent opacity={v.glassOpacity} roughness={0.05} envMapIntensity={1.7} depthWrite={false} />
       </mesh>
       <mesh position={[0, frame + h + frame / 4, 0]} castShadow>
         <boxGeometry args={[w + 0.01, frame / 2, v.depth + 0.01]} />

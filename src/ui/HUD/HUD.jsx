@@ -14,24 +14,28 @@ import { usePhotoStore } from '@/store/usePhotoStore';
 import { RobotLayer } from '@/ui/Robot/RobotLayer';
 import { MapOverlay } from '@/ui/HUD/MiniMap/MapOverlay';
 import { MiniMap } from '@/ui/HUD/MiniMap/MiniMap';
+import { RotateGate } from '@/ui/Touch/RotateGate';
+import { TouchControls } from '@/ui/Touch/TouchControls';
 
 export function HUD({ isTouch }) {
   const photo = usePhotoStore((s) => s.active);
   if (photo) return <PhotoMode />;
   return (
     <>
+      {isTouch && <TouchControls />}
       <MoodPill />
-      <Crosshair />
-      <ProjectOverlay />
-      <ControlsBar isTouch={isTouch} />
+      <Crosshair isTouch={isTouch} />
+      <ProjectOverlay isTouch={isTouch} />
+      {!isTouch && <ControlsBar />}
       <TourNavigator isTouch={isTouch} />
       <SoundToggle />
       <PerfCounter />
-      <MiniMap />
+      {!isTouch && <MiniMap />}
       <PauseMenu />
       <MapOverlay />
       <InspectLayer />
-      <RobotLayer />
+      <RobotLayer isTouch={isTouch} />
+      {isTouch && <RotateGate />}
     </>
   );
 }

@@ -12,6 +12,9 @@
 const staticExport = process.env.NEXT_OUTPUT === 'export';
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
+/** Models, textures and lightmaps: a returning visitor opens the museum from the browser cache. */
+const ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=2592000';
+
 const nextConfig = {
   devIndicators: false,
   pageExtensions: staticExport ? ['js', 'jsx'] : ['js', 'jsx', 'server.js'],
@@ -20,6 +23,10 @@ const nextConfig = {
     basePath,
     trailingSlash: true,
     images: { unoptimized: true },
+  }),
+  // A static host (GitHub Pages) sets its own headers.
+  ...(!staticExport && {
+    headers: async () => ['/assets/:path*', '/draco/:path*'].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: ASSET_CACHE }] })),
   }),
 };
 

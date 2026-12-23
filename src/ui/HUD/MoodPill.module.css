@@ -45,3 +45,15 @@
     transition: none;
   }
 }
+
+@media (pointer: coarse) {
+  .pill {
+    top: max(var(--space-3), env(safe-area-inset-top));
+    left: calc(max(var(--space-3), env(safe-area-inset-left)) + 56px);
+    height: 48px;
+  }
+
+  .kbd {
+    display: none;
+  }
+}

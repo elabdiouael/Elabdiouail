@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
+import { bootPreset } from '@/lib/bootPreset';
 import { MUSEUM } from '@/config/museum.config';
 import { forEachZoneObject } from '@/scene/visibility/zoneRegistry';
 
@@ -20,13 +21,14 @@ export const ROOM_PROBES = Object.fromEntries(
 );
 export const PROBE_ZONES = Object.keys(ROOM_PROBES);
 
-/** Reusable capture rig: { capture(zone), dispose() }. */
+/** Reusable capture rig: { cube, capture(zone), dispose() }. */
 export function createProbeRig(gl, scene) {
   const cfg = LIGHTING_CONFIG.probes;
   const pmrem = new THREE.PMREMGenerator(gl);
-  const cube = new THREE.WebGLCubeRenderTarget(cfg.resolution, { type: THREE.HalfFloatType });
+  const cube = new THREE.WebGLCubeRenderTarget(bootPreset().probeResolution, { type: THREE.HalfFloatType });
   const camera = new THREE.CubeCamera(cfg.near, cfg.far, cube);
   return {
+    cube,
     capture(zone) {
       const probe = ROOM_PROBES[zone];
       const hidden = [];

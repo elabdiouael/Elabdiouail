@@ -26,6 +26,8 @@ export const useLightingStore = create((set, get) => ({
     if (get().bakeStatus !== bakeStatus) set({ bakeStatus });
   },
   setLightingReady: () => set({ lightingReady: true }),
+  /** A new scene starts: nothing is lit yet. */
+  resetLighting: () => set({ bakeStatus: 'checking', lightingReady: false }),
   setPreferBaked: (preferBaked) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, preferBaked ? 'baked' : 'realtime');

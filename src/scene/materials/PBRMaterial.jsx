@@ -4,6 +4,8 @@ import { useCallback, useMemo } from 'react';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
 import { injectArchitecturalGI } from '@/scene/materials/architecturalGI';
+import { bootPreset } from '@/lib/bootPreset';
+import { standardProps } from '@/scene/materials/createSurface';
 import { injectStoneJoints } from '@/scene/materials/stoneJointsChunk';
 import { usePBRTextureSet } from '@/scene/materials/usePBRTextureSet';
 
@@ -15,7 +17,8 @@ import { usePBRTextureSet } from '@/scene/materials/usePBRTextureSet';
  * - Slots with `albedoMean` are albedo-normalized: `color` is the true mean albedo.
  * - `joints` = { size:[x,z], width, darken, variation } adds world-space stone joints.
  * - `gi` adds the procedural Architectural GI (crevice / corner occlusion) for the shell.
- * - `physical` switches to MeshPhysicalMaterial (sheen / clearcoat props pass through).
+ * - `physical` switches to MeshPhysicalMaterial (sheen / clearcoat props pass through),
+ *   except on presets without physical layers.
  */
 export function PBRMaterial({
   slot,
@@ -73,5 +76,6 @@ export function PBRMaterial({
     customProgramCacheKey,
     ...rest,
   };
-  return physical ? <meshPhysicalMaterial {...shared} /> : <meshStandardMaterial {...shared} />;
+  if (physical && bootPreset().physical) return <meshPhysicalMaterial {...shared} />;
+  return <meshStandardMaterial {...standardProps(shared)} />;
 }

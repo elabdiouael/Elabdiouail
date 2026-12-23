@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createSurface } from '@/scene/materials/createSurface';
 import { DOORS_CONFIG } from '@/config/doors.config';
 
 const cache = {};
@@ -56,7 +57,7 @@ export function getDoorMaterials(leafWidth) {
   const { frosted } = DOORS_CONFIG;
   const frostMap = frostNoiseNormalMap(frosted.noiseSize);
   frostMap.repeat.set(leafWidth * frosted.noiseRepeat, frosted.noiseRepeat * 2.2);
-  cache.glass = new THREE.MeshPhysicalMaterial({
+  cache.glass = createSurface({
     color: frosted.color,
     transparent: true,
     opacity: frosted.opacity,
@@ -74,7 +75,7 @@ export function getDoorMaterials(leafWidth) {
   });
   const normalMap = fluteNormalMap();
   normalMap.repeat.set(leafWidth / band.flutePitch, 1);
-  cache.band = new THREE.MeshPhysicalMaterial({
+  cache.band = createSurface({
     color: colors.band,
     transparent: true,
     opacity: band.opacity,

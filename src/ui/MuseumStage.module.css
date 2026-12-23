@@ -1,0 +1,7 @@
+.canvasStage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  width: 100%;
+  height: 100%;
+}

@@ -14,6 +14,20 @@ export const ROOM_LINES = {
   auditorium: 'Take a seat, then use the arrow keys to change the film.',
 };
 
+/** The same, where there is no keyboard. */
+export const ROOM_LINES_TOUCH = {
+  ...ROOM_LINES,
+  lounge: 'The courtyard lounge. Try a chair: look at it, then tap the button.',
+  auditorium: 'Take a seat, then change the film with the arrows.',
+};
+
+/** The floor medallion: one star turns gold for each stop of the visit. */
+export const JOURNEY_LINES = {
+  first: (left) => `Look at the mosaic in the entrance hall: one star just turned gold. ${left} to go.`,
+  half: 'Half of the stars in the mosaic are gold now.',
+  last: 'You have seen everything! Every star in the mosaic is gold. Go and walk on it.',
+};
+
 /** One-tap questions under an empty conversation. */
 export const SUGGESTIONS = ['Who is Ouael?', 'Show me the best project', 'I want a website', 'Wach kay3ref Docker?'];
 

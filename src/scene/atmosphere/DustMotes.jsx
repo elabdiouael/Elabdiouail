@@ -37,6 +37,7 @@ const FRAGMENT = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     float soft = smoothstep(0.5, 0.0, d);
     gl_FragColor = vec4(uColor, soft * soft * uOpacity * vTwinkle);
+  #include <colorspace_fragment>
   }
 `;
 

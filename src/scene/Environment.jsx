@@ -6,10 +6,10 @@ import { useEnvironment } from '@react-three/drei';
 import { ASSETS_CONFIG } from '@/config/assets.config';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
-import { environmentMap, prefilterEnvironment } from '@/scene/lighting/environmentMap';
+import { environmentMap, equirectToPmrem } from '@/scene/lighting/environmentMap';
 
 /**
- * Real 2K Poly Haven daylight HDRI used ONLY as image-based lighting. The visible
+ * Real Poly Haven daylight HDRI used ONLY as image-based lighting. The visible
  * backdrop is the crisp procedural SkyDome, so views through the glazing never show a
  * blurry stretched HDRI. Indoors, ZoneReflectionProbes swaps in each room's own probe.
  */
@@ -21,7 +21,7 @@ export function Environment() {
 
   useLayoutEffect(() => {
     const { gl, scene } = get();
-    const target = prefilterEnvironment(gl, equirect);
+    const target = equirectToPmrem(gl, equirect);
     environmentMap.texture = target.texture;
     scene.environment = target.texture;
     scene.environmentIntensity = env.intensity;

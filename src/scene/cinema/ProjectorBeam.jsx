@@ -62,6 +62,7 @@ void main() {
     sum += (picture + uTint * 0.25) * edge * dust / (0.12 + b.z * b.z * 1.6);
   }
   gl_FragColor = vec4(sum * uOpacity * reach / float(STEPS), 1.0);
+  #include <colorspace_fragment>
 }`;
 
 /** The projector's beam: dusty shafts coloured by the film, from the booth window to the screen. */

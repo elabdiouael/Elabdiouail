@@ -1,0 +1,101 @@
+.corner {
+  position: fixed;
+  top: max(var(--space-3), env(safe-area-inset-top));
+  right: max(var(--space-3), env(safe-area-inset-right));
+  z-index: var(--z-overlay);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--color-ink-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-subtle);
+}
+
+.round:active {
+  background: var(--color-surface-muted);
+}
+
+.round svg[viewBox='0 0 24 24'] {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action {
+  position: fixed;
+  right: calc(var(--space-6) + env(safe-area-inset-right));
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  z-index: var(--z-overlay);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: 0 var(--space-6);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-ink-inverse);
+  background: var(--action, var(--color-accent-blue));
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgba(20, 23, 28, 0.28);
+  animation: arrive var(--duration-normal) var(--ease-out-expo) both;
+}
+
+.action:active,
+.seatBar button:active {
+  transform: scale(0.96);
+}
+
+.icon {
+  flex: none;
+}
+
+.seatBar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-overlay);
+  display: flex;
+  gap: var(--space-2);
+  max-width: calc(100vw - 2 * var(--space-4));
+  transform: translateX(-50%);
+}
+
+.seatBar button {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-ink-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-subtle);
+}
+
+.seatBar .film {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink-inverse);
+  background: var(--color-accent-emerald);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

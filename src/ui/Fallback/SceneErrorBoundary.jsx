@@ -1,11 +1,11 @@
 'use client';
 
 import { Component } from 'react';
-import { useGameStore } from '@/store/useGameStore';
+import { recoverScene } from '@/lib/recovery';
 
 /**
- * If the WebGL scene throws (lost context, failed asset, driver shader error),
- * fall back to the semantic Classic view instead of leaving a frozen start screen.
+ * If the WebGL scene throws (failed download, driver shader error), restart it once on
+ * the Lite preset, then fall back to the 2D site with an explanation.
  */
 export class SceneErrorBoundary extends Component {
   constructor(props) {
@@ -18,8 +18,8 @@ export class SceneErrorBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    console.error('[gallery] 3D scene failed, switching to Classic view:', error);
-    useGameStore.getState().openClassicView();
+    console.error('[gallery] 3D scene failed, recovering:', error);
+    recoverScene('failed');
   }
 
   render() {

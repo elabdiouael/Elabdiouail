@@ -13,6 +13,7 @@ import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { aimAtRobot } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
+import { createArrival, startArrival, updateArrival } from './arrivalCamera';
 import { GUIDED, handlePhaseChange, updateGuidedCamera } from './guidedCamera';
 import { createHeadBob, updateHeadBob } from './headBob';
 import { createSeatRig, updateSeatCamera } from './seatCamera';
@@ -32,7 +33,7 @@ export function CameraController({ bodyRef }) {
   const pitchRef = useRef(PLAYER_CONFIG.initialPitch);
   const targetYawRef = useRef(PLAYER_CONFIG.initialYaw);
   const targetPitchRef = useRef(PLAYER_CONFIG.initialPitch);
-  const rig = useRef({ bob: createHeadBob(), seat: createSeatRig(), eye: VISITOR_CONFIG.eye.stand, prevPhase: 'start' });
+  const rig = useRef({ bob: createHeadBob(), seat: createSeatRig(), arrival: createArrival(), eye: VISITOR_CONFIG.eye.stand, prevPhase: 'start' });
   const scratch = useRef({ euler: new THREE.Euler(0, 0, 0, 'YXZ'), lookAt: new THREE.Vector3(), v: new THREE.Vector3() });
   const reducedMotionRef = useReducedMotionRef();
   usePointerLookInput(targetYawRef, targetPitchRef);
@@ -40,6 +41,7 @@ export function CameraController({ bodyRef }) {
   useEffect(() => {
     const { camera } = getState();
     const preset = readViewPreset();
+    if (!preset) startArrival(rig.current.arrival, { pitch: pitchRef, targetPitch: targetPitchRef });
     const pos = preset ? preset.pos : PLAYER_CONFIG.spawnPosition;
     if (preset) {
       yawRef.current = targetYawRef.current = preset.yaw;
@@ -51,7 +53,7 @@ export function CameraController({ bodyRef }) {
     camera.quaternion.setFromEuler(scratch.current.euler);
   }, [getState]);
 
-  useFrame(({ camera, size }, delta) => {
+  useFrame(({ camera }, delta) => {
     const store = useGameStore.getState();
     const { phase } = store;
     const s = scratch.current;
@@ -78,7 +80,9 @@ export function CameraController({ bodyRef }) {
       camera.position.set(tp.pos[0], tp.pos[1] - PLAYER_CONFIG.standingBodyY + r.eye, tp.pos[2]);
     }
 
-    if (phase === 'robot') aimAtRobot(look, camera, size.width, delta);
+    if (tp || instant || phase === 'robot') r.arrival.active = false;
+    if (phase === 'explore') updateArrival(r.arrival, look, delta);
+    if (phase === 'robot') aimAtRobot(look, camera, delta);
     const seated = updateSeatCamera(r.seat, { camera, look, bodyRef, delta });
     look.yaw.current = instant ? look.targetYaw.current : damp(look.yaw.current, look.targetYaw.current, PLAYER_CONFIG.lookDampLambda, delta);
     look.pitch.current = instant ? look.targetPitch.current : damp(look.pitch.current, look.targetPitch.current, PLAYER_CONFIG.lookDampLambda, delta);

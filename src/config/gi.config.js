@@ -34,6 +34,8 @@ export const GI_CONFIG = {
   /** Baked GI (Blender Cycles → two live-tinted lightmap layers per group). */
   baked: {
     manifestUrl: publicUrl('/assets/baked/bake-manifest.json'),
+    /** Small lightmaps from `npm run assets:boot`. */
+    bootUrl: publicUrl('/assets/boot/baked/'),
     /**
      * Bump whenever the static shell geometry changes. A bake made for another
      * version is ignored until `npm run bake:lightmaps` is re-run; the procedural
