@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createSurface } from '@/scene/materials/createSurface';
 import { SCENE_CONFIG } from '@/config/scene.config';
 
 /**
@@ -14,7 +15,7 @@ function shared(key, create) {
 }
 
 export const getGlassMaterial = () =>
-  shared('glass', () => new THREE.MeshPhysicalMaterial({ ...SCENE_CONFIG.materials.glass }));
+  shared('glass', () => createSurface({ ...SCENE_CONFIG.materials.glass }));
 
 export const getFrameMaterial = () =>
   shared('frame', () => {

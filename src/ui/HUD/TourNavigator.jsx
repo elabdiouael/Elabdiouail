@@ -20,12 +20,8 @@ export function TourNavigator({ isTouch }) {
   const currentStop = TOUR_STOPS[tourIndex] || TOUR_STOPS[0];
 
   const handleExit = () => {
-    if (isTouch) {
-      exitTour('start');
-    } else {
-      exitTour('explore');
-      requestGalleryPointerLock();
-    }
+    exitTour('explore');
+    if (!isTouch) requestGalleryPointerLock();
   };
 
   return (
@@ -68,9 +64,9 @@ export function TourNavigator({ isTouch }) {
         id="btn-tour-exit"
         className={styles.exitBtn}
         onClick={handleExit}
-        aria-label={isTouch ? 'Return to entrance' : 'Exit tour and walk freely'}
+        aria-label="Exit tour and walk freely"
       >
-        {isTouch ? 'Entrance' : 'Walk Here'}
+        Walk Here
       </button>
     </nav>
   );

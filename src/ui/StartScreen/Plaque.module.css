@@ -1,0 +1,155 @@
+/* A Moroccan doorway: round arch, plaster ground, brass hairline inside the edge. */
+.plaque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: min(400px, 88vw);
+  min-height: min(560px, 82dvh);
+  padding: 6.2rem var(--space-8) var(--space-8);
+  text-align: center;
+  background: #fbf8f1;
+  border-radius: 200px 200px 14px 14px;
+  box-shadow: 0 0 0 10px #ddd3c0, 0 0 0 12px #b8935a, 0 24px 60px rgba(50, 36, 14, 0.36);
+}
+
+.plaque::before {
+  position: absolute;
+  inset: 10px;
+  content: '';
+  pointer-events: none;
+  border: 1px solid #d3b98d;
+  border-radius: 190px 190px 8px 8px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-primary);
+}
+
+.role {
+  max-width: 26ch;
+  margin: var(--space-3) auto 0;
+  font-size: var(--text-base);
+  color: var(--color-ink-secondary);
+}
+
+.arrival {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-accent-emerald);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  animation: rise 420ms var(--ease-out-expo) both;
+}
+
+.enter,
+.tour {
+  position: relative;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.enter {
+  color: var(--color-ink-inverse);
+  background: var(--color-accent-blue);
+}
+
+.enter:hover {
+  background: var(--color-accent-blue-hover);
+}
+
+.tour {
+  color: var(--color-ink-primary);
+  border: 1px solid var(--color-border-strong);
+}
+
+.tour:hover {
+  background: var(--color-surface-muted);
+}
+
+.enter:active,
+.tour:active {
+  transform: scale(0.98);
+}
+
+.classic {
+  position: relative;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.classic:hover {
+  color: var(--color-ink-primary);
+}
+
+.slow {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Phone held sideways: the arch lies down and the content sits in two columns. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .plaque {
+    flex-direction: row;
+    gap: var(--space-8);
+    width: min(620px, 78vw);
+    min-height: 0;
+    padding: var(--space-6) var(--space-10) var(--space-6) 4.2rem;
+    border-radius: 150px 14px 14px 150px;
+  }
+
+  .plaque::before {
+    border-radius: 140px 8px 8px 140px;
+  }
+
+  .head,
+  .body {
+    flex: 1;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .body {
+    gap: var(--space-3);
+  }
+}

@@ -1,27 +1,33 @@
 import { publicUrl } from '@/config/site.config';
 
 /**
- * Real CC0 Poly Haven assets downloaded by `npm run fetch-assets`
+ * Real CC0 Poly Haven assets downloaded by `npm run fetch-assets`, then shrunk by `npm run assets:boot`
  * (see public/assets/asset-manifest.json for provenance & licenses).
  */
-const TEX = publicUrl('/assets/textures');
-const MODELS = publicUrl('/assets/models');
+const FULL = publicUrl('/assets');
+/** Small copies written by `npm run assets:boot`: what every device opens the museum with. */
+const BOOT = publicUrl('/assets/boot');
+const MODELS = `${BOOT}/models`;
+
+/** Full-size twin of a boot model, streamed later on strong machines. */
+export const fullModelPath = (path) => path.replace(BOOT, FULL);
 
 /**
  * `albedoMean` = measured mean linear albedo of the scan. When present, the
  * material divides by it so the scan only contributes surface *variation*
  * and the configured material color sets the true brightness/hue.
  */
-const pbrSet = (id, res, albedoMean = null) => ({
-  albedoMean,
-  map: `${TEX}/${id}/${id}_diff_${res}.jpg`,
-  normalMap: `${TEX}/${id}/${id}_nor_gl_${res}.jpg`,
-  arm: `${TEX}/${id}/${id}_arm_${res}.jpg`,
-});
+const pbrSet = (id, res, albedoMean = null) => {
+  const file = (root, map, ext) => `${root}/textures/${id}/${id}_${map}_${res}.${ext}`;
+  const maps = (root, ext) => ({ map: file(root, 'diff', ext), normalMap: file(root, 'nor_gl', ext), arm: file(root, 'arm', ext) });
+  return { albedoMean, ...maps(BOOT, 'webp'), full: maps(FULL, 'jpg') };
+};
 
 export const ASSETS_CONFIG = {
   dracoDecoderPath: publicUrl('/draco/'),
-  hdri: publicUrl('/assets/hdri/kloofendal_43d_clear_1k.hdr'),
+  hdri: `${BOOT}/hdri/kloofendal_43d_clear_1k.hdr`,
+  /** Room reflections of the Lite preset, one small panorama per room (`npm run bake:probes`). */
+  probe: (zone) => `${BOOT}/probes/${zone}.hdr`,
 
   textures: {
     floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),

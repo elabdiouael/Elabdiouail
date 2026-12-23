@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { GI_CONFIG } from '@/config/gi.config';
 import { isBakeable, LAYER_B } from '@/baking/bakeRegistry';
+import { withHostLightmapUv } from '@/baking/lightmapGuests';
+import { trackUpgrade } from '@/scene/assets/textureUpgrade';
 import { attachLightmap, LIGHT_LAYERS } from '@/scene/materials/bakedLightChunk';
 
 /**
@@ -11,6 +13,8 @@ import { attachLightmap, LIGHT_LAYERS } from '@/scene/materials/bakedLightChunk'
  * real-time Architectural GI.
  */
 const BASE = GI_CONFIG.baked.manifestUrl.replace(/[^/]+$/, '');
+/** Small copies of the lightmaps; the full ones are streamed later (textureUpgrade.js). */
+const BOOT = GI_CONFIG.baked.bootUrl;
 
 export async function fetchBakeManifest() {
   try {
@@ -28,8 +32,9 @@ export async function fetchBakeManifest() {
   }
 }
 
-async function loadTexture(loader, url, maxAnisotropy) {
-  const tex = await loader.loadAsync(url);
+async function loadTexture(loader, file, maxAnisotropy) {
+  const tex = await loader.loadAsync(`${BOOT}${file}`);
+  tex.userData.untrack = trackUpgrade(`${BASE}${file}`, tex);
   tex.flipY = false;
   tex.colorSpace = THREE.NoColorSpace; // log-encoded, decoded in bakedLightChunk
   tex.anisotropy = maxAnisotropy;
@@ -41,7 +46,7 @@ export async function loadBakedAssets(manifest, maxAnisotropy = 4) {
   const loader = new THREE.TextureLoader();
   const layers = Object.entries(manifest.groups).map(async ([group, g]) => [
     group,
-    await Promise.all(g.layers.map(async (l) => ({ tex: await loadTexture(loader, `${BASE}${l.file}?v=${encodeURIComponent(manifest.generatedAt)}`, maxAnisotropy), scale: l.encodeScale }))),
+    await Promise.all(g.layers.map(async (l) => ({ tex: await loadTexture(loader, `${l.file}?v=${encodeURIComponent(manifest.generatedAt)}`, maxAnisotropy), scale: l.encodeScale }))),
   ]);
   const uvs = fetch(`${BASE}${manifest.uvs}?v=${encodeURIComponent(manifest.generatedAt)}`).then((r) => {
     if (!r.ok) throw new Error(`lightmap UVs: HTTP ${r.status}`);
@@ -63,15 +68,15 @@ export function matchShell(scene, manifest) {
 
 /**
  * Lights the shell with its lightmaps. `probeFor(mesh)` returns the room reflection
- * probe of a polished floor (or null). Returns an undo function.
+ * probe of a polished floor (or null). `guests` = [{ mesh, host }] objects lying on a
+ * baked floor, which borrow its light. Returns an undo function.
  */
-export function applyBakedLighting(meshes, manifest, assets, probeFor = () => null) {
+export function applyBakedLighting(meshes, manifest, assets, probeFor = () => null, guests = []) {
   const { gain, relief, chroma } = GI_CONFIG.baked;
-  const undo = meshes.map((mesh) => {
-    const { group, offset, count } = manifest.meshes[mesh.name];
+  const light = (mesh, name, uv) => {
+    const { group } = manifest.meshes[name];
     const [a, b] = assets.groups[group];
     const cinema = LAYER_B[group] === 'film';
-    const uv = new THREE.BufferAttribute(assets.uvs.subarray(offset * 2, (offset + count) * 2), 2, true);
     mesh.geometry.setAttribute('uvLm', uv);
     // Cycles stores E / π; three.js expects irradiance E.
     const detach = attachLightmap(mesh.material, {
@@ -89,10 +94,18 @@ export function applyBakedLighting(meshes, manifest, assets, probeFor = () => nu
       detach();
       mesh.geometry.deleteAttribute('uvLm');
     };
+  };
+  const undo = meshes.map((mesh) => {
+    const { offset, count } = manifest.meshes[mesh.name];
+    return light(mesh, mesh.name, new THREE.BufferAttribute(assets.uvs.subarray(offset * 2, (offset + count) * 2), 2, true));
   });
+  guests.forEach(({ mesh, host }) => undo.push(light(mesh, host.name, withHostLightmapUv(mesh, host))));
   return () => undo.forEach((fn) => fn());
 }
 
 export function disposeBakedAssets(assets) {
-  Object.values(assets.groups).flat().forEach(({ tex }) => tex.dispose());
+  Object.values(assets.groups).flat().forEach(({ tex }) => {
+    tex.userData.untrack();
+    tex.dispose();
+  });
 }

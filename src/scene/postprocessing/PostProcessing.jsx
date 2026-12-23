@@ -14,6 +14,7 @@ import { GI_CONFIG } from '@/config/gi.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
 import { useGameStore } from '@/store/useGameStore';
+import { DirectRender } from './DirectRender';
 import { FilmGrade } from './FilmGrade';
 import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
@@ -23,9 +24,13 @@ import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
  *
  * EffectComposer sets the renderer to NoToneMapping while mounted, so the AgX
  * ToneMapping effect is the single tone-mapping step. Grading runs after it,
- * in display space, which is where a photographic S-curve belongs.
+ * in display space, which is where a photographic S-curve belongs. Lite skips it all.
  */
 export function PostProcessing() {
+  return useQualityPreset().composer ? <Composer /> : <DirectRender />;
+}
+
+function Composer() {
   const { postprocessing: pp } = SCENE_CONFIG;
   const quality = useQualityPreset();
   const presetKey = useGameStore((s) => s.quality);

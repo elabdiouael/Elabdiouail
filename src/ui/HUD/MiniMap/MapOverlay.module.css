@@ -134,3 +134,27 @@
   .sheet { animation: none; }
   .room { transition: none; }
 }
+
+@media (pointer: coarse) {
+  .close kbd { display: none; }
+  .close,
+  .room { min-height: 44px; }
+}
+
+/* Phone held sideways: plan on the left, rooms on the right. */
+@media (max-height: 560px) {
+  .backdrop { padding: 10px; }
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 18px;
+    width: min(820px, 100%);
+    padding: 14px 18px;
+  }
+  .overlayPlan { grid-row: 1 / span 3; grid-column: 1; align-self: center; padding: 10px; }
+  .sheetHead { align-items: center; margin-bottom: 8px; }
+  .eyebrow { display: none; }
+  .title { margin: 0; font-size: 20px; }
+  .caption { margin: 0 0 8px; font-size: 13px; }
+  .rooms { gap: 6px; align-content: start; }
+}

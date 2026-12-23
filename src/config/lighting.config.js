@@ -146,8 +146,7 @@ export const LIGHTING_CONFIG = {
   probes: {
     /** Rooms lit by their own probe; without lightmaps the dark cinema keeps the HDRI. */
     zones: { baked: ['atrium', 'lounge', 'wingA', 'wingB', 'auditorium'], realtime: ['atrium', 'lounge', 'wingA'] },
-    /** Shared by the HDRI and every probe, so entering a room never recompiles a shader. */
-    resolution: 256,
+    /** Their size (shared with the HDRI) is `probeResolution` in quality.config.js. */
     height: 1.6, near: 0.05, far: 40,
     /** IBL strength of each room's probe: a captured room is already at its true brightness. */
     intensity: { baked: 1, realtime: 0.8 },

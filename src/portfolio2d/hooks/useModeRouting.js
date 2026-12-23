@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { getExhibitById } from '@/data/exhibitRegistry';
+import { useBootStore } from '@/store/useBootStore';
 import { useGameStore } from '@/store/useGameStore';
 
 const { modeParam, exhibitParam, narrowMaxWidth, default2D } = PORTFOLIO2D_CONFIG.routing;
@@ -33,6 +34,7 @@ export function useModeRouting({ isReady, hasWebGL, isTouch }) {
     const narrow = window.innerWidth < narrowMaxWidth;
     const want2D = !hasWebGL || asked === '2d' || (asked !== '3d' && (default2D || isTouch || narrow));
     const { openClassicView, enterMuseumAt } = useGameStore.getState();
+    if (asked === '3d' && !hasWebGL) useBootStore.getState().setProblem('unsupported');
     if (want2D) {
       pendingExhibit2D = exhibit;
       openClassicView();

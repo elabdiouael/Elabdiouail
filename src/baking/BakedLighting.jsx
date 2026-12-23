@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useThree } from '@react-three/fiber';
 import { applyBakedLighting, disposeBakedAssets, fetchBakeManifest, loadBakedAssets, matchShell } from '@/baking/lightmapRuntime';
+import { findLightmapGuests } from '@/baking/lightmapGuests';
 import { GI_CONFIG } from '@/config/gi.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { environmentMap } from '@/scene/lighting/environmentMap';
@@ -61,7 +62,8 @@ export function BakedLighting() {
 
   useLayoutEffect(() => {
     if (!active || !bake) return undefined;
-    const undo = applyBakedLighting(bake.meshes, bake.manifest, bake.assets, floorProbe);
+    const guests = findLightmapGuests(get().scene, bake.meshes);
+    const undo = applyBakedLighting(bake.meshes, bake.manifest, bake.assets, floorProbe, guests);
     setArchitecturalGIEnabled(false);
     useLightingStore.getState().setLightingReady();
     get().invalidate();

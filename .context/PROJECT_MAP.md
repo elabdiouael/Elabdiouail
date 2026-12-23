@@ -1,13 +1,13 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-23 14:12 · 32 files · ~13,958 tokens_
+_llm_extractor v3.0 · 2026-12-23 16:19 · 33 files · ~14,632 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 218, jsx 212, css 68, md 6, py 5, json 4, yaml 3
+**Files:** js 255, jsx 228, css 76, md 6, py 5, json 4, yaml 3
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
@@ -18,7 +18,7 @@ _llm_extractor v3.0 · 2026-12-23 14:12 · 32 files · ~13,958 tokens_
 Elabdiouail/
   .github/workflows/ (3 files omitted)
   public/ (5 files omitted)
-  scripts/ (12 files omitted)
+  scripts/ (16 files omitted)
   src/
     app/
       api/
@@ -31,10 +31,8 @@ Elabdiouail/
       page.jsx [sig]
       globals.css [omitted]
       page.module.css [omitted]
-    baking/ (8 files omitted)
+    baking/ (9 files omitted)
     config/
-      minimap.config.js
-      mood.config.js
       museum.config.js
       og.config.js
       player.config.js
@@ -43,14 +41,16 @@ Elabdiouail/
       scene.config.js
       server.config.js
       site.config.js
+      touch.config.js
       visitor.config.js
-      … +11 files omitted
+      zellige.config.js
+      … +14 files omitted
     data/
       robot/
         services.js
         … +6 files omitted
-      … +8 files omitted
-    hooks/ (6 files omitted)
+      … +9 files omitted
+    hooks/ (9 files omitted)
     lib/
       audio/ (4 files omitted)
       robot/ (8 files omitted)
@@ -59,7 +59,7 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +14 files omitted
+      … +21 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -103,39 +103,43 @@ Elabdiouail/
     scene/
       Player/
         CameraController.jsx [sig]
-        … +7 files omitted
+        … +8 files omitted
       architecture/ (23 files omitted)
-      assets/ (2 files omitted)
+      assets/ (6 files omitted)
       atmosphere/ (6 files omitted)
       audio/ (1 files omitted)
       cinema/ (21 files omitted)
       core/
+        ContextGuard.jsx [sig]
         SnapController.jsx [sig]
-        … +8 files omitted
-      decor/ (5 files omitted)
+        … +11 files omitted
+      decor/ (9 files omitted)
       exhibits/ (26 files omitted)
       exterior/ (11 files omitted)
       furniture/ (11 files omitted)
       interactions/ (3 files omitted)
-      lighting/ (26 files omitted)
-      materials/ (9 files omitted)
-      postprocessing/ (2 files omitted)
+      lighting/ (27 files omitted)
+      materials/ (10 files omitted)
+      postprocessing/ (3 files omitted)
       robot/ (12 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (7 files omitted)
+    store/ (9 files omitted)
     ui/
-      Fallback/ (4 files omitted)
+      Fallback/ (6 files omitted)
       HUD/ (31 files omitted)
       Inspect/ (13 files omitted)
-      Loading/ (2 files omitted)
+      Loading/ (10 files omitted)
       Robot/
         ServicePicker.jsx [sig]
-        … +19 files omitted
-      StartScreen/ (2 files omitted)
+        … +20 files omitted
+      StartScreen/ (5 files omitted)
+      Touch/ (8 files omitted)
+      MuseumStage.jsx [omitted]
+      MuseumStage.module.css [omitted]
     utils/
       normalizeAndGroundModel.js [sig]
       … +8 files omitted
@@ -170,19 +174,25 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Controls
 
-`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance presets).
+`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
+
+**Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. Tunables: `src/config/touch.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 
 **Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
+**The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
+
 **2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
 
 ## Rendering & performance design
 
+- **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose zellige wall is laid by the real progress.
+- **Weak machines:** the first preset follows the graphics card (`src/lib/deviceProfile.js`). *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
 - **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
-- **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading; polished floors box-project the probe of their own room, so they mirror it without a second render.
+- **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading (Lite loads them from `assets/boot/probes`); polished floors box-project the probe of their own room, so they mirror it without a second render.
 - **Dynamic resolution:** when a frame takes too long the pixel ratio steps down and climbs back when there is headroom (`AutoQuality`, tunables in `quality.config.js`).
 - **Room culling:** the auditorium and other rooms are skipped when no doorway shows them.
 - **No transmission:** glass is a transparent clearcoat material, so the scene is never rendered twice.
@@ -191,7 +201,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 - **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show a title card drawn once, animated by the screen shader (no canvas uploads).
 - **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → film grade (white balance, S-curve, saturation) → film grain → vignette.
 - **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); two layers per group (fixtures, and daylight or cinema screen) that the site tints live. When `public/assets/baked/bake-manifest.json` matches the shell version, the runtime attaches the lightmap UVs and both layers to the procedural meshes, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
-- **Presets:** pixel ratio 1.5 / 1.25 / 1.0; N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. High is the default. The composer uses `multisampling = 0`.
+- **Presets:** pixel ratio 1.5 / 1.25 / 1.0 (Lite: a pixel budget, down to 0.5 on computers and 1.2 on phones); N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. The machine decides the first one. The composer uses `multisampling = 0`.
 
 ## Sharing & CI
 
@@ -294,6 +304,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#f4f1ea',
 };
 
@@ -311,16 +322,13 @@ export default function RootLayout({ children }) {
 'use client';
 
 import dynamic from 'next/dynamic';
-import { SceneErrorBoundary } from '@/ui/Fallback/SceneErrorBoundary';
+import { MuseumStage } from '@/ui/MuseumStage';
 import { ProjectsList } from '@/ui/Fallback/ProjectsList';
-import { HUD } from '@/ui/HUD/HUD';
-import { StartScreen } from '@/ui/StartScreen/StartScreen';
 import { useDeviceCapabilities } from '@/hooks/useDeviceCapabilities';
 import { useModeRouting } from '@/portfolio2d/hooks/useModeRouting';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './page.module.css';
 
-const Experience = dynamic(() => import('@/scene/Experience'), { ssr: false });
 const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: false });
 
 export default function GalleryPage() { … }
@@ -354,92 +362,6 @@ export const maxDuration = 30;
 function toTurns(messages, place) { … }
 
 export async function POST(request) { … }
-```
-
-### src/config/minimap.config.js
-```js
-export const MINIMAP_CONFIG = {
-  viewBox: [-12.6, -7.6, 25.2, 16.2],
-  cornerWidth: 208,
-  arrow: { size: 0.9, coneLength: 3.4, coneHalfAngle: 0.5 },
-  robotRadius: 0.26,
-  pinRadius: { corner: 0.32, overlay: 0.42 },
-  labels: [
-    { text: 'ATRIUM', x: 0, z: 1.3 },
-    { text: 'LOUNGE', x: 0, z: -4.4 },
-    { text: 'CAREER', x: -8, z: -5.4 },
-    { text: 'CINEMA', x: 8, z: -4.4 },
-    { text: 'FOYER', x: 8, z: 4.2 },
-  ],
-  kindColors: {
-    about: '#1e3a8a',
-    terminal: '#1e3a8a',
-    cvHeader: '#1e3a8a',
-    timeline: '#2f4fae',
-    skills: '#1e3a8a',
-    project: '#047857',
-  },
-  colors: {
-    floor: '#f4f1ea',
-    floorDark: '#e7e1d6',
-    wall: '#2b2a28',
-    label: '#8a8378',
-    player: '#b3202a',
-    robot: '#047857',
-    cone: 'rgba(179, 32, 42, 0.16)',
-  },
-  darkZones: ['wingB', 'auditorium'],
-  wallStroke: 0.22,
-};
-```
-
-### src/config/mood.config.js
-```js
-export const MOOD_CONFIG = {
-  order: ['morning', 'golden', 'night'],
-  defaultMood: 'golden',
-  crossfadeSeconds: 1.2,
-  storageKey: 'museum-mood',
-  moods: {
-    morning: {
-      label: 'Morning',
-      sunDirection: [0.35, 1.25, 0.55],
-      sunColor: '#fff4e6',
-      sunK: 0.9,
-      sky: { zenith: '#4f86c9', horizon: '#dfe9f1', ground: '#8f8576', sunColor: '#fff3df', sunGlow: 0.35 },
-      exposureK: 0.95,
-      bakedExposureK: 0.95,
-      envK: 1.1,
-      hemiK: 1.15,
-      glow: 0.0,
-    },
-    golden: {
-      label: 'Golden Hour',
-      sunDirection: [-0.42, 1, 0.5],
-      sunColor: '#ffd7a3',
-      sunK: 1.0,
-      sky: { zenith: '#5f86b8', horizon: '#f2d6ae', ground: '#8f7b66', sunColor: '#ffd59a', sunGlow: 0.6 },
-      exposureK: 1.0,
-      bakedExposureK: 1.0,
-      envK: 1.0,
-      hemiK: 1.0,
-      glow: 0.25,
-    },
-    night: {
-      label: 'Night Museum',
-      sunDirection: [-0.6, 0.45, 0.4],
-      sunColor: '#8fa6d6',
-      sunK: 0.06,
-      sky: { zenith: '#0b1426', horizon: '#2b3550', ground: '#1a1a1f', sunColor: '#9fb3e0', sunGlow: 0.05 },
-      exposureK: 1.55,
-      bakedExposureK: 1.08,
-      envK: 0.5,
-      hemiK: 0.6,
-      glow: 1.0,
-    },
-  },
-  glowBoost: { wallWash: 0.35, cove: 1.4, sconce: 0.9, uplight: 1.6 },
-};
 ```
 
 ### src/config/museum.config.js
@@ -595,6 +517,7 @@ export const PLAYER_CONFIG = {
   spawnPosition: [0, 0.88, 7.0],
   initialYaw: 0,
   initialPitch: -0.03,
+  arrival: { pitch: -0.68, holdSeconds: 0.7, riseSeconds: 2.6 },
 
   teleports: {
     lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
@@ -646,6 +569,7 @@ export const PLAYER_CONFIG = {
   gravity: [0, -15, 0],
 
   mouseSensitivity: 0.0019,
+  dragSensitivity: 0.0034,
   minPitch: -Math.PI * 0.44,
   maxPitch: Math.PI * 0.44,
 };
@@ -657,6 +581,13 @@ export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
     maxDpr: 1.5,
+    maxPixels: 5.2e6,
+    composer: true,
+    fullTextures: true,
+    physical: true,
+    probes: 'live',
+    probeResolution: 256,
+    anisotropy: 16,
     shadowMapSize: 2048,
     shadowRadius: 3,
     ao: true,
@@ -673,6 +604,13 @@ export const QUALITY_PRESETS = {
   high: {
     label: 'High',
     maxDpr: 1.25,
+    maxPixels: 3.2e6,
+    composer: true,
+    fullTextures: true,
+    physical: true,
+    probes: 'live',
+    probeResolution: 256,
+    anisotropy: 16,
     shadowMapSize: 2048,
     shadowRadius: 2,
     ao: true,
@@ -689,6 +627,13 @@ export const QUALITY_PRESETS = {
   performance: {
     label: 'Performance',
     maxDpr: 1,
+    maxPixels: 2.1e6,
+    composer: true,
+    fullTextures: false,
+    physical: true,
+    probes: 'live',
+    probeResolution: 256,
+    anisotropy: 4,
     shadowMapSize: 1024,
     shadowRadius: 1.5,
     ao: false,
@@ -702,16 +647,45 @@ export const QUALITY_PRESETS = {
     maxPlayingVideos: 1,
     screenBounceLights: 0,
   },
+  lite: {
+    label: 'Lite',
+    maxDpr: 2.25,
+    maxPixels: 1.5e6,
+    composer: false,
+    fullTextures: false,
+    physical: false,
+    probes: 'baked',
+    probeResolution: 128,
+    anisotropy: 4,
+    shadowMapSize: 1024,
+    shadowRadius: 1,
+    ao: false,
+    aoHalfRes: true,
+    aoSamples: 6,
+    aoDenoiseSamples: 2,
+    bloom: false,
+    grain: false,
+    portalTier: 'performance',
+    dustCount: 0,
+    maxPlayingVideos: 1,
+    screenBounceLights: 0,
+    auto: { targetFps: 45, minDpr: 0.5, minDprTouch: 1.2 },
+  },
 };
 
-export const QUALITY_TIERS = ['performance', 'high', 'ultra'];
+export const QUALITY_TIERS = ['lite', 'performance', 'high', 'ultra'];
 
 export const QUALITY_CONFIG = {
   defaultPreset: 'high',
   storageKey: 'museum-quality-preset',
   shadowBakeFrames: 3,
-  auto: { enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75, badWindows: 2, goodWindows: 6, minDpr: 0.7, maxDrop: 0.75, climb: 1.12, ignoreAbove: 0.4 },
+  textureStream: { startDelayMs: 2500, intervalMs: 160 },
+  auto: { enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75, badWindows: 2, goodWindows: 6, minDpr: 0.7, maxDrop: 0.75, climb: 1.12, ignoreAbove: 0.4, stallFrames: 4, panicRatio: 0.55 },
 };
+
+export function presetDpr({ maxDpr, maxPixels }, width, height, native = 1) {
+  return Math.min(native, maxDpr, Math.sqrt(maxPixels / Math.max(1, width * height)));
+}
 
 export function tierIncluded(presetTier, featureTier) {
   return QUALITY_TIERS.indexOf(presetTier) >= QUALITY_TIERS.indexOf(featureTier);
@@ -802,7 +776,7 @@ export const ROBOT = {
   },
   shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
 
-  gaze: { lambda: 3.4, wideFrom: 860, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
+  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
 
   bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
@@ -995,6 +969,21 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const publicUrl = (path) => `${BASE_PATH}${path}`;
 ```
 
+### src/config/touch.config.js
+```js
+export const TOUCH_CONFIG = {
+  joystick: {
+    radius: 54,
+    deadZone: 0.12,
+    curve: 1.35,
+    sprintFrom: 0.97,
+  },
+  moveZone: 0.42,
+  lookSensitivity: 0.0052,
+  tap: { ms: 260, move: 10 },
+};
+```
+
 ### src/config/visitor.config.js
 ```js
 const DEG = Math.PI / 180;
@@ -1050,6 +1039,49 @@ export const VISITOR_CONFIG = {
     cinemaPrev: ['ArrowLeft'],
     cinemaNext: ['ArrowRight'],
     cinemaWatch: ['Enter'],
+  },
+};
+```
+
+### src/config/zellige.config.js
+```js
+export const ZELLIGE = {
+  colors: {
+    grout: '#ddd3c0',
+    ivory: '#f5efe3',
+    blue: '#1e3a8a',
+    emerald: '#047857',
+    brass: '#c1934a',
+    sky: '#7f9fd0',
+  },
+  rings: ['brass', 'blue', 'blue', 'emerald', 'sky', 'blue', 'emerald', 'brass', 'emerald', 'blue'],
+  fill: 0.94,
+
+  wall: {
+    columns: 24, minCell: 40, maxCell: 68,
+    maxPixelRatio: 1.5,
+    shades: 4, shadeSpread: 0.1,
+    engraving: 'rgba(120, 98, 62, 0.2)',
+    settleSeconds: 0.32, followRate: 3.2,
+    robotRate: 7,
+    openMs: 1150,
+  },
+
+  floor: {
+    zone: 'atrium', host: 'shell_floor_atrium',
+    center: [0, 5.75], radius: 1.55, cell: 0.2,
+    bed: 0.003, height: 0.007, rim: 0.035, rimSegments: 64,
+    colors: { grout: '#8d8471', ivory: '#d9d0bf', blue: '#1c3580', emerald: '#04694c', brass: '#c1934a', sky: '#5f82ba', unglazed: '#a89c86' },
+    rings: ['brass', 'blue', 'emerald', 'blue', 'sky', 'emerald', 'blue', 'blue', 'emerald', 'blue'],
+    shadeSpread: 0.22, roughness: 0.24, envMapIntensity: 1,
+    gold: { color: '#f2bd55', roughness: 0.22, metalness: 0.55 },
+    journeyRing: 5.6,
+    ripple: {
+      slots: 6, speed: 1.5, width: 0.17, decay: 1.5, tilt: 7,
+      step: 0.007, star: 0.02, finale: 0.05,
+      finaleWaves: 4, finaleGap: 0.55,
+      goldSeconds: 1.2,
+    },
   },
 };
 ```
@@ -1291,6 +1323,7 @@ import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
 import { aimAtRobot } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
+import { createArrival, startArrival, updateArrival } from './arrivalCamera';
 import { GUIDED, handlePhaseChange, updateGuidedCamera } from './guidedCamera';
 import { createHeadBob, updateHeadBob } from './headBob';
 import { createSeatRig, updateSeatCamera } from './seatCamera';
@@ -1300,6 +1333,17 @@ const { damp } = THREE.MathUtils;
 const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 
 export function CameraController({ bodyRef }) { … }
+```
+
+### src/scene/core/ContextGuard.jsx · signatures only
+```jsx
+'use client';
+
+import { useEffect } from 'react';
+import { useThree } from '@react-three/fiber';
+import { recoverScene } from '@/lib/recovery';
+
+export function ContextGuard() { … }
 ```
 
 ### src/scene/core/SnapController.jsx · signatures only
@@ -1344,5 +1388,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 484 files — see `[omitted]` in Structure
+- omitted (budget): 544 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

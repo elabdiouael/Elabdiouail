@@ -2,6 +2,8 @@ export const PLAYER_CONFIG = {
   spawnPosition: [0, 0.88, 7.0],
   initialYaw: 0,
   initialPitch: -0.03,
+  /** First steps: the eyes open on the floor mosaic and rise to the desk. */
+  arrival: { pitch: -0.68, holdSeconds: 0.7, riseSeconds: 2.6 },
 
   /** `?view=<name>&snap` camera presets used for screenshots / QA. pos = body position. */
   /** Visitor Terminal quick teleports: body position, yaw, pitch, label. */
@@ -55,6 +57,8 @@ export const PLAYER_CONFIG = {
   gravity: [0, -15, 0],
 
   mouseSensitivity: 0.0019,
+  /** Radians per pixel when dragging the view (no pointer lock): the scene follows the hand. */
+  dragSensitivity: 0.0034,
   minPitch: -Math.PI * 0.44,
   maxPitch: Math.PI * 0.44,
 };

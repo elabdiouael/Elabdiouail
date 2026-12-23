@@ -100,7 +100,7 @@ export const ROBOT = {
   shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
 
   /** Dialog framing: the robot sits beside the panel (wide) or above it (phone). */
-  gaze: { lambda: 3.4, wideFrom: 860, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
+  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
 
   bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },

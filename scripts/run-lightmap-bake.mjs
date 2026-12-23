@@ -88,5 +88,6 @@ if (manifest.status !== 'baked' || missing.length) {
   console.error(`✖ Bake incomplete. Missing: ${missing.join(', ') || 'status != baked'}`);
   process.exit(1);
 }
+run(process.execPath, [path.join(ROOT, 'scripts', 'build-boot-assets.mjs')]);
 console.log('✔ Baked GI ready:');
 files.forEach((f) => console.log(`  public/assets/baked/${f}  (${(statSync(path.join(BAKED, f)).size / 1024).toFixed(0)} KB)`));

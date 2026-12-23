@@ -1,0 +1,58 @@
+/* Drawn from its feet: stands on the tile being laid. */
+.zelli {
+  display: block;
+  width: 78px;
+  height: auto;
+  margin: -84px 0 0 -39px;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(40, 28, 10, 0.32));
+}
+
+.body {
+  animation: bob 1.5s ease-in-out infinite;
+}
+
+.arm {
+  transform-origin: 64px 70px;
+  animation: tap 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) infinite alternate;
+}
+
+.eyes {
+  transform-origin: 46px 40px;
+  animation: blink 3.4s linear infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes tap {
+  from {
+    transform: rotate(-24deg);
+  }
+
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (max-height: 500px) {
+  .zelli {
+    width: 58px;
+    margin: -62px 0 0 -29px;
+  }
+}

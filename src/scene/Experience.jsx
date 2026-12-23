@@ -8,9 +8,14 @@ import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { bootPreset } from '@/lib/bootPreset';
+import { usePresetDpr } from '@/hooks/usePresetDpr';
 import { BakedLighting } from '@/baking/BakedLighting';
 import { useFocusRaycast } from '@/hooks/useFocusRaycast';
 import { useQualityPreset } from '@/hooks/useQualityPreset';
+import { TextureUpgrader } from '@/scene/assets/TextureUpgrader';
+import { reportAssetProgress } from '@/scene/core/assetProgress';
+import { ContextGuard } from '@/scene/core/ContextGuard';
 import { preloadArchvizModels } from '@/scene/assets/useArchvizModel';
 import { Environment } from '@/scene/Environment';
 import { AtmosphereLayer } from '@/scene/AtmosphereLayer';
@@ -20,6 +25,7 @@ import { MuseumScene } from '@/scene/MuseumScene';
 import { PerfProbe } from '@/scene/core/PerfProbe';
 import { PhotoCapture } from '@/scene/core/PhotoCapture';
 import { PoseTracker } from '@/scene/core/PoseTracker';
+import { ProbeExporter } from '@/scene/core/ProbeExporter';
 import { SnapController } from '@/scene/core/SnapController';
 import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
@@ -30,8 +36,10 @@ import { SeatGaze } from '@/scene/interactions/SeatGaze';
 import { RobotCompanion } from '@/scene/robot/RobotCompanion';
 import { SpatialAudio } from '@/scene/audio/SpatialAudio';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
+import { useGameStore } from '@/store/useGameStore';
 
-// Start streaming HDRI-independent assets immediately so the loader reports real progress.
+// Start downloading at once, before React has mounted the scene, and report real progress.
+reportAssetProgress();
 preloadPBRTextures();
 preloadArchvizModels();
 
@@ -40,21 +48,19 @@ function FocusRaycastRunner() {
   return null;
 }
 
-function devicePixelCap(maxDpr) {
-  const native = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
-  return Math.min(native, maxDpr);
-}
-
 export default function Experience() {
   const playerBodyRef = useRef(null);
   const quality = useQualityPreset();
   const [sx, sy, sz] = PLAYER_CONFIG.spawnPosition;
   const isSnapMode =
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('snap');
-  const maxDpr = devicePixelCap(quality.maxDpr);
+  const maxDpr = usePresetDpr(quality);
+  const sceneReady = useGameStore((s) => s.sceneReady);
 
   return (
     <Canvas
+      // SceneWarmup prepares everything first: drawing earlier would compile it all in one frozen frame.
+      frameloop={sceneReady ? 'always' : 'never'}
       shadows={{ type: THREE.PCFShadowMap }}
       style={{ width: '100%', height: '100%', display: 'block' }}
       dpr={isSnapMode ? 1 : maxDpr}
@@ -65,7 +71,7 @@ export default function Experience() {
         far: SCENE_CONFIG.cameraFar,
       }}
       gl={{
-        antialias: false,
+        antialias: !bootPreset().composer, // with post-processing, SMAA does it
         stencil: false,
         powerPreference: 'high-performance',
         preserveDrawingBuffer: isSnapMode,
@@ -78,6 +84,8 @@ export default function Experience() {
       }}
     >
       {!isSnapMode && <AutoQuality maxDpr={maxDpr} />}
+      <ContextGuard />
+      <TextureUpgrader />
 
       <LightingRig />
 
@@ -103,6 +111,7 @@ export default function Experience() {
         <PhotoCapture />
         <PoseTracker />
         {isSnapMode && <SnapController />}
+        {isSnapMode && <ProbeExporter />}
       </Suspense>
     </Canvas>
   );

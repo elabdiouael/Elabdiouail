@@ -67,6 +67,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover', // the museum fills phones with a notch; the HUD keeps to the safe area
   themeColor: '#f4f1ea',
 };
 

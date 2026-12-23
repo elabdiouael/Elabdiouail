@@ -115,3 +115,39 @@
   font-family: var(--font-mono);
   color: var(--color-ink-tertiary);
 }
+
+@media (pointer: coarse) {
+  .dialog kbd {
+    display: none;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .switchBtn {
+    min-height: 44px;
+  }
+}
+
+/* Phone held sideways: two columns of buttons, scrolling if it still does not fit. */
+@media (max-height: 560px) {
+  .backdrop {
+    padding: var(--space-3);
+  }
+
+  .dialog {
+    max-width: 640px;
+    max-height: 100%;
+    padding: var(--space-5);
+    overflow-y: auto;
+  }
+
+  .eyebrow,
+  .caption {
+    display: none;
+  }
+
+  .menuList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

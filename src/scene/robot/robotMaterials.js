@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createSurface } from '@/scene/materials/createSurface';
 import { ROBOT } from '@/config/robot.config';
 import { attachKeyLight } from '@/scene/materials/keyLightChunk';
 import { attachRobotFace } from './robotFaceChunk';
@@ -14,12 +15,12 @@ export function createRobotMaterials() {
   };
   const band = drawZellige(...body.band.canvas, body.band.tiles, colors.zellige);
   const mats = {
-    ceramic: new THREE.MeshPhysicalMaterial({ color: colors.ceramic, roughness: 0.34, clearcoat: 0.55, clearcoatRoughness: 0.18 }),
+    ceramic: createSurface({ color: colors.ceramic, roughness: 0.34, clearcoat: 0.55, clearcoatRoughness: 0.18 }),
     band: new THREE.MeshStandardMaterial({ map: band, roughness: 0.3 }),
     brass: new THREE.MeshStandardMaterial({ color: colors.brass, roughness: 0.27, metalness: 1 }),
     felt: new THREE.MeshStandardMaterial({ color: colors.felt, roughness: 0.96 }),
     tassel: new THREE.MeshStandardMaterial({ color: colors.tassel, roughness: 0.85 }),
-    visor: new THREE.MeshPhysicalMaterial({ color: colors.visor, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    visor: createSurface({ color: colors.visor, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }),
     glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(colors.glow).multiplyScalar(light.glow) }),
   };
   ['ceramic', 'band', 'brass', 'felt', 'tassel', 'visor'].forEach((name) => attachKeyLight(mats[name], key));

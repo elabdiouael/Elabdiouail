@@ -36,3 +36,17 @@
   font-size: var(--text-xs);
   color: var(--color-ink-tertiary);
 }
+
+@media (pointer: coarse) {
+  .toggle {
+    top: max(var(--space-3), env(safe-area-inset-top));
+    left: max(var(--space-3), env(safe-area-inset-left));
+    height: 48px;
+    min-width: 48px;
+    justify-content: center;
+  }
+
+  .kbd {
+    display: none;
+  }
+}

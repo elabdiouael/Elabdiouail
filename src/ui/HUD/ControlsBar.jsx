@@ -3,7 +3,8 @@
 import { useGameStore } from '@/store/useGameStore';
 import styles from './ControlsBar.module.css';
 
-export function ControlsBar({ isTouch }) {
+/** Keyboard help (desktop only; phones get TouchControls). */
+export function ControlsBar() {
   const phase = useGameStore((s) => s.phase);
   const isPointerLocked = useGameStore((s) => s.isPointerLocked);
   const isClassicView = useGameStore((s) => s.isClassicView);
@@ -25,11 +26,11 @@ export function ControlsBar({ isTouch }) {
 
   return (
     <div className={styles.bar} role="region" aria-label="Gallery controls">
-      {!isTouch && <span className={styles.hints}>{hintText}</span>}
+      <span className={styles.hints}>{hintText}</span>
 
       {showClickableButtons && (
         <>
-          {!isTouch && <span className={styles.divider} aria-hidden="true" />}
+          <span className={styles.divider} aria-hidden="true" />
 
           {phase === 'explore' && (
             <button

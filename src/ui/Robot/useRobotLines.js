@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { ROBOT } from '@/config/robot.config';
-import { GREETING, ROOM_LINES } from '@/data/robot/persona';
+import { GREETING, ROOM_LINES, ROOM_LINES_TOUCH } from '@/data/robot/persona';
 import { playRobotChirp } from '@/lib/robot/robotSound';
 import { visitorPose } from '@/lib/visitorPose';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
@@ -20,7 +20,8 @@ function sayOnce(key, text) {
 }
 
 /** Greets the visitor, comments each room once, and chirps when it answers or delivers. */
-export function useRobotLines() {
+export function useRobotLines(isTouch) {
+  const roomLines = isTouch ? ROOM_LINES_TOUCH : ROOM_LINES;
   const phase = useGameStore((s) => s.phase);
   const sceneReady = useGameStore((s) => s.sceneReady);
   const walking = phase === 'explore' && sceneReady;
@@ -34,13 +35,13 @@ export function useRobotLines() {
     const rooms = setInterval(() => {
       const { bubble } = useRobotStore.getState();
       const zone = zoneAt(visitorPose.x, visitorPose.z);
-      if (said.has('hello') && !bubble) sayOnce(zone, ROOM_LINES[zone]);
+      if (said.has('hello') && !bubble) sayOnce(zone, roomLines[zone]);
     }, ROOM_CHECK_MS);
     return () => {
       clearTimeout(hello);
       clearInterval(rooms);
     };
-  }, [walking]);
+  }, [walking, roomLines]);
 
   useEffect(() => useRobotStore.subscribe((s, prev) => {
     if (!useGameStore.getState().soundOn) return;

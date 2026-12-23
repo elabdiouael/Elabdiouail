@@ -7,13 +7,13 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 /**
  * While its dialog is open the visitor's gaze turns to the robot, framed beside the
- * panel on wide screens and above the sheet on phones. Writes the look targets only,
+ * panel in landscape and above the sheet in portrait. Writes the look targets only,
  * so the camera eases there with its usual damping.
  */
-export function aimAtRobot(look, camera, width, delta) {
+export function aimAtRobot(look, camera, delta) {
   if (!robotPose.ready) return;
-  const { lambda, wideFrom, panelYaw, sheetPitch, headAim } = ROBOT.gaze;
-  const wide = width >= wideFrom;
+  const { lambda, panelYaw, sheetPitch, headAim } = ROBOT.gaze;
+  const wide = camera.aspect > 1;
   const dx = robotPose.x - camera.position.x;
   const dz = robotPose.z - camera.position.z;
   const yaw = Math.atan2(-dx, -dz) - (wide ? panelYaw : 0);

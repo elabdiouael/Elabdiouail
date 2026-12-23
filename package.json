@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "fetch-assets": "node scripts/fetch-museum-assets.mjs",
+    "assets:boot": "node scripts/build-boot-assets.mjs",
+    "bake:probes": "node scripts/bake-probes.mjs",
     "bake:lightmaps": "node scripts/run-lightmap-bake.mjs",
     "export:shell": "node scripts/export-museum-shell.mjs"
   },

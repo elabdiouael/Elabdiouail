@@ -83,3 +83,14 @@
     min-width: auto;
   }
 }
+
+@media (pointer: coarse) {
+  .dock {
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .navBtn,
+  .exitBtn {
+    min-height: 44px;
+  }
+}

@@ -11,6 +11,7 @@ import { OakSlats } from '@/scene/architecture/OakSlats';
 import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
 import { Cinema } from '@/scene/cinema/Cinema';
+import { ZelligeFloor } from '@/scene/decor/zellige/ZelligeFloor';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
@@ -39,6 +40,7 @@ export function MuseumScene() {
       <ExhibitsManager />
       <FurnitureLayout />
       <WallDecor />
+      <ZelligeFloor />
       <ZoneCuller />
     </>
   );

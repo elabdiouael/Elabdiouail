@@ -32,6 +32,8 @@ const FRAGMENT = /* glsl */ `
     float sun = max(dot(d, normalize(uSunDir)), 0.0);
     sky += uSunColor * (pow(sun, 900.0) * 6.0 + pow(sun, 24.0) * uSunGlow);
     gl_FragColor = vec4(sky, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }

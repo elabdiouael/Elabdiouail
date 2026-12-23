@@ -27,6 +27,7 @@ varying float vLevel;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   gl_FragColor = vec4(uColor * vLevel * (1.0 - smoothstep(0.2, 1.0, d)), 1.0);
+  #include <colorspace_fragment>
 }`;
 
 /** Fibre-optic night sky set into the underside of the ceiling raft (one Points draw). */

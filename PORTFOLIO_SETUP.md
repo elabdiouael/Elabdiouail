@@ -102,6 +102,23 @@ then lists only those, so finish with a full run).
 The Esc menu has a **Lighting: Baked GI / Real-Time** switch. Exposure of each
 layer, white balance and light units are in `src/config/gi.config.js`.
 
+### Small copies for a fast start
+
+The museum opens from `public/assets/boot/`, small copies of the models, textures,
+lightmaps and room reflections. After replacing an asset (the lightmap bake does the
+first one by itself):
+
+```bash
+npm run assets:boot
+```
+
+After changing walls, lights or large furniture, photograph the room reflections of the
+Lite preset again while the site runs (`npm run build`, then `npm start`; needs Playwright):
+
+```bash
+npm run bake:probes
+```
+
 ## 6. Tuning
 
 All numbers live in `src/config/`: floorplan (`museum.config.js`), lights
