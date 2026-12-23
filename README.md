@@ -25,6 +25,8 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 
+**Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
+
 **2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
 
 ## Rendering & performance design

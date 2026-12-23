@@ -1,5 +1,7 @@
 'use client';
 
+import { ROBOT } from '@/config/robot.config';
+import { ROBOT_NAME } from '@/data/robot/persona';
 import { getExhibitById } from '@/data/exhibitRegistry';
 import { exhibitPrompt } from '@/lib/exhibitPrompt';
 import { getSeat } from '@/scene/interactions/seatRegistry';
@@ -24,9 +26,10 @@ export function Crosshair() {
   if (seatId) return <SeatHint />;
 
   const exhibit = getExhibitById(focusedId);
-  const seat = exhibit ? null : getSeat(gazeSeatId);
-  const label = exhibit ? exhibitPrompt(exhibit) : seat ? 'Sit & Relax' : '';
-  const icon = exhibit ? (exhibit.kind === 'project' ? 'watch' : 'inspect') : 'sit';
+  const robot = focusedId === ROBOT.id;
+  const seat = exhibit || robot ? null : getSeat(gazeSeatId);
+  const label = robot ? `Talk to ${ROBOT_NAME}` : exhibit ? exhibitPrompt(exhibit) : seat ? 'Sit & Relax' : '';
+  const icon = robot ? 'talk' : exhibit ? (exhibit.kind === 'project' ? 'watch' : 'inspect') : 'sit';
   const isActive = Boolean(label);
   const accentStyle = exhibit?.accentColor ? { '--reticle-accent': exhibit.accentColor } : undefined;
 

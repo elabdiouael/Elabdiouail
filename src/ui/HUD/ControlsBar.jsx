@@ -16,10 +16,10 @@ export function ControlsBar({ isTouch }) {
 
   const hintText =
     phase === 'tour'
-      ? '← / → navigate exhibits · E inspect · Esc exit tour'
+      ? '← / → navigate exhibits · E inspect · R ask the robot · Esc exit tour'
       : isPointerLocked
-        ? 'WASD move · Shift sprint · Mouse look · E / Click inspect · T tour · N map · L light · P photo · F stats · M sound · Esc menu'
-        : 'Click the museum for mouse look · WASD move · E inspect / sit · C crouch · T tour · N map · L light · P photo · Esc menu';
+        ? 'WASD move · Shift sprint · Mouse look · E / Click inspect · R robot · T tour · N map · L light · P photo · F stats · M sound · Esc menu'
+        : 'Click to look around · WASD move · E inspect / sit · R robot · C crouch · T tour · N map · L light · P photo · Esc menu';
 
   const showClickableButtons = !isPointerLocked || phase === 'tour';
 

@@ -27,6 +27,7 @@ import { CameraController } from '@/scene/Player/CameraController';
 import { Player } from '@/scene/Player/Player';
 import { AvatarRig } from '@/scene/Player/AvatarRig';
 import { SeatGaze } from '@/scene/interactions/SeatGaze';
+import { RobotCompanion } from '@/scene/robot/RobotCompanion';
 import { SpatialAudio } from '@/scene/audio/SpatialAudio';
 import { PostProcessing } from '@/scene/postprocessing/PostProcessing';
 
@@ -94,6 +95,7 @@ export default function Experience() {
         <SeatGaze />
         <SpatialAudio />
         <AvatarRig bodyRef={playerBodyRef} />
+        <RobotCompanion />
         <PostProcessing />
         <StaticShadowBaker />
         <SceneWarmup />

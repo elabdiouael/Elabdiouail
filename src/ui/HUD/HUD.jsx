@@ -11,6 +11,7 @@ import { InspectLayer } from '@/ui/Inspect/InspectLayer';
 import { MoodPill } from '@/ui/HUD/MoodPill';
 import { PhotoMode } from '@/ui/HUD/PhotoMode';
 import { usePhotoStore } from '@/store/usePhotoStore';
+import { RobotLayer } from '@/ui/Robot/RobotLayer';
 import { MapOverlay } from '@/ui/HUD/MiniMap/MapOverlay';
 import { MiniMap } from '@/ui/HUD/MiniMap/MiniMap';
 
@@ -30,6 +31,7 @@ export function HUD({ isTouch }) {
       <PauseMenu />
       <MapOverlay />
       <InspectLayer />
+      <RobotLayer />
     </>
   );
 }

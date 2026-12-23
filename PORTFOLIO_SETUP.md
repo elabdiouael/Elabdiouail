@@ -253,3 +253,36 @@ src/portfolio2d/
   motion/                    GSAP + Lenis setup, scroll bus, section motion hook
   hooks/  utils/
 ```
+
+## 9. Zelli, the robot companion
+
+A small ceramic robot with a fez follows every visitor. **R** (or the *Ask
+Zelli* button) starts a conversation in English, French, Darija or Arabic. It
+answers questions, walks visitors to an exhibit, takes website orders (simple,
+dynamic, online shop, enterprise) and hands over a sheet of paper whose text it
+sends to you.
+
+It works without any setup: answers then come from your own data
+(`museumContent.js`), and a letter opens in the visitor's mail app, addressed
+to `IDENTITY.email`. **Replace that placeholder address first.**
+
+To let it answer freely and deliver letters by itself, add these in Vercel
+(Project → Settings → Environment Variables), then redeploy. Locally they go in
+`.env.local`, which git ignores. Never put a key in the code.
+
+| Variable | What it does |
+|---|---|
+| `ANTHROPIC_API_KEY` | Lets Claude write the answers. Create it at https://platform.claude.com and set a monthly spend limit there. |
+| `ROBOT_MODEL` | Optional. Another Claude model ID than the default in `src/config/server.config.js`. |
+| `RESEND_API_KEY` | Sends the letters by email (https://resend.com). |
+| `CONTACT_TO` | The inbox that receives the letters. |
+| `CONTACT_FROM` | Optional. A sender on a domain you verified at Resend. Without it, Resend only delivers to the address of your own Resend account. |
+
+GitHub Pages has no server, so there the robot always uses the setup-free mode.
+
+| File | What it controls |
+|---|---|
+| `src/data/robot/persona.js` | Its name, greeting, one line per room, suggested questions |
+| `src/data/robot/services.js` | The four kinds of website and their options |
+| `src/data/robot/replies.*.js` | Its answers without a key, per language |
+| `src/config/robot.config.js` | Size, colours, distance it keeps, bubble, limits |

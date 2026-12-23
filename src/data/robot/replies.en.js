@@ -1,0 +1,30 @@
+/** Offline answers in English. {placeholders} are filled from museumContent.js. */
+const replies = {
+  hello: 'Salam! Good to see you. Ask me about Ouael, a project, or tell me what you would like to build.',
+  robot: "I'm {robot}, the guide of this museum. Ceramic shell, brass joints, a zellige belt and a fez I never take off. I follow you, answer questions, take website orders and carry letters.",
+  owner: '{owner} is a {title} based in {location}. {summary}',
+  projects: 'Six projects are showing in the cinema: {projects}. Name one and I will tell you more.',
+  best: 'I would start with {best}: {bestLine}. It is on the big screen in the auditorium.',
+  project: '{project} ({year}): {line}. Built with {stack}. What stands out: {highlights}.',
+  skills: 'His four pillars: {skills}.',
+  tech: 'Yes, {tech} is part of his {pillar} pillar. {used}',
+  techUsed: 'You can see it at work in {where}.',
+  career: 'Today: {current}. Before that: {past}. The whole journey hangs on the long wall of the career wing.',
+  job: '{period}, {role} at {org}. {highlights}.',
+  availability: 'He is open to engineering roles and a few selected freelance projects. Write him a line about yours and I will carry it.',
+  location: 'He lives in {location} and works with clients in Paris and remotely.',
+  price: 'The price depends on what the site has to do, so I will not invent a number. Pick a category, tell him what you need, and Ouael answers with a real quote.',
+  order: 'With pleasure. There are four kinds: {services}. Pick one and I will hand you the order sheet.',
+  orderOne: 'A good choice: {service}. {serviceLine} Tick what you need on the order sheet and I will bring it to Ouael.',
+  contact: 'Of course. Here is a sheet of paper: write your message, and I will carry it to Ouael.',
+  cv: 'His CV is on the big wall of the career wing. I can take you there.',
+  built: 'This museum runs in your browser: Next.js, React and Three.js, with light computed in advance so it looks like real daylight. Ouael built it, and me too.',
+  rooms: 'Five rooms: the atrium, the courtyard lounge to the north, the career wing to the west, the cinema foyer to the east and the auditorium behind its curtain. Press N for the map.',
+  help: 'I can tell you about Ouael, his projects, skills and career, take you to an exhibit, take a website order, or carry a letter. Press R whenever you need me.',
+  joke: 'Why did the robot wear a fez? Because my antenna kept getting job offers from radio stations.',
+  thanks: 'You are welcome. That is what the fez is for.',
+  bye: 'Bslama! I will be right here if you need me.',
+  unknown: 'That one is not in my museum notes, and I would rather not make it up. Write it down and I will bring the question to Ouael.',
+};
+
+export default replies;
