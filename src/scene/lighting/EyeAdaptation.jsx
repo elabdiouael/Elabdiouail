@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { moodState } from '@/lib/moodState';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 import { seatContextNow } from '@/scene/interactions/seatContext';
 
 const forward = new THREE.Vector3();
@@ -37,7 +38,7 @@ export function EyeAdaptation() {
   );
   useFrame(({ gl, camera }, delta) => {
     const { adaptation: a, renderer } = LIGHTING_CONFIG;
-    const target = renderer.exposure * targetFactor(camera, apertures) * moodState.exposureK;
+    const target = renderer.exposure * targetFactor(camera, apertures) * (selectBakedActive(useLightingStore.getState()) ? moodState.bakedExposureK : moodState.exposureK);
     const current = gl.toneMappingExposure;
     const rate = target < current ? a.rateToBright : a.rateToDark;
     gl.toneMappingExposure = current + (target - current) * (1 - Math.exp(-rate * Math.min(delta, 0.1)));

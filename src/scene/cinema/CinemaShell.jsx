@@ -4,11 +4,13 @@ import { useEffect, useMemo } from 'react';
 import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { bakeTag, SHELL_NAMES } from '@/baking/bakeRegistry';
 import { CINEMA } from '@/config/cinema.config';
+import { SCENE_CONFIG } from '@/config/scene.config';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { buildHallShell, HALL, tierBoxes } from './geometry/buildHallShell';
 
 const TAG = bakeTag('cinema');
-const FINISH = { tiers: 'carpet', panels: 'acoustic', timber: 'timber' };
+const FINISH = { tiers: 'carpet', panels: 'acoustic', timber: 'timber', raft: 'charcoal' };
+const COLOR = { raft: CINEMA.colors.raft };
 const RAMP_THICKNESS = 0.1;
 
 const boxCollider = ([min, max], key) => (
@@ -44,8 +46,8 @@ export function CinemaShell() {
   return (
     <group>
       {Object.entries(parts).map(([part, geometry]) => (
-        <mesh key={part} name={SHELL_NAMES.hall(part)} userData={TAG} geometry={geometry} receiveShadow matrixAutoUpdate={false}>
-          <SurfaceMaterial finish={FINISH[part]} gi />
+        <mesh renderOrder={SCENE_CONFIG.renderOrder.shell} key={part} name={SHELL_NAMES.hall(part)} userData={TAG} geometry={geometry} receiveShadow matrixAutoUpdate={false}>
+          <SurfaceMaterial finish={FINISH[part]} color={COLOR[part]} gi />
         </mesh>
       ))}
       <RigidBody type="fixed" colliders={false}>

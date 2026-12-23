@@ -13,6 +13,7 @@ function snapshot(m) {
     skySun: new THREE.Color(m.sky.sunColor),
     sunGlow: m.sky.sunGlow,
     exposureK: m.exposureK,
+    bakedExposureK: m.bakedExposureK,
     envK: m.envK,
     hemiK: m.hemiK,
     glow: m.glow,
@@ -36,7 +37,7 @@ export function blendMood(a, b, t) {
   moodState.horizon.copy(a.horizon).lerp(b.horizon, t);
   moodState.ground.copy(a.ground).lerp(b.ground, t);
   moodState.skySun.copy(a.skySun).lerp(b.skySun, t);
-  ['sunK', 'sunGlow', 'exposureK', 'envK', 'hemiK', 'glow'].forEach((k) => {
+  ['sunK', 'sunGlow', 'exposureK', 'bakedExposureK', 'envK', 'hemiK', 'glow'].forEach((k) => {
     moodState[k] = a[k] + (b[k] - a[k]) * t;
   });
   moodState.version += 1;
@@ -54,6 +55,7 @@ export function currentMood() {
     skySun: moodState.skySun.clone(),
     sunGlow: moodState.sunGlow,
     exposureK: moodState.exposureK,
+    bakedExposureK: moodState.bakedExposureK,
     envK: moodState.envK,
     hemiK: moodState.hemiK,
     glow: moodState.glow,

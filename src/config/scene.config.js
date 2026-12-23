@@ -34,6 +34,12 @@ export const SCENE_CONFIG = {
     trunk: '#5b4b3d',
   },
 
+  /** Anisotropic filtering per kind of map: relief, occlusion and baked light need far less than color. */
+  anisotropy: { color: 8, detail: 3, lightmap: 2 },
+
+  /** Opaque draw order: shell depth pre-pass, then everything (0), then the shell itself. */
+  renderOrder: { depth: -10, shell: 10 },
+
   /** Scanned PBR surfaces: `tile` = meters per texture repeat. */
   materials: {
     /** Polished travertine: sharp enough to mirror the room probe, matte at the joints. */
@@ -41,9 +47,9 @@ export const SCENE_CONFIG = {
     /** Oiled oak herringbone. */
     parquet: { tile: 2.4, roughness: 0.62, normalScale: 0.55 },
     /** Smooth gallery plaster: only the scan's relief is used, never its stains. */
-    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12 },
+    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12, aoMapIntensity: 0.12 },
     concrete: { tile: 3.2, roughness: 0.86, normalScale: 0.5 },
-    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, envMapIntensity: 0.4 },
+    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, aoMapIntensity: 0.45, envMapIntensity: 0.4 },
     /** Cinema textiles and timber. */
     carpet: { tile: 0.42, useAlbedo: false, roughness: 1, normalScale: 1.5, envMapIntensity: 0.15 },
     acoustic: { tile: 0.7, roughness: 1, normalScale: 0.8, envMapIntensity: 0.15 },
@@ -160,7 +166,7 @@ export const SCENE_CONFIG = {
     /** Film grade: S-curve amount 0..1, saturation, RGB white balance (cools the warm fixtures a touch). */
     contrast: 0.3,
     saturation: 1.08,
-    whiteBalance: [0.985, 1.0, 1.03],
+    whiteBalance: [0.965, 1.0, 1.05],
     grain: 0.02,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,

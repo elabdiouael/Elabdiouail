@@ -9,6 +9,7 @@ import numpy as np
 
 LIGHTMAP_UV = 'UVMap_Lightmap'
 UV_PAD = 0.0035  # gap between islands, as a fraction of the atlas
+LOG_RANGE = 300  # brightest : darkest value the 8-bit log encoding resolves
 _T0 = time.time()
 
 
@@ -133,23 +134,26 @@ def load_pass(path):
     return np.concatenate([px, np.ones((*px.shape[:2], 1), np.float32)], axis=2)
 
 
-def encode_and_save(px, path_no_ext, percentile=99.7, quality=93):
-    """Range-scales HDR irradiance into 0..1, sRGB-encodes it and saves a WEBP (PNG fallback)."""
+def encode_and_save(px, path_no_ext, percentile=99.7, cap=2.5):
+    """Log-encodes HDR irradiance into 8 bits and saves it losslessly (PNG if WebP is missing).
+
+    Every code step is ~2 % brighter than the last, so dim walls do not band. `cap` clips
+    the glow right beside a lamp, which renders pure white anyway.
+    """
     rgb = px[..., :3]
     lit = rgb.max(axis=2)
     lit = lit[lit > 1e-5]
-    peak = max(float(np.percentile(lit, percentile)) if lit.size else 1.0, 1e-4)
+    peak = max(min(float(np.percentile(lit, percentile)), cap) if lit.size else 1.0, 1e-4)
     out = np.ones_like(px)
-    # Gamma-encoded through a plain image so no scene view transform is involved.
-    v = np.clip(rgb / peak, 0.0, 1.0)
-    out[..., :3] = np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(np.maximum(v, 1e-8), 1 / 2.4) - 0.055)
+    out[..., :3] = np.log2(1.0 + LOG_RANGE * np.clip(rgb / peak, 0.0, 1.0)) / np.log2(1.0 + LOG_RANGE)
     h, w = rgb.shape[:2]
+    # A plain non-color image, so no scene view transform is involved.
     img = bpy.data.images.new('LightmapEncode', w, h, alpha=False, float_buffer=False)
     img.colorspace_settings.name = 'Non-Color'
     img.pixels.foreach_set(out.ravel())
     formats = {i.identifier for i in img.bl_rna.properties['file_format'].enum_items}
     img.file_format, ext = ('WEBP', '.webp') if 'WEBP' in formats else ('PNG', '.png')
-    img.save(filepath=path_no_ext + ext, quality=quality)
+    img.save(filepath=path_no_ext + ext, quality=100)  # 100 = lossless WebP
     bpy.data.images.remove(img)
     return os.path.basename(path_no_ext + ext), peak
 

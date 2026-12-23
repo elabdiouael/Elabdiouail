@@ -48,6 +48,7 @@ export function buildBakeShell() {
     quad(SHELL_NAMES.hall('tiers'), 'cinema', CINEMA.colors.carpet, hall.tiers),
     quad(SHELL_NAMES.hall('panels'), 'cinema', CINEMA.colors.fabric, hall.panels),
     quad(SHELL_NAMES.hall('timber'), 'cinema', CINEMA.colors.timber, hall.timber),
+    quad(SHELL_NAMES.hall('raft'), 'cinema', CINEMA.colors.raft, hall.raft),
     ...accentBodies(),
   ];
   return entries.filter((e) => BAKE_GROUPS.includes(e.group) && e.geometry.index?.count !== 0);

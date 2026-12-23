@@ -17,6 +17,8 @@ export const CINEMA = {
     carpet: '#2a2e38',
     fabric: '#3d4350',
     timber: '#2a1d15',
+    /** Night sky behind the stars. */
+    raft: '#111a33',
     brass: '#b08a52',
     trim: '#141416',
   },

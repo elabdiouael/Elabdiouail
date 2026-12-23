@@ -61,16 +61,23 @@ function buildPanels() {
   return b.build();
 }
 
-/** Dark timber: the stage under the screen and the floating ceiling raft. */
+/** Dark timber stage under the screen. */
 function buildTimber() {
-  const { stage, raft } = CINEMA;
+  const { stage } = CINEMA;
   const b = new QuadBuilder();
   addBox([stage.x[0], 0, HALL.z[0]], [stage.x[1], stage.height, HALL.z[0] + stage.depth], (f) => (f === 'ny' || f === 'nz' ? null : b));
+  return b.build();
+}
+
+/** Midnight-blue raft floating under the ceiling: the night sky of the hall. */
+function buildRaft() {
+  const { raft } = CINEMA;
+  const b = new QuadBuilder();
   addBox([raft.x[0], raft.y, raft.z[0]], [raft.x[1], raft.y + raft.thickness, raft.z[1]], () => b);
   return b.build();
 }
 
-/** Static, bakeable cinema architecture: { tiers, panels, timber } geometries in world space. */
+/** Static, bakeable cinema architecture: { tiers, panels, timber, raft } geometries in world space. */
 export function buildHallShell() {
-  return { tiers: buildTiers(), panels: buildPanels(), timber: buildTimber() };
+  return { tiers: buildTiers(), panels: buildPanels(), timber: buildTimber(), raft: buildRaft() };
 }

@@ -41,9 +41,14 @@ uniform vec3 uLmTintA;
 uniform vec3 uLmTintB;
 uniform vec3 uLmReliefDir;
 uniform float uLmRelief;
+uniform float uLmChroma;
+uniform float uLmLog;
 uniform vec3 uProbeMin;
 uniform vec3 uProbeMax;
 uniform vec3 uProbePos;
+vec3 lmDecode(sampler2D map) {
+  return (exp2(texture2D(map, vLmUv).rgb * log2(1.0 + uLmLog)) - 1.0) / uLmLog;
+}
 vec3 lmBoxProject(vec3 dir) {
   vec3 r = normalize(dir);
   vec3 t = max((uProbeMax - vLmWorld) / r, (uProbeMin - vLmWorld) / r);
@@ -52,7 +57,8 @@ vec3 lmBoxProject(vec3 dir) {
 
 const FRAGMENT_BODY = /* glsl */ `
   {
-    vec3 lm = texture2D(uLmA, vLmUv).rgb * uLmScale.x * uLmTintA + texture2D(uLmB, vLmUv).rgb * uLmScale.y * uLmTintB;
+    vec3 lm = lmDecode(uLmA) * uLmScale.x * uLmTintA + lmDecode(uLmB) * uLmScale.y * uLmTintB;
+    lm = max(mix(vec3(dot(lm, vec3(0.2126, 0.7152, 0.0722))), lm, uLmChroma), vec3(0.0));
     vec3 reliefDir = normalize((viewMatrix * vec4(uLmReliefDir, 0.0)).xyz);
     lm *= clamp(1.0 + uLmRelief * dot(normal - nonPerturbedNormal, reliefDir), 0.4, 1.6);
     irradiance = lm;
@@ -82,7 +88,7 @@ function inject(shader, uniforms, boxed) {
  * Patches `mat` to be lit by its two lightmap layers. `probe` = { texture, min, max,
  * position, intensity } | null. Returns an undo function.
  */
-export function attachLightmap(mat, { a, b, scale, tintA, tintB, relief = 1, probe = null }) {
+export function attachLightmap(mat, { a, b, scale, tintA, tintB, relief = 1, chroma = 1, logRange, probe = null }) {
   const prev = { onBeforeCompile: mat.onBeforeCompile, key: mat.customProgramCacheKey, envMap: mat.envMap, envMapIntensity: mat.envMapIntensity };
   const uniforms = {
     uLmA: { value: a },
@@ -92,6 +98,8 @@ export function attachLightmap(mat, { a, b, scale, tintA, tintB, relief = 1, pro
     uLmTintB: tintB,
     uLmReliefDir: { value: RELIEF_DIR },
     uLmRelief: { value: relief },
+    uLmChroma: { value: chroma },
+    uLmLog: { value: logRange },
     uProbeMin: { value: probe?.min ?? new THREE.Vector3() },
     uProbeMax: { value: probe?.max ?? new THREE.Vector3() },
     uProbePos: { value: probe?.position ?? new THREE.Vector3() },

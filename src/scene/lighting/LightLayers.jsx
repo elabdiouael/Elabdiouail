@@ -35,15 +35,15 @@ export function LightLayers() {
   const reduced = useReducedMotionRef();
   const clock = useRef(Infinity);
   const level = useRef(CINEMA.house.standing);
-  const day = useMemo(() => ({ color: new THREE.Color(), night: new THREE.Color(GI_CONFIG.baked.night.daylight), white: new THREE.Color('#ffffff'), fixtures: new THREE.Color(GI_CONFIG.baked.fixturesTint) }), []);
+  const day = useMemo(() => ({ color: new THREE.Color(), night: new THREE.Color(GI_CONFIG.baked.night.daylight), white: new THREE.Color('#ffffff'), sun: new THREE.Color(), fixtures: new THREE.Color(GI_CONFIG.baked.fixturesTint) }), []);
 
   useFrame((state, delta) => {
     const { house, filmLight: f, screen } = CINEMA;
-    const { night } = GI_CONFIG.baked;
+    const { night, sunTint } = GI_CONFIG.baked;
     const daytime = clamp(moodState.sunK, 0, 1);
-    day.color.copy(day.night).multiplyScalar(night.daylightLevel).lerp(day.white, daytime).multiplyScalar(lerp(1, moodState.hemiK, daytime));
+    day.color.copy(day.night).multiplyScalar(night.daylightLevel).lerp(day.sun.copy(day.white).lerp(moodState.sunColor, sunTint), daytime).multiplyScalar(lerp(1, moodState.hemiK, daytime));
     LIGHT_LAYERS.daylight.value.copy(day.color);
-    LIGHT_LAYERS.fixtures.value.copy(day.fixtures).multiplyScalar(1 + moodState.glow * night.fixturesGlow);
+    LIGHT_LAYERS.fixtures.value.copy(day.fixtures).multiplyScalar(lerp(night.fixtures, 1, daytime));
 
     const seated = seatContextNow()?.context === 'cinema';
     level.current = damp(level.current, seated ? house.seated : house.standing, house.lambda, delta);

@@ -41,9 +41,14 @@ export const GI_CONFIG = {
      */
     shellVersion: 3,
     /** Exposure of each baked layer (1 = physical). */
-    gain: { fixtures: 2.3, daylight: 3.6, house: 4.2, film: 3.6 },
+    gain: { fixtures: 3.6, daylight: 3.9, house: 4.2, film: 3.6 },
     /** Camera-style white balance of the gallery fixtures (their Cycles colour stays physical). */
     fixturesTint: '#e9effc',
+    /**
+     * Color kept in the baked light. Bounces off oak and parquet are physically orange,
+     * but the eye (and a camera) adapts to them: below 1 white plaster reads white.
+     */
+    chroma: { museum: 0.55, cinema: 0.65 },
     /** How strongly normal maps modulate the (directionless) lightmaps. */
     relief: 0.55,
     /** Fill light left for everything that has no lightmap (furniture, slats, people-height objects). */
@@ -51,7 +56,9 @@ export const GI_CONFIG = {
     /** Polished floors mirror their own room probe (box-projected). */
     floorProbe: { intensity: 1 },
     /** Time of day → daylight layer tint (multiplies the sky + sun-bounce lightmaps). */
-    night: { daylight: '#22304f', daylightLevel: 0.35, fixturesGlow: 0.12 },
+    night: { daylight: '#2c4274', daylightLevel: 0.35, fixtures: 0.52 },
+    /** Share of the sun's color picked up by the daylight layer (golden hour is golden indoors too). */
+    sunTint: 0.35,
     /** Presets whose N8AO is switched off in baked mode (Cycles already has the AO). */
     disableAOOn: ['high', 'performance'],
   },

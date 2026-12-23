@@ -8,7 +8,7 @@ export const PREVIEW_TIME = { value: 0 };
 const DRAW = /* glsl */ `#include <map_fragment>
   if (uPreview > 0.5) {
     vec2 p = (vMapUv - vec2(0.745, 0.54)) * vec2(16.0 / 9.0, 1.0) * 2.2;
-    float clear = smoothstep(0.48, 0.62, vMapUv.x + 0.12 * step(vMapUv.y, 0.36)); // never over the title block
+    float clear = smoothstep(0.55, 0.68, vMapUv.x + 0.12 * step(vMapUv.y, 0.36)); // never over the title block
     float ink = clamp(previewMotif(uMotif, p, uPreviewTime), 0.0, 1.5) * clear;
     vec3 glow = uAccent * (0.32 * exp(-dot(p, p) * 1.1) * (0.85 + 0.15 * sin(uPreviewTime * 0.7)));
     float leak = smoothstep(0.35, 0.0, abs(vMapUv.x - 0.2 - 1.2 * fract(uPreviewTime * 0.03) + (vMapUv.y - 0.5) * 0.35));

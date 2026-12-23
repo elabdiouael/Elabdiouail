@@ -31,7 +31,7 @@ export async function fetchBakeManifest() {
 async function loadTexture(loader, url, maxAnisotropy) {
   const tex = await loader.loadAsync(url);
   tex.flipY = false;
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.colorSpace = THREE.NoColorSpace; // log-encoded, decoded in bakedLightChunk
   tex.anisotropy = maxAnisotropy;
   return tex;
 }
@@ -66,7 +66,7 @@ export function matchShell(scene, manifest) {
  * probe of a polished floor (or null). Returns an undo function.
  */
 export function applyBakedLighting(meshes, manifest, assets, probeFor = () => null) {
-  const { gain, relief } = GI_CONFIG.baked;
+  const { gain, relief, chroma } = GI_CONFIG.baked;
   const undo = meshes.map((mesh) => {
     const { group, offset, count } = manifest.meshes[mesh.name];
     const [a, b] = assets.groups[group];
@@ -81,6 +81,8 @@ export function applyBakedLighting(meshes, manifest, assets, probeFor = () => nu
       tintA: cinema ? LIGHT_LAYERS.house : LIGHT_LAYERS.fixtures,
       tintB: cinema ? LIGHT_LAYERS.film : LIGHT_LAYERS.daylight,
       relief,
+      logRange: manifest.logRange,
+      chroma: cinema ? chroma.cinema : chroma.museum,
       probe: probeFor(mesh),
     });
     return () => {

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useThree } from '@react-three/fiber';
 import { applyBakedLighting, disposeBakedAssets, fetchBakeManifest, loadBakedAssets, matchShell } from '@/baking/lightmapRuntime';
 import { GI_CONFIG } from '@/config/gi.config';
+import { SCENE_CONFIG } from '@/config/scene.config';
 import { environmentMap } from '@/scene/lighting/environmentMap';
 import { ROOM_PROBES } from '@/scene/lighting/roomProbes';
 import { setArchitecturalGIEnabled } from '@/scene/materials/architecturalGI';
@@ -37,7 +38,7 @@ export function BakedLighting() {
       const meshes = manifest && !cancelled ? matchShell(scene, manifest) : [];
       if (!meshes.length) return 'missing';
       setBakeStatus('loading');
-      assets = await loadBakedAssets(manifest, gl.capabilities.getMaxAnisotropy());
+      assets = await loadBakedAssets(manifest, Math.min(SCENE_CONFIG.anisotropy.lightmap, gl.capabilities.getMaxAnisotropy()));
       if (cancelled) disposeBakedAssets(assets);
       else setBake({ manifest, assets, meshes });
       return 'ready';

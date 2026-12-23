@@ -139,6 +139,7 @@ def main():
         'samples': args.samples,
         'resolution': args.resolution,
         'uvs': 'lightmap-uvs.bin',
+        'logRange': bake_io.LOG_RANGE,
         'groups': groups,
         'meshes': {name: {'group': m['group'], **uvs[name]} for name, m in layout['meshes'].items()},
     }

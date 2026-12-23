@@ -8,6 +8,7 @@ import { GlazingWall } from '@/scene/architecture/GlazingWall';
 import { AutoDoors } from '@/scene/architecture/doors/AutoDoors';
 import { MuseumShell } from '@/scene/architecture/MuseumShell';
 import { OakSlats } from '@/scene/architecture/OakSlats';
+import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
 import { Cinema } from '@/scene/cinema/Cinema';
 import { WallDecor } from '@/scene/decor/WallDecor';
@@ -21,6 +22,7 @@ export function MuseumScene() {
   const { glazing: g } = MUSEUM;
   return (
     <>
+      <ShellDepth />
       <FloorSlab />
       <StaticMerge>
         <BrassInlays />

@@ -29,7 +29,7 @@ export function FloorSlab() {
   return (
     <group>
       {sections.map((s) => (
-        <mesh key={s.key} name={SHELL_NAMES.floor(s.key)} userData={{ ...bakeTag(s.key === 'cinema' ? 'cinema' : 'floors'), probeZone: s.zone }}
+        <mesh renderOrder={SCENE_CONFIG.renderOrder.shell} key={s.key} name={SHELL_NAMES.floor(s.key)} userData={{ ...bakeTag(s.key === 'cinema' ? 'cinema' : 'floors'), probeZone: s.zone }}
           geometry={s.geometry} receiveShadow matrixAutoUpdate={false}>
           <SurfaceMaterial finish={s.finish} joints={s.finish === 'stone' ? joints : null} gi />
         </mesh>
