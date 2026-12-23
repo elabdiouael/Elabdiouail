@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
-import { getSeat, STAGE_CENTER } from '@/scene/interactions/seatRegistry';
+import { getSeat, seatSight } from '@/scene/interactions/seatRegistry';
 import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { useVisitorStore } from '@/store/useVisitorStore';
 
@@ -13,9 +13,11 @@ export function createSeatRig() {
   return { stage: null, t: 0, from: new THREE.Vector3(), fromYaw: 0, fromPitch: 0, toYaw: 0, toPitch: 0, breath: 0 };
 }
 
-/** Yaw / pitch that look from a recliner at the middle of the cinema screen. */
-function lookAtStage(seat) {
-  const [dx, dy, dz] = STAGE_CENTER.map((c, i) => c - seat.point[i]);
+/** Yaw / pitch from the seat to what there is to see from it. */
+function aimOf(seat) {
+  const sight = seatSight(seat);
+  if (!sight) return { yaw: seat.facingYaw, pitch: 0 };
+  const [dx, dy, dz] = sight.map((c, i) => c - seat.point[i]);
   return { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) };
 }
 
@@ -40,7 +42,7 @@ export function updateSeatCamera(rig, { camera, look, bodyRef, delta }) {
     rig.from.copy(camera.position);
     rig.fromYaw = look.yaw.current;
     rig.fromPitch = look.pitch.current;
-    const aim = seat.context === 'cinema' ? lookAtStage(seat) : { yaw: seat.facingYaw, pitch: 0 };
+    const aim = aimOf(seat);
     rig.toYaw = stage === 'sitting' ? aim.yaw : rig.fromYaw;
     rig.toPitch = stage === 'sitting' ? aim.pitch : 0;
     if (stage !== 'seated') emitVisitorEvent(stage === 'sitting' ? 'sit' : 'stand', { seat });

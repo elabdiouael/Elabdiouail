@@ -1,23 +1,25 @@
+import { exitFullscreen, fullscreenElement, requestFullscreen } from './fullscreen';
+
 /**
  * Phones: full screen, then turned to landscape. Android obeys; iPhones allow neither
- * from a web page, so RotateGate waits there until the visitor turns the phone.
- * Must be called from a tap.
+ * from a web page, so RotateGate waits there until the visitor turns the phone, then
+ * FocusGate for the browser's bars. Call from a tap or when the phone has just been turned.
  */
 export async function enterLandscape() {
   try {
-    if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
+    if (!fullscreenElement()) await requestFullscreen();
     await holdLandscape();
   } catch {
-    /* not allowed here: RotateGate takes over */
+    /* not allowed here: the gates take over */
   }
 }
 
-/** True while RotateGate covers the museum (read inside useFrame). */
-export const rotateGate = { closed: false };
+/** Pages covering the museum right now (read inside useFrame). */
+export const stageGate = { rotate: false, focus: false };
 
 /** Keeps a full-screen page sideways (needs no tap once full screen). */
 export async function holdLandscape() {
-  if (!document.fullscreenElement) return;
+  if (!fullscreenElement()) return;
   await window.screen.orientation?.lock?.('landscape')?.catch?.(() => {});
 }
 
@@ -31,10 +33,6 @@ export function releaseLandscape() {
 }
 
 export function leaveLandscape() {
-  try {
-    releaseLandscape();
-    if (document.fullscreenElement) document.exitFullscreen?.()?.catch?.(() => {});
-  } catch {
-    /* nothing was locked */
-  }
+  releaseLandscape();
+  exitFullscreen();
 }

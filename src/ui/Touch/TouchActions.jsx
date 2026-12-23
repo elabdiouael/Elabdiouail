@@ -7,6 +7,7 @@ import { useMapStore } from '@/store/useMapStore';
 import { PromptIcon } from '@/ui/HUD/PromptIcon';
 import { RobotFaceIcon } from '@/ui/Robot/RobotFaceIcon';
 import { ROBOT_NAME } from '@/data/robot/persona';
+import { FocusButton } from './FocusButton';
 import styles from './TouchActions.module.css';
 
 function act() {
@@ -36,6 +37,7 @@ export function TouchActions() {
         <button type="button" className={styles.round} onClick={pause} aria-label="Open the menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
+        <FocusButton />
       </nav>
       {target && (
         <button type="button" id="btn-touch-action" className={styles.action} style={target.accent ? { '--action': target.accent } : undefined} onClick={act}>

@@ -43,6 +43,7 @@ export const metadata = {
     PROFILE.name,
   ],
   authors: [{ name: PROFILE.name }],
+  appleWebApp: { capable: true, title: 'Museum', statusBarStyle: 'default' },
   openGraph: {
     title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:

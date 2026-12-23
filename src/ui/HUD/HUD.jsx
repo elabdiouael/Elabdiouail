@@ -14,6 +14,7 @@ import { usePhotoStore } from '@/store/usePhotoStore';
 import { RobotLayer } from '@/ui/Robot/RobotLayer';
 import { MapOverlay } from '@/ui/HUD/MiniMap/MapOverlay';
 import { MiniMap } from '@/ui/HUD/MiniMap/MiniMap';
+import { FocusGate } from '@/ui/Touch/FocusGate';
 import { RotateGate } from '@/ui/Touch/RotateGate';
 import { TouchControls } from '@/ui/Touch/TouchControls';
 
@@ -31,10 +32,11 @@ export function HUD({ isTouch }) {
       <SoundToggle />
       <PerfCounter />
       {!isTouch && <MiniMap />}
-      <PauseMenu />
+      <PauseMenu isTouch={isTouch} />
       <MapOverlay />
       <InspectLayer />
       <RobotLayer isTouch={isTouch} />
+      {isTouch && <FocusGate />}
       {isTouch && <RotateGate />}
     </>
   );

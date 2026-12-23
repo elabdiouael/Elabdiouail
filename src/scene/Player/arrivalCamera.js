@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
-import { rotateGate } from '@/lib/landscape';
+import { stageGate } from '@/lib/landscape';
 import { emitVisitorEvent } from '@/lib/visitorEvents';
 
 const { pitch: FROM, holdSeconds, riseSeconds } = PLAYER_CONFIG.arrival;
@@ -16,7 +16,7 @@ export function startArrival(arrival, look) {
 
 /** The doors open on the floor, then the gaze rises. Looking around yourself ends it at once. */
 export function updateArrival(arrival, look, delta) {
-  if (!arrival.active || rotateGate.closed) return;
+  if (!arrival.active || stageGate.rotate || stageGate.focus) return;
   if (look.targetPitch.current !== arrival.written) {
     arrival.active = false;
     return;

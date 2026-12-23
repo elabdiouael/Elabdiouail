@@ -23,7 +23,11 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 `WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
 
-**Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. Tunables: `src/config/touch.config.js`.
+**Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. The view turns the way the finger goes; *Look speed* is in the menu. Tunables: `src/config/touch.config.js`.
+
+**Focus mode on phones:** turning the phone sideways gives the museum the whole screen; the *Exit* button gives the browser back. Android and iPad use the Fullscreen API. iPhone has none for web pages, so one swipe up tucks Safari's bars away (`FocusGate`, `SwipeUpPage`), and *Share → Add to Home Screen* opens the museum as an app with no bars at all (`src/app/manifest.js`).
+
+**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner and the courtyard's butterflies are tuned in `src/config/details.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 

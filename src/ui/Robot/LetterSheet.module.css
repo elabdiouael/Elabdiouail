@@ -4,6 +4,7 @@
   --ink: #1e3a8a;
   padding: var(--space-4);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--color-surface-chip);
 }
 

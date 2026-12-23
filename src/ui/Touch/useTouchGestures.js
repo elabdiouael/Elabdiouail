@@ -3,8 +3,9 @@
 import { useEffect } from 'react';
 import { TOUCH_CONFIG } from '@/config/touch.config';
 import { lookBy, releaseTouchMove, touchMove } from '@/lib/touchInput';
+import { useTouchStore } from '@/store/useTouchStore';
 
-const { joystick: J, moveZone, lookSensitivity, tap } = TOUCH_CONFIG;
+const { joystick: J, moveZone, look, lookSpeeds, tap } = TOUCH_CONFIG;
 
 /** Stick offset in px → walking input, and the clamped offset to draw. */
 function steer(dx, dy) {
@@ -57,7 +58,9 @@ export function useTouchGestures({ surface, base, knob, onTap }) {
         const [kx, ky] = steer(x - f.x0, y - f.y0);
         knob.current.style.transform = `translate3d(${kx}px, ${ky}px, 0)`;
       } else {
-        lookBy((f.x - x) * lookSensitivity, (f.y - y) * lookSensitivity);
+        // Finger to the left = look left, finger up = look up.
+        const speed = lookSpeeds[useTouchStore.getState().lookSpeed];
+        lookBy((x - f.x) * look.x * speed, (y - f.y) * look.y * speed);
       }
       f.x = x;
       f.y = y;

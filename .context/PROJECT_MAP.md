@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-23 16:19 · 33 files · ~14,632 tokens_
+_llm_extractor v3.0 · 2026-12-23 17:04 · 33 files · ~13,639 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 255, jsx 228, css 76, md 6, py 5, json 4, yaml 3
+**Files:** js 265, jsx 235, css 77, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -30,10 +30,10 @@ Elabdiouail/
       layout.jsx
       page.jsx [sig]
       globals.css [omitted]
+      manifest.js [omitted]
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
-      museum.config.js
       og.config.js
       player.config.js
       quality.config.js
@@ -44,13 +44,13 @@ Elabdiouail/
       touch.config.js
       visitor.config.js
       zellige.config.js
-      … +14 files omitted
+      … +16 files omitted
     data/
       robot/
         services.js
         … +6 files omitted
       … +9 files omitted
-    hooks/ (9 files omitted)
+    hooks/ (10 files omitted)
     lib/
       audio/ (4 files omitted)
       robot/ (8 files omitted)
@@ -59,7 +59,7 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +21 files omitted
+      … +22 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -106,14 +106,22 @@ Elabdiouail/
         … +8 files omitted
       architecture/ (23 files omitted)
       assets/ (6 files omitted)
-      atmosphere/ (6 files omitted)
+      atmosphere/ (7 files omitted)
       audio/ (1 files omitted)
       cinema/ (21 files omitted)
       core/
         ContextGuard.jsx [sig]
         SnapController.jsx [sig]
         … +11 files omitted
-      decor/ (9 files omitted)
+      decor/
+        lantern/ (3 files omitted)
+        tea/
+          TeaService.jsx [sig]
+          steamMaterial.js [omitted]
+          teaGeometry.js [omitted]
+          teaPouring.js [omitted]
+        zellige/ (4 files omitted)
+        … +5 files omitted
       exhibits/ (26 files omitted)
       exterior/ (11 files omitted)
       furniture/ (11 files omitted)
@@ -127,17 +135,17 @@ Elabdiouail/
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (9 files omitted)
+    store/ (10 files omitted)
     ui/
       Fallback/ (6 files omitted)
-      HUD/ (31 files omitted)
+      HUD/ (32 files omitted)
       Inspect/ (13 files omitted)
       Loading/ (10 files omitted)
       Robot/
         ServicePicker.jsx [sig]
         … +20 files omitted
       StartScreen/ (5 files omitted)
-      Touch/ (8 files omitted)
+      Touch/ (12 files omitted)
       MuseumStage.jsx [omitted]
       MuseumStage.module.css [omitted]
     utils/
@@ -176,7 +184,11 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 `WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
 
-**Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. Tunables: `src/config/touch.config.js`.
+**Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. The view turns the way the finger goes; *Look speed* is in the menu. Tunables: `src/config/touch.config.js`.
+
+**Focus mode on phones:** turning the phone sideways gives the museum the whole screen; the *Exit* button gives the browser back. Android and iPad use the Fullscreen API. iPhone has none for web pages, so one swipe up tucks Safari's bars away (`FocusGate`, `SwipeUpPage`), and *Share → Add to Home Screen* opens the museum as an app with no bars at all (`src/app/manifest.js`).
+
+**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner and the courtyard's butterflies are tuned in `src/config/details.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 
@@ -280,6 +292,7 @@ export const metadata = {
     PROFILE.name,
   ],
   authors: [{ name: PROFILE.name }],
+  appleWebApp: { capable: true, title: 'Museum', statusBarStyle: 'default' },
   openGraph: {
     title: `${PROFILE.name} — Interactive Engineering Museum`,
     description:
@@ -362,134 +375,6 @@ export const maxDuration = 30;
 function toTurns(messages, place) { … }
 
 export async function POST(request) { … }
-```
-
-### src/config/museum.config.js
-```js
-const T = 0.3;
-const WING_H = 3.8;
-const ATRIUM_H = 4.4;
-const FOYER_H = 3.4;
-const HALL_H = 5.2;
-const HALL_SPLIT = 2.2;
-
-const DOOR = { height: 2.7, frame: 0.05 };
-const doorOpening = (center, width) => ({
-  from: center - width / 2 - DOOR.frame,
-  to: center + width / 2 + DOOR.frame,
-  top: DOOR.height + DOOR.frame,
-});
-
-export const MUSEUM = {
-  wallThickness: T,
-  wingHeight: WING_H,
-  atriumHeight: ATRIUM_H,
-  reveal: { height: 0.06, depth: 0.018 },
-  ceilingThickness: 0.3,
-
-  bounds: { minX: -12, maxX: 12, minZ: -7, maxZ: 8 },
-
-  zones: {
-    atrium: { x: [-4, 4], z: [0, 8], h: ATRIUM_H, ceiling: 'light', floor: 'stone' },
-    lounge: { x: [-4, 4], z: [-7, 0], h: WING_H, ceiling: 'light', floor: 'stone' },
-    wingA: { x: [-12, -4], z: [-7, 8], h: WING_H, ceiling: 'light', floor: 'parquet' },
-    wingB: { x: [4, 12], z: [HALL_SPLIT, 8], h: FOYER_H, ceiling: 'dark', floor: 'carpet' },
-    auditorium: { x: [4, 12], z: [-7, HALL_SPLIT], h: HALL_H, ceiling: 'dark', floor: 'carpet' },
-  },
-  cinemaZones: ['wingB', 'auditorium'],
-
-  door: DOOR,
-  culling: { portalDepth: 0.4, holdFrames: 4, samples: [5, 3] },
-  inlays: {
-    width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
-    runs: [
-      { axis: 'x', at: 4.9, from: -3.85, to: 3.85 },
-      { axis: 'z', at: 0, from: 3.85, to: 4.9 },
-    ],
-  },
-  doors: [
-    { id: 'door-wing-a', wall: 'atriumWest', center: 4.9, width: 1.8, side: 1 },
-    { id: 'door-wing-b', wall: 'atriumEast', center: 4.9, width: 1.8, side: -1 },
-    { id: 'door-lounge', wall: 'atriumNorth', center: 0, width: 2.2, side: 1 },
-  ],
-  passages: [{ id: 'cinema-curtain', wall: 'cinemaDivide', center: 5.0, width: 1.3, top: 2.55 }],
-
-  walls: [
-    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
-    { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
-    { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
-    { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: HALL_H, finish: { pos: 'charcoal', neg: 'none' } },
-    { id: 'southA', axis: 'x', at: 8, from: -12, to: -4, h: WING_H, finish: { pos: 'none', neg: 'plaster' } },
-    { id: 'southB', axis: 'x', at: 8, from: 4, to: 12, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
-    { id: 'southAtrium', axis: 'x', at: 8, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'none', neg: 'concrete' } },
-    {
-      id: 'atriumWest', axis: 'z', at: -4, from: 0, to: 8, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
-      openings: [doorOpening(4.9, 1.8)],
-    },
-    {
-      id: 'atriumEast', axis: 'z', at: 4, from: 0, to: 8, h: HALL_H, finish: { pos: 'charcoal', neg: 'concrete' },
-      openings: [doorOpening(4.9, 1.8)],
-    },
-    { id: 'loungeWest', axis: 'z', at: -4, from: -7, to: 0, h: WING_H, finish: 'plaster' },
-    { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: HALL_H, finish: { pos: 'charcoal', neg: 'plaster' } },
-    {
-      id: 'atriumNorth', axis: 'x', at: 0, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
-      openings: [doorOpening(0, 2.2)],
-    },
-    {
-      id: 'cinemaDivide', axis: 'x', at: HALL_SPLIT, from: 4, to: 12, h: HALL_H, finish: 'charcoal',
-      openings: [{ from: 4.35, to: 5.65, top: 2.55 }],
-    },
-  ],
-
-  glazing: { z: -7, from: -4, to: 4, h: WING_H, mullionSpacing: 2, mullion: 0.06, frameDepth: 0.12 },
-
-  skylights: [
-    { zone: 'atrium', x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { along: 'x', pitch: 0.32, depth: 0.34, thickness: 0.025 } },
-    { zone: 'wingA', x: [-11.85, -11.1], z: [-6.4, 7.4], wellDepth: 0.75, baffles: { along: 'z', pitch: 0.92, depth: 0.42, thickness: 0.05 } },
-  ],
-
-  ceilingDetail: {
-    gap: { width: 0.05, depth: 0.006, color: '#191715' },
-    vents: [],
-    vent: { width: 0.08, color: '#4b4742', frame: '#d8d2c8' },
-  },
-
-  loungeSoffit: { x: [-3.5, 3.5], z: [-6.5, -0.5], drop: 0.28, slat: 0.045, gap: 0.065, depth: 0.1 },
-
-  featureWall: { w: 6.4, h: 3.5, standoff: 0.12, slat: 0.05, gap: 0.05, depth: 0.06 },
-
-  courtyard: {
-    x: [-7.6, 7.6],
-    z: [-12.6, -7.15],
-    groundY: -0.06,
-    wallHeight: 3.4,
-    water: { x: [-4.3, 4.3], z: [-9.85, -7.35], y: -0.03 },
-    fence: { z: -12.25, y: [0.25, 3.05], slat: 0.09, gap: 0.035, depth: 0.04 },
-    steppingStones: [
-      [0.75, -10.55, 0.15], [1.35, -11.35, -0.1],
-    ],
-    poolSlabs: [
-      [-0.95, -7.95, 0.06], [-0.4, -8.75, -0.08], [0.2, -9.55, 0.05],
-    ],
-    rocks: [
-      ['boulder', -5.4, -9.0, 0.55, 0.4],
-      ['rockMoss', -3.4, -10.5, 0.35, 1.2],
-      ['boulder', 4.9, -10.9, 0.45, 2.1],
-      ['rockMoss', 2.6, -10.2, 0.3, 0.3],
-    ],
-    featureTree: { slot: 'plantBushy', pos: [-1.9, -11.0], height: 2.7, rotY: 0.8, planter: 'stone' },
-    bamboo: [
-      { center: [-5.6, -11.3], count: 9, radius: 0.85 },
-      { center: [-2.6, -11.7], count: 6, radius: 0.6 },
-      { center: [3.4, -11.5], count: 8, radius: 0.75 },
-      { center: [6.2, -10.4], count: 6, radius: 0.6 },
-    ],
-    ferns: [[-3.6, -10.2], [2.0, -11.9], [5.0, -9.4], [-6.4, -9.2]],
-    pergola: { x: [-4.3, 4.3], z: [-10.2, -7.2], y: 3.25, beam: [0.09, 0.2], slat: [0.05, 0.11], slatPitch: 0.3, posts: [[-4.3, -10.2], [4.3, -10.2]] },
-    crowns: { count: 16, z: [-13.6, -15.8], y: [3.7, 5.4], radius: [0.9, 1.7], x: [-8.5, 8.5] },
-  },
-};
 ```
 
 ### src/config/og.config.js
@@ -979,8 +864,13 @@ export const TOUCH_CONFIG = {
     sprintFrom: 0.97,
   },
   moveZone: 0.42,
-  lookSensitivity: 0.0052,
+  look: { x: 0.0027, y: 0.0021 },
+  lookSpeeds: { slow: 0.6, normal: 1, fast: 1.7 },
   tap: { ms: 260, move: 10 },
+  focus: {
+    fullShare: 0.86,
+    swipe: 80, giveUpMs: 1100,
+  },
 };
 ```
 
@@ -1361,6 +1251,31 @@ const IDLE_AFTER = 4;
 export function SnapController() { … }
 ```
 
+### src/scene/decor/tea/TeaService.jsx · signatures only
+```jsx
+'use client';
+
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import { DETAILS } from '@/config/details.config';
+import { useReducedMotionRef } from '@/hooks/useReducedMotion';
+import { getSeat } from '@/scene/interactions/seatRegistry';
+import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
+import { useVisitorStore } from '@/store/useVisitorStore';
+import { createSteamMaterial } from './steamMaterial';
+import { buildBands, buildGlasses, buildMint, buildPot, buildTea, buildTray } from './teaGeometry';
+import { createPouring, updatePouring } from './teaPouring';
+
+const T = DETAILS.tea;
+const { colors, glass: G, glasses, tray, steam } = T;
+const noRay = () => null;
+
+function build() { … }
+
+export function TeaService() { … }
+```
+
 ### src/ui/Robot/ServicePicker.jsx · signatures only
 ```jsx
 'use client';
@@ -1388,5 +1303,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 544 files — see `[omitted]` in Structure
+- omitted (budget): 562 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

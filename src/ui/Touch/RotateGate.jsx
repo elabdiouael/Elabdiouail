@@ -2,7 +2,8 @@
 
 import { useEffect } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { enterLandscape, holdLandscape, releaseLandscape, rotateGate } from '@/lib/landscape';
+import { focusKind } from '@/lib/fullscreen';
+import { enterLandscape, holdLandscape, releaseLandscape, stageGate } from '@/lib/landscape';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './RotateGate.module.css';
 
@@ -23,8 +24,8 @@ export function RotateGate() {
 
   const closed = portrait && blocked;
   useEffect(() => {
-    rotateGate.closed = closed;
-    return () => { rotateGate.closed = false; };
+    stageGate.rotate = closed;
+    return () => { stageGate.rotate = false; };
   }, [closed]);
 
   if (!closed) return null;
@@ -34,7 +35,7 @@ export function RotateGate() {
       <div className={styles.phone} aria-hidden="true"><span className={styles.scene} /></div>
       <h2 id="rotate-title" className={styles.title}>Turn your phone sideways</h2>
       <p className={styles.text}>The museum opens in landscape. If nothing happens, switch off rotation lock in your phone&rsquo;s quick settings.</p>
-      <button type="button" className={styles.button} onClick={enterLandscape}>Turn it for me</button>
+      {focusKind() === 'api' && <button type="button" className={styles.button} onClick={enterLandscape}>Turn it for me</button>}
       <button type="button" className={styles.link} onClick={openClassicView}>Open the 2D portfolio instead</button>
     </div>
   );

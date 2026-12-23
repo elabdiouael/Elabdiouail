@@ -61,23 +61,37 @@ export const getCoveGlowTexture = (size) =>
     ctx.fillRect(0, 0, s, s);
   });
 
-/** Soft rectangular drop shadow for frames floating off a wall. */
-export const getDropShadowTexture = (size) =>
-  canvasTexture(`drop-${size}`, size, (ctx, s) => {
-    const pad = s * 0.1;
-    ctx.filter = `blur(${Math.round(s * 0.06)}px)`;
-    ctx.fillStyle = '#000';
-    ctx.fillRect(pad, pad, s - pad * 2, s - pad * 2);
+/** Integral of a gaussian: 0 → 1 across a blurred edge at x = 0 (`sigma` = blur radius). */
+function blurredEdge(x, sigma) {
+  const t = x / (sigma * Math.SQRT2);
+  const k = 1 / (1 + 0.3275911 * Math.abs(t));
+  const tail = k * (0.254829592 + k * (-0.284496736 + k * (1.421413741 + k * (-1.453152027 + k * 1.061405429)))) * Math.exp(-t * t);
+  return t < 0 ? tail / 2 : 1 - tail / 2;
+}
+
+/**
+ * Blurred rectangle, `pad` and `sigma` as shares of the canvas. Computed per pixel:
+ * Safari has no canvas `filter`, so a blurred fillRect shows there as a hard grey box.
+ */
+const softRect = (pad, sigma, level) => (ctx, s) => {
+  const img = ctx.createImageData(s, s);
+  const profile = Array.from({ length: s }, (_, i) => {
+    const x = (i + 0.5) / s;
+    // The outermost pixels are fully clear, so the edge of the decal never shows.
+    const inside = Math.min(1, Math.min(x, 1 - x) / 0.04);
+    return blurredEdge(x - pad, sigma) * blurredEdge(1 - pad - x, sigma) * inside;
   });
+  for (let y = 0; y < s; y += 1) {
+    for (let x = 0; x < s; x += 1) img.data.set([level, level, level, Math.round(profile[x] * profile[y] * 255)], (y * s + x) * 4);
+  }
+  ctx.putImageData(img, 0, 0);
+};
+
+/** Soft rectangular drop shadow for frames floating off a wall. */
+export const getDropShadowTexture = (size) => canvasTexture(`drop-${size}`, size, softRect(0.1, 0.06, 0));
 
 /** Soft white rectangle (same footprint as the drop shadow) for additive floor glows. */
-export const getSoftRectGlowTexture = (size) =>
-  canvasTexture(`softrect-${size}`, size, (ctx, s) => {
-    const pad = s * 0.18;
-    ctx.filter = `blur(${Math.round(s * 0.09)}px)`;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(pad, pad, s - pad * 2, s - pad * 2);
-  });
+export const getSoftRectGlowTexture = (size) => canvasTexture(`softrect-${size}`, size, softRect(0.18, 0.09, 255));
 
 /** Upward fan of light from a ground-recessed uplight (courtyard foliage & fence). */
 export const getUplightTexture = (size) =>
