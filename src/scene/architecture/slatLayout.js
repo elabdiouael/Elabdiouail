@@ -24,7 +24,7 @@ export function buildSlatMatrices() {
     const count = Math.floor(slats.w / pitch);
     // Exhibit origin lies on the wall face; the panel stands off it slightly.
     const zBack = slats.standoff + slats.depth / 2;
-    const yMid = slats.h / 2 + MUSEUM.reveal.height - SCENE_CONFIG.station.centerY;
+    const yMid = slats.h / 2 + MUSEUM.reveal.height - p.position[1];
     for (let i = 0; i < count; i += 1) {
       local.set(-slats.w / 2 + pitch * (i + 0.5), yMid, zBack).applyQuaternion(q);
       const pos = new THREE.Vector3(p.position[0] + local.x, p.position[1] + local.y, p.position[2] + local.z);
@@ -77,7 +77,7 @@ export function buildFeltMatrices() {
   const local = new THREE.Vector3();
   return PROJECT_EXHIBITS.filter((p) => p.slats).map((p) => {
     q.setFromEuler(new THREE.Euler(0, p.rotation[1], 0));
-    const yMid = slats.h / 2 + MUSEUM.reveal.height - SCENE_CONFIG.station.centerY;
+    const yMid = slats.h / 2 + MUSEUM.reveal.height - p.position[1];
     local.set(0, yMid, slats.standoff / 2).applyQuaternion(q);
     const pos = new THREE.Vector3(p.position[0] + local.x, p.position[1] + local.y, p.position[2] + local.z);
     return new THREE.Matrix4().compose(pos, q, new THREE.Vector3(slats.w, slats.h, slats.standoff * 0.6));

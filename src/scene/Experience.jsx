@@ -1,14 +1,12 @@
 'use client';
 
-import { Suspense, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { AdaptiveDpr } from '@react-three/drei';
+import { Suspense, useRef } from 'react';
+import { Canvas } from '@react-three/fiber';
 import { AutoQuality } from '@/scene/core/AutoQuality';
 import { Physics } from '@react-three/rapier';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
-import { QUALITY_CONFIG } from '@/config/quality.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { BakedLighting } from '@/baking/BakedLighting';
 import { useFocusRaycast } from '@/hooks/useFocusRaycast';
@@ -22,6 +20,7 @@ import { MuseumScene } from '@/scene/MuseumScene';
 import { PerfProbe } from '@/scene/core/PerfProbe';
 import { PhotoCapture } from '@/scene/core/PhotoCapture';
 import { PoseTracker } from '@/scene/core/PoseTracker';
+import { SnapController } from '@/scene/core/SnapController';
 import { SceneWarmup } from '@/scene/core/SceneWarmup';
 import { StaticShadowBaker } from '@/scene/core/StaticShadowBaker';
 import { CameraController } from '@/scene/Player/CameraController';
@@ -40,19 +39,6 @@ function FocusRaycastRunner() {
   return null;
 }
 
-function SnapSettleController() {
-  const { setFrameloop, invalidate } = useThree();
-  const framesRef = useRef(0);
-  useFrame(() => {
-    framesRef.current += 1;
-    if (framesRef.current === 4) {
-      setFrameloop('demand');
-      invalidate();
-    }
-  });
-  return null;
-}
-
 function devicePixelCap(maxDpr) {
   const native = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
   return Math.min(native, maxDpr);
@@ -61,17 +47,16 @@ function devicePixelCap(maxDpr) {
 export default function Experience() {
   const playerBodyRef = useRef(null);
   const quality = useQualityPreset();
-  const [degraded, setDegraded] = useState(false);
   const [sx, sy, sz] = PLAYER_CONFIG.spawnPosition;
   const isSnapMode =
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('snap');
-  const maxDpr = degraded ? QUALITY_CONFIG.degradedDpr : devicePixelCap(quality.maxDpr);
+  const maxDpr = devicePixelCap(quality.maxDpr);
 
   return (
     <Canvas
       shadows={{ type: THREE.PCFShadowMap }}
       style={{ width: '100%', height: '100%', display: 'block' }}
-      dpr={isSnapMode ? 1 : [1, maxDpr]}
+      dpr={isSnapMode ? 1 : maxDpr}
       camera={{
         position: [sx, sy + PLAYER_CONFIG.eyeHeightOffset, sz],
         fov: SCENE_CONFIG.cameraFov,
@@ -91,8 +76,7 @@ export default function Experience() {
         gl.domElement.setAttribute('data-gallery-canvas', 'true');
       }}
     >
-      {!isSnapMode && <AutoQuality onDegrade={setDegraded} />}
-      <AdaptiveDpr pixelated={false} />
+      {!isSnapMode && <AutoQuality maxDpr={maxDpr} />}
 
       <LightingRig />
 
@@ -116,7 +100,7 @@ export default function Experience() {
         <PerfProbe />
         <PhotoCapture />
         <PoseTracker />
-        {isSnapMode && <SnapSettleController />}
+        {isSnapMode && <SnapController />}
       </Suspense>
     </Canvas>
   );

@@ -9,6 +9,7 @@ import { buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 
 const WC = bakeTag('walls_ceilings');
+const HALL = bakeTag('cinema');
 
 /** Painted ceiling: damped IBL (down-facing normals would sample the HDRI ground) + faint bounce. */
 function CeilingMaterial({ color, bounce }) {
@@ -33,7 +34,7 @@ function CeilingMaterial({ color, bounce }) {
  * cinema), i.e. 6 draw calls, plus fixed colliders matching the solid wall spans.
  */
 export function MuseumShell() {
-  const { colors, materials } = SCENE_CONFIG;
+  const { colors, materials, renderOrder } = SCENE_CONFIG;
   const shell = useMemo(() => buildWallShell(), []);
   const ceilings = useMemo(() => buildCeilings(), []);
 
@@ -50,17 +51,17 @@ export function MuseumShell() {
   return (
     <group>
       {Object.entries(shell.finishes).map(([finish, geometry]) => (
-        <mesh key={finish} name={SHELL_NAMES.wall(finish)} userData={WC} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
+        <mesh renderOrder={renderOrder.shell} key={finish} name={SHELL_NAMES.wall(finish)} userData={finish === 'charcoal' ? HALL : WC} geometry={geometry} castShadow receiveShadow matrixAutoUpdate={false}>
           <SurfaceMaterial finish={finish} gi />
         </mesh>
       ))}
-      <mesh name={SHELL_NAMES.reveal} userData={WC} geometry={shell.reveal} receiveShadow matrixAutoUpdate={false}>
-        <meshStandardMaterial color={colors.reveal} roughness={0.9} />
+      <mesh name={SHELL_NAMES.reveal} geometry={shell.reveal} matrixAutoUpdate={false}>
+        <meshBasicMaterial color={colors.reveal} />
       </mesh>
-      <mesh name={SHELL_NAMES.ceiling('light')} userData={WC} geometry={ceilings.light} castShadow receiveShadow matrixAutoUpdate={false}>
+      <mesh renderOrder={renderOrder.shell} name={SHELL_NAMES.ceiling('light')} userData={WC} geometry={ceilings.light} castShadow receiveShadow matrixAutoUpdate={false}>
         <CeilingMaterial color={colors.ceiling} bounce={materials.ceiling.bounce} />
       </mesh>
-      <mesh name={SHELL_NAMES.ceiling('dark')} userData={WC} geometry={ceilings.dark} castShadow receiveShadow matrixAutoUpdate={false}>
+      <mesh renderOrder={renderOrder.shell} name={SHELL_NAMES.ceiling('dark')} userData={HALL} geometry={ceilings.dark} castShadow receiveShadow matrixAutoUpdate={false}>
         <CeilingMaterial color={colors.ceilingDark} bounce={materials.ceiling.bounceDark} />
       </mesh>
 

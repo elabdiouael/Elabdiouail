@@ -8,7 +8,9 @@ import { GlazingWall } from '@/scene/architecture/GlazingWall';
 import { AutoDoors } from '@/scene/architecture/doors/AutoDoors';
 import { MuseumShell } from '@/scene/architecture/MuseumShell';
 import { OakSlats } from '@/scene/architecture/OakSlats';
+import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
+import { Cinema } from '@/scene/cinema/Cinema';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
@@ -20,6 +22,7 @@ export function MuseumScene() {
   const { glazing: g } = MUSEUM;
   return (
     <>
+      <ShellDepth />
       <FloorSlab />
       <StaticMerge>
         <BrassInlays />
@@ -28,10 +31,11 @@ export function MuseumScene() {
       <GlazingWall z={g.z} from={g.from} to={g.to} height={g.h} mullionSpacing={g.mullionSpacing} mullion={g.mullion} frameDepth={g.frameDepth} facing={1} />
       <AutoDoors />
       <StaticMerge>
-        <Skylight />
+        {MUSEUM.skylights.map((s) => <Skylight key={s.zone} skylight={s} />)}
         <CeilingDetails />
       </StaticMerge>
       <OakSlats />
+      <Cinema />
       <ExhibitsManager />
       <FurnitureLayout />
       <WallDecor />

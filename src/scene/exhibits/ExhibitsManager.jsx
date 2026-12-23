@@ -12,6 +12,8 @@ import { StaticMerge } from '@/scene/core/StaticMerge';
 import { ZoneBatches } from '@/scene/visibility/ZoneBatches';
 import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
 
+/** The hero project plays on the cinema's big screen (scene/cinema/HeroScreen). */
+const WALL_PROJECTS = PROJECTS.filter((p) => !p.hero);
 const at = (e) => [e.position[0], e.position[2]];
 
 /** Every exhibit in the museum, driven entirely by src/data. */
@@ -35,7 +37,7 @@ export function ExhibitsManager() {
           <SkillsPedestal />
         </StaticMerge>
       </ZoneGroup>
-      <ZoneBatches items={PROJECTS} at={at} render={(p) => <ProjectStation key={p.id} exhibit={p} />} />
+      <ZoneBatches items={WALL_PROJECTS} at={at} render={(p) => <ProjectStation key={p.id} exhibit={p} />} />
       <VideoExhibitDriver />
     </group>
   );

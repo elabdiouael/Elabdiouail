@@ -1,10 +1,11 @@
 'use client';
 
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { FURNITURE } from '@/config/furniture.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { getContactShadowTexture } from '@/scene/furniture/contactShadowTexture';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 /** Footprints (x, z, width, depth, rotY) of everything that sits on the floor. */
 function footprints() {
@@ -21,10 +22,12 @@ function footprints() {
   return list;
 }
 
+const isOnRug = ([x, z]) =>
+  FURNITURE.rugs.some((r) => Math.abs(x - r.center[0]) < r.size[0] / 2 && Math.abs(z - r.center[1]) < r.size[1] / 2);
+
 /** Decal height: just above a rug when the footprint stands on one, else just above the floor. */
-function decalY([x, z], baseY) {
-  const onRug = FURNITURE.rugs.some((r) => Math.abs(x - r.center[0]) < r.size[0] / 2 && Math.abs(z - r.center[1]) < r.size[1] / 2);
-  return onRug ? FURNITURE.rugThickness + baseY : baseY;
+function decalY(at, baseY) {
+  return isOnRug(at) ? FURNITURE.rugThickness + baseY : baseY;
 }
 
 /**
@@ -33,7 +36,9 @@ function decalY([x, z], baseY) {
  */
 export function ContactShadows() {
   const cfg = SCENE_CONFIG.contactShadow;
-  const items = useMemo(() => footprints(), []);
+  const baked = useLightingStore(selectBakedActive);
+  // Lightmapped floors carry path-traced contact shadows; only the rugs still need decals.
+  const items = useMemo(() => footprints().filter((f) => !baked || isOnRug(f)), [baked]);
   const ref = useRef(null);
   const geometry = useMemo(() => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), []);
   const material = useMemo(
@@ -51,11 +56,8 @@ export function ContactShadows() {
     });
     ref.current.instanceMatrix.needsUpdate = true;
     ref.current.computeBoundingSphere();
-    return () => {
-      geometry.dispose();
-      material.dispose();
-    };
-  }, [items, cfg, geometry, material]);
+  }, [items, cfg]);
+  useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
 
-  return <instancedMesh ref={ref} args={[geometry, material, items.length]} renderOrder={1} raycast={() => null} />;
+  return <instancedMesh key={items.length} ref={ref} args={[geometry, material, items.length]} renderOrder={1} raycast={() => null} />;
 }

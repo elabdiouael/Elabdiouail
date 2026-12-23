@@ -5,6 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { DECOR } from '@/config/decor.config';
+import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { CV_HEADER_EXHIBIT, PROJECTS, TIMELINE_EXHIBITS } from '@/data/exhibitRegistry';
 import { facingNormal, wallMount } from '@/data/placements';
@@ -13,6 +14,7 @@ import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { cinemaMood } from './cinemaMood';
 import { MOOD_CONFIG } from '@/config/mood.config';
 import { moodState } from '@/lib/moodState';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 const LIFT = 0.004;
 
@@ -28,14 +30,14 @@ function surfaceOffset(e) {
 function buildDecals() {
   const { sizes } = LIGHTING_CONFIG.wallWash;
   const art = DECOR.artworks.map((a) => ({ ...wallMount(a.wall, a.along, a.side, a.y), kind: 'art', w: a.w }));
-  return [...PROJECTS, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, ...art].map((e) => {
+  return [...PROJECTS.filter((p) => !p.hero), CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, ...art].map((e) => {
     const n = facingNormal(e.rotation);
     const size = e.kind === 'art' ? { w: e.w + sizes.art.pad, h: sizes.art.h, offsetY: sizes.art.offsetY } : sizes[e.kind];
     const back = LIFT - surfaceOffset(e);
     const pos = new THREE.Vector3(e.position[0] + n[0] * back, e.position[1] + size.offsetY, e.position[2] + n[2] * back);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, e.rotation[1], 0));
     const matrix = new THREE.Matrix4().compose(pos, q, new THREE.Vector3(size.w, size.h, 1));
-    return { matrix, cinema: zoneAt(pos.x, pos.z) === 'wingB' };
+    return { matrix, cinema: MUSEUM.cinemaZones.includes(zoneAt(pos.x, pos.z)), prop: Boolean(e.slats) || e.kind === 'cvHeader' };
   });
 }
 
@@ -48,7 +50,9 @@ const tint = new THREE.Color();
  */
 export function WallWashDecals() {
   const cfg = LIGHTING_CONFIG.wallWash;
-  const decals = useMemo(() => buildDecals(), []);
+  const baked = useLightingStore(selectBakedActive);
+  // The lightmaps hold the pools on walls; only slats and stone panels still need a decal.
+  const decals = useMemo(() => buildDecals().filter((d) => !baked || d.prop), [baked]);
   const ref = useRef(null);
   const applied = useRef(-1);
   const res = useMemo(
@@ -99,5 +103,5 @@ export function WallWashDecals() {
     [res]
   );
 
-  return <instancedMesh ref={ref} args={[res.geometry, res.material, decals.length]} renderOrder={1} raycast={() => null} matrixAutoUpdate={false} />;
+  return <instancedMesh key={decals.length} ref={ref} args={[res.geometry, res.material, decals.length]} renderOrder={1} raycast={() => null} matrixAutoUpdate={false} />;
 }

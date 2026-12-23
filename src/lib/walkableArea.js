@@ -1,8 +1,15 @@
 import * as THREE from 'three';
 import { MUSEUM } from '@/config/museum.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
+import { tierBoxes } from '@/scene/cinema/geometry/buildHallShell';
 
 const ZONES = Object.values(MUSEUM.zones);
+const PLATFORMS = tierBoxes();
+
+/** Height of the walkable surface at (x, z): the cinema's platforms, else the museum floor (0). */
+export function floorHeightAt(x, z) {
+  return PLATFORMS.reduce((y, [min, max]) => (x >= min[0] && x <= max[0] && z >= min[2] && z <= max[2] ? Math.max(y, max[1]) : y), 0);
+}
 
 /**
  * Snaps an XZ point into the nearest walkable museum zone (inset by the player

@@ -9,33 +9,34 @@ export const useVisitorStore = create((set, get) => ({
   seatId: null,
   seatStage: null,
   gazeSeatId: null,
+  /** Film on the cinema's hero screen; `cinemaChosen` stops the automatic programme. */
   cinemaIndex: 0,
+  cinemaChosen: false,
   showAvatar: false,
 
   setGazeSeat: (id) => {
     if (get().gazeSeatId !== id) set({ gazeSeatId: id });
   },
-  sit: (id, cinemaIndex = 0) => {
+  sit: (id) => {
     if (get().seatId || !id) return;
-    set({ seatId: id, seatStage: 'sitting', stance: 'stand', cinemaIndex });
+    set({ seatId: id, seatStage: 'sitting', stance: 'stand' });
   },
   finishSit: () => get().seatStage === 'sitting' && set({ seatStage: 'seated' }),
   standUp: () => {
     const { seatStage } = get();
     if (seatStage === 'seated' || seatStage === 'sitting') set({ seatStage: 'standing' });
   },
-  finishStand: () => set({ seatId: null, seatStage: null }),
+  finishStand: () => set({ seatId: null, seatStage: null, cinemaChosen: false }),
   toggleCrouch: () => {
     if (!get().seatId) set((s) => ({ stance: s.stance === 'crouch' ? 'stand' : 'crouch' }));
   },
   toggleAvatar: () => set((s) => ({ showAvatar: !s.showAvatar })),
-  /** Steps through the given project indices (left → right) from the current one. */
-  cycleCinema: (dir, indices) => {
-    if (!indices.length) return;
-    const at = indices.indexOf(get().cinemaIndex);
-    const next = at < 0 ? 0 : (((at + dir) % indices.length) + indices.length) % indices.length;
-    set({ cinemaIndex: indices[next] });
+  /** Puts a film on the hero screen (automatic programme, guided tour). */
+  showFilm: (cinemaIndex) => {
+    if (cinemaIndex >= 0 && get().cinemaIndex !== cinemaIndex) set({ cinemaIndex });
   },
+  /** Visitor's own choice: steps through the programme of `count` films. */
+  cycleCinema: (dir, count) => set((s) => ({ cinemaIndex: (s.cinemaIndex + dir + count) % count, cinemaChosen: true })),
 }));
 
 /**

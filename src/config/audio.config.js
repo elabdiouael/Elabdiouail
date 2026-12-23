@@ -4,7 +4,7 @@
  */
 export const AUDIO_CONFIG = {
   /** Gallery room tone: procedural impulse response, send level per room. */
-  reverb: { seconds: 1.9, decay: 3.2, wet: { atrium: 0.32, wingA: 0.26, lounge: 0.2, wingB: 0.08 }, lambda: 2 },
+  reverb: { seconds: 1.9, decay: 3.2, wet: { atrium: 0.32, wingA: 0.26, lounge: 0.2, wingB: 0.1, auditorium: 0.05 }, lambda: 2 },
 
   footsteps: {
     gain: 0.5,
@@ -27,7 +27,7 @@ export const AUDIO_CONFIG = {
   /** Room ambience layers, faded by the room the visitor is in. */
   ambience: {
     lambda: 1.5,
-    cinemaHum: { gain: 0.05, freqs: [55, 110.4, 164.6], zones: ['wingB'] },
+    cinemaHum: { gain: 0.05, freqs: [55, 110.4, 164.6], zones: ['auditorium'] },
     courtyard: {
       position: [0, 1.6, -7.6],
       windGain: 0.16,

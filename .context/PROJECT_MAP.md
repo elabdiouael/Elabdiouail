@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-15 18:07 · 31 files · ~14,171 tokens_
+_llm_extractor v3.0 · 2026-12-23 13:25 · 28 files · ~13,279 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 182, js 165, css 61, md 6, json 5, yaml 3, py 3
+**Files:** jsx 196, js 185, css 61, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -17,8 +17,8 @@ _llm_extractor v3.0 · 2026-12-15 18:07 · 31 files · ~14,171 tokens_
 ```
 Elabdiouail/
   .github/workflows/ (3 files omitted)
-  public/ (6 files omitted)
-  scripts/ (8 files omitted)
+  public/ (5 files omitted)
+  scripts/ (12 files omitted)
   src/
     app/
       og.png/ (1 files omitted)
@@ -26,12 +26,8 @@ Elabdiouail/
       page.jsx [sig]
       globals.css [omitted]
       page.module.css [omitted]
-    baking/ (9 files omitted)
+    baking/ (8 files omitted)
     config/
-      atmosphere.config.js
-      audio.config.js
-      decor.config.js
-      doors.config.js
       gi.config.js
       interaction.config.js
       lighting.config.js
@@ -44,9 +40,7 @@ Elabdiouail/
       scene.config.js
       site.config.js
       visitor.config.js
-      assets.config.js [omitted]
-      furniture.config.js [omitted]
-      portfolio2d.config.js [omitted]
+      … +8 files omitted
     data/ (8 files omitted)
     hooks/ (6 files omitted)
     lib/ (18 files omitted)
@@ -94,19 +88,22 @@ Elabdiouail/
       Player/
         CameraController.jsx [sig]
         … +7 files omitted
-      architecture/ (21 files omitted)
+      architecture/ (23 files omitted)
       assets/ (2 files omitted)
       atmosphere/ (6 files omitted)
       audio/ (1 files omitted)
-      core/ (8 files omitted)
+      cinema/ (21 files omitted)
+      core/
+        SnapController.jsx [sig]
+        … +8 files omitted
       decor/ (5 files omitted)
-      exhibits/ (21 files omitted)
+      exhibits/ (26 files omitted)
       exterior/ (11 files omitted)
-      furniture/ (16 files omitted)
+      furniture/ (11 files omitted)
       interactions/ (3 files omitted)
-      lighting/ (22 files omitted)
-      materials/ (6 files omitted)
-      postprocessing/ (1 files omitted)
+      lighting/ (26 files omitted)
+      materials/ (9 files omitted)
+      postprocessing/ (2 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
@@ -133,13 +130,14 @@ A walkable, photoreal contemporary museum built with **Next.js App Router**, **R
 
 ## Floorplan (compact boutique scale, real meters, 1.65 m eye height)
 
-24 × 15 m footprint; wings 8 m wide with 3.8 m ceilings, atrium 4.4 m.
+24 × 15 m footprint; wings 8 m wide with 3.8 m ceilings, atrium 4.4 m, cinema auditorium 5.2 m.
 
 | Zone | Contents |
 |---|---|
 | Atrium | Recessed skylight with sunbeams and dust motes, reception desk with warm LED toe-kick, backlit oak-slat feature wall, sculpture plinths |
-| Wing A — About & Career (warm plaster) | CV header and 6 career plaques as floating frames on pin standoffs with baked drop shadows, skills monolith, reading nook (two armchairs, woven rug, travertine side table, 2700 K lamp) |
-| Wing B — Project Cinema (darker, charcoal plaster + oak slats) | 6 screens, each with a track spot and a baked wall-wash pool, leather benches 3 m in front, lit display niches |
+| Wing A — About & Career (white plaster, oak herringbone) | A slot of skylight grazing the career wall, CV header and career plaques as floating frames, skills monolith, reading nook (two armchairs, woven rug, travertine side table, 2700 K lamp) |
+| Wing B, foyer (ink plaster, oak slats, blue carpet) | Project screens under a luminous ceiling, a real 8 mm projector and film camera on plinths, programme board |
+| Wing B, auditorium | 6.4 m screen, stepped rows of velvet recliners you can sit in, fabric panels with LED seams, star ceiling, curtains, projection booth with a dusty beam; the film on screen lights the room |
 | Lounge | Oak-slat soffit with LED reveal, chairs on a rug, glazing onto a zen courtyard |
 | Courtyard (5 m deep) | Raked basalt gravel, stepping stones, dark rippling water strip, cedar slat screen, swaying instanced bamboo and ferns, warm uplights |
 
@@ -156,13 +154,16 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 ## Rendering & performance design
 
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
-- **No spotlights:** track heads are instanced geometry and their light is a baked additive wall-wash decal; only 2 non-shadow PointLights (nook lamp, reception) and at most 2 RectAreaLight portals (none on Performance). Grounding comes from half-res N8AO plus baked contact-shadow decals.
+- **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
+- **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading; polished floors box-project the probe of their own room, so they mirror it without a second render.
+- **Dynamic resolution:** when a frame takes too long the pixel ratio steps down and climbs back when there is headroom (`AutoQuality`, tunables in `quality.config.js`).
+- **Room culling:** the auditorium and other rooms are skipped when no doorway shows them.
 - **No transmission:** glass is a transparent clearcoat material, so the scene is never rendered twice.
 - **Instancing & merging:** walls are merged per finish and ceilings into 2 meshes; slats, mullions, track rails/heads, coves, wall-washes, door parts, bamboo and contact shadows are one `InstancedMesh` each. Static meshes freeze their matrices.
 - **Triangle budget:** heavy scans are decimated (`simplify` in the fetch script); the courtyard is ~2k triangles; foliage never casts shadows.
-- **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show an animated canvas preview.
-- **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → contrast curve → film grain → vignette.
-- **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); when `public/assets/baked/bake-manifest.json` reports a bake, the runtime mounts the baked shell geometry (lightmap UVs on `uv1`), binds `material.lightMap`, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
+- **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show a title card drawn once, animated by the screen shader (no canvas uploads).
+- **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → film grade (white balance, S-curve, saturation) → film grain → vignette.
+- **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); two layers per group (fixtures, and daylight or cinema screen) that the site tints live. When `public/assets/baked/bake-manifest.json` matches the shell version, the runtime attaches the lightmap UVs and both layers to the procedural meshes, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
 - **Presets:** pixel ratio 1.5 / 1.25 / 1.0; N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. High is the default. The composer uses `multisampling = 0`.
 
 ## Sharing & CI
@@ -298,164 +299,6 @@ const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: fa
 export default function GalleryPage() { … }
 ```
 
-### src/config/atmosphere.config.js
-```js
-export const ATMOSPHERE = {
-  sky: {
-    radius: 220,
-    zenith: '#5f86b8',
-    horizon: '#f2d6ae',
-    ground: '#8f7b66',
-    sunColor: '#ffd59a',
-    sunGlow: 0.6,
-  },
-
-  wind: {
-    strength: 0.06,
-    speed: 1.1,
-    rampHeight: 2.6,
-  },
-
-  courtyard: {
-    gravel: { base: '#3b3835', speck: ['#58534d', '#26231f', '#6b655d'], rakePitch: 0.09, tile: 2.4, textureSize: 512, roughness: 0.95, bumpScale: 1.6 },
-    water: { color: '#0e1417', roughness: 0.04, envMapIntensity: 1.1, fresnel: [0.35, 1.9], slab: [0.9, 0.12, 0.55], slabColor: '#d9ccb4', rippleTile: 2.8, rippleSpeed: [0.012, 0.007], normalScale: 0.12, coping: 0.12 },
-    stoneColor: '#cdbb9b',
-    copingColor: '#34302c',
-    crownColors: ['#2f4a26', '#3b5a2c', '#263d20'],
-    fenceJitter: 0.12,
-    wallColor: '#d9c4a5',
-    cedarColor: '#8a5634',
-    bamboo: { heights: [3.0, 4.3], radius: 0.022, culmColor: '#7b8a4a', leafColor: '#5d7a35', cardsPerCulm: 4, cardSize: [0.9, 1.1], textureSize: 256 },
-    fern: { fronds: 9, length: 0.75, width: 0.32, color: '#4f6d2e' },
-    uplight: { color: '#ffc27a', width: 1.6, height: 3.2, opacity: 0.32, lensRadius: 0.06, lensIntensity: 3 },
-  },
-
-  sound: {
-    masterGain: 0.18,
-    noiseGain: 0.5,
-    noiseCutoff: 520,
-    padGain: 0.08,
-    padFrequencies: [110, 138.59, 164.81, 207.65],
-    breathSeconds: 9,
-    fadeSeconds: 1.6,
-  },
-};
-```
-
-### src/config/audio.config.js
-```js
-export const AUDIO_CONFIG = {
-  reverb: { seconds: 1.9, decay: 3.2, wet: { atrium: 0.32, wingA: 0.26, lounge: 0.2, wingB: 0.08 }, lambda: 2 },
-
-  footsteps: {
-    gain: 0.5,
-    sprintBoost: 1.25,
-    woodAreas: [],
-    surfaces: {
-      limestone_tile: { heel: 130, click: 2600, clickQ: 1.4, body: 0.55, clickGain: 0.6, decay: 0.07, send: 1 },
-      cinema_rug: { heel: 90, click: 520, clickQ: 0.7, body: 0.35, clickGain: 0.25, decay: 0.11, send: 0.15 },
-      rug: { heel: 100, click: 700, clickQ: 0.7, body: 0.4, clickGain: 0.3, decay: 0.1, send: 0.3 },
-      wood_deck: { heel: 170, click: 950, clickQ: 3, body: 0.7, clickGain: 0.45, decay: 0.12, send: 0.7 },
-    },
-  },
-
-  foley: {
-    creak: { gain: 0.22, seconds: 0.45, grains: 7, band: [380, 1400] },
-    click: { gain: 0.14, freq: 3200, seconds: 0.03 },
-  },
-
-  ambience: {
-    lambda: 1.5,
-    cinemaHum: { gain: 0.05, freqs: [55, 110.4, 164.6], zones: ['wingB'] },
-    courtyard: {
-      position: [0, 1.6, -7.6],
-      windGain: 0.16,
-      windCutoff: 650,
-      birdGain: 0.05,
-      birdEvery: [2.5, 7],
-      zones: { lounge: 1, atrium: 0.35 },
-      seatedBoost: 1.8,
-      refDistance: 2.5,
-    },
-    cinemaSeatFocus: 1.6,
-  },
-};
-```
-
-### src/config/decor.config.js
-```js
-export const DECOR = {
-  sign: {
-    w: 1.5, h: 0.36, depth: 0.03, standoff: 0.03, y: 3.22, canvasWidth: 1500,
-    plate: '#2b2622', text: '#f1e8d8', accent: '#c29a62', meta: '#b9ab95', emissive: 0.32,
-    metalness: 0.55, roughness: 0.42,
-  },
-  signs: [
-    { key: 'toWingA', wall: 'atriumWest', along: 4.9, side: 1, tag: 'Wing A', title: 'About & Career', meta: 'Biography · Timeline · Skills' },
-    { key: 'toWingB', wall: 'atriumEast', along: 4.9, side: -1, tag: 'Wing B', title: 'Project Cinema', meta: 'Six video exhibits' },
-    { key: 'toLounge', wall: 'atriumNorth', along: 0, side: 1, tag: 'Lounge', title: 'Courtyard View', meta: 'Zen garden · Reading' },
-    { key: 'fromWingA', wall: 'atriumWest', along: 4.9, side: -1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
-    { key: 'fromWingB', wall: 'atriumEast', along: 4.9, side: 1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
-    { key: 'fromLounge', wall: 'atriumNorth', along: 0, side: -1, tag: 'Atrium', title: 'Reception', meta: 'Entrance · Guided tour' },
-  ],
-
-  frame: { depth: 0.035, border: 0.028, mat: 0.08, standoff: 0.02, canvasWidth: 900, matColor: '#f4efe6' },
-  frameFinishes: {
-    oak: { color: '#8a6440', metalness: 0, roughness: 0.55 },
-    black: { color: '#1f1d1b', metalness: 0.4, roughness: 0.45 },
-    brass: { color: '#a98550', metalness: 0.85, roughness: 0.32 },
-  },
-  artworks: [
-    { key: 'artWingA', wall: 'loungeWest', along: -3.0, side: -1, y: 1.8, w: 1.75, h: 1.2, finish: 'oak', style: 'arches', palette: ['#efe6d6', '#c2643c', '#d9a35c', '#3f5a54'] },
-    { key: 'artLounge', wall: 'loungeEast', along: -2.6, side: -1, y: 1.78, w: 0.95, h: 1.25, finish: 'black', style: 'sun', palette: ['#ece2d0', '#b8553a', '#2f4b5a', '#d6b07a'] },
-    { key: 'artNook', wall: 'southA', along: -10.2, side: -1, y: 1.95, w: 1.1, h: 0.8, finish: 'brass', style: 'bands', palette: ['#f0e8da', '#8f4a32', '#c99a5b', '#2c3a44'] },
-    { key: 'artAtriumW', wall: 'atriumWest', along: 6.95, side: 1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'blocks', palette: ['#efe7d9', '#1e3a5f', '#c8783f', '#e1c38f'] },
-    { key: 'artAtriumE', wall: 'atriumEast', along: 6.95, side: -1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'arches', palette: ['#ede4d3', '#2f5a4a', '#c79a54', '#a24a32'] },
-    { key: 'artWingASouth', wall: 'southA', along: -6.6, side: -1, y: 1.7, w: 0.85, h: 1.1, finish: 'oak', style: 'sun', palette: ['#f1e9dc', '#d08a3a', '#5a3a2c', '#9fb2a4'] },
-  ],
-};
-```
-
-### src/config/doors.config.js
-```js
-export const DOORS_CONFIG = {
-  openRadius: 2.8,
-  lookRadius: 3.2,
-  lookDot: 0.6,
-  closeRadius: 3.8,
-  lookAhead: 3.0,
-  glideSeconds: 0.65,
-
-  leaf: { thickness: 0.04, stile: 0.045, muntin: 0.022, muntinHeights: [0.36, 0.68], band: [0.45, 0.49], overlap: 0.03, gapToWall: 0.035, handleLength: 0.62, handleRadius: 0.012, handleStandoff: 0.05, handleY: 1.05 },
-  frame: { jamb: 0.07, casingDepthExtra: 0.03, threshold: 0.006, casing: 0.06, casingProud: 0.015 },
-  track: { height: 0.09, depth: 0.07, overhang: 0.25, carriage: [0.12, 0.04, 0.03] },
-  sensor: { size: [0.22, 0.035, 0.03], led: 0.012 },
-
-  colors: {
-    metal: '#1b1a18',
-    bronze: '#a88a5c',
-    glass: '#e6eeec',
-    band: '#eef0ee',
-    ledClosed: '#ffb347',
-    ledOpen: '#3ddc97',
-  },
-  glass: { opacity: 0.08, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.9 },
-  frosted: {
-    color: '#edf3f2',
-    opacity: 0.48,
-    roughness: 0.34,
-    metalness: 0.05,
-    envMapIntensity: 1.25,
-    noiseSize: 128,
-    noiseRepeat: 3,
-    noiseScale: 0.18,
-  },
-  band: { opacity: 0.22, roughness: 0.45, flutePitch: 0.022, normalScale: 0.35 },
-
-  sound: { gain: 0.12, seconds: 0.7, hiss: [900, 2600], hum: 96 },
-};
-```
-
 ### src/config/gi.config.js
 ```js
 import { publicUrl } from '@/config/site.config';
@@ -473,19 +316,24 @@ export const GI_CONFIG = {
   },
 
   bake: {
-    resolution: 2048,
-    samples: 128,
-    units: { sun: 1.1, area: 18, spot: 160, point: 55, led: 6 },
+    units: { spot: 170, point: 12.6, sconce: 13, toe: 2.2, cove: 9, foyerScreen: 5 },
     sky: { airDensity: 1.0, dustDensity: 1.2, ozoneDensity: 1.0, strength: 0.35 },
-    spot: { angleDeg: 38, blend: 0.65, color: '#ffd2a1' },
-    led: { color: '#ffc98e', height: 0.04 },
+    daylightMix: { sky: 1, sunBounce: 1 },
+    spot: { angleDeg: 44, blend: 0.8, color: '#ffdfbd' },
+    led: { color: '#ffd8ad', height: 0.04 },
   },
 
   baked: {
     manifestUrl: publicUrl('/assets/baked/bake-manifest.json'),
-    shellVersion: 2,
-    lightMapIntensity: 0.42,
-    fillScale: { hemisphere: 0.3, portals: 0.3, environment: 0.8, sun: 1.0 },
+    shellVersion: 3,
+    gain: { fixtures: 3.6, daylight: 3.9, house: 4.2, film: 3.6 },
+    fixturesTint: '#e9effc',
+    chroma: { museum: 0.55, cinema: 0.65 },
+    relief: 0.55,
+    fillScale: { hemisphere: 0.35, environment: 1, sun: 1 },
+    floorProbe: { intensity: 1 },
+    night: { daylight: '#2c4274', daylightLevel: 0.35, fixtures: 0.52 },
+    sunTint: 0.35,
     disableAOOn: ['high', 'performance'],
   },
 };
@@ -594,6 +442,7 @@ export const LIGHTING_CONFIG = {
     color: '#141518',
     lensColor: '#ffd9ae',
     lensEmissive: 3.2,
+    key: { color: '#ffe2c4', intensity: 26 },
   },
 
   wallWash: {
@@ -608,7 +457,7 @@ export const LIGHTING_CONFIG = {
     },
   },
 
-  cove: { color: '#ffc78a', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
+  cove: { color: '#ffdcb6', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
 
   practicals: {
     nookLamp: { color: '#ffb36b', intensity: 5.5, distance: 4.5, decay: 2 },
@@ -639,7 +488,7 @@ export const LIGHTING_CONFIG = {
   },
 
   adaptation: {
-    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.18 },
+    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.22, auditorium: 1.3 },
     apertures: [{ zone: 'lounge', dir: [0, 0, -1], factor: 0.84, sharpness: 2.5 }],
     seated: { cinema: 1.08, courtyard: 0.92 },
     rateToBright: 2.4,
@@ -648,14 +497,20 @@ export const LIGHTING_CONFIG = {
 
   screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
 
-  probes: { zones: ['atrium', 'lounge', 'wingA'], resolution: 128, height: 1.6, near: 0.05, far: 40, intensity: 0.8, zoneIntensity: { lounge: 0.55 }, fadeSeconds: 0.45, tier: 'high' },
+  probes: {
+    zones: { baked: ['atrium', 'lounge', 'wingA', 'wingB', 'auditorium'], realtime: ['atrium', 'lounge', 'wingA'] },
+    resolution: 256,
+    height: 1.6, near: 0.05, far: 40,
+    intensity: { baked: 1, realtime: 0.8 },
+    zoneIntensity: { baked: {}, realtime: { lounge: 0.55 } },
+    fadeSeconds: 0.45,
+    refreshEvery: 3,
+  },
 
   sconces: {
     mounts: [
-      ['east', 1.6, -1], ['east', -4.4, -1],
-      ['loungeEast', -0.9, 1],
-      ['northB', 5.5, 1], ['northB', 10.6, 1],
-      ['southB', 6.2, -1], ['southB', 11.0, -1],
+      ['atriumEast', 3.3, 1], ['east', 7.3, -1],
+      ['cinemaDivide', 8.62, 1], ['southB', 7.9, -1],
     ],
     y: 2.05,
     radius: 0.045,
@@ -680,7 +535,8 @@ export const MINIMAP_CONFIG = {
     { text: 'ATRIUM', x: 0, z: 1.3 },
     { text: 'LOUNGE', x: 0, z: -4.4 },
     { text: 'CAREER', x: -8, z: -5.4 },
-    { text: 'CINEMA', x: 8, z: -5.4 },
+    { text: 'CINEMA', x: 8, z: -4.4 },
+    { text: 'FOYER', x: 8, z: 4.2 },
   ],
   kindColors: {
     about: '#1e3a8a',
@@ -698,7 +554,7 @@ export const MINIMAP_CONFIG = {
     player: '#b3202a',
     cone: 'rgba(179, 32, 42, 0.16)',
   },
-  darkZones: ['wingB'],
+  darkZones: ['wingB', 'auditorium'],
   wallStroke: 0.22,
 };
 ```
@@ -718,6 +574,7 @@ export const MOOD_CONFIG = {
       sunK: 0.9,
       sky: { zenith: '#4f86c9', horizon: '#dfe9f1', ground: '#8f8576', sunColor: '#fff3df', sunGlow: 0.35 },
       exposureK: 0.95,
+      bakedExposureK: 0.95,
       envK: 1.1,
       hemiK: 1.15,
       glow: 0.0,
@@ -729,6 +586,7 @@ export const MOOD_CONFIG = {
       sunK: 1.0,
       sky: { zenith: '#5f86b8', horizon: '#f2d6ae', ground: '#8f7b66', sunColor: '#ffd59a', sunGlow: 0.6 },
       exposureK: 1.0,
+      bakedExposureK: 1.0,
       envK: 1.0,
       hemiK: 1.0,
       glow: 0.25,
@@ -740,6 +598,7 @@ export const MOOD_CONFIG = {
       sunK: 0.06,
       sky: { zenith: '#0b1426', horizon: '#2b3550', ground: '#1a1a1f', sunColor: '#9fb3e0', sunGlow: 0.05 },
       exposureK: 1.55,
+      bakedExposureK: 1.08,
       envK: 0.5,
       hemiK: 0.6,
       glow: 1.0,
@@ -754,6 +613,9 @@ export const MOOD_CONFIG = {
 const T = 0.3;
 const WING_H = 3.8;
 const ATRIUM_H = 4.4;
+const FOYER_H = 3.4;
+const HALL_H = 5.2;
+const HALL_SPLIT = 2.2;
 
 const DOOR = { height: 2.7, frame: 0.05 };
 const doorOpening = (center, width) => ({
@@ -772,18 +634,20 @@ export const MUSEUM = {
   bounds: { minX: -12, maxX: 12, minZ: -7, maxZ: 8 },
 
   zones: {
-    atrium: { x: [-4, 4], z: [0, 8], h: ATRIUM_H, ceiling: 'light' },
-    lounge: { x: [-4, 4], z: [-7, 0], h: WING_H, ceiling: 'light' },
-    wingA: { x: [-12, -4], z: [-7, 8], h: WING_H, ceiling: 'light' },
-    wingB: { x: [4, 12], z: [-7, 8], h: WING_H, ceiling: 'dark' },
+    atrium: { x: [-4, 4], z: [0, 8], h: ATRIUM_H, ceiling: 'light', floor: 'stone' },
+    lounge: { x: [-4, 4], z: [-7, 0], h: WING_H, ceiling: 'light', floor: 'stone' },
+    wingA: { x: [-12, -4], z: [-7, 8], h: WING_H, ceiling: 'light', floor: 'parquet' },
+    wingB: { x: [4, 12], z: [HALL_SPLIT, 8], h: FOYER_H, ceiling: 'dark', floor: 'carpet' },
+    auditorium: { x: [4, 12], z: [-7, HALL_SPLIT], h: HALL_H, ceiling: 'dark', floor: 'carpet' },
   },
+  cinemaZones: ['wingB', 'auditorium'],
 
   door: DOOR,
   culling: { portalDepth: 0.4, holdFrames: 4, samples: [5, 3] },
   inlays: {
     width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
     runs: [
-      { axis: 'x', at: 4.9, from: -10.6, to: 5.35 },
+      { axis: 'x', at: 4.9, from: -3.85, to: 3.85 },
       { axis: 'z', at: 0, from: 3.85, to: 4.9 },
     ],
   },
@@ -792,34 +656,42 @@ export const MUSEUM = {
     { id: 'door-wing-b', wall: 'atriumEast', center: 4.9, width: 1.8, side: -1 },
     { id: 'door-lounge', wall: 'atriumNorth', center: 0, width: 2.2, side: 1 },
   ],
+  passages: [{ id: 'cinema-curtain', wall: 'cinemaDivide', center: 5.0, width: 1.3, top: 2.55 }],
 
   walls: [
-    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: 'plaster' },
-    { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: WING_H, finish: 'charcoal' },
-    { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: 'plaster' },
-    { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: WING_H, finish: 'charcoal' },
-    { id: 'southA', axis: 'x', at: 8, from: -12, to: -4, h: WING_H, finish: 'plaster' },
-    { id: 'southB', axis: 'x', at: 8, from: 4, to: 12, h: WING_H, finish: 'charcoal' },
-    { id: 'southAtrium', axis: 'x', at: 8, from: -4, to: 4, h: ATRIUM_H, finish: 'concrete' },
+    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
+    { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
+    { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
+    { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: HALL_H, finish: { pos: 'charcoal', neg: 'none' } },
+    { id: 'southA', axis: 'x', at: 8, from: -12, to: -4, h: WING_H, finish: { pos: 'none', neg: 'plaster' } },
+    { id: 'southB', axis: 'x', at: 8, from: 4, to: 12, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
+    { id: 'southAtrium', axis: 'x', at: 8, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'none', neg: 'concrete' } },
     {
       id: 'atriumWest', axis: 'z', at: -4, from: 0, to: 8, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
       openings: [doorOpening(4.9, 1.8)],
     },
     {
-      id: 'atriumEast', axis: 'z', at: 4, from: 0, to: 8, h: ATRIUM_H, finish: { pos: 'charcoal', neg: 'concrete' },
+      id: 'atriumEast', axis: 'z', at: 4, from: 0, to: 8, h: HALL_H, finish: { pos: 'charcoal', neg: 'concrete' },
       openings: [doorOpening(4.9, 1.8)],
     },
     { id: 'loungeWest', axis: 'z', at: -4, from: -7, to: 0, h: WING_H, finish: 'plaster' },
-    { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: WING_H, finish: { pos: 'charcoal', neg: 'plaster' } },
+    { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: HALL_H, finish: { pos: 'charcoal', neg: 'plaster' } },
     {
       id: 'atriumNorth', axis: 'x', at: 0, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
       openings: [doorOpening(0, 2.2)],
+    },
+    {
+      id: 'cinemaDivide', axis: 'x', at: HALL_SPLIT, from: 4, to: 12, h: HALL_H, finish: 'charcoal',
+      openings: [{ from: 4.35, to: 5.65, top: 2.55 }],
     },
   ],
 
   glazing: { z: -7, from: -4, to: 4, h: WING_H, mullionSpacing: 2, mullion: 0.06, frameDepth: 0.12 },
 
-  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+  skylights: [
+    { zone: 'atrium', x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { along: 'x', pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+    { zone: 'wingA', x: [-11.85, -11.1], z: [-6.4, 7.4], wellDepth: 0.75, baffles: { along: 'z', pitch: 0.92, depth: 0.42, thickness: 0.05 } },
+  ],
 
   ceilingDetail: {
     gap: { width: 0.05, depth: 0.006, color: '#191715' },
@@ -894,7 +766,7 @@ export const PLAYER_CONFIG = {
     lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
     career: { label: 'Career & Skills Wing', pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
     courtyard: { label: 'Courtyard Lounge', pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
-    cinema: { label: 'Project Cinema', pos: [6.6, 0.86, 6.4], yaw: -0.7, pitch: -0.02 },
+    cinema: { label: 'Project Cinema', pos: [4.95, 0.86, 1.2], yaw: -0.55, pitch: 0.04 },
   },
   viewPresets: {
     entrance: { pos: [0, 0.86, 7.0], yaw: 0, pitch: -0.03 },
@@ -902,16 +774,18 @@ export const PLAYER_CONFIG = {
     doors: { pos: [0.2, 0.86, 6.8], yaw: -1.1, pitch: -0.02 },
     cv: { pos: [-5.4, 0.86, 4.6], yaw: 0.6, pitch: 0.0 },
     nook: { pos: [-7.2, 0.86, 4.6], yaw: 2.2, pitch: -0.08 },
-    cinema: { pos: [5.4, 0.86, 6.2], yaw: -0.62, pitch: -0.02 },
+    cinema: { pos: [4.95, 0.86, 1.3], yaw: -0.5, pitch: 0.05 },
+    hall: { pos: [8.0, 1.26, 1.7], yaw: 0, pitch: 0.02 },
+    stage: { pos: [10.9, 0.86, -5.4], yaw: 2.55, pitch: 0.06 },
+    foyer: { pos: [4.75, 0.86, 6.4], yaw: -1.0, pitch: -0.02 },
+    foyerBack: { pos: [10.9, 0.86, 6.6], yaw: 0.85, pitch: -0.02 },
     lounge: { pos: [1.1, 0.86, -1.1], yaw: 0.06, pitch: -0.02 },
     courtyard: { pos: [0.3, 0.86, -5.7], yaw: 0, pitch: 0.02 },
-    sofas: { pos: [5.0, 0.86, -5.9], yaw: -2.35, pitch: -0.08 },
     wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
-    seatCinema: { pos: [8.0, 0.86, -1.4], yaw: -Math.PI / 2, pitch: -0.75 },
-    cinemaTable: { pos: [8.9, 0.86, 1.3], yaw: -Math.PI / 2, pitch: -0.95 },
+    seatCinema: { pos: [8.0, 0.86, -2.5], yaw: Math.PI, pitch: -0.45 },
     seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
-    cinemaWest: { pos: [8.6, 0.86, 0.6], yaw: Math.PI / 2 - 0.25, pitch: 0.02 },
+    horse: { pos: [-7.4, 0.86, 2.9], yaw: -1.15, pitch: -0.03 },
   },
 
   walkSpeed: 3.6,
@@ -1001,9 +875,8 @@ export const QUALITY_TIERS = ['performance', 'high', 'ultra'];
 export const QUALITY_CONFIG = {
   defaultPreset: 'high',
   storageKey: 'museum-quality-preset',
-  degradedDpr: 1,
   shadowBakeFrames: 3,
-  auto: { enabled: true, stepAfterDeclines: 2, cooldownMs: 6000, monitorMs: 250, iterations: 12 },
+  auto: { enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75, badWindows: 2, goodWindows: 6, minDpr: 0.7, maxDrop: 0.75, climb: 1.12, ignoreAbove: 0.4 },
 };
 
 export function tierIncluded(presetTier, featureTier) {
@@ -1023,27 +896,37 @@ export const SCENE_CONFIG = {
   albedoCap: '#e2e0da',
 
   colors: {
-    plaster: '#e2d8c6',
-    concrete: '#d2b893',
-    charcoal: '#3a332d',
-    floorStone: '#cfbc9c',
+    plaster: '#e4ded3',
+    concrete: '#cbbfab',
+    charcoal: '#2c2d31',
+    floorStone: '#d3c5ab',
+    parquet: '#a88058',
     oak: '#b98352',
     leather: '#3b2b21',
     steel: '#1d1f23',
     frame: '#8a7458',
-    reveal: '#26241f',
+    reveal: '#0c0b0a',
     ceiling: '#e2ddd4',
-    ceilingDark: '#2e2925',
+    ceilingDark: '#1d1d20',
     accentBlue: '#1E3A8A',
     accentEmerald: '#047857',
     trunk: '#5b4b3d',
   },
 
+  anisotropy: { color: 8, detail: 3, lightmap: 2 },
+
+  renderOrder: { depth: -10, shell: 10 },
+
   materials: {
-    floor: { tile: 3.2, roughness: 0.42, roughnessRange: [0.34, 0.46], jointRoughness: 0.86, normalScale: 0.3, envMapIntensity: 0.95, joint: [1.2, 0.6], jointWidth: 0.004, jointDarken: 0.55, tileVariation: 0.06 },
-    plaster: { tile: 2.6, roughness: 0.96, normalScale: 0.15 },
-    concrete: { tile: 3.2, roughness: 0.88, normalScale: 0.5 },
-    charcoal: { tile: 2.2, roughness: 0.92, normalScale: 0.35, envMapIntensity: 0.55 },
+    floor: { tile: 3.2, roughness: 0.3, roughnessRange: [0.16, 0.3], jointRoughness: 0.8, normalScale: 0.12, envMapIntensity: 0.95, joint: [1.2, 1.2], jointWidth: 0.0025, jointDarken: 0.72, tileVariation: 0.035 },
+    parquet: { tile: 2.4, roughness: 0.62, normalScale: 0.55 },
+    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12, aoMapIntensity: 0.12 },
+    concrete: { tile: 3.2, roughness: 0.86, normalScale: 0.5 },
+    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, aoMapIntensity: 0.45, envMapIntensity: 0.4 },
+    carpet: { tile: 0.42, useAlbedo: false, roughness: 1, normalScale: 1.5, envMapIntensity: 0.15 },
+    acoustic: { tile: 0.7, roughness: 1, normalScale: 0.8, envMapIntensity: 0.15 },
+    velvet: { tile: 0.6, roughness: 0.85, normalScale: 0.6, sheen: 0.6, sheenRoughness: 0.4, envMapIntensity: 0.2 },
+    timber: { tile: 1.4, roughness: 0.5, normalScale: 0.4, envMapIntensity: 0.5 },
     oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5, toneRange: [0.84, 1.06] },
     felt: { color: '#1c1a18', roughness: 1 },
     leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
@@ -1064,8 +947,6 @@ export const SCENE_CONFIG = {
   },
 
   station: {
-    screenW: 2.4,
-    screenH: 1.35,
     centerY: 1.75,
     bezel: 0.03,
     depth: 0.045,
@@ -1077,8 +958,8 @@ export const SCENE_CONFIG = {
     coverGlassOpacity: 0.07,
     coverGlassRoughness: 0.08,
     plaque: { w: 0.42, h: 0.3, y: 1.32, gap: 0.18, tilt: 0.12, depth: 0.018 },
-    slats: { w: 3.4, h: 3.5, slat: 0.045, gap: 0.035, depth: 0.04, standoff: 0.015 },
-    canvas: { width: 1280, height: 720, fps: 14 },
+    slats: { w: 3.4, h: 3.24, slat: 0.045, gap: 0.035, depth: 0.04, standoff: 0.015 },
+    canvas: { width: 1280, height: 720, anisotropy: 8 },
   },
 
   cvHeader: {
@@ -1133,8 +1014,9 @@ export const SCENE_CONFIG = {
     bloomIntensity: 0.26,
     bloomRadius: 0.6,
     bloomLevels: 5,
-    contrast: 0.06,
-    brightness: 0.0,
+    contrast: 0.3,
+    saturation: 1.08,
+    whiteBalance: [0.965, 1.0, 1.05],
     grain: 0.02,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
@@ -1186,15 +1068,14 @@ export const VISITOR_CONFIG = {
     yawLimit: 75 * DEG,
     pitchMin: -25 * DEG,
     pitchMax: 40 * DEG,
-    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, modularSofa: 0.12 },
+    forwardOffset: { sofa: 0.08, armChair: 0.05, loungeChair: 0.1, recliner: 0.06 },
     exitDistance: 0.95,
-    maxProjectDistance: 9,
     slots: ['sofa', 'armChair', 'loungeChair'],
-    zoneContext: { wingB: 'cinema', lounge: 'courtyard' },
+    zoneContext: { auditorium: 'cinema', lounge: 'courtyard' },
     breathing: { amplitude: 0.0035, period: 4.8 },
   },
 
-  cinemaMood: { dim: 0.35, lambda: 2.2, lookLambda: 4 },
+  cinemaMood: { dim: 0.35, lambda: 2.2 },
 
   avatar: {
     modelPath: null,
@@ -1400,6 +1281,21 @@ const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 export function CameraController({ bodyRef }) { … }
 ```
 
+### src/scene/core/SnapController.jsx · signatures only
+```jsx
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { requestViewTeleport } from '@/lib/teleport';
+import { useGameStore } from '@/store/useGameStore';
+
+const SETTLE_FRAMES = 14;
+const IDLE_AFTER = 4;
+
+export function SnapController() { … }
+```
+
 ### src/utils/normalizeAndGroundModel.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -1416,5 +1312,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 394 files — see `[omitted]` in Structure
+- omitted (budget): 432 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

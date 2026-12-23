@@ -1,6 +1,6 @@
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
-import { CINEMA_PROJECTS, facedProjectIndex, getSeat, seatProjects } from '@/scene/interactions/seatRegistry';
+import { CINEMA_PROJECTS, getSeat } from '@/scene/interactions/seatRegistry';
 import { useVisitorStore } from '@/store/useVisitorStore';
 
 const has = (list, code) => Array.isArray(list) && list.includes(code);
@@ -11,13 +11,13 @@ export function sitOnGazedSeat() {
   const visitor = useVisitorStore.getState();
   const seat = getSeat(visitor.gazeSeatId);
   if (!seat || visitor.seatId) return false;
-  visitor.sit(seat.id, seat.context === 'cinema' ? facedProjectIndex(seat) : 0);
+  visitor.sit(seat.id);
   return true;
 }
 
 /**
  * Visitor keys while exploring: sit / stand (E, Space, WASD), crouch (C),
- * avatar (V), and cinema-seat controls (←/→ switch project, Enter watch).
+ * avatar (V), and cinema-seat controls (←/→ switch film, Enter watch).
  * Returns 'consume' to stop further handling, 'pass' otherwise.
  */
 export function handleVisitorKey(code, store) {
@@ -28,8 +28,8 @@ export function handleVisitorKey(code, store) {
   if (visitor.seatId) {
     const seat = getSeat(visitor.seatId);
     if (seat?.context === 'cinema' && visitor.seatStage === 'seated') {
-      if (has(k.cinemaPrev, code)) return visitor.cycleCinema(-1, seatProjects(seat)), 'consume';
-      if (has(k.cinemaNext, code)) return visitor.cycleCinema(1, seatProjects(seat)), 'consume';
+      if (has(k.cinemaPrev, code)) return visitor.cycleCinema(-1, CINEMA_PROJECTS.length), 'consume';
+      if (has(k.cinemaNext, code)) return visitor.cycleCinema(1, CINEMA_PROJECTS.length), 'consume';
       if (has(k.cinemaWatch, code)) {
         store.openInspect(CINEMA_PROJECTS[visitor.cinemaIndex]?.id);
         return 'consume';

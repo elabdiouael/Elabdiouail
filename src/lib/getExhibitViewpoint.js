@@ -10,7 +10,7 @@ export function getExhibitViewpoint(exhibit) {
   const { viewDistance, cameraHeight } = INTERACTION_CONFIG.tour;
   const target = new THREE.Vector3(...exhibit.position);
   const [nx, , nz] = facingNormal(exhibit.rotation || [0, 0, 0]);
-  const distance = viewDistance[exhibit.kind] ?? viewDistance.project;
+  const distance = exhibit.viewDistance ?? viewDistance[exhibit.kind] ?? viewDistance.project;
   const position = new THREE.Vector3(target.x + nx * distance, cameraHeight, target.z + nz * distance);
   return { position, target };
 }

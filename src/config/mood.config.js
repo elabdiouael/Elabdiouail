@@ -2,6 +2,7 @@
  * Time-of-day museum atmospheres, toggled with `L` (HUD pill). Every value is a
  * target the MoodDirector cross-fades to over `crossfadeSeconds`. Multipliers
  * (`*K`) scale the base values in lighting.config / atmosphere.config;
+ * `bakedExposureK` replaces `exposureK` when the light comes from the lightmaps;
  * `glow` (0..1) switches on the evening practicals (coves, wall-wash, sconces,
  * courtyard uplights).
  */
@@ -18,6 +19,7 @@ export const MOOD_CONFIG = {
       sunK: 0.9,
       sky: { zenith: '#4f86c9', horizon: '#dfe9f1', ground: '#8f8576', sunColor: '#fff3df', sunGlow: 0.35 },
       exposureK: 0.95,
+      bakedExposureK: 0.95,
       envK: 1.1,
       hemiK: 1.15,
       glow: 0.0,
@@ -29,6 +31,7 @@ export const MOOD_CONFIG = {
       sunK: 1.0,
       sky: { zenith: '#5f86b8', horizon: '#f2d6ae', ground: '#8f7b66', sunColor: '#ffd59a', sunGlow: 0.6 },
       exposureK: 1.0,
+      bakedExposureK: 1.0,
       envK: 1.0,
       hemiK: 1.0,
       glow: 0.25,
@@ -40,6 +43,7 @@ export const MOOD_CONFIG = {
       sunK: 0.06,
       sky: { zenith: '#0b1426', horizon: '#2b3550', ground: '#1a1a1f', sunColor: '#9fb3e0', sunGlow: 0.05 },
       exposureK: 1.55,
+      bakedExposureK: 1.08,
       envK: 0.5,
       hemiK: 0.6,
       glow: 1.0,

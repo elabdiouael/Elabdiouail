@@ -1,16 +1,14 @@
 import * as THREE from 'three';
+import { CINEMA } from '@/config/cinema.config';
 import { FURNITURE } from '@/config/furniture.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
-import { BAKE_GROUPS, SHELL_NAMES, UV_MODES } from '@/baking/bakeRegistry';
+import { BAKE_GROUPS, SHELL_NAMES } from '@/baking/bakeRegistry';
 import { buildCeilings } from '@/scene/architecture/geometry/buildCeilings';
-import { buildFloor } from '@/scene/architecture/geometry/buildFloor';
+import { buildFloors } from '@/scene/architecture/geometry/buildFloor';
 import { buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
+import { buildHallShell } from '@/scene/cinema/geometry/buildHallShell';
 
-/**
- * Pure (DOM-free) rebuild of the static bakeable shell from the same builders and
- * config the runtime uses: [{ name, group, uvMode, albedo, geometry }], every
- * geometry in WORLD space. Runs in the browser and in Node (export script).
- */
+/** Bodies of the reception desk, skills monolith, lounge console and sculpture plinths. */
 function accentBodies() {
   const { grounding: g, reception: r, skills: k } = SCENE_CONFIG;
   const v = FURNITURE.vignette.console;
@@ -25,35 +23,44 @@ function accentBodies() {
     const bodyH = h - g.toeHeight - g.capHeight;
     const geometry = new THREE.BoxGeometry(w, bodyH, d);
     geometry.translate(pos[0], g.toeHeight + bodyH / 2, pos[2]);
-    return { name, group: 'architecture_accents', uvMode: UV_MODES.box, albedo, geometry };
+    return { name, group: 'architecture_accents', albedo, geometry };
   });
 }
 
+/**
+ * Pure (DOM-free) rebuild of the static bakeable shell from the same builders and
+ * config the runtime uses: [{ name, group, albedo, geometry }], every
+ * geometry in WORLD space. Runs in the browser and in Node (export script).
+ */
 export function buildBakeShell() {
   const { colors } = SCENE_CONFIG;
   const walls = buildWallShell();
   const ceilings = buildCeilings();
+  const hall = buildHallShell();
+  const albedo = { stone: colors.floorStone, parquet: colors.parquet, carpet: CINEMA.colors.carpet };
+  const quad = (name, group, color, geometry) => ({ name, group, albedo: color, geometry });
   const entries = [
-    ...Object.entries(walls.finishes).map(([finish, geometry]) => ({
-      name: SHELL_NAMES.wall(finish), group: 'walls_ceilings', uvMode: UV_MODES.quad, albedo: colors[finish], geometry,
-    })),
-    { name: SHELL_NAMES.reveal, group: 'walls_ceilings', uvMode: UV_MODES.quad, albedo: colors.reveal, geometry: walls.reveal },
-    { name: SHELL_NAMES.ceiling('light'), group: 'walls_ceilings', uvMode: UV_MODES.quad, albedo: colors.ceiling, geometry: ceilings.light },
-    { name: SHELL_NAMES.ceiling('dark'), group: 'walls_ceilings', uvMode: UV_MODES.quad, albedo: colors.ceilingDark, geometry: ceilings.dark },
-    { name: SHELL_NAMES.floor, group: 'floors', uvMode: UV_MODES.quad, albedo: colors.floorStone, geometry: buildFloor() },
+    ...Object.entries(walls.finishes).map(([finish, geometry]) =>
+      quad(SHELL_NAMES.wall(finish), finish === 'charcoal' ? 'cinema' : 'walls_ceilings', colors[finish], geometry)),
+    quad(SHELL_NAMES.ceiling('light'), 'walls_ceilings', colors.ceiling, ceilings.light),
+    quad(SHELL_NAMES.ceiling('dark'), 'cinema', colors.ceilingDark, ceilings.dark),
+    ...buildFloors().map((s) => quad(SHELL_NAMES.floor(s.key), s.key === 'cinema' ? 'cinema' : 'floors', albedo[s.finish], s.geometry)),
+    quad(SHELL_NAMES.hall('tiers'), 'cinema', CINEMA.colors.carpet, hall.tiers),
+    quad(SHELL_NAMES.hall('panels'), 'cinema', CINEMA.colors.fabric, hall.panels),
+    quad(SHELL_NAMES.hall('timber'), 'cinema', CINEMA.colors.timber, hall.timber),
+    quad(SHELL_NAMES.hall('raft'), 'cinema', CINEMA.colors.raft, hall.raft),
     ...accentBodies(),
   ];
   return entries.filter((e) => BAKE_GROUPS.includes(e.group) && e.geometry.index?.count !== 0);
 }
 
-/** THREE.Scene holding the shell meshes (named, with a flat albedo material for the bake). */
+/** THREE.Scene holding named meshes with a flat albedo material each (shell + occluders). */
 export function buildBakeScene(entries = buildBakeShell()) {
   const scene = new THREE.Scene();
   entries.forEach((e) => {
     const material = new THREE.MeshStandardMaterial({ color: e.albedo, roughness: 1, metalness: 0, name: `${e.name}_mat` });
     const mesh = new THREE.Mesh(e.geometry, material);
     mesh.name = e.name;
-    mesh.userData = { bakeGroup: e.group, uvMode: e.uvMode };
     scene.add(mesh);
   });
   return scene;

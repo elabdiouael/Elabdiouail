@@ -10,7 +10,7 @@ import { MUSEUM } from '@/config/museum.config';
  * corners — plus a warm floor-bounce tint on the lower wall third. Uniforms are
  * shared by every material so baked mode can switch it off with one write.
  */
-const MAX_ZONES = 4;
+const MAX_ZONES = 5;
 
 function buildZoneUniforms() {
   const half = MUSEUM.wallThickness / 2;

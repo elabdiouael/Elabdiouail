@@ -16,8 +16,8 @@ export function zoneAt(x, z) {
  */
 export function buildPortals() {
   const { culling } = MUSEUM;
-  const top = MUSEUM.door.height + MUSEUM.door.frame;
-  return MUSEUM.doors.map((d) => {
+  return [...MUSEUM.doors, ...MUSEUM.passages].map((d) => {
+    const top = d.top ?? MUSEUM.door.height + MUSEUM.door.frame;
     const wall = MUSEUM.walls.find((w) => w.id === d.wall);
     const half = d.width / 2;
     const depth = culling.portalDepth;

@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { FURNITURE } from '@/config/furniture.config';
 import { MUSEUM } from '@/config/museum.config';
 import { wallMount } from '@/data/placements';
 
@@ -12,8 +11,8 @@ function wallStrip(mount, localX, localY, localZ, length) {
 }
 
 /**
- * Concealed LED strips (unit-box instance matrices): feature-wall coves, the
- * lounge soffit reveal and the lit display niches in the cinema.
+ * Concealed LED strips (unit-box instance matrices): feature-wall coves and the
+ * lounge soffit reveal (the cinema's strips live in cinema/geometry/ledLayout).
  */
 export function buildCoveStrips() {
   const out = [];
@@ -32,10 +31,5 @@ export function buildCoveStrips() {
   out.push(new THREE.Matrix4().compose(new THREE.Vector3(cx, y, s.z[1] + 0.04), id, new THREE.Vector3(w, STRIP, STRIP)));
   out.push(new THREE.Matrix4().compose(new THREE.Vector3(s.x[0] - 0.04, y, cz), id, new THREE.Vector3(STRIP, STRIP, d)));
   out.push(new THREE.Matrix4().compose(new THREE.Vector3(s.x[1] + 0.04, y, cz), id, new THREE.Vector3(STRIP, STRIP, d)));
-
-  FURNITURE.niches.forEach((n) => {
-    const mount = wallMount(n.wall, n.along, n.side, n.y, 0);
-    out.push(wallStrip(mount, 0, n.h / 2 - 0.03, n.d * 0.6, n.w - 0.08));
-  });
   return out;
 }

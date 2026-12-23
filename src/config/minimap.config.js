@@ -17,7 +17,8 @@ export const MINIMAP_CONFIG = {
     { text: 'ATRIUM', x: 0, z: 1.3 },
     { text: 'LOUNGE', x: 0, z: -4.4 },
     { text: 'CAREER', x: -8, z: -5.4 },
-    { text: 'CINEMA', x: 8, z: -5.4 },
+    { text: 'CINEMA', x: 8, z: -4.4 },
+    { text: 'FOYER', x: 8, z: 4.2 },
   ],
   /** Pin color per exhibit kind (royal blue = biography, emerald = projects). */
   kindColors: {
@@ -37,7 +38,7 @@ export const MINIMAP_CONFIG = {
     cone: 'rgba(179, 32, 42, 0.16)',
   },
   /** Per-zone floor tint key (dark = the charcoal project cinema). */
-  darkZones: ['wingB'],
+  darkZones: ['wingB', 'auditorium'],
   /** Stroke width of the zone outlines, in meters. */
   wallStroke: 0.22,
 };

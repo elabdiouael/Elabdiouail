@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:48:09.251Z",
+  "generatedAt": "2026-12-23T11:24:09.107Z",
   "provider": "Poly Haven (CC0)",
   "hdri": {
     "sky": {
@@ -58,6 +58,36 @@
         "diff": "/assets/textures/brown_leather/brown_leather_diff_1k.jpg",
         "nor_gl": "/assets/textures/brown_leather/brown_leather_nor_gl_1k.jpg",
         "arm": "/assets/textures/brown_leather/brown_leather_arm_1k.jpg"
+      }
+    },
+    "parquet": {
+      "id": "herringbone_parquet",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/herringbone_parquet",
+      "maps": {
+        "diff": "/assets/textures/herringbone_parquet/herringbone_parquet_diff_2k.jpg",
+        "nor_gl": "/assets/textures/herringbone_parquet/herringbone_parquet_nor_gl_2k.jpg",
+        "arm": "/assets/textures/herringbone_parquet/herringbone_parquet_arm_2k.jpg"
+      }
+    },
+    "velvet": {
+      "id": "velour_velvet",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/velour_velvet",
+      "maps": {
+        "diff": "/assets/textures/velour_velvet/velour_velvet_diff_1k.jpg",
+        "nor_gl": "/assets/textures/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+        "arm": "/assets/textures/velour_velvet/velour_velvet_arm_1k.jpg"
+      }
+    },
+    "wool": {
+      "id": "wool_boucle",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/wool_boucle",
+      "maps": {
+        "diff": "/assets/textures/wool_boucle/wool_boucle_diff_1k.jpg",
+        "nor_gl": "/assets/textures/wool_boucle/wool_boucle_nor_gl_1k.jpg",
+        "arm": "/assets/textures/wool_boucle/wool_boucle_arm_1k.jpg"
       }
     }
   },
@@ -222,6 +252,27 @@
       "sizeKb": 287,
       "license": "CC0",
       "source": "https://polyhaven.com/a/rock_07"
+    },
+    "filmProjector": {
+      "id": "filmstrip_projector_8mm",
+      "path": "/assets/models/filmstrip_projector_8mm.glb",
+      "sizeKb": 385,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/filmstrip_projector_8mm"
+    },
+    "filmCamera": {
+      "id": "vintage_video_camera",
+      "path": "/assets/models/vintage_video_camera.glb",
+      "sizeKb": 303,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/vintage_video_camera"
+    },
+    "horse": {
+      "id": "horse_statue_01",
+      "path": "/assets/models/horse_statue_01.glb",
+      "sizeKb": 309,
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/horse_statue_01"
     }
   }
 }

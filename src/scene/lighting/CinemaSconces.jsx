@@ -9,6 +9,7 @@ import { getWallWashTexture } from './lightTextures';
 import { cinemaMood } from './cinemaMood';
 import { MOOD_CONFIG } from '@/config/mood.config';
 import { moodState } from '@/lib/moodState';
+import { selectBakedActive, useLightingStore } from '@/store/useLightingStore';
 
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -46,6 +47,7 @@ function buildSconces(cfg) {
  */
 export function CinemaSconces() {
   const cfg = LIGHTING_CONFIG.sconces;
+  const baked = useLightingStore(selectBakedActive);
   const { body, washes } = useMemo(() => buildSconces(cfg), [cfg]);
   const bodyRef = useRef(null);
   const slotRef = useRef(null);
@@ -81,12 +83,13 @@ export function CinemaSconces() {
       [slotRef.current, body],
       [washRef.current, washes],
     ].forEach(([mesh, list]) => {
+      if (!mesh) return;
       list.forEach((m, i) => mesh.setMatrixAt(i, m));
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
     });
     applied.current = -1;
-  }, [body, washes]);
+  }, [body, washes, baked]);
 
   useFrame(() => {
     const level = Math.round(cinemaMood.level * 100) / 100;
@@ -103,7 +106,7 @@ export function CinemaSconces() {
     <group>
       <instancedMesh ref={bodyRef} args={[res.bodyGeo, res.bodyMat, body.length]} castShadow={false} receiveShadow />
       <instancedMesh ref={slotRef} args={[res.slotGeo, res.slotMat, body.length]} />
-      <instancedMesh ref={washRef} args={[res.washGeo, res.washMat, washes.length]} renderOrder={1} />
+      {!baked && <instancedMesh ref={washRef} args={[res.washGeo, res.washMat, washes.length]} renderOrder={1} />}
     </group>
   );
 }

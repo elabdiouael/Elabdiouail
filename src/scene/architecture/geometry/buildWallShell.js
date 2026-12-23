@@ -41,15 +41,32 @@ export function endExtension(wall, end, half) {
   return tee ? -half : half;
 }
 
+/** Solid cores [cx, cy, cz, w, h, d] of the walls, `inset` behind their faces (light-tight bake occluder). */
+export function buildWallCores(inset) {
+  const half = MUSEUM.wallThickness / 2;
+  return MUSEUM.walls.flatMap((wall) => {
+    const pieces = wallPieces(wall, 0);
+    return pieces.map((p, i) => {
+      const a = p.from - (i === 0 ? endExtension(wall, wall.from, half) : 0) + inset;
+      const b = p.to + (i === pieces.length - 1 ? endExtension(wall, wall.to, half) : 0) - inset;
+      const y0 = p.y0 + (p.base ? 0 : inset);
+      const along = (a + b) / 2;
+      const thick = 2 * (half - inset);
+      const y = (y0 + p.y1) / 2;
+      return wall.axis === 'z' ? [wall.at, y, along, thick, p.y1 - y0, b - a] : [along, y, wall.at, b - a, p.y1 - y0, thick];
+    });
+  });
+}
+
 /**
  * Merges every wall run of the museum into one static geometry per finish
  * (plaster, concrete, charcoal) + the shadow-gap reveal, plus physics colliders.
- * Faces toward +axis get `finish.pos`, faces toward -axis `finish.neg`.
+ * Faces toward +axis get `finish.pos`, faces toward -axis `finish.neg` ('none' = no face).
  */
 export function buildWallShell() {
   const { wallThickness: T, reveal } = MUSEUM;
   const half = T / 2;
-  const builders = { plaster: new QuadBuilder(), concrete: new QuadBuilder(), charcoal: new QuadBuilder() };
+  const builders = { plaster: new QuadBuilder(), concrete: new QuadBuilder(), charcoal: new QuadBuilder(), none: null };
   const revealBuilder = new QuadBuilder();
   const colliders = [];
 
@@ -58,6 +75,7 @@ export function buildWallShell() {
     const neg = builders[finishOf(wall, 'neg')];
     const isZ = wall.axis === 'z';
     const pick = (face) => {
+      if (face === 'py') return null; // wall tops are never seen
       if (isZ) return face === 'nx' ? neg : pos;
       return face === 'nz' ? neg : pos;
     };
@@ -92,6 +110,6 @@ export function buildWallShell() {
     });
   });
 
-  const finishes = Object.fromEntries(Object.entries(builders).map(([k, b]) => [k, b.build()]));
+  const finishes = Object.fromEntries(Object.entries(builders).filter(([, b]) => b).map(([k, b]) => [k, b.build()]));
   return { finishes, reveal: revealBuilder.build(), colliders };
 }

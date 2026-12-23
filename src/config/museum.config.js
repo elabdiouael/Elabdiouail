@@ -3,15 +3,20 @@
  *
  *              zen courtyard (z < -7)
  *   ┌────────┬──── glazing ────┬────────┐ z = -7
- *   │ Wing A │     Lounge      │ Wing B │
- *   │ CV &   ├──── door ───────┤ project│ z = 0
- *   │ career door   Atrium   door cinema│
+ *   │ Wing A │     Lounge      │ audito-│
+ *   │ CV &   ├──── door ───────┤  rium  │ z = 0
+ *   │ career │                 ├curtain─┤ z = +2.2
+ *   │        door   Atrium   door foyer │
  *   └────────┴─ slat feature ──┴────────┘ z = +8
  *  x = -12   -4                4        12
  */
 const T = 0.3;
 const WING_H = 3.8;
 const ATRIUM_H = 4.4;
+/** Project Cinema: a low foyer (compression) opening onto a tall auditorium (release). */
+const FOYER_H = 3.4;
+const HALL_H = 5.2;
+const HALL_SPLIT = 2.2;
 
 /** Automatic sliding doors: clear opening `width` centered at `center` along the wall run. */
 const DOOR = { height: 2.7, frame: 0.05 };
@@ -31,25 +36,28 @@ export const MUSEUM = {
 
   bounds: { minX: -12, maxX: 12, minZ: -7, maxZ: 8 },
 
-  /** Walkable rectangles; `ceiling` picks the ceiling finish of each zone. */
+  /** Walkable rectangles; `ceiling` / `floor` pick the finishes of each zone. */
   zones: {
-    atrium: { x: [-4, 4], z: [0, 8], h: ATRIUM_H, ceiling: 'light' },
-    lounge: { x: [-4, 4], z: [-7, 0], h: WING_H, ceiling: 'light' },
-    wingA: { x: [-12, -4], z: [-7, 8], h: WING_H, ceiling: 'light' },
-    wingB: { x: [4, 12], z: [-7, 8], h: WING_H, ceiling: 'dark' },
+    atrium: { x: [-4, 4], z: [0, 8], h: ATRIUM_H, ceiling: 'light', floor: 'stone' },
+    lounge: { x: [-4, 4], z: [-7, 0], h: WING_H, ceiling: 'light', floor: 'stone' },
+    wingA: { x: [-12, -4], z: [-7, 8], h: WING_H, ceiling: 'light', floor: 'parquet' },
+    wingB: { x: [4, 12], z: [HALL_SPLIT, 8], h: FOYER_H, ceiling: 'dark', floor: 'carpet' },
+    auditorium: { x: [4, 12], z: [-7, HALL_SPLIT], h: HALL_H, ceiling: 'dark', floor: 'carpet' },
   },
+  /** Zones that belong to the Project Cinema (dark finishes, screen-lit bake). */
+  cinemaZones: ['wingB', 'auditorium'],
 
   door: DOOR,
   /** Room portal culling: doorway box half-depth, line-of-sight sample grid [along, up], and frames to keep all rooms visible after (re)baking shadows. */
   culling: { portalDepth: 0.4, holdFrames: 4, samples: [5, 3] },
   /**
    * Recessed brushed-brass guide inlays (twin lines, 2 mm proud): a spine along z
-   * through both wing doors, plus a spur from the reception desk to the spine.
+   * from door to door across the atrium, plus a spur from the reception desk to the spine.
    */
   inlays: {
     width: 0.012, gap: 0.05, height: 0.002, color: '#b8935a',
     runs: [
-      { axis: 'x', at: 4.9, from: -10.6, to: 5.35 }, // stops at the cinema carpet
+      { axis: 'x', at: 4.9, from: -3.85, to: 3.85 },
       { axis: 'z', at: 0, from: 3.85, to: 4.9 },
     ],
   },
@@ -59,43 +67,58 @@ export const MUSEUM = {
     { id: 'door-wing-b', wall: 'atriumEast', center: 4.9, width: 1.8, side: -1 },
     { id: 'door-lounge', wall: 'atriumNorth', center: 0, width: 2.2, side: 1 },
   ],
+  /** Doorways without leaves (velvet-draped light trap between foyer and auditorium). */
+  passages: [{ id: 'cinema-curtain', wall: 'cinemaDivide', center: 5.0, width: 1.3, top: 2.55 }],
 
   /**
    * Wall runs. axis 'z' = wall runs along Z at x = `at`; axis 'x' = along X at z = `at`.
    * `finish` is one surface for both faces, or { pos, neg } for the faces looking
    * toward +axis / -axis. Finishes: plaster (matte white), concrete (warm sand),
-   * charcoal (deep warm plaster for the cinema).
+   * charcoal (deep ink plaster for the cinema), none (never seen: no geometry,
+   * no lightmap texels).
    */
   walls: [
-    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: 'plaster' },
-    { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: WING_H, finish: 'charcoal' },
-    { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: 'plaster' },
-    { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: WING_H, finish: 'charcoal' },
-    { id: 'southA', axis: 'x', at: 8, from: -12, to: -4, h: WING_H, finish: 'plaster' },
-    { id: 'southB', axis: 'x', at: 8, from: 4, to: 12, h: WING_H, finish: 'charcoal' },
-    { id: 'southAtrium', axis: 'x', at: 8, from: -4, to: 4, h: ATRIUM_H, finish: 'concrete' },
+    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
+    { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
+    { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
+    { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: HALL_H, finish: { pos: 'charcoal', neg: 'none' } },
+    { id: 'southA', axis: 'x', at: 8, from: -12, to: -4, h: WING_H, finish: { pos: 'none', neg: 'plaster' } },
+    { id: 'southB', axis: 'x', at: 8, from: 4, to: 12, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
+    { id: 'southAtrium', axis: 'x', at: 8, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'none', neg: 'concrete' } },
     {
       id: 'atriumWest', axis: 'z', at: -4, from: 0, to: 8, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
       openings: [doorOpening(4.9, 1.8)],
     },
     {
-      id: 'atriumEast', axis: 'z', at: 4, from: 0, to: 8, h: ATRIUM_H, finish: { pos: 'charcoal', neg: 'concrete' },
+      id: 'atriumEast', axis: 'z', at: 4, from: 0, to: 8, h: HALL_H, finish: { pos: 'charcoal', neg: 'concrete' },
       openings: [doorOpening(4.9, 1.8)],
     },
     { id: 'loungeWest', axis: 'z', at: -4, from: -7, to: 0, h: WING_H, finish: 'plaster' },
-    { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: WING_H, finish: { pos: 'charcoal', neg: 'plaster' } },
+    { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: HALL_H, finish: { pos: 'charcoal', neg: 'plaster' } },
     {
       id: 'atriumNorth', axis: 'x', at: 0, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
       openings: [doorOpening(0, 2.2)],
+    },
+    {
+      id: 'cinemaDivide', axis: 'x', at: HALL_SPLIT, from: 4, to: 12, h: HALL_H, finish: 'charcoal',
+      openings: [{ from: 4.35, to: 5.65, top: 2.55 }],
     },
   ],
 
   /** Floor-to-ceiling glazing of the lounge, overlooking the zen courtyard. */
   glazing: { z: -7, from: -4, to: 4, h: WING_H, mullionSpacing: 2, mullion: 0.06, frameDepth: 0.12 },
 
-  /** Recessed atrium skylight, offset so the sun pool lands on the reception desk. */
-  /** Recessed atrium skylight; `baffles` = vertical louver fins striping the sun pool. */
-  skylight: { x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+  /**
+   * Recessed skylights: a rectangle cut in the zone's ceiling with a deep plaster
+   * well. `baffles` = louver fins across the well (`along` = axis they repeat on)
+   * that stripe the sun pool below.
+   * - atrium: offset so the sun pool lands on the reception desk;
+   * - wingA: a slot of daylight grazing the whole career wall.
+   */
+  skylights: [
+    { zone: 'atrium', x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { along: 'x', pitch: 0.32, depth: 0.34, thickness: 0.025 } },
+    { zone: 'wingA', x: [-11.85, -11.1], z: [-6.4, 7.4], wellDepth: 0.75, baffles: { along: 'z', pitch: 0.92, depth: 0.42, thickness: 0.05 } },
+  ],
 
   /** Ceiling perimeter shadow gaps + linear ventilation slots (center x/z, length, axis). */
   ceilingDetail: {

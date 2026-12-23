@@ -9,7 +9,7 @@ const zoneAt = (x, z) =>
 
 /** Everything a track head is aimed at: wall exhibits + sculpture plinths. */
 function litTargets() {
-  const wall = [...PROJECTS, CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT].map((e) => ({
+  const wall = [...PROJECTS.filter((p) => !p.hero), CV_HEADER_EXHIBIT, ...TIMELINE_EXHIBITS, SKILLS_EXHIBIT].map((e) => ({
     key: e.id,
     target: e.position,
     normal: facingNormal(e.rotation),

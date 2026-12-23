@@ -24,18 +24,13 @@ export const FURNITURE = {
     { key: 'calatheaW', slot: 'plantCalathea', height: 0.55, pos: [-3.35, 0, 7.3], rotY: 0.6, shadow: [0.7, 0.7], planter: 'terracotta' },
     { key: 'calatheaE', slot: 'plantCalathea', height: 0.55, pos: [3.35, 0, 7.3], rotY: 2.1, shadow: [0.7, 0.7], planter: 'terracotta' },
 
-    // Cinema: black leather sofas ~2.7 m from the screen each one faces, with side tables
-    // Cinema screening lounge: the modular L-sofa is procedural (cinemaLounge below);
-    // two accent armchairs face the west screens, a low table + ottoman serve the sofa.
-    { key: 'armCinemaGallery', slot: 'armChair', height: 0.9, pos: [6.3, 0, -3.3], rotY: -PI / 2 - 0.2, shadow: [0.95, 0.95] },
-    { key: 'armCinemaOrbit', slot: 'armChair', height: 0.9, pos: [6.3, 0, 3.9], rotY: -PI / 2 + 0.35, shadow: [0.95, 0.95] },
-    { key: 'cinemaTable', slot: 'coffeeTable', height: 0.38, pos: [9.95, 0, 1.25], rotY: 0, shadow: [0.8, 1.4] },
-    // Table top: x 9.66–10.24, z 0.66–1.84 at y 0.38. Props stay inside it.
-    { key: 'cinemaTeaSet', slot: 'teaSet', height: 0.1, pos: [9.95, 0.38, 1.42], rotY: PI / 2 },
-    { key: 'cinemaBooks', slot: 'books', height: 0.1, pos: [10.1, 0.38, 0.86], rotY: PI / 2 },
-    { key: 'cinemaOttoman', slot: 'ottoman', height: 0.42, pos: [10.55, 0, 3.35], rotY: 0.3, shadow: [0.6, 0.6] },
-    { key: 'plantCinemaSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
-    { key: 'plantCinemaSW', slot: 'plantBushy', height: 1.7, pos: [4.75, 0, 7.3], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
+    // Cinema foyer: two armchairs under the luminous ceiling, planting in the corners
+    { key: 'armFoyerL', slot: 'armChair', height: 0.9, pos: [7.35, 0, 5.1], rotY: 0.95, shadow: [0.95, 0.95] },
+    { key: 'armFoyerR', slot: 'armChair', height: 0.9, pos: [8.75, 0, 5.1], rotY: -0.95, shadow: [0.95, 0.95] },
+    { key: 'foyerTable', slot: 'roundTable', height: 0.4, pos: [8.05, 0, 5.62], rotY: 0, shadow: [0.8, 0.8] },
+    { key: 'foyerTeaSet', slot: 'teaSet', height: 0.1, pos: [8.05, 0.4, 5.62], rotY: 0.6 },
+    { key: 'plantFoyerSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
+    { key: 'plantFoyerSW', slot: 'plantBushy', height: 1.7, pos: [4.7, 0, 7.35], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
     // Wing A: a sofa and round marble table facing the career timeline
     { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-9.3, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
     { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-10.55, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
@@ -53,38 +48,6 @@ export const FURNITURE = {
     { key: 'sideboardLPlant', slot: 'succulent', height: 0.28, pos: [3.55, 0.7, -1.9], rotY: 0.9 },
   ],
 
-  /**
-   * Cinema screening lounge: one modular upholstered L-sofa built from sections.
-   * Each section: center [x, z], length along its back, rotY (facing; 0 = +Z),
-   * arms at its local -x / +x ends. `seats` are sit anchors (pos = cushion center).
-   */
-  cinemaLounge: {
-    fabric: { color: '#6e6258', roughness: 0.92, sheen: 0.8, sheenRoughness: 0.55, sheenColor: '#d8c8b8' },
-    plinth: { color: '#1d1a17', height: 0.1, inset: 0.05 },
-    pillowColors: ['#b68a5c', '#3f4a55', '#cdbfa8'],
-    depth: 0.98,
-    seatHeight: 0.43,
-    cushionThickness: 0.17,
-    backHeight: 0.82,
-    backThickness: 0.24,
-    armWidth: 0.2,
-    armHeight: 0.62,
-    radius: 0.05,
-    sections: [
-      { key: 'main', center: [8.28, 1.4], length: 3.0, rotY: PI / 2, armLeft: true, armRight: false },
-      { key: 'return', center: [9.0, -0.55], length: 2.4, rotY: 0, armLeft: false, armRight: true },
-    ],
-    seats: [
-      { key: 'loungeMainA', pos: [8.3, 0, 0.45], rotY: PI / 2 },
-      { key: 'loungeMainB', pos: [8.3, 0, 1.45], rotY: PI / 2 },
-      { key: 'loungeMainC', pos: [8.3, 0, 2.4], rotY: PI / 2 },
-      { key: 'loungeReturn', pos: [9.6, 0, -0.5], rotY: 0 },
-    ],
-  },
-
-  /** Cinema control tablet on the screening-lounge coffee table. */
-  cinemaTablet: { pos: [9.82, 0.38, 0.88], rotY: -PI / 2, size: [0.3, 0.21], thickness: 0.008, bezel: 0.01, emissive: 1.4, canvas: [768, 538] },
-
   /** Sculpted planters: tapered body (lathe), rolled lip and dark soil. */
   planters: {
     terracotta: { radiusTop: 0.27, radiusBottom: 0.2, height: 0.5, color: '#a5583a', roughness: 0.85 },
@@ -97,8 +60,6 @@ export const FURNITURE = {
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
     { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
-    // Cinema: deep charcoal wool carpet under the sofas (quiets the bright stone in the dark hall)
-    { key: 'cinema', center: [8.2, 0.2], size: [5.4, 11.0], rotY: 0, textureSize: 1024, palette: ['#3b3430', '#2a2420', '#7a6048'] },
   ],
   rugThickness: 0.012,
 
@@ -119,7 +80,8 @@ export const FURNITURE = {
   /**
    * Fluted travertine plinths carrying sculptural objects; `lightFrom` = side the track
    * head lights them from. Each has an angled museum label and an oak-slat backdrop
-   * on the wall behind (`backdrop.wall` / `along` / `side`).
+   * on the wall behind (`backdrop.wall` / `along` / `side`). `labelAt` = label stand offset [x, z] when
+   * the default spot (outer side) is taken by a wall.
    */
   plinths: [
     {
@@ -131,6 +93,20 @@ export const FURNITURE = {
       key: 'vase', pos: [3.0, 0, 1.0], size: [0.44, 0.9, 0.44], lightFrom: [0, 0, 1], object: { slot: 'vaseA', height: 0.46, rotY: 0 },
       label: { title: 'Glazed Vessel', meta: 'Ceramic scan · CC0' },
       backdrop: { wall: 'atriumNorth', along: 3.0, side: 1, w: 1.25, h: 2.5 },
+    },
+    {
+      key: 'horse', pos: [-4.75, 0, 1.6], size: [0.5, 0.95, 0.5], lightFrom: [-1, 0, 0], object: { slot: 'horse', height: 0.62, rotY: -Math.PI / 2 - 0.35 },
+      label: { title: 'Bronze Horse', meta: 'Photogrammetry scan · CC0' }, labelAt: [-0.12, 0.62],
+      backdrop: { wall: 'atriumWest', along: 1.6, side: -1, w: 1.25, h: 2.5 },
+    },
+    // Cinema foyer: a century of moving pictures, either side of the auditorium curtain
+    {
+      key: 'projector', pos: [6.05, 0, 2.95], size: [0.46, 1.0, 0.46], lightFrom: [0, 0, 1], object: { slot: 'filmProjector', height: 0.42, rotY: 0.5 },
+      label: { title: '8 mm Projector', meta: 'Home cinema · 1950s' }, labelAt: [0.0, 0.42],
+    },
+    {
+      key: 'filmCamera', pos: [11.3, 0, 3.05], size: [0.46, 1.0, 0.46], lightFrom: [0, 0, 1], object: { slot: 'filmCamera', height: 0.3, rotY: -0.7 },
+      label: { title: 'Video Camera', meta: 'Tape era · 1980s' }, labelAt: [0.0, 0.42],
     },
   ],
   plinthColor: '#d9c7a8',
@@ -153,10 +129,4 @@ export const FURNITURE = {
     vessel: { slot: 'vaseB', height: 0.34 },
     lamp: { pos: [-3.55, 0, -1.25], height: 1.62, shadeRadius: [0.16, 0.2], shadeHeight: 0.3, color: '#f3e6cf', glow: '#ffc684', glowIntensity: 2.2 },
   },
-
-  /** Lit oak display niches flanking the hero screen in the cinema (shadow boxes). */
-  niches: [
-    { key: 'nicheW', wall: 'northB', along: 5.1, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseB', height: 0.4 } },
-    { key: 'nicheE', wall: 'northB', along: 10.9, side: 1, y: 1.4, w: 0.62, h: 0.9, d: 0.28, object: { slot: 'vaseA', height: 0.44 } },
-  ],
 };

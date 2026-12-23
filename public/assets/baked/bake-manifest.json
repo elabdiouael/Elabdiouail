@@ -1,98 +1,168 @@
 {
   "status": "baked",
-  "version": 1,
-  "generatedAt": "2026-12-11T10:56:52.894347+00:00",
+  "version": 2,
+  "shellVersion": 3,
+  "generatedAt": "2026-12-23T12:50:27+00:00",
   "blender": "5.3.1",
-  "device": "ONEAPI",
-  "samples": 512,
-  "resolution": 4096,
-  "shell": "museum-shell-baked.glb",
-  "lightmapUv": 1,
-  "colorSpace": "srgb",
+  "samples": 32,
+  "resolution": 2048,
+  "uvs": "lightmap-uvs.bin",
+  "logRange": 300,
   "groups": {
     "walls_ceilings": {
-      "file": "lightmaps/walls_ceilings.webp",
-      "encodeScale": 8.4694,
-      "denoised": "reused",
-      "meshes": [
-        "shell_ceiling_dark",
-        "shell_ceiling_light",
-        "shell_reveal",
-        "shell_walls_charcoal",
-        "shell_walls_concrete",
-        "shell_walls_plaster"
+      "layers": [
+        {
+          "file": "lightmaps/walls_ceilings-a.webp",
+          "encodeScale": 2.5
+        },
+        {
+          "file": "lightmaps/walls_ceilings-b.webp",
+          "encodeScale": 2.21875
+        }
       ]
     },
     "floors": {
-      "file": "lightmaps/floors.webp",
-      "encodeScale": 8.0685,
-      "denoised": "reused",
-      "meshes": [
-        "shell_floor_main"
+      "layers": [
+        {
+          "file": "lightmaps/floors-a.webp",
+          "encodeScale": 2.5
+        },
+        {
+          "file": "lightmaps/floors-b.webp",
+          "encodeScale": 2.4012022018432617
+        }
       ]
     },
     "architecture_accents": {
-      "file": "lightmaps/architecture_accents.webp",
-      "encodeScale": 17.38333511352539,
-      "denoised": "guided-bilateral",
-      "meshes": [
-        "shell_console_lounge",
-        "shell_desk_reception",
-        "shell_monolith_skills",
-        "shell_plinth_bust",
-        "shell_plinth_vase"
+      "layers": [
+        {
+          "file": "lightmaps/architecture_accents-a.webp",
+          "encodeScale": 2.5
+        },
+        {
+          "file": "lightmaps/architecture_accents-b.webp",
+          "encodeScale": 0.34624218940734863
+        }
+      ]
+    },
+    "cinema": {
+      "layers": [
+        {
+          "file": "lightmaps/cinema-a.webp",
+          "encodeScale": 2.5
+        },
+        {
+          "file": "lightmaps/cinema-b.webp",
+          "encodeScale": 0.3521571457386017
+        }
       ]
     }
   },
   "meshes": {
     "shell_walls_plaster": {
       "group": "walls_ceilings",
-      "uvMode": "quad"
+      "offset": 1052,
+      "count": 84
     },
     "shell_walls_concrete": {
       "group": "walls_ceilings",
-      "uvMode": "quad"
+      "offset": 940,
+      "count": 112
     },
     "shell_walls_charcoal": {
-      "group": "walls_ceilings",
-      "uvMode": "quad"
-    },
-    "shell_reveal": {
-      "group": "walls_ceilings",
-      "uvMode": "quad"
+      "group": "cinema",
+      "offset": 792,
+      "count": 148
     },
     "shell_ceiling_light": {
       "group": "walls_ceilings",
-      "uvMode": "quad"
+      "offset": 40,
+      "count": 180
     },
     "shell_ceiling_dark": {
-      "group": "walls_ceilings",
-      "uvMode": "quad"
+      "group": "cinema",
+      "offset": 0,
+      "count": 40
     },
-    "shell_floor_main": {
+    "shell_floor_atrium": {
       "group": "floors",
-      "uvMode": "quad"
+      "offset": 268,
+      "count": 4
+    },
+    "shell_floor_lounge": {
+      "group": "floors",
+      "offset": 280,
+      "count": 4
+    },
+    "shell_floor_wingA": {
+      "group": "floors",
+      "offset": 284,
+      "count": 4
+    },
+    "shell_floor_cinema": {
+      "group": "cinema",
+      "offset": 272,
+      "count": 8
+    },
+    "shell_hall_tiers": {
+      "group": "cinema",
+      "offset": 552,
+      "count": 80
+    },
+    "shell_hall_panels": {
+      "group": "cinema",
+      "offset": 288,
+      "count": 240
+    },
+    "shell_hall_timber": {
+      "group": "cinema",
+      "offset": 632,
+      "count": 16
+    },
+    "shell_hall_raft": {
+      "group": "cinema",
+      "offset": 528,
+      "count": 24
     },
     "shell_desk_reception": {
       "group": "architecture_accents",
-      "uvMode": "box"
+      "offset": 244,
+      "count": 24
     },
     "shell_monolith_skills": {
       "group": "architecture_accents",
-      "uvMode": "box"
+      "offset": 648,
+      "count": 24
     },
     "shell_console_lounge": {
       "group": "architecture_accents",
-      "uvMode": "box"
+      "offset": 220,
+      "count": 24
     },
     "shell_plinth_bust": {
       "group": "architecture_accents",
-      "uvMode": "box"
+      "offset": 672,
+      "count": 24
     },
     "shell_plinth_vase": {
       "group": "architecture_accents",
-      "uvMode": "box"
+      "offset": 768,
+      "count": 24
+    },
+    "shell_plinth_horse": {
+      "group": "architecture_accents",
+      "offset": 720,
+      "count": 24
+    },
+    "shell_plinth_projector": {
+      "group": "architecture_accents",
+      "offset": 744,
+      "count": 24
+    },
+    "shell_plinth_filmCamera": {
+      "group": "architecture_accents",
+      "offset": 696,
+      "count": 24
     }
-  },
-  "shellVersion": 2
+  }
 }

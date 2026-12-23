@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
-import { GUIDED_PHASES as GUIDED, guidedExhibit } from '@/lib/guidedTarget';
+import { GUIDED_PHASES as GUIDED, guidedExhibit, setInspectOrigin } from '@/lib/guidedTarget';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
-import { clampWalkableXZ } from '@/lib/walkableArea';
+import { clampWalkableXZ, floorHeightAt } from '@/lib/walkableArea';
+import { zoneAt } from '@/scene/visibility/zoneGraph';
 
 const { damp } = THREE.MathUtils;
 
@@ -12,12 +13,13 @@ const { damp } = THREE.MathUtils;
 export function handlePhaseChange(prev, phase, { camera, bodyRef, look, s }) {
   if (GUIDED.has(phase) && !GUIDED.has(prev)) {
     releaseGalleryPointerLock();
+    setInspectOrigin(phase === 'inspect' ? zoneAt(camera.position.x, camera.position.z) : null);
     s.v.set(0, 0, -1).applyQuaternion(camera.quaternion);
     s.lookAt.copy(camera.position).addScaledVector(s.v, 3.5);
   } else if (GUIDED.has(prev) && phase === 'explore') {
     // Hand control back: drop the body where the camera is, keep its heading.
     const [x, z] = clampWalkableXZ(camera.position.x, camera.position.z);
-    bodyRef.current?.setTranslation({ x, y: PLAYER_CONFIG.standingBodyY, z }, true);
+    bodyRef.current?.setTranslation({ x, y: floorHeightAt(x, z) + PLAYER_CONFIG.standingBodyY, z }, true);
     bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);
     s.euler.setFromQuaternion(camera.quaternion, 'YXZ');
     look.yaw.current = look.targetYaw.current = s.euler.y;
