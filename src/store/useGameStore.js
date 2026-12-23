@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
+import { ROBOT } from '@/config/robot.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
 import { requestExhibitTeleport } from '@/lib/teleport';
@@ -26,6 +27,8 @@ export const useGameStore = create((set, get) => ({
   /** Exhibit whose theater / CV modal is open (phase 'inspect'). */
   inspectId: null,
   phaseBeforeInspect: 'explore',
+  /** Where closing the robot's dialog (phase 'robot') returns to. */
+  phaseBeforeRobot: 'explore',
   showPerf: false,
   soundOn: false,
   /** Exhibit a 2D → 3D deep link lands in front of (shown on the start screen). */
@@ -149,7 +152,20 @@ export const useGameStore = create((set, get) => ({
     return true;
   },
 
+  /** Talk to the robot companion: movement stops and the cursor is free for its dialog. */
+  openRobot: () => {
+    const { phase } = get();
+    if (phase !== 'explore' && phase !== 'tour') return;
+    set({ phase: 'robot', phaseBeforeRobot: phase });
+    releaseGalleryPointerLock();
+  },
+
+  closeRobot: () => {
+    if (get().phase === 'robot') set({ phase: get().phaseBeforeRobot });
+  },
+
   openInspect: (id) => {
+    if (id === ROBOT.id) return void get().openRobot();
     const { phase, inspectId } = get();
     if (!id || inspectId === id) return;
     const from = phase === 'inspect' ? get().phaseBeforeInspect : phase;

@@ -1,0 +1,142 @@
+/* Zelli's sheet of paper: ruled lines, blue ink. The rule pitch and the text line height must match. */
+.desk {
+  --rule: 30px;
+  --ink: #1e3a8a;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: var(--color-surface-chip);
+}
+
+.sheet {
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  color: var(--color-ink-primary);
+  background: #fbf7ec;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(60, 48, 24, 0.2), 0 14px 30px -16px rgba(60, 48, 24, 0.45);
+  transform-origin: 50% 0;
+  animation: unfold 520ms var(--ease-out-expo) both;
+}
+
+.sheet[data-sending] {
+  transform: perspective(900px) rotateX(-58deg) scale(0.86);
+  opacity: 0.65;
+  transition: transform 700ms var(--ease-out-expo), opacity 700ms ease;
+  animation: none;
+}
+
+.dear {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.order {
+  margin-top: var(--space-2);
+}
+
+.field {
+  margin-top: var(--space-4);
+}
+
+.field label,
+.options legend {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.line,
+.ruled {
+  display: block;
+  width: 100%;
+  padding: 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.line {
+  height: 40px;
+  border-bottom: 1px solid rgba(30, 58, 138, 0.42);
+}
+
+.ruled {
+  min-height: calc(var(--rule) * 3);
+  line-height: var(--rule);
+  resize: vertical;
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgba(30, 58, 138, 0.32) calc(var(--rule) - 1px) var(--rule));
+  background-attachment: local;
+}
+
+.line:focus-visible,
+.ruled:focus-visible {
+  outline: 2px solid var(--color-accent-emerald);
+  outline-offset: 3px;
+}
+
+.line[aria-invalid] {
+  border-color: #a3222e;
+}
+
+.error {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: #a3222e;
+}
+
+.options {
+  margin-top: var(--space-4);
+  border: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-emerald);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.send {
+  width: 100%;
+  height: 48px;
+  margin-top: var(--space-6);
+  font-weight: 600;
+  color: var(--color-ink-inverse);
+  background: var(--color-accent-emerald);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.send:hover {
+  background: var(--color-accent-emerald-hover);
+}
+
+.send:disabled {
+  cursor: progress;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-70deg);
+  }
+}

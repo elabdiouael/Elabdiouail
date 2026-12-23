@@ -4,12 +4,13 @@ import { patchMaterial } from './patchMaterial';
 /**
  * One gallery spotlight evaluated only by the object it is aimed at (a sculpture
  * under its track head): full diffuse + GGX highlight, at zero cost for every
- * other material in the museum. `position` is in world space.
+ * other material in the museum. `position` is in world space. A Vector3 / Color
+ * passed in is used live, so a moving object can carry its light along.
  */
 export function attachKeyLight(mat, { position, color, intensity }) {
   const uniforms = {
-    uKeyPosition: { value: new THREE.Vector3(...position) },
-    uKeyColor: { value: new THREE.Color(color).multiplyScalar(intensity) },
+    uKeyPosition: { value: position.isVector3 ? position : new THREE.Vector3(...position) },
+    uKeyColor: { value: color.isColor ? color : new THREE.Color(color).multiplyScalar(intensity) },
   };
   return patchMaterial(mat, 'key', (shader) => {
     Object.assign(shader.uniforms, uniforms);

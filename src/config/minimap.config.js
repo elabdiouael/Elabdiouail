@@ -10,6 +10,8 @@ export const MINIMAP_CONFIG = {
   cornerWidth: 208,
   /** Player arrow size and the facing cone, in meters. */
   arrow: { size: 0.9, coneLength: 3.4, coneHalfAngle: 0.5 },
+  /** Dot of the robot companion, in meters. */
+  robotRadius: 0.26,
   /** Pin radius in meters (corner widget / full overlay). */
   pinRadius: { corner: 0.32, overlay: 0.42 },
   /** Room labels drawn on the plan (world x, z). */
@@ -35,6 +37,7 @@ export const MINIMAP_CONFIG = {
     wall: '#2b2a28',
     label: '#8a8378',
     player: '#b3202a',
+    robot: '#047857',
     cone: 'rgba(179, 32, 42, 0.16)',
   },
   /** Per-zone floor tint key (dark = the charcoal project cinema). */

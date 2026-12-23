@@ -1,0 +1,21 @@
+/** Who the robot is and the lines it says on its own while following the visitor. */
+export const ROBOT_NAME = 'Zelli';
+
+export const GREETING = `Salam! I'm ${ROBOT_NAME}, the museum's guide. I'll walk with you. Ask me anything you like.`;
+
+export const FIRST_MESSAGE =
+  `Salam! I'm ${ROBOT_NAME}. Ask me anything about Ouael, his projects or this museum, in English, français, darija or العربية. I can also take your website order, or carry a letter to him.`;
+
+/** Said once, the first time the visitor enters each room. */
+export const ROOM_LINES = {
+  lounge: 'The courtyard lounge. Try a chair: look at it and press E.',
+  wingA: 'The career wing. Every plaque on the long wall is a step of the journey.',
+  wingB: 'The cinema foyer. Five projects here, and the big screen behind the curtain.',
+  auditorium: 'Take a seat, then use the arrow keys to change the film.',
+};
+
+/** One-tap questions under an empty conversation. */
+export const SUGGESTIONS = ['Who is Ouael?', 'Show me the best project', 'I want a website', 'Wach kay3ref Docker?'];
+
+/** Room names sent along with a question, so "what is this?" makes sense. */
+export const ROOM_NAMES = { atrium: 'Atrium', lounge: 'Courtyard lounge', wingA: 'Career wing', wingB: 'Cinema foyer', auditorium: 'Cinema auditorium' };

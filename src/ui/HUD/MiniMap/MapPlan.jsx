@@ -3,6 +3,7 @@
 import { MINIMAP_CONFIG as MAP } from '@/config/minimap.config';
 import { MUSEUM } from '@/config/museum.config';
 import { ALL_EXHIBITS } from '@/data/exhibitRegistry';
+import { robotPose } from '@/lib/robot/robotPose';
 import { usePoseMarker } from '@/ui/HUD/MiniMap/usePoseMarker';
 import { MapPin } from '@/ui/HUD/MiniMap/MapPin';
 import styles from '@/ui/HUD/MiniMap/MiniMap.module.css';
@@ -22,6 +23,7 @@ const ARROW = `M0 ${-s * 0.6} L${s * 0.42} ${s * 0.45} L0 ${s * 0.2} L${-s * 0.4
  */
 export function MapPlan({ variant = 'corner', onPick, onHover, hoveredId }) {
   const markerRef = usePoseMarker(true);
+  const robotRef = usePoseMarker(true, robotPose);
   const pinRadius = MAP.pinRadius[variant];
   return (
     <svg className={styles.plan} viewBox={MAP.viewBox.join(' ')} role={onPick ? 'group' : 'img'} aria-label="Museum floor plan">
@@ -53,6 +55,7 @@ export function MapPlan({ variant = 'corner', onPick, onHover, hoveredId }) {
           onHover={onHover}
         />
       ))}
+      <circle ref={robotRef} className={styles.marker} style={{ opacity: 0 }} r={MAP.robotRadius} fill={MAP.colors.robot} />
       <g ref={markerRef} className={styles.marker} style={{ opacity: 0 }}>
         <path d={CONE} fill={MAP.colors.cone} />
         <path d={ARROW} fill={MAP.colors.player} />

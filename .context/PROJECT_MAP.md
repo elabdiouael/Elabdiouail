@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-23 13:25 · 28 files · ~13,279 tokens_
+_llm_extractor v3.0 · 2026-12-23 14:12 · 32 files · ~13,958 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** jsx 196, js 185, css 61, md 6, py 5, json 4, yaml 3
+**Files:** js 218, jsx 212, css 68, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -21,6 +21,11 @@ Elabdiouail/
   scripts/ (12 files omitted)
   src/
     app/
+      api/
+        contact/
+          route.server.js [sig]
+        robot/
+          route.server.js [sig]
       og.png/ (1 files omitted)
       layout.jsx
       page.jsx [sig]
@@ -28,22 +33,33 @@ Elabdiouail/
       page.module.css [omitted]
     baking/ (8 files omitted)
     config/
-      gi.config.js
-      interaction.config.js
-      lighting.config.js
       minimap.config.js
       mood.config.js
       museum.config.js
       og.config.js
       player.config.js
       quality.config.js
+      robot.config.js
       scene.config.js
+      server.config.js
       site.config.js
       visitor.config.js
+      … +11 files omitted
+    data/
+      robot/
+        services.js
+        … +6 files omitted
       … +8 files omitted
-    data/ (8 files omitted)
     hooks/ (6 files omitted)
-    lib/ (18 files omitted)
+    lib/
+      audio/ (4 files omitted)
+      robot/ (8 files omitted)
+      server/
+        guard.js [sig]
+        claude.js [omitted]
+        mailer.js [omitted]
+        robotPrompt.js [omitted]
+      … +14 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -104,13 +120,22 @@ Elabdiouail/
       lighting/ (26 files omitted)
       materials/ (9 files omitted)
       postprocessing/ (2 files omitted)
+      robot/ (12 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (6 files omitted)
-    ui/ (52 files omitted)
+    store/ (7 files omitted)
+    ui/
+      Fallback/ (4 files omitted)
+      HUD/ (31 files omitted)
+      Inspect/ (13 files omitted)
+      Loading/ (2 files omitted)
+      Robot/
+        ServicePicker.jsx [sig]
+        … +19 files omitted
+      StartScreen/ (2 files omitted)
     utils/
       normalizeAndGroundModel.js [sig]
       … +8 files omitted
@@ -148,6 +173,8 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 `WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance presets).
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
+
+**Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
 **2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
 
@@ -299,229 +326,34 @@ const Portfolio2D = dynamic(() => import('@/portfolio2d/Portfolio2D'), { ssr: fa
 export default function GalleryPage() { … }
 ```
 
-### src/config/gi.config.js
+### src/app/api/contact/route.server.js · signatures only
 ```js
-import { publicUrl } from '@/config/site.config';
+import { ROBOT } from '@/config/robot.config';
+import { DEADLINES, getService } from '@/data/robot/services';
+import { composeLetter, letterErrors } from '@/lib/robot/letter';
+import { overLimit, readJson, refuse, sameOrigin } from '@/lib/server/guard';
+import { mailToOwner } from '@/lib/server/mailer';
 
-export const GI_CONFIG = {
-  procedural: {
-    floorReach: 0.45,
-    ceilingReach: 0.55,
-    cornerReach: 0.6,
-    strength: 0.55,
-    directShare: 0.3,
-    bounceColor: [1.0, 0.86, 0.7],
-    bounceStrength: 0.16,
-    planeEpsilon: [0.006, 0.03],
-  },
+export const maxDuration = 20;
 
-  bake: {
-    units: { spot: 170, point: 12.6, sconce: 13, toe: 2.2, cove: 9, foyerScreen: 5 },
-    sky: { airDensity: 1.0, dustDensity: 1.2, ozoneDensity: 1.0, strength: 0.35 },
-    daylightMix: { sky: 1, sunBounce: 1 },
-    spot: { angleDeg: 44, blend: 0.8, color: '#ffdfbd' },
-    led: { color: '#ffd8ad', height: 0.04 },
-  },
+const text = (value, max) => ( … );
 
-  baked: {
-    manifestUrl: publicUrl('/assets/baked/bake-manifest.json'),
-    shellVersion: 3,
-    gain: { fixtures: 3.6, daylight: 3.9, house: 4.2, film: 3.6 },
-    fixturesTint: '#e9effc',
-    chroma: { museum: 0.55, cinema: 0.65 },
-    relief: 0.55,
-    fillScale: { hemisphere: 0.35, environment: 1, sun: 1 },
-    floorProbe: { intensity: 1 },
-    night: { daylight: '#2c4274', daylightLevel: 0.35, fixtures: 0.52 },
-    sunTint: 0.35,
-    disableAOOn: ['high', 'performance'],
-  },
-};
+function clean(data) { … }
+
+export async function POST(request) { … }
 ```
 
-### src/config/interaction.config.js
+### src/app/api/robot/route.server.js · signatures only
 ```js
-import { publicUrl } from '@/config/site.config';
-export const INTERACTION_CONFIG = {
-  focusDistance: 6.5,
-  raycastIntervalMs: 100,
+import { ROBOT } from '@/config/robot.config';
+import { askClaude } from '@/lib/server/claude';
+import { overLimit, readJson, refuse, sameOrigin } from '@/lib/server/guard';
 
-  frameEmissiveIdle: 0.0,
-  frameEmissiveFocused: 0.62,
-  emissiveLerpSpeed: 7.5,
-  spotlightLerpSpeed: 6.5,
+export const maxDuration = 30;
 
-  video: {
-    playDistance: 11,
-    facingDot: 0.1,
-    checkIntervalMs: 250,
-    probeTimeoutMs: 4000,
-  },
+function toTurns(messages, place) { … }
 
-  cv: {
-    pdfUrl: publicUrl('/cv/cv.pdf'),
-  },
-
-  tour: {
-    positionDampLambda: 3.6,
-    targetDampLambda: 4.8,
-    viewDistance: { project: 3.7, timeline: 2.4, cvHeader: 5.0, skills: 2.6, about: 3.0 },
-    cameraHeight: 1.65,
-  },
-
-  keys: {
-    forward: ['KeyW', 'ArrowUp'],
-    backward: ['KeyS', 'ArrowDown'],
-    left: ['KeyA', 'ArrowLeft'],
-    right: ['KeyD', 'ArrowRight'],
-    sprint: ['ShiftLeft', 'ShiftRight'],
-    jump: ['Space'],
-    interact: ['KeyE'],
-    tourToggle: ['KeyT'],
-    pause: ['Escape'],
-    tourPrev: ['ArrowLeft'],
-    tourNext: ['ArrowRight'],
-    perfToggle: ['KeyF'],
-    soundToggle: ['KeyM'],
-    moodToggle: ['KeyL'],
-    photoToggle: ['KeyP'],
-    mapToggle: ['KeyN'],
-  },
-};
-```
-
-### src/config/lighting.config.js
-```js
-const SUN_DIRECTION = [-0.42, 1, 0.5];
-
-export const LIGHTING_CONFIG = {
-  renderer: {
-    exposure: 1.1,
-  },
-
-  environment: {
-    intensity: 0.48,
-    rotationY: 2.4,
-  },
-
-  fill: {
-    hemisphereIntensity: 0.4,
-    hemisphereSky: '#ffeedd',
-    hemisphereGround: '#c9a77c',
-  },
-
-  sun: {
-    color: '#ffd7a3',
-    intensity: 4.4,
-    direction: SUN_DIRECTION,
-    distance: 40,
-    target: [0, 0, 0],
-    shadowBounds: { min: [-12.4, -0.1, -12.8], max: [12.4, 5.2, 8.4] },
-    shadowMargin: 0.3,
-    shadowBias: -0.00035,
-    shadowNormalBias: 0.03,
-  },
-
-  portals: {
-    color: '#eef3ff',
-    panels: [
-      { key: 'skylight', pos: [-0.6, 4.95, 5.0], normal: [0, -1, 0], size: [4, 3.2], intensity: 2.6, tier: 'high' },
-      { key: 'glazing', pos: [0, 1.9, -6.8], normal: [0, 0, 1], size: [8, 3.6], intensity: 1.8, tier: 'ultra' },
-      { key: 'floorBounce', pos: [-0.6, 0.06, 4.9], normal: [0, 1, 0], size: [3.2, 2.6], intensity: 1.1, color: '#ffcf9a', tier: 'high' },
-    ],
-  },
-
-  track: {
-    standoff: 1.15,
-    headDrop: 0.16,
-    railInset: 0.5,
-    railWidth: 0.04,
-    railHeight: 0.035,
-    headRadius: 0.042,
-    headLength: 0.16,
-    color: '#141518',
-    lensColor: '#ffd9ae',
-    lensEmissive: 3.2,
-    key: { color: '#ffe2c4', intensity: 26 },
-  },
-
-  wallWash: {
-    color: '#fff1dc',
-    opacity: 0.26,
-    textureSize: 256,
-    sizes: {
-      project: { w: 3.6, h: 3.4, offsetY: 0.35 },
-      cvHeader: { w: 6.4, h: 2.6, offsetY: 0.0 },
-      timeline: { w: 1.9, h: 3.3, offsetY: 0.5 },
-      art: { pad: 0.9, h: 2.6, offsetY: 0.45 },
-    },
-  },
-
-  cove: { color: '#ffdcb6', intensity: 3.2, featureGlow: { opacity: 0.6, textureSize: 128 } },
-
-  practicals: {
-    nookLamp: { color: '#ffb36b', intensity: 5.5, distance: 4.5, decay: 2 },
-    reception: { color: '#ffca91', intensity: 2.4, distance: 4.2, decay: 2, pos: [0, 2.3, 4.6] },
-  },
-
-  sunbeams: {
-    color: '#ffe6c2',
-    opacity: 0.05,
-    fresnelPower: 1.6,
-    direction: SUN_DIRECTION,
-    beams: [
-      { top: [-1.6, 5.0, 4.2], length: 5.8, radiusTop: 0.8, radiusBottom: 1.2 },
-      { top: [0.5, 5.0, 5.9], length: 5.8, radiusTop: 0.75, radiusBottom: 1.1 },
-    ],
-  },
-
-  dust: {
-    color: '#ffe8c0',
-    size: 0.02,
-    opacity: 0.55,
-    driftSpeed: 0.06,
-    driftAmplitude: 0.3,
-    volumes: [
-      { center: [0.4, 2.3, 3.6], size: [4.0, 4.0, 4.0] },
-      { center: [0, 1.8, -9.4], size: [7.0, 3.2, 3.0] },
-    ],
-  },
-
-  adaptation: {
-    zones: { atrium: 1.0, lounge: 0.94, wingA: 1.02, wingB: 1.22, auditorium: 1.3 },
-    apertures: [{ zone: 'lounge', dir: [0, 0, -1], factor: 0.84, sharpness: 2.5 }],
-    seated: { cinema: 1.08, courtyard: 0.92 },
-    rateToBright: 2.4,
-    rateToDark: 0.8,
-  },
-
-  screenBounce: { intensity: 1.6, offset: 0.7, sampleMs: 220, minLevel: 0.12, cinemaBoost: 1.5 },
-
-  probes: {
-    zones: { baked: ['atrium', 'lounge', 'wingA', 'wingB', 'auditorium'], realtime: ['atrium', 'lounge', 'wingA'] },
-    resolution: 256,
-    height: 1.6, near: 0.05, far: 40,
-    intensity: { baked: 1, realtime: 0.8 },
-    zoneIntensity: { baked: {}, realtime: { lounge: 0.55 } },
-    fadeSeconds: 0.45,
-    refreshEvery: 3,
-  },
-
-  sconces: {
-    mounts: [
-      ['atriumEast', 3.3, 1], ['east', 7.3, -1],
-      ['cinemaDivide', 8.62, 1], ['southB', 7.9, -1],
-    ],
-    y: 2.05,
-    radius: 0.045,
-    height: 0.3,
-    standoff: 0.06,
-    bodyColor: '#6a5236',
-    slotColor: '#ffcf96',
-    slotIntensity: 3.2,
-    wash: { w: 0.85, h: 1.35, gap: 0.02, color: '#ffc98e', opacity: 0.34, textureSize: 128 },
-  },
-};
+export async function POST(request) { … }
 ```
 
 ### src/config/minimap.config.js
@@ -530,6 +362,7 @@ export const MINIMAP_CONFIG = {
   viewBox: [-12.6, -7.6, 25.2, 16.2],
   cornerWidth: 208,
   arrow: { size: 0.9, coneLength: 3.4, coneHalfAngle: 0.5 },
+  robotRadius: 0.26,
   pinRadius: { corner: 0.32, overlay: 0.42 },
   labels: [
     { text: 'ATRIUM', x: 0, z: 1.3 },
@@ -552,6 +385,7 @@ export const MINIMAP_CONFIG = {
     wall: '#2b2a28',
     label: '#8a8378',
     player: '#b3202a',
+    robot: '#047857',
     cone: 'rgba(179, 32, 42, 0.16)',
   },
   darkZones: ['wingB', 'auditorium'],
@@ -884,6 +718,107 @@ export function tierIncluded(presetTier, featureTier) {
 }
 ```
 
+### src/config/robot.config.js
+```js
+export const ROBOT = {
+  id: 'robot',
+  keys: { talk: ['KeyR'] },
+  layer: 1,
+  scale: 1.12,
+
+  hover: { height: 0.42, bob: 0.018, bobSpeed: 1.7, talkLift: 0.16, liftLambda: 4, overFurniture: 0.12 },
+
+  follow: {
+    clearance: 0.3,
+    spots: [[-0.42, 2.5], [0.42, 2.5], [-0.5, 1.9], [0.5, 1.9], [-0.7, 1.45], [0.7, 1.45], [1.45, 1.4], [-1.45, 1.4], [2.3, 1.3], [-2.3, 1.3], [3.14, 1.4]],
+    talkSpots: [[0, 1.55], [0.4, 1.55], [-0.4, 1.55], [0, 1.2], [0.8, 1.4], [-0.8, 1.4], [1.3, 1.3], [-1.3, 1.3]],
+    leash: 0.7,
+    lostSeconds: 2.6,
+    lostAngle: 1.05,
+    personalSpace: 0.8,
+    maxSpeed: 7.2,
+    gain: 2.8,
+    accelLambda: 5.5,
+    turnLambda: 6,
+    travelSpeed: 1.6,
+    trailStep: 0.35,
+    trailLength: 80,
+    maxStep: 0.04,
+    maxFrame: 0.35,
+    blinkDistance: 7.5,
+    blinkSeconds: 0.28,
+  },
+
+  lean: { perSpeed: 0.055, max: 0.3, bank: 0.12, lambda: 6 },
+  head: { yawMax: 0.95, pitchMax: 0.55, lambda: 7, glanceEvery: [4, 9], glanceSeconds: 1.1, glanceYaw: 0.6 },
+  blink: { every: [2.2, 5.5], seconds: 0.14 },
+  tassel: { stiffness: 46, damping: 4.2, drive: 0.5, max: 0.9 },
+
+  hands: {
+    lambda: 9,
+    rest: [0.29, 0.2, 0.05],
+    raised: [0.36, 0.62, 0.08],
+    chin: [0.1, 0.5, 0.25],
+    open: [0.33, 0.3, 0.17],
+    offer: [0.135, 0.34, 0.36],
+    throwing: [0.2, 0.72, 0.3],
+    sway: 0.018,
+    waveAngle: 0.45,
+    waveSpeed: 9,
+  },
+
+  paper: { size: [0.21, 0.297], position: [0, 0.4, 0.37], tilt: -0.35, canvas: [420, 594], flightSeconds: 1.9, flightRise: 1.5, flightReach: 3.2 },
+
+  body: {
+    head: { y: 0.71, radius: 0.185, scale: [1.12, 0.94, 1] },
+    visor: { phi: 1.95, theta: 1.02, center: 1.62, proud: 1.018 },
+    fez: { top: 0.08, bottom: 0.106, height: 0.108, y: 0.196, tilt: 0.13, tasselTurn: -0.75, tasselLean: 0.27 },
+    profile: [[0.0, 0.0], [0.1, 0.006], [0.168, 0.06], [0.2, 0.15], [0.205, 0.235], [0.186, 0.33], [0.142, 0.41], [0.088, 0.455], [0.07, 0.48]],
+    collar: { radius: 0.09, tube: 0.011, y: 0.458 },
+    band: { y: [0.165, 0.25], proud: 0.004, canvas: [1536, 128], tiles: 12 },
+    star: { radius: 0.036, y: 0.335, z: 0.183, depth: 0.008, tilt: -0.3 },
+  },
+
+  colors: {
+    ceramic: '#f1ebdf',
+    brass: '#c79a58',
+    felt: '#6e101c',
+    tassel: '#b98a45',
+    visor: '#06080c',
+    eyes: '#8cf0c6',
+    glow: '#0f9d74',
+    zellige: ['#1e3a8a', '#047857', '#c79a58', '#f1ebdf'],
+    paper: '#faf5e8',
+    ink: '#1e3a8a',
+  },
+  light: {
+    offset: [0.7, 1.5, 1.1],
+    color: '#fff1dc',
+    intensity: 2.6,
+    zones: { wingB: 0.5, auditorium: 0.3 },
+    lambda: 2.5,
+    eyes: 1.6,
+    glow: 1,
+  },
+  shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
+
+  gaze: { lambda: 3.4, wideFrom: 860, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
+
+  bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
+  talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
+  sound: { gain: 0.05, notes: [523.25, 659.25, 783.99, 1046.5], noteSeconds: 0.085 },
+
+  api: {
+    ask: '/api/robot',
+    send: '/api/contact',
+    timeoutMs: 28000,
+    maxTurns: 12,
+    maxQuestion: 600,
+  },
+  letter: { nameMax: 80, emailMax: 160, messageMax: 3000 },
+};
+```
+
 ### src/config/scene.config.js
 ```js
 export const SCENE_CONFIG = {
@@ -1024,6 +959,31 @@ export const SCENE_CONFIG = {
 };
 ```
 
+### src/config/server.config.js
+```js
+export const SERVER = {
+  claude: {
+    url: 'https://api.anthropic.com/v1/messages',
+    version: '2023-06-01',
+    model: 'claude-opus-5-6',
+    effort: 'low',
+    maxTokens: 1600,
+    timeoutMs: 25000,
+    fallbackBeta: 'server-side-fallback-2026-07-01',
+  },
+  mail: {
+    url: 'https://api.resend.com/emails',
+    from: 'Zelli at the museum <onboarding@resend.dev>',
+    timeoutMs: 12000,
+  },
+  maxBodyBytes: 24000,
+  limits: {
+    ask: { perVisitor: 12, windowMs: 60_000, perDay: 400 },
+    contact: { perVisitor: 4, windowMs: 600_000, perDay: 60 },
+  },
+};
+```
+
 ### src/config/site.config.js
 ```js
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -1092,6 +1052,66 @@ export const VISITOR_CONFIG = {
     cinemaWatch: ['Enter'],
   },
 };
+```
+
+### src/data/robot/services.js
+```js
+export const SERVICES = [
+  {
+    id: 'simple',
+    title: 'Simple site',
+    line: 'A few fast, beautiful pages that say who you are.',
+    goodFor: 'Portfolio, restaurant, clinic, event',
+    features: ['Home, about & contact pages', 'Photo gallery', 'Map & opening hours', 'Two or three languages'],
+    keywords: ['simple', 'vitrine', 'landing', 'portfolio', 'statique', 'static', 'one page', 'blog', 'تعريفي'],
+  },
+  {
+    id: 'dynamic',
+    title: 'Dynamic site',
+    line: 'Pages you update yourself, with accounts and data behind them.',
+    goodFor: 'Booking, courses, news, communities',
+    features: ['Admin area to edit content', 'User accounts', 'Bookings & calendar', 'Search & filters', 'Email notifications'],
+    keywords: ['dynamic', 'dynamique', 'dinamique', 'booking', 'reservation', 'admin', 'cms', 'ديناميكي'],
+  },
+  {
+    id: 'ecommerce',
+    title: 'Online shop',
+    line: 'Products, cart, payment and orders in one place.',
+    goodFor: 'Brands, craftspeople, local stores',
+    features: ['Product catalogue & stock', 'Online payment', 'Cash on delivery', 'Delivery tracking', 'Discount codes'],
+    keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'متجر'],
+  },
+  {
+    id: 'enterprise',
+    title: 'Enterprise platform',
+    line: 'Internal tools that carry real workflows and heavy data.',
+    goodFor: 'Billing, quality, production, reporting',
+    features: ['Roles & permissions', 'Dashboards & reports', 'Excel / CSV imports', 'Connection to existing systems', 'Automated billing'],
+    keywords: ['enterprise', 'entreprise', 'erp', 'crm', 'platform', 'plateforme', 'dashboard', 'intranet', 'charika', 'شركة'],
+  },
+];
+
+export const getService = (id) => SERVICES.find((s) => s.id === id) || null;
+
+export const DEADLINES = ['No rush', 'Within 3 months', 'This month', 'As soon as possible'];
+```
+
+### src/lib/server/guard.js · signatures only
+```js
+import { SERVER } from '@/config/server.config';
+
+const recent = new Map();
+const daily = new Map();
+
+const visitorOf = (request) => ( … ).split(',')[0].trim();
+
+export function overLimit(request, bucket) { … }
+
+export function sameOrigin(request) { … }
+
+export async function readJson(request) { … }
+
+export const refuse = (status, error) => Response.json({ error }, { status });
 ```
 
 ### src/portfolio2d/components/model3d/LabCanvas.jsx · signatures only
@@ -1268,6 +1288,7 @@ import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
+import { aimAtRobot } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 import { GUIDED, handlePhaseChange, updateGuidedCamera } from './guidedCamera';
@@ -1296,6 +1317,17 @@ const IDLE_AFTER = 4;
 export function SnapController() { … }
 ```
 
+### src/ui/Robot/ServicePicker.jsx · signatures only
+```jsx
+'use client';
+
+import { SERVICES } from '@/data/robot/services';
+import { useRobotStore } from '@/store/useRobotStore';
+import styles from './ServicePicker.module.css';
+
+export function ServicePicker() { … }
+```
+
 ### src/utils/normalizeAndGroundModel.js · signatures only
 ```js
 import * as THREE from 'three';
@@ -1312,5 +1344,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 432 files — see `[omitted]` in Structure
+- omitted (budget): 484 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

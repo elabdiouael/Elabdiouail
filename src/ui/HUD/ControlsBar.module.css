@@ -7,6 +7,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-3);
+  /* Leaves the corner map free. */
+  max-width: calc(100vw - 272px);
   padding: var(--space-2) var(--space-4);
   background: var(--color-surface-card);
   border: 1px solid var(--color-border-subtle);
@@ -63,6 +65,7 @@
 
   .bar {
     left: var(--space-3);
+    max-width: calc(100vw - 2 * var(--space-3));
     bottom: var(--space-3);
   }
 }

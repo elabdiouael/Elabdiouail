@@ -1,0 +1,30 @@
+/** Offline answers in Moroccan Darija (Latin letters). */
+const replies = {
+  hello: 'Salam! Mer7ba bik. Sowelni 3la Ouael wla 3la chi projet, wla goul liya chno bghiti tsayeb.',
+  robot: 'Ana {robot}, l guide dyal had l mout7af. Jism dyal ceramic, n7as, 7zam dyal zellij, w tarbouch ma kan7iydouch. Kantb3ek, kanjawbek, kanakhod les commandes dyal les sites, w kanweslo bria.',
+  owner: '{owner} howa {title}, saken f {location}. Kaykhdem 3la: architecture full-stack, facturation w ETL, web 3D, w computer vision m3a l AI.',
+  projects: 'Kaynin 6 dyal les projets f l cinema: {projects}. Goul liya smiya w nzidek 3liha.',
+  best: 'Ana kanbda b {best}: {bestLine}. Rah f l écran l kbir dyal l auditorium.',
+  project: '{project} ({year}): {line}. Mkhdoum b {stack}. L mohim fih: {highlights}.',
+  skills: '3ndo rb3a dyal les piliers: {skills}.',
+  tech: 'Ah, {tech} kay3erfo, kayn f {pillar}. {used}',
+  techUsed: 'T9der tchoufo khddam f {where}.',
+  career: 'Daba: {current}. 9bel: {past}. L parcours kaml m3elle9 f l 7it twil dyal l career wing.',
+  job: '{period}, {role}, {org}. {highlights}.',
+  availability: 'Mftou7 l les postes d ingénieur w chi projets freelance mkhtarin. Kteb lih 3la dyalek w ana nwesselha.',
+  location: 'Saken f {location}, w kaykhdem m3a clients f Paris w remote.',
+  price: 'Taman 3la 7sab chno khass l site ydir, donc ma ghadich nkhtare3 lik chi ra9m. Khtar l catégorie, chre7 chno bghiti, w Ouael yjawbek b devis 7a9i9i.',
+  order: 'Mer7ba! Kaynin rb3a dyal l anwa3: {services}. Khtar wa7ed w n3tik wer9a dyal l commande.',
+  orderOne: 'Khtiyar zwin: {service}. 3ellem 3la chno khassek f l wer9a w ana nwesselha l Ouael.',
+  contact: 'Mer7ba! Hak l wri9a: kteb l message dyalek w ana nwesselha l Ouael.',
+  cv: 'L CV dyalo f l 7it l kbir dyal l career wing. N9der neddik temma.',
+  built: 'Had l mout7af khddam f l navigateur dyalek: Next.js, React w Three.js, w do m7soub men 9bel bach yban b7al nhar 7a9i9i. Ouael li bnah, w bnani ta ana.',
+  rooms: 'Kaynin 5 dyal les salles: l atrium, salon dyal l courtyard f chamal, career wing f l gherb, foyer dyal l cinema f cherq, w l auditorium mora rrido. Werrek N bach tchouf l map.',
+  help: 'N9der nhder lik 3la Ouael, les projets, les compétences w l parcours, neddik l chi 7aja, nakhod commande dyal site, wla nwessel bra. Werrek R fo9ma bghitini.',
+  joke: '3lach robot labes tarbouch? 7it l antenne dyali kant katchedd Radio 2M kol nhar.',
+  thanks: 'Bla jmil! Tarbouch rah 3la had chi.',
+  bye: 'Bslama! Ana hna ila 7tajitini.',
+  unknown: 'Hadi ma kaynach f l ma3loumat dyali, w ma bghitch nkhtare3 lik. Ktebha w ana nddiha l Ouael.',
+};
+
+export default replies;

@@ -10,6 +10,7 @@ import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
+import { aimAtRobot } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 import { GUIDED, handlePhaseChange, updateGuidedCamera } from './guidedCamera';
@@ -50,7 +51,7 @@ export function CameraController({ bodyRef }) {
     camera.quaternion.setFromEuler(scratch.current.euler);
   }, [getState]);
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, size }, delta) => {
     const store = useGameStore.getState();
     const { phase } = store;
     const s = scratch.current;
@@ -77,6 +78,7 @@ export function CameraController({ bodyRef }) {
       camera.position.set(tp.pos[0], tp.pos[1] - PLAYER_CONFIG.standingBodyY + r.eye, tp.pos[2]);
     }
 
+    if (phase === 'robot') aimAtRobot(look, camera, size.width, delta);
     const seated = updateSeatCamera(r.seat, { camera, look, bodyRef, delta });
     look.yaw.current = instant ? look.targetYaw.current : damp(look.yaw.current, look.targetYaw.current, PLAYER_CONFIG.lookDampLambda, delta);
     look.pitch.current = instant ? look.targetPitch.current : damp(look.pitch.current, look.targetPitch.current, PLAYER_CONFIG.lookDampLambda, delta);

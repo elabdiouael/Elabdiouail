@@ -1,0 +1,30 @@
+/** Offline answers in French. */
+const replies = {
+  hello: 'Salam ! Content de vous voir. Posez-moi une question sur Ouael ou un projet, ou dites-moi ce que vous aimeriez construire.',
+  robot: "Je suis {robot}, le guide de ce musée. Coque en céramique, articulations en laiton, ceinture de zellige et un tarbouche que je n'enlève jamais. Je vous suis, je réponds, je prends les commandes de sites et je porte les lettres.",
+  owner: "{owner} est {title}, basé à {location}. Ses spécialités : architecture full-stack, moteurs de facturation et ETL, web 3D en temps réel, vision par ordinateur et IA.",
+  projects: 'Six projets passent au cinéma : {projects}. Donnez-moi un nom et je vous en dis plus.',
+  best: "Je commencerais par {best} : {bestLine}. Il est sur le grand écran de l'auditorium.",
+  project: '{project} ({year}) : {line}. Réalisé avec {stack}. À retenir : {highlights}.',
+  skills: 'Ses quatre piliers : {skills}.',
+  tech: 'Oui, {tech} fait partie de son pilier {pillar}. {used}',
+  techUsed: "On le voit à l'œuvre dans {where}.",
+  career: "Aujourd'hui : {current}. Avant : {past}. Tout le parcours est accroché au long mur de l'aile carrière.",
+  job: '{period}, {role}, {org}. {highlights}.',
+  availability: "Il est ouvert aux postes d'ingénieur et à quelques projets freelance choisis. Écrivez-lui un mot sur le vôtre, je le porte.",
+  location: 'Il vit à {location} et travaille avec des clients à Paris et à distance.',
+  price: "Le prix dépend de ce que le site doit faire, alors je n'invente pas de chiffre. Choisissez une catégorie, décrivez votre besoin, et Ouael répond avec un vrai devis.",
+  order: "Avec plaisir. Il y a quatre types : {services}. Choisissez-en un et je vous tends le bon de commande.",
+  orderOne: 'Bon choix : {service}. Cochez ce dont vous avez besoin sur le bon de commande et je le porte à Ouael.',
+  contact: "Bien sûr. Voici une feuille : écrivez votre message et je l'apporte à Ouael.",
+  cv: "Son CV est sur le grand mur de l'aile carrière. Je peux vous y emmener.",
+  built: "Ce musée tourne dans votre navigateur : Next.js, React et Three.js, avec une lumière calculée à l'avance pour ressembler à un vrai jour. C'est Ouael qui l'a construit, et moi aussi.",
+  rooms: "Cinq salles : l'atrium, le salon sur cour au nord, l'aile carrière à l'ouest, le foyer du cinéma à l'est et l'auditorium derrière son rideau. Touche N pour le plan.",
+  help: "Je peux parler d'Ouael, de ses projets, compétences et parcours, vous emmener devant une œuvre, prendre une commande de site ou porter une lettre. Touche R quand vous voulez.",
+  joke: "Pourquoi le robot porte un tarbouche ? Parce que mon antenne recevait trop d'offres d'emploi de la radio.",
+  thanks: 'Avec plaisir. Le tarbouche est là pour ça.',
+  bye: 'Bslama ! Je reste juste ici si besoin.',
+  unknown: "Ça, ce n'est pas dans mes notes du musée, et je préfère ne pas inventer. Écrivez la question, je l'apporte à Ouael.",
+};
+
+export default replies;
