@@ -2,7 +2,7 @@ import { ZELLIGE } from '@/config/zellige.config';
 import { mosaicTiles } from '@/lib/zellige';
 import { createTileSprites, tileShape, tracePath } from './tileSprites';
 
-const { wall, colors, fill } = ZELLIGE;
+const { wall, fill } = ZELLIGE;
 const easeOut = (t) => 1 - (1 - t) ** 3;
 
 /**
@@ -19,7 +19,7 @@ export function createZelligeWall([left, right], { width, height, hole }) {
     canvas.width = Math.ceil((width / 2) * ratio);
     canvas.height = Math.ceil(height * ratio);
     const ctx = canvas.getContext('2d', { alpha: false });
-    ctx.fillStyle = colors.grout;
+    ctx.fillStyle = wall.colors.grout;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.translate(side ? 0 : canvas.width, canvas.height / 2);
     return { ctx, side };
@@ -28,7 +28,7 @@ export function createZelligeWall([left, right], { width, height, hole }) {
   const reach = { x: width / 2 / cell + 0.6, y: height / 2 / cell + 0.6 };
   /** 0 inside the plaque, growing outwards: the spiral starts at its edge. */
   const outside = (t) => Math.max(0, Math.hypot(Math.max(0, Math.abs(t.x) * cell - hole.width / 2), Math.max(0, Math.abs(t.y) * cell - hole.height / 2)) / cell);
-  const tiles = mosaicTiles(Math.ceil(reach.x), Math.ceil(reach.y))
+  const tiles = mosaicTiles(Math.ceil(reach.x), Math.ceil(reach.y), wall.rings)
     .filter((t) => Math.abs(t.x) < reach.x && Math.abs(t.y) < reach.y)
     .map((t) => ({ ...t, order: Math.ceil(outside(t)) * 10 + (Math.atan2(t.y, t.x) + Math.PI) / (Math.PI * 2) }))
     .sort((a, b) => a.order - b.order);

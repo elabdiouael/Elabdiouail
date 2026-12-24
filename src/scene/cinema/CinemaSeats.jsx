@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { CINEMA } from '@/config/cinema.config';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
@@ -9,6 +8,7 @@ import { attachFilmSpill } from './filmSpillChunk';
 import { buildSeat } from './geometry/buildSeat';
 import { buildSeatLayout, SEAT_ROT_Y } from './geometry/seatLayout';
 import { useMaterialPatch } from './useMaterialPatch';
+import { Solid } from '@/scene/physics/Solid';
 
 /** Every velvet recliner of the auditorium in three instanced draws, plus one collider per row. */
 export function CinemaSeats() {
@@ -43,11 +43,9 @@ export function CinemaSeats() {
       {part('velvet', <SurfaceMaterial finish="velvet" vertexColors materialRef={velvetRef} />)}
       {part('trim', <meshStandardMaterial ref={trimRef} color={colors.trim} roughness={0.55} metalness={0.2} vertexColors envMapIntensity={0.4} />)}
       {part('glow', <meshBasicMaterial color={glow} toneMapped={false} />)}
-      <RigidBody type="fixed" colliders={false}>
-        {seats.rows.map((r) => (
-          <CuboidCollider key={r.z} args={[rowWidth / 2, seats.collider.halfHeight, seats.collider.halfDepth]} position={[seats.centerX, r.y + seats.collider.halfHeight, r.z]} />
-        ))}
-      </RigidBody>
+      {seats.rows.map((r) => (
+        <Solid key={r.z} half={[rowWidth / 2, seats.collider.halfHeight, seats.collider.halfDepth]} position={[seats.centerX, r.y + seats.collider.halfHeight, r.z]} />
+      ))}
     </group>
   );
 }

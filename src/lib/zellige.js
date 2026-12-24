@@ -1,5 +1,3 @@
-import { ZELLIGE } from '@/config/zellige.config';
-
 const TIP = 0.5;
 /** Inner corners of the star: where two squares turned by 45° cross each other. */
 const WAIST = 0.5 * Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8);
@@ -35,7 +33,7 @@ export function tileNoise(i, j, k = 0) {
  * [{ type: 'star' | 'cross', x, y, color, shade }]. `rings` = star colour names from the
  * center outwards, repeated.
  */
-export function mosaicTiles(cols, rows, rings = ZELLIGE.rings) {
+export function mosaicTiles(cols, rows, rings) {
   const tiles = [];
   for (let j = -rows; j <= rows; j += 1) {
     for (let i = -cols; i <= cols; i += 1) {

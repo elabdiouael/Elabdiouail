@@ -1,0 +1,100 @@
+.ask {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.ask textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  max-height: 112px;
+  padding: 12px var(--space-3);
+  /* 16px keeps iOS from zooming in. */
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+  field-sizing: content;
+  background: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  corner-shape: bevel;
+}
+
+.ask textarea::placeholder {
+  color: var(--color-ink-tertiary);
+}
+
+.ask textarea:focus-visible {
+  outline-offset: 0;
+}
+
+.send {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  color: var(--color-ink-tertiary);
+  border-radius: 50%;
+}
+
+.star {
+  display: block;
+  color: var(--color-surface-chip);
+  transition: transform var(--duration-slow) var(--ease-out-expo), color var(--duration-normal) ease;
+}
+
+.arrow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.send[data-ready] {
+  color: var(--color-ink-inverse);
+}
+
+.send[data-ready] .star {
+  color: var(--color-accent-emerald);
+  transform: rotate(45deg);
+}
+
+.send[data-ready]:hover .star {
+  color: var(--color-accent-emerald-hover);
+}
+
+.send:active .star {
+  transform: rotate(45deg) scale(0.92);
+}
+
+.send[data-thinking] .star {
+  color: var(--color-accent-emerald-soft);
+  animation: turn 5s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .ask {
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  }
+
+  .ask textarea {
+    min-height: 44px;
+    max-height: 66px;
+    padding: 10px var(--space-3);
+  }
+
+  .send,
+  .star {
+    width: 44px;
+    height: 44px;
+  }
+}

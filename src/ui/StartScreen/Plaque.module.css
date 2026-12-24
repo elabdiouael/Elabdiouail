@@ -12,7 +12,7 @@
   text-align: center;
   background: #fbf8f1;
   border-radius: 200px 200px 14px 14px;
-  box-shadow: 0 0 0 10px #ddd3c0, 0 0 0 12px #b8935a, 0 24px 60px rgba(50, 36, 14, 0.36);
+  box-shadow: 0 0 0 9px #ece5d8, 0 0 0 10px #dcc08c, 0 22px 54px rgba(50, 36, 14, 0.16);
 }
 
 .plaque::before {

@@ -1,6 +1,5 @@
 'use client';
 
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { ContactShadows } from '@/scene/furniture/ContactShadows';
@@ -12,6 +11,7 @@ import { SculpturePlinth } from '@/scene/furniture/SculpturePlinth';
 import { StaticMerge } from '@/scene/core/StaticMerge';
 import { ZoneBatches } from '@/scene/visibility/ZoneBatches';
 import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
+import { Solid } from '@/scene/physics/Solid';
 
 /** A scanned model, seated in a sculpted planter when the scan has no pot of its own. */
 function PlacedModel({ m }) {
@@ -26,9 +26,9 @@ function PlacedModel({ m }) {
         <ArchvizModel slot={m.slot} height={m.height} position={m.pos} rotation={rotation} />
       )}
       {m.shadow && (
-        <RigidBody type="fixed" colliders={false} position={m.pos} rotation={rotation}>
-          <CuboidCollider args={[m.shadow[0] * 0.4, 0.5, m.shadow[1] * 0.4]} position={[0, 0.5, 0]} />
-        </RigidBody>
+        <group position={m.pos} rotation={rotation}>
+          <Solid half={[m.shadow[0] * 0.4, 0.5, m.shadow[1] * 0.4]} position={[0, 0.5, 0]} />
+        </group>
       )}
     </group>
   );

@@ -61,7 +61,5 @@ export const GI_CONFIG = {
     night: { daylight: '#2c4274', daylightLevel: 0.35, fixtures: 0.52 },
     /** Share of the sun's color picked up by the daylight layer (golden hour is golden indoors too). */
     sunTint: 0.35,
-    /** Presets whose N8AO is switched off in baked mode (Cycles already has the AO). */
-    disableAOOn: ['high', 'performance'],
   },
 };

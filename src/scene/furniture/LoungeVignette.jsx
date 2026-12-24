@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { FURNITURE } from '@/config/furniture.config';
 import { wallMount } from '@/data/placements';
@@ -9,6 +8,7 @@ import { GroundedMonolith } from '@/scene/architecture/GroundedMonolith';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { getSoftRectGlowTexture } from '@/scene/lighting/lightTextures';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+import { Solid } from '@/scene/physics/Solid';
 
 /** Slim brass floor lamp with a glowing linen drum shade and a baked warm wall glow. */
 function FloorLamp({ lamp }) {
@@ -62,9 +62,7 @@ export function LoungeVignette() {
           </mesh>
         ))}
         <ArchvizModel slot={v.vessel.slot} height={v.vessel.height} position={[0, h, 0.3]} rotation={[0, 0.4, 0]} />
-        <RigidBody type="fixed" colliders={false}>
-          <CuboidCollider args={[w / 2, h / 2, d / 2]} position={[0, h / 2, 0]} />
-        </RigidBody>
+        <Solid half={[w / 2, h / 2, d / 2]} position={[0, h / 2, 0]} />
       </group>
       <FloorLamp lamp={v.lamp} />
     </group>

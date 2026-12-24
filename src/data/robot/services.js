@@ -26,7 +26,7 @@ export const SERVICES = [
     line: 'Products, cart, payment and orders in one place.',
     goodFor: 'Brands, craftspeople, local stores',
     features: ['Product catalogue & stock', 'Online payment', 'Cash on delivery', 'Delivery tracking', 'Discount codes'],
-    keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'متجر'],
+    keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'sell', 'vendre', 'nbi3', 'en ligne', 'online', 'متجر'],
   },
   {
     id: 'enterprise',

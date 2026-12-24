@@ -1,0 +1,95 @@
+/*
+ * Everything that can be pressed in Zelli's dialog is a glazed tile: lit from above,
+ * set in grout, and pushed in by a click. Corners are chamfered where the browser can.
+ */
+.tile {
+  --glaze: var(--color-surface-solid);
+  --glaze-light: #ffffff;
+  --glaze-edge: rgba(23, 25, 28, 0.2);
+  --glaze-ink: var(--color-ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  color: var(--glaze-ink);
+  background: linear-gradient(var(--glaze-light), var(--glaze) 42%);
+  border: 1px solid var(--glaze-edge);
+  border-radius: 9px;
+  corner-shape: bevel;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 var(--glaze-edge);
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease, filter var(--duration-fast) ease;
+}
+
+.tile:hover {
+  filter: brightness(1.07);
+}
+
+.tile:active,
+.tile[aria-pressed='true'],
+.tile[aria-current] {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 var(--glaze-edge);
+}
+
+.tile:disabled {
+  cursor: progress;
+  filter: saturate(0.5);
+}
+
+.tile svg {
+  flex: none;
+}
+
+/* The next thing to do. */
+.emerald {
+  composes: tile;
+  --glaze: #047857;
+  --glaze-light: #0a8a66;
+  --glaze-edge: #035a42;
+  --glaze-ink: var(--color-ink-inverse);
+}
+
+/* Where you are, and what you said. */
+.blue {
+  composes: tile;
+  --glaze: #1e3a8a;
+  --glaze-light: #2c4ca6;
+  --glaze-edge: #14296a;
+  --glaze-ink: var(--color-ink-inverse);
+}
+
+/* Every other choice. */
+.plain {
+  composes: tile;
+}
+
+.plain:hover {
+  --glaze-edge: rgba(4, 120, 87, 0.6);
+  filter: none;
+}
+
+.plain[aria-pressed='true'],
+.plain[aria-current] {
+  --glaze: #1e3a8a;
+  --glaze-light: #2c4ca6;
+  --glaze-edge: #14296a;
+  --glaze-ink: var(--color-ink-inverse);
+}
+
+/* Square, icon only. */
+.square {
+  composes: tile;
+  width: 44px;
+  padding: 0;
+  color: var(--color-ink-secondary);
+}
+
+.square:hover {
+  color: var(--color-ink-primary);
+}

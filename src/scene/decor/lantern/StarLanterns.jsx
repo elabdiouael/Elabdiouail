@@ -32,7 +32,7 @@ function build() {
   return {
     ...buildLantern(), holes, walls: buildWalls(),
     brass: new THREE.MeshStandardMaterial({ color: colors.brass, metalness: 1, roughness: 0.34 }),
-    pierced: new THREE.MeshStandardMaterial({ color: colors.brass, metalness: 1, roughness: 0.34, alphaMap: holes, alphaTest: 0.5, flatShading: true }),
+    pierced: new THREE.MeshStandardMaterial({ color: colors.brass, metalness: 1, roughness: 0.34, alphaMap: holes, alphaTest: 0.5, alphaToCoverage: true, flatShading: true }),
     glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(colors.flame).multiplyScalar(flame) }),
     light: createStarLightMaterial(stars, items[0].position),
   };

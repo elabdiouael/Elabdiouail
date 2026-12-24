@@ -19,8 +19,8 @@ export function handlePhaseChange(prev, phase, { camera, bodyRef, look, s }) {
   } else if (GUIDED.has(prev) && (phase === 'explore' || phase === 'robot')) {
     // Hand control back: drop the body where the camera is, keep its heading.
     const [x, z] = clampWalkableXZ(camera.position.x, camera.position.z);
-    bodyRef.current?.setTranslation({ x, y: floorHeightAt(x, z) + PLAYER_CONFIG.standingBodyY, z }, true);
-    bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);
+    bodyRef.current?.setTranslation({ x, y: floorHeightAt(x, z) + PLAYER_CONFIG.standingBodyY, z });
+    bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 });
     s.euler.setFromQuaternion(camera.quaternion, 'YXZ');
     look.yaw.current = look.targetYaw.current = s.euler.y;
     look.pitch.current = look.targetPitch.current = THREE.MathUtils.clamp(s.euler.x, PLAYER_CONFIG.minPitch, PLAYER_CONFIG.maxPitch);

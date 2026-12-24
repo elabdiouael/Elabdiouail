@@ -2,11 +2,11 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { DOORS_CONFIG } from '@/config/doors.config';
 import { playDoorGlide } from '@/lib/doorSound';
 import { useGameStore } from '@/store/useGameStore';
+import { addSolid, removeSolid } from '@/scene/physics/collisionWorld';
 import { createDoorStates, updateDoors } from './autoDoors';
 import { buildDoorLayout } from './doorLayout';
 import { disposeDoorMaterials, getDoorMaterials } from './doorMaterials';
@@ -20,7 +20,7 @@ const _ledClosed = new THREE.Color(DOORS_CONFIG.colors.ledClosed).multiplyScalar
 const _ledOpen = new THREE.Color(DOORS_CONFIG.colors.ledOpen).multiplyScalar(2.6);
 const _led = new THREE.Color();
 
-/** Proximity-triggered double sliding glass doors with kinematic leaf colliders. */
+/** Proximity-triggered double sliding glass doors; their leaves stay solid while they move. */
 export function AutoDoors() {
   const layout = useMemo(() => buildDoorLayout(), []);
   const leaves = useMemo(() => buildLeaves(layout), [layout]);
@@ -39,7 +39,7 @@ export function AutoDoors() {
   const handlesRef = useRef(null);
   const bracketsRef = useRef(null);
   const ledRef = useRef(null);
-  const bodies = useRef([]);
+  const solids = useRef([]);
 
   const writeAll = (time) => {
     writeLeafMatrices({ metal: metalRef.current, glass: glassRef.current, band: bandRef.current, handles: handlesRef.current, brackets: bracketsRef.current }, leaves, states);
@@ -62,6 +62,12 @@ export function AutoDoors() {
     writeAll(0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const half = ({ door }) => [door.leafW / 2, door.leafH / 2, DOORS_CONFIG.leaf.thickness / 2 + DOORS_CONFIG.leaf.solidMargin];
+    solids.current = leaves.map((leaf) => addSolid(half(leaf), new THREE.Matrix4().makeRotationY(leaf.door.rotY).setPosition(leafColliderPosition(leaf, 0, _pos))));
+    return () => solids.current.forEach(removeSolid);
+  }, [leaves]);
+
   useEffect(() => () => {
     Object.values(geo).forEach((g) => g.dispose());
     disposeDoorMaterials();
@@ -80,11 +86,10 @@ export function AutoDoors() {
     writeAll(state.clock.elapsedTime);
     if (!moving) return;
     leaves.forEach((leaf, i) => {
-      bodies.current[i]?.setNextKinematicTranslation(leafColliderPosition(leaf, states[leaf.di].t, _pos));
+      solids.current[i]?.moveTo(leafColliderPosition(leaf, states[leaf.di].t, _pos));
     });
   });
 
-  const { leaf } = DOORS_CONFIG;
   return (
     <group>
       <DoorFrames layout={layout} material={mats.metal} />
@@ -94,14 +99,6 @@ export function AutoDoors() {
       <instancedMesh ref={handlesRef} args={[geo.handle, mats.bronze, counts.handles]} />
       <instancedMesh ref={bracketsRef} args={[geo.box, mats.bronze, counts.brackets]} />
       <instancedMesh ref={ledRef} args={[geo.led, mats.led, layout.length]} />
-      {leaves.map((lf, i) => {
-        const p = leafColliderPosition(lf, 0, new THREE.Vector3());
-        return (
-          <RigidBody key={`${lf.door.id}-${lf.dir}`} ref={(b) => { bodies.current[i] = b; }} type="kinematicPosition" colliders={false} position={p.toArray()} rotation={[0, lf.door.rotY, 0]}>
-            <CuboidCollider args={[lf.door.leafW / 2, lf.door.leafH / 2, leaf.thickness / 2 + 0.02]} />
-          </RigidBody>
-        );
-      })}
     </group>
   );
 }

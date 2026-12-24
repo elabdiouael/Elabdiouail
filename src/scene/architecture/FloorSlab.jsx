@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { bakeTag, SHELL_NAMES } from '@/baking/bakeRegistry';
 import { buildFloors, FLOOR_SLAB_DEPTH as SLAB_DEPTH } from '@/scene/architecture/geometry/buildFloor';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+import { Solid } from '@/scene/physics/Solid';
 
 /**
  * One level floor at y = 0 (no coplanar overlaps) in four finishes: polished stone
@@ -34,9 +34,7 @@ export function FloorSlab() {
           <SurfaceMaterial finish={s.finish} joints={s.finish === 'stone' ? joints : null} gi />
         </mesh>
       ))}
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[w / 2, SLAB_DEPTH / 2, d / 2]} position={[0, -SLAB_DEPTH / 2, 0]} />
-      </RigidBody>
+      <Solid half={[w / 2, SLAB_DEPTH / 2, d / 2]} position={[0, -SLAB_DEPTH / 2, 0]} />
     </group>
   );
 }

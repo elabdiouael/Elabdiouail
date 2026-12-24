@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { SKILL_PILLARS } from '@/data/cv';
 import { SKILLS_EXHIBIT } from '@/data/exhibitRegistry';
@@ -11,6 +10,7 @@ import { useCanvasTexture } from '@/scene/exhibits/useCanvasTexture';
 import { useFocusRegistration } from '@/scene/exhibits/useFocusRegistration';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { SkillsVitrine } from './SkillsVitrine';
+import { Solid } from '@/scene/physics/Solid';
 
 /** Travertine plinth: angled illuminated skills display + glass artifact vitrine, shadow-gap toe-kick with 2700K LED. */
 export function SkillsPedestal() {
@@ -39,9 +39,7 @@ export function SkillsPedestal() {
       <group position={[0, k.h + 0.04, 0]}>
         <SkillsVitrine width={k.w} />
       </group>
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[k.w / 2, 0.6, k.d / 2]} position={[0, 0.6, 0]} />
-      </RigidBody>
+      <Solid half={[k.w / 2, 0.6, k.d / 2]} position={[0, 0.6, 0]} />
     </group>
   );
 }

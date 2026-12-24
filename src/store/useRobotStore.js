@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { ROBOT } from '@/config/robot.config';
-import { FIRST_MESSAGE } from '@/data/robot/persona';
+import { FIRST_MESSAGE, SUGGESTIONS } from '@/data/robot/persona';
 import { DEADLINES } from '@/data/robot/services';
 import { askRobot } from '@/lib/robot/askRobot';
 import { browserLanguage, detectLanguage } from '@/lib/robot/language';
@@ -8,6 +8,7 @@ import { EMPTY_LETTER, sendLetter } from '@/lib/robot/letter';
 
 let nextId = 1;
 const line = (from, text, extra) => ({ id: nextId++, from, text, action: null, ...extra });
+const opening = () => [line('robot', FIRST_MESSAGE, { questions: SUGGESTIONS[browserLanguage()] })];
 
 /**
  * Conversation, order and letter of the robot companion.
@@ -16,7 +17,7 @@ const line = (from, text, extra) => ({ id: nextId++, from, text, action: null, .
  */
 export const useRobotStore = create((set, get) => ({
   view: 'chat',
-  messages: [line('robot', FIRST_MESSAGE)],
+  messages: opening(),
   thinking: false,
   language: null,
   /** performance.now() until which its mouth moves / it waves. */
@@ -32,20 +33,26 @@ export const useRobotStore = create((set, get) => ({
   hush: () => set({ bubble: null }),
   wave: () => set({ waveUntil: performance.now() + ROBOT.bubble.waveSeconds * 1000 }),
 
-  ask: async (raw, place) => {
+  /** `place` = room name, `touch` = the visitor has no keyboard. */
+  ask: async (raw, { place, touch } = {}) => {
     const text = raw.trim().slice(0, ROBOT.api.maxQuestion);
     if (!text || get().thinking) return;
     const language = detectLanguage(text) || get().language || browserLanguage();
     const messages = [...get().messages, line('visitor', text)];
     set({ messages, thinking: true, language, view: 'chat' });
-    const { text: reply, action, live } = await askRobot(messages.map((m) => ({ from: m.from, text: m.text })), { language, place });
+    const { text: reply, ...answer } = await askRobot(messages, { language, place, touch });
+    if (get().messages !== messages) return;
     const { perCharacterMs, maxMs } = ROBOT.talk;
     set((s) => ({
-      messages: [...s.messages, line('robot', reply, { action, live })],
+      messages: [...s.messages, line('robot', reply, { ...answer, language })],
       thinking: false,
       talkUntil: performance.now() + Math.min(maxMs, reply.length * perCharacterMs),
     }));
   },
+
+  /** After a wish that leaves the dialog open: a word from the robot, with the same button again. */
+  confirm: (done, action) => set((s) => ({ messages: [...s.messages, line('robot', done[s.language] ?? done.en, { action: action.target === 'lite' ? null : action, language: s.language })] })),
+  startOver: () => set({ messages: opening(), thinking: false, language: null, view: 'chat' }),
 
   /** Order a website: the category goes on the sheet; its options start unticked. */
   pickService: (service) => set((s) => ({

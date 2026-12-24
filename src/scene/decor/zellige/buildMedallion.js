@@ -37,7 +37,7 @@ export function buildMedallion(stops) {
 
   const builder = new TileGeometryBuilder();
   builder.add(circle(inner, rimSegments), { at: center, y1: bed, color: palette.grout, star: STILL });
-  builder.add(circle(radius, rimSegments), { at: center, y1: height, holes: [circle(inner, rimSegments)], color: palette.brass, metal: 1, star: STILL });
+  builder.add(circle(radius, rimSegments), { at: center, y1: height, foot: 0, holes: [circle(inner, rimSegments)], color: palette.brass, metal: 1, star: STILL });
 
   tiles.forEach((t) => {
     const [cx, cz] = [t.x * cell, t.y * cell];
@@ -45,7 +45,7 @@ export function buildMedallion(stops) {
     const cut = clipToCircle(outline, inner - cell * (1 - ZELLIGE.fill), rimSegments);
     const star = t.type === 'star' ? journey.get(`${t.x},${t.y}`) : undefined;
     const color = palette[star === undefined ? t.color : 'unglazed'].clone().multiplyScalar(1 + (t.shade - 0.5) * shadeSpread);
-    builder.add(cut.map(([x, z]) => [x - cx, z - cz]), { at: [center[0] + cx, center[1] + cz], y0: bed, y1: height, color, star, metal: t.color === 'brass' && star === undefined ? 1 : 0 });
+    builder.add(cut.map(([x, z]) => [x - cx, z - cz]), { at: [center[0] + cx, center[1] + cz], y1: height, color, star, metal: t.color === 'brass' && star === undefined ? 1 : 0 });
   });
   return builder.build();
 }

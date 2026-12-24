@@ -1,11 +1,11 @@
 'use client';
 
 import { useMemo } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { FURNITURE } from '@/config/furniture.config';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+import { Solid } from '@/scene/physics/Solid';
 
 /** Reading-nook side table: walnut pedestal, honed travertine top, stacked art books, cup and lamp. */
 export function NookSideTable() {
@@ -40,9 +40,7 @@ export function NookSideTable() {
         <meshStandardMaterial color={cup.color} roughness={0.25} />
       </mesh>
       <ArchvizModel slot={lamp.slot} height={lamp.height} position={[0.08, top, -0.12]} rotation={[0, lamp.rotY, 0]} />
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[t.topRadius, top / 2, t.topRadius]} position={[0, top / 2, 0]} />
-      </RigidBody>
+      <Solid half={[t.topRadius, top / 2, t.topRadius]} position={[0, top / 2, 0]} />
     </group>
   );
 }

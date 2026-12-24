@@ -64,8 +64,8 @@ export function updateSeatCamera(rig, { camera, look, bodyRef, delta }) {
     if (rig.t >= 1) {
       if (sitting) visitor.finishSit();
       else {
-        bodyRef.current?.setTranslation({ x: seat.exit[0], y: seat.exit[1] + PLAYER_CONFIG.standingBodyY, z: seat.exit[2] }, true);
-        bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);
+        bodyRef.current?.setTranslation({ x: seat.exit[0], y: seat.exit[1] + PLAYER_CONFIG.standingBodyY, z: seat.exit[2] });
+        bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 });
         visitor.finishStand();
       }
     }
