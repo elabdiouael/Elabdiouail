@@ -21,5 +21,8 @@ export function useWorldTheme(rootRef, chapterId) {
     style.setProperty('--p2-brass', accent);
     style.setProperty('--p2-on-accent', sky[0]);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sky[0]);
+    // What a phone shows past the ends of the page, when you pull it too far.
+    document.documentElement.style.backgroundColor = sky[0];
+    return () => document.documentElement.style.removeProperty('background-color');
   }, [rootRef, chapterId]);
 }
