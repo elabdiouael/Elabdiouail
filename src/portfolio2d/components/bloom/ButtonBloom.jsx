@@ -59,7 +59,7 @@ export function ButtonBloom() {
       button = null;
     };
 
-    const events = { pointerover: point, focusin: point, focusout: close, click: tap };
+    const events = { pointerover: point, focusin: point, focusout: close, pointerup: tap }; // a finger that scrolls ends in pointercancel instead
     Object.entries(events).forEach(([name, run]) => document.addEventListener(name, run));
     return () => {
       Object.entries(events).forEach(([name, run]) => document.removeEventListener(name, run));
