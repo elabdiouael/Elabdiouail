@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 16:39 · 35 files · ~13,535 tokens_
+_llm_extractor v3.0 · 2026-12-24 23:05 · 35 files · ~13,640 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 345, jsx 255, css 88, md 6, py 5, json 4, yaml 3
+**Files:** js 357, jsx 262, css 92, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -40,7 +40,7 @@ Elabdiouail/
       visitor.config.js
       voyage.config.js
       zellige.config.js
-      … +21 files omitted
+      … +22 files omitted
     data/
       robot/
         knowledge/
@@ -67,17 +67,18 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +27 files omitted
+      … +28 files omitted
     portfolio2d/
       components/
         animation/ (6 files omitted)
+        bloom/ (5 files omitted)
         brand/ (6 files omitted)
         button/ (5 files omitted)
         card/ (6 files omitted)
         chart/ (6 files omitted)
         demo/ (15 files omitted)
         faq/ (2 files omitted)
-        feedback/ (4 files omitted)
+        feedback/ (6 files omitted)
         form/ (2 files omitted)
         hud/ (5 files omitted)
         modal/ (2 files omitted)
@@ -102,11 +103,13 @@ Elabdiouail/
         preview/ (4 files omitted)
         table/ (2 files omitted)
         voyage/
+          crossing/ (9 files omitted)
+          guide/ (3 files omitted)
           surfaces/
             index.js
             … +11 files omitted
-          … +18 files omitted
-      hooks/ (9 files omitted)
+          … +19 files omitted
+      hooks/ (10 files omitted)
       motion/ (3 files omitted)
       sections/ (16 files omitted)
       utils/ (1 files omitted)
@@ -215,7 +218,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
-**2D portfolio:** a voyage. Behind the page a ship flies from world to world, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night); each world gives the page its colours. Worlds are set in `src/config/voyage.config.js`.
+**2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`.
 
 ## Rendering & performance design
 
@@ -527,19 +530,21 @@ export const VISITOR_CONFIG = {
 export const VOYAGE = {
   leg: 90,
   landing: 5.5,
+  drift: { wide: [0.5, 0.5, 0], upright: [-0.9, -1.5, 1.4], turn: 1.7, dim: 0.62 },
   approach: 150,
   clearance: 1.35,
 
-  camera: { follow: 3.4, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
+  camera: { follow: 5, ease: 0.45, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
 
   stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
 
-  tiles: { count: 420, countTouch: 180, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+  tiles: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
 
   touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
   chaosDamp: 3.4,
+  stillFade: 0.35,
 
-  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1, slowMs: 21, frames: 40 },
+  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1.5, slowMs: 21, frames: 40, worthIt: 0.88 },
 
   worlds: {
     atrium: {
@@ -1075,5 +1080,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 671 files — see `[omitted]` in Structure
+- omitted (budget): 694 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
