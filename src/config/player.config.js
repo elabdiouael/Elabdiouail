@@ -50,11 +50,14 @@ export const PLAYER_CONFIG = {
   headBobSwayAmplitude: 0.012,
   lookDampLambda: 26.0,
 
-  mass: 1,
-  linearDamping: 0,
-  friction: 0,
-  restitution: 0,
-  gravity: [0, -15, 0],
+  /** m/s² */
+  gravity: -15,
+  /**
+   * Walking into things (src/scene/physics): a surface whose normal points up more than
+   * `floorUp` is stood on, anything steeper pushes back. Long frames are split into steps
+   * of `maxStep` seconds; time beyond `maxFrame` is skipped.
+   */
+  collision: { floorUp: 0.6, iterations: 3, maxStep: 1 / 60, maxFrame: 0.15 },
 
   mouseSensitivity: 0.0019,
   /** Radians per pixel when dragging the view (no pointer lock): the scene follows the hand. */

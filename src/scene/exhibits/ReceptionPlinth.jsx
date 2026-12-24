@@ -1,6 +1,5 @@
 'use client';
 
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { PROFILE } from '@/data/cv';
 import { ABOUT_EXHIBIT } from '@/data/exhibitRegistry';
@@ -11,6 +10,7 @@ import { useFocusRegistration } from '@/scene/exhibits/useFocusRegistration';
 import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { VisitorTerminal } from './VisitorTerminal';
+import { Solid } from '@/scene/physics/Solid';
 
 const DATA = { profile: PROFILE };
 
@@ -33,9 +33,7 @@ export function ReceptionPlinth() {
       {r.props.map(([slot, x, z, height, rotY]) => (
         <ArchvizModel key={slot} slot={slot} height={height} position={[x, r.h, z]} rotation={[0, rotY, 0]} />
       ))}
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[r.w / 2, r.h / 2, r.d / 2]} position={[0, r.h / 2, 0]} />
-      </RigidBody>
+      <Solid half={[r.w / 2, r.h / 2, r.d / 2]} position={[0, r.h / 2, 0]} />
     </group>
   );
 }

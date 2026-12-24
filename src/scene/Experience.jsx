@@ -3,7 +3,6 @@
 import { Suspense, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { AutoQuality } from '@/scene/core/AutoQuality';
-import { Physics } from '@react-three/rapier';
 import * as THREE from 'three';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { PLAYER_CONFIG } from '@/config/player.config';
@@ -20,6 +19,7 @@ import { preloadArchvizModels } from '@/scene/assets/useArchvizModel';
 import { Environment } from '@/scene/Environment';
 import { AtmosphereLayer } from '@/scene/AtmosphereLayer';
 import { LightingRig } from '@/scene/lighting/LightingRig';
+import '@/scene/materials/sharpMaps';
 import { preloadPBRTextures } from '@/scene/materials/usePBRTextureSet';
 import { MuseumScene } from '@/scene/MuseumScene';
 import { PerfProbe } from '@/scene/core/PerfProbe';
@@ -54,7 +54,7 @@ export default function Experience() {
   const [sx, sy, sz] = PLAYER_CONFIG.spawnPosition;
   const isSnapMode =
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('snap');
-  const maxDpr = usePresetDpr(quality);
+  const canvasDpr = usePresetDpr(quality);
   const sceneReady = useGameStore((s) => s.sceneReady);
 
   return (
@@ -63,7 +63,7 @@ export default function Experience() {
       frameloop={sceneReady ? 'always' : 'never'}
       shadows={{ type: THREE.PCFShadowMap }}
       style={{ width: '100%', height: '100%', display: 'block' }}
-      dpr={isSnapMode ? 1 : maxDpr}
+      dpr={isSnapMode ? 1 : canvasDpr}
       camera={{
         position: [sx, sy + PLAYER_CONFIG.eyeHeightOffset, sz],
         fov: SCENE_CONFIG.cameraFov,
@@ -71,7 +71,7 @@ export default function Experience() {
         far: SCENE_CONFIG.cameraFar,
       }}
       gl={{
-        antialias: !bootPreset().composer, // with post-processing, SMAA does it
+        antialias: !bootPreset().composer, // the film pipeline smooths its own picture
         stencil: false,
         powerPreference: 'high-performance',
         preserveDrawingBuffer: isSnapMode,
@@ -83,7 +83,7 @@ export default function Experience() {
         gl.domElement.setAttribute('data-gallery-canvas', 'true');
       }}
     >
-      {!isSnapMode && <AutoQuality maxDpr={maxDpr} />}
+      {!isSnapMode && <AutoQuality canvasDpr={canvasDpr} />}
       <ContextGuard />
       <TextureUpgrader />
 
@@ -91,10 +91,8 @@ export default function Experience() {
 
       <Suspense fallback={null}>
         <Environment />
-        <Physics gravity={PLAYER_CONFIG.gravity}>
-          <MuseumScene />
-          <Player bodyRef={playerBodyRef} />
-        </Physics>
+        <MuseumScene />
+        <Player bodyRef={playerBodyRef} />
         <AtmosphereLayer />
         <BakedLighting />
 

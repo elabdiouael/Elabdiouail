@@ -38,7 +38,7 @@ export function BambooGrove() {
     const card = new THREE.PlaneGeometry(1, 1, 1, 2);
     const frond = new THREE.PlaneGeometry(cfg.fern.width, cfg.fern.length, 1, 3).translate(0, cfg.fern.length / 2, 0);
     const leafMat = (map, color) =>
-      windifyMaterial(new THREE.MeshStandardMaterial({ map, color, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.75, envMapIntensity: 0.5 }), groundY);
+      windifyMaterial(new THREE.MeshStandardMaterial({ map, color, alphaTest: 0.45, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.75, envMapIntensity: 0.5 }), groundY);
     return {
       culm, card, frond,
       culmMat: windifyMaterial(new THREE.MeshStandardMaterial({ color: cfg.bamboo.culmColor, roughness: 0.55, envMapIntensity: 0.6 }), groundY),

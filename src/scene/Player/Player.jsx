@@ -1,20 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { CapsuleCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
 import { touchMove } from '@/lib/touchInput';
 import { readViewPreset } from '@/lib/viewPreset';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
+import { createVisitorBody } from '@/scene/physics/visitorBody';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 
 const WORLD_FORWARD = new THREE.Vector3(0, 0, -1);
 const WORLD_RIGHT = new THREE.Vector3(1, 0, 0);
 
+/** Turns keys and joystick into the visitor's walk. `bodyRef` receives the body the camera follows. */
 export function Player({ bodyRef }) {
   const { camera } = useThree();
   const inputRef = useKeyboardControls();
@@ -24,7 +25,10 @@ export function Player({ bodyRef }) {
   const moveVecRef = useRef(new THREE.Vector3());
   const smoothVelRef = useRef({ x: 0, z: 0 });
 
-  const initialPreset = readViewPreset()?.pos || PLAYER_CONFIG.spawnPosition;
+  useLayoutEffect(() => {
+    bodyRef.current = createVisitorBody(readViewPreset()?.pos || PLAYER_CONFIG.spawnPosition);
+    return () => { bodyRef.current = null; };
+  }, [bodyRef]);
 
   useFrame((_, delta) => {
     const body = bodyRef.current;
@@ -37,10 +41,7 @@ export function Player({ bodyRef }) {
     if (phase !== 'explore' || isClassicView || seatId) {
       smoothVelRef.current.x = 0;
       smoothVelRef.current.z = 0;
-      const vel = body.linvel();
-      if (vel.x !== 0 || vel.y !== 0 || vel.z !== 0) {
-        body.setLinvel({ x: 0, y: 0, z: 0 }, true);
-      }
+      body.setLinvel({ x: 0, y: 0, z: 0 });
       return;
     }
 
@@ -92,54 +93,20 @@ export function Player({ bodyRef }) {
       delta
     );
 
-    const currentVel = body.linvel();
-    let nextY = currentVel.y;
-
-    if (
-      input.jump &&
-      !crouched &&
-      Math.abs(currentVel.y) < PLAYER_CONFIG.groundedThreshold
-    ) {
-      nextY = PLAYER_CONFIG.jumpVelocity;
-    }
-
-    body.setLinvel(
-      {
-        x: smoothVelRef.current.x,
-        y: nextY,
-        z: smoothVelRef.current.z,
-      },
-      true
-    );
+    const { y: fall } = body.linvel();
+    const jumps = input.jump && !crouched && Math.abs(fall) < PLAYER_CONFIG.groundedThreshold;
+    body.setLinvel({ x: smoothVelRef.current.x, y: jumps ? PLAYER_CONFIG.jumpVelocity : fall, z: smoothVelRef.current.z });
+    body.step(delta);
 
     const pos = body.translation();
     if (pos.y < -2) {
       const [sx, sy, sz] = PLAYER_CONFIG.spawnPosition;
-      body.setTranslation({ x: sx, y: sy, z: sz }, true);
-      body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      body.setTranslation({ x: sx, y: sy, z: sz });
+      body.setLinvel({ x: 0, y: 0, z: 0 });
       smoothVelRef.current.x = 0;
       smoothVelRef.current.z = 0;
     }
   });
 
-  return (
-    <RigidBody
-      ref={bodyRef}
-      colliders={false}
-      type="dynamic"
-      position={initialPreset}
-      mass={PLAYER_CONFIG.mass}
-      linearDamping={PLAYER_CONFIG.linearDamping}
-      friction={PLAYER_CONFIG.friction}
-      restitution={PLAYER_CONFIG.restitution}
-      enabledRotations={[false, false, false]}
-      lockRotations
-    >
-      <CapsuleCollider
-        args={[PLAYER_CONFIG.capsuleHalfHeight, PLAYER_CONFIG.capsuleRadius]}
-        friction={PLAYER_CONFIG.friction}
-        restitution={PLAYER_CONFIG.restitution}
-      />
-    </RigidBody>
-  );
+  return null;
 }

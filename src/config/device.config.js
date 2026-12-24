@@ -1,17 +1,24 @@
 /**
  * How the museum reads the machine it runs on, before downloading anything 3D.
- * The result only picks the starting preset: the Esc menu always wins.
+ * The result only picks the starting preset and how hard it starts out (`power`): the
+ * Esc menu always wins, and AutoQuality corrects a wrong guess within seconds.
  */
 export const DEVICE_CONFIG = {
-  /** GPU names drawn by the CPU: 3D works, but every pixel counts. */
+  /** GPU names drawn by the CPU: 3D works, but every pixel counts → Lite. */
   softwareGpu: /swiftshader|llvmpipe|softpipe|software|microsoft basic/i,
-  /** Older integrated and mobile graphics → Lite. */
-  weakGpu: /intel.*(\bhd graphics|uhd|gma|iris(?!.*xe))|mali|adreno|powervr|videocore|geforce (gt|g|8|9)\s?\d{2,3}m?\b|geforce mx1|quadro (nvs|k\d{3}\b)|radeon.*\b(hd|r[2-5])\b/i,
-  /** Dedicated or recent graphics → High. Anything unknown starts on Performance. */
+  /** Graphics from before about 2014 → Lite. */
+  ancientGpu: /\bgma\b|intel.*(?<!u)hd graphics(?! p?[56]\d{2}\b)|geforce (8|9)\d{2,3}|geforce g?t?s? ?[1-4]\d{2}m?\b|radeon hd [2-6]\d{3}/i,
+  /** Integrated graphics and small cards → High, drawn small at first. */
+  weakGpu: /intel.*(\bhd graphics|uhd|iris(?!.*xe))|videocore|geforce (gt|g)\s?\d{2,4}m?\b|geforce mx|quadro (nvs|k\d{3}\b)|radeon.*\b(hd|r[2-5])\b/i,
+  /** Dedicated or recent graphics → High at full resolution. */
   strongGpu: /\brtx\b|gtx 1[06]|radeon.*\brx\b|\barc\b|apple/i,
-  /** At or below these the machine starts on Lite whatever its GPU says. */
-  weakMemoryGb: 4,
-  weakCores: 2,
+  /** Below these the machine starts on Lite whatever its GPU says. */
+  minMemoryGb: 4,
+  minCores: 4,
+  /** Phones that run Ultra: an Apple GPU behind a screen like the iPhone 12's or larger (points, pixel ratio). */
+  ultraPhone: { gpu: /apple/i, shortSide: 390, pixelRatio: 3 },
+  /** Phones and tablets that run High. Every other one starts on Lite. */
+  strongTouchGpu: /apple|adreno.*\b(6[5-9]\d|[78]\d\d)\b|mali-g(7[7-9]|[6-9]\d\d)|immortalis|xclipse/i,
   /** Connections on which nothing is prefetched and full-size textures are never streamed. */
   slowConnections: ['slow-2g', '2g', '3g'],
 };

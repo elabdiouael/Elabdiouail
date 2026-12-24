@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import { bakeTag, SHELL_NAMES } from '@/baking/bakeRegistry';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { buildCeilings } from '@/scene/architecture/geometry/buildCeilings';
 import { buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
+import { Solid } from '@/scene/physics/Solid';
 
 const WC = bakeTag('walls_ceilings');
 const HALL = bakeTag('cinema');
@@ -65,11 +65,9 @@ export function MuseumShell() {
         <CeilingMaterial color={colors.ceilingDark} bounce={materials.ceiling.bounceDark} />
       </mesh>
 
-      <RigidBody type="fixed" colliders={false}>
-        {shell.colliders.map((c) => (
-          <CuboidCollider key={c.key} args={c.halfExtents} position={c.position} />
-        ))}
-      </RigidBody>
+      {shell.colliders.map((c) => (
+        <Solid key={c.key} half={c.halfExtents} position={c.position} />
+      ))}
     </group>
   );
 }

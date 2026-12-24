@@ -1,4 +1,4 @@
-import { QUALITY_PRESETS } from '@/config/quality.config';
+import { activePreset } from '@/lib/activePreset';
 import { useGameStore } from '@/store/useGameStore';
 
 let preset = null;
@@ -8,7 +8,7 @@ let preset = null;
  * runs (material types, antialiasing, reflection size) read this one, never the live preset.
  */
 export function bootPreset() {
-  preset ??= QUALITY_PRESETS[useGameStore.getState().quality];
+  preset ??= activePreset(useGameStore.getState().quality);
   return preset;
 }
 

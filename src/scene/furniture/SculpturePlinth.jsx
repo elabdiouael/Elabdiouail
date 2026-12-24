@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { FURNITURE } from '@/config/furniture.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
@@ -10,6 +9,7 @@ import { ArchvizModel } from '@/scene/assets/ArchvizModel';
 import { KeyLit } from '@/scene/lighting/KeyLit';
 import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { MuseumLabel } from './MuseumLabel';
+import { Solid } from '@/scene/physics/Solid';
 
 /** Half-round vertical flutes on all four faces of the plinth body (one instanced draw). */
 function Flutes({ w, d, y0, h }) {
@@ -60,9 +60,7 @@ export function SculpturePlinth({ plinth }) {
         </KeyLit>
       )}
       {label && <MuseumLabel label={label} position={plinth.labelAt ? [plinth.labelAt[0], 0, plinth.labelAt[1]] : [Math.sign(pos[0] || 1) * lbl.offset[0], 0, lbl.offset[1] + d / 2]} />}
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[w / 2, h / 2, d / 2]} position={[0, h / 2, 0]} />
-      </RigidBody>
+      <Solid half={[w / 2, h / 2, d / 2]} position={[0, h / 2, 0]} />
     </group>
   );
 }

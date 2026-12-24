@@ -40,6 +40,7 @@ export function normalizeAndGroundModel(
     child.updateMatrix();
     mats.forEach((mat) => {
       if (!mat) return;
+      mat.alphaToCoverage = mat.alphaTest > 0; // smooth leaf edges wherever there is antialiasing
       if ('envMapIntensity' in mat) mat.envMapIntensity = envMapIntensity;
       ['map', 'normalMap', 'roughnessMap'].forEach((key) => {
         if (mat[key]) mat[key].anisotropy = anisotropy;

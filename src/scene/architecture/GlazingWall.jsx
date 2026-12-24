@@ -1,9 +1,9 @@
 'use client';
 
 import { useLayoutEffect, useMemo, useRef } from 'react';
-import { CuboidCollider, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { getGlassMaterial, getSteelMaterial } from '@/scene/materials/sharedMaterials';
+import { Solid } from '@/scene/physics/Solid';
 
 /**
  * Floor-to-ceiling architectural glazing along X at z = `z`: one transparent pane
@@ -47,9 +47,7 @@ export function GlazingWall({ z, from, to, height, mullionSpacing, mullion, fram
       <mesh position={[from + width / 2, height / 2, z + facing * 0.004]} material={glass} renderOrder={2}>
         <planeGeometry args={[width, height]} />
       </mesh>
-      <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[width / 2, height / 2, 0.1]} position={[from + width / 2, height / 2, z]} />
-      </RigidBody>
+      <Solid half={[width / 2, height / 2, 0.1]} position={[from + width / 2, height / 2, z]} />
     </group>
   );
 }

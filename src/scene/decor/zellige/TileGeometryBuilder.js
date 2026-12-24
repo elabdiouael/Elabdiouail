@@ -42,8 +42,11 @@ export class TileGeometryBuilder {
     return this.position.length / 3 - 1;
   }
 
-  /** `points` = outline [x, z] around `at` (world x, z). `holes` optional. */
-  add(points, { y0 = 0, y1, holes = [], ...tile }) {
+  /**
+   * `points` = outline [x, z] around `at` (world x, z). `holes` optional. With `foot`,
+   * side walls go down to that height; without, only the top is drawn.
+   */
+  add(points, { y1, foot, holes = [], ...tile }) {
     const outline = area(points) < 0 ? [...points].reverse() : points;
     if (outline.length < 3 || area(outline) < 1e-6) return;
     const flat = [...outline, ...holes.flat()];
@@ -55,11 +58,12 @@ export class TileGeometryBuilder {
       const ccw = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]) > 0;
       this.index.push(base + a, base + (ccw ? c : b), base + (ccw ? b : c));
     });
+    if (foot === undefined) return;
     outline.forEach((p, i) => {
       const q = outline[(i + 1) % outline.length];
       const length = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
       const n = [(q[1] - p[1]) / length, 0, -(q[0] - p[0]) / length];
-      const [a, b, c, d] = [[p, y0], [q, y0], [q, y1], [p, y1]].map(([v, y]) => this.vertex(v[0], y, v[1], n, tile));
+      const [a, b, c, d] = [[p, foot], [q, foot], [q, y1], [p, y1]].map(([v, y]) => this.vertex(v[0], y, v[1], n, tile));
       this.index.push(a, d, c, a, c, b);
     });
   }

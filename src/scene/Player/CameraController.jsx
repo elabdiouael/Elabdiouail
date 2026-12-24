@@ -70,11 +70,11 @@ export function CameraController({ bodyRef }) {
       return;
     }
 
-    // Wait for the physics body (a 2D → 3D deep link arrives before Rapier is up).
+    // Wait for the physics body (a 2D → 3D deep link can arrive before it is there).
     const tp = bodyRef.current ? consumeTeleport() : null;
     if (tp) {
-      bodyRef.current?.setTranslation({ x: tp.pos[0], y: tp.pos[1], z: tp.pos[2] }, true);
-      bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      bodyRef.current?.setTranslation({ x: tp.pos[0], y: tp.pos[1], z: tp.pos[2] });
+      bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 });
       look.yaw.current = look.targetYaw.current = tp.yaw;
       look.pitch.current = look.targetPitch.current = tp.pitch;
       camera.position.set(tp.pos[0], tp.pos[1] - PLAYER_CONFIG.standingBodyY + r.eye, tp.pos[2]);

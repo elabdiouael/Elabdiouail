@@ -8,6 +8,9 @@ export const SCENE_CONFIG = {
   cameraNear: 0.08,
   cameraFar: 260,
 
+  /** Mip level offset of color textures: below 0 = sharper print on plaques (too low flickers). */
+  textureSharpness: -0.4,
+
   fog: { color: '#efe2cf', density: 0.006 },
 
   /** Brightest matte albedo any lit surface may have (museum white plaster). */
@@ -152,11 +155,13 @@ export const SCENE_CONFIG = {
   },
 
   postprocessing: {
+    /** Samples per pixel along edges (as many as the graphics card allows, up to this). */
+    samples: 4,
+    /** Contact shade: reach in meters and as a share of the screen, strength, angle it ignores. */
     aoRadius: 0.45,
+    aoMaxReach: 0.14,
     aoIntensity: 1.5,
-    aoDistanceFalloff: 1.0,
-    aoDenoiseRadius: 12,
-    aoColor: '#000000',
+    aoBias: 0.06,
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
     bloomIntensity: 0.26,
@@ -167,7 +172,9 @@ export const SCENE_CONFIG = {
     contrast: 0.3,
     saturation: 1.08,
     whiteBalance: [0.965, 1.0, 1.05],
-    grain: 0.02,
+    grain: 0.014,
+    /** Sharpening that comes with the enlargement (0 = none). */
+    enlargeSharpen: 0.35,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
   },
