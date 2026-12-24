@@ -13,6 +13,7 @@ import { usePortfolio } from '@/portfolio2d/context';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/LevelSection.module.css';
 
@@ -52,7 +53,7 @@ export function LevelSection() {
       <div className={ui.inner} data-flight>
         <div className={ui.head}>
           <div>
-            <h2 id="p2-level-title" className={ui.title} data-lay>Where my craft stands</h2>
+            <h2 id="p2-level-title" className={ui.title} data-lay><LivingText>Where my craft stands</LivingText></h2>
           </div>
           <dl className={styles.summary}>
             <div><dt>Overall</dt><dd>{LEVEL_SUMMARY.overall}<small>/100</small></dd></div>

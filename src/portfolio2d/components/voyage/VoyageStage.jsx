@@ -1,15 +1,20 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { VOYAGE } from '@/config/voyage.config';
+import { WalkFeel } from '@/portfolio2d/feel/WalkFeel';
 import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
-import { STOPS } from '@/portfolio2d/components/voyage/path';
+import { LAST, STOPS } from '@/portfolio2d/components/voyage/path';
+import { Gate } from '@/portfolio2d/components/voyage/crossing/Gate';
+import { Guide } from '@/portfolio2d/components/voyage/guide/Guide';
 import { Pilot } from '@/portfolio2d/components/voyage/Pilot';
 import { Sky } from '@/portfolio2d/components/voyage/Sky';
+import { StillCut } from '@/portfolio2d/components/voyage/StillCut';
 import { Stars } from '@/portfolio2d/components/voyage/Stars';
 import { startDpr, useFrameBudget } from '@/portfolio2d/components/voyage/useFrameBudget';
+import { Weather } from '@/portfolio2d/components/voyage/weather/Weather';
 import { World } from '@/portfolio2d/components/voyage/World';
 import styles from '@/portfolio2d/components/voyage/VoyageStage.module.css';
 
@@ -27,6 +32,19 @@ function Worlds({ isTouch, still }) {
   )));
 }
 
+/** What stands between the worlds. */
+function Crossings({ isTouch }) {
+  const upright = useThree((s) => s.size.width < s.size.height);
+  return (
+    <>
+      {Array.from({ length: LAST }, (_, from) => <Gate key={from} from={from} isTouch={isTouch} upright={upright} />)}
+      <Guide />
+      <Weather isTouch={isTouch} />
+      <WalkFeel />
+    </>
+  );
+}
+
 /** Compiles the worlds still ahead while the visitor reads the first one, so that no flight stutters. */
 const compileAhead = ({ gl, scene, camera: eye }) => gl.compileAsync(scene, eye).catch(() => {});
 
@@ -40,13 +58,14 @@ export default function VoyageStage({ isTouch }) {
         flat
         dpr={dpr}
         camera={{ fov: camera.fov, near: camera.near, far: camera.far, position: [0, 0, 0] }}
-        gl={{ antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance' }}
+        gl={{ antialias: false, depth: true, stencil: true, alpha: false, powerPreference: 'high-performance' }}
         onCreated={compileAhead}
       >
         <Pilot still={reduced} />
         <Sky />
         <Stars count={isTouch ? stars.countTouch : stars.count} still={reduced} />
         <Worlds isTouch={isTouch} still={reduced} />
+        {reduced ? <StillCut /> : <Crossings isTouch={isTouch} />}
         <Budget />
       </Canvas>
     </div>

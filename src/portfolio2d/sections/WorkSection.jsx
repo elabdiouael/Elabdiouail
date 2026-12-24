@@ -11,6 +11,7 @@ import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import { projectUsesSkill } from '@/portfolio2d/utils/projectFilters';
 import { WorkPreview } from '@/portfolio2d/components/preview/WorkPreview';
 import { WorkRow } from '@/portfolio2d/components/card/WorkRow';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/WorkSection.module.css';
 
@@ -48,7 +49,7 @@ export function WorkSection() {
       <div className={ui.inner} data-flight>
         <header className={ui.head}>
           <div>
-            <h2 id="p2-work-title" className={ui.title} data-lay>Things I shipped</h2>
+            <h2 id="p2-work-title" className={ui.title} data-lay><LivingText>Things I shipped</LivingText></h2>
           </div>
         </header>
         <div className={styles.toolbar}>

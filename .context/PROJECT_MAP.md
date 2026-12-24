@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 16:39 · 35 files · ~13,535 tokens_
+_llm_extractor v3.0 · 2026-12-24 23:36 · 38 files · ~14,424 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 345, jsx 255, css 88, md 6, py 5, json 4, yaml 3
+**Files:** js 372, jsx 270, css 97, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -39,8 +39,9 @@ Elabdiouail/
       touch.config.js
       visitor.config.js
       voyage.config.js
+      weather.config.js
       zellige.config.js
-      … +21 files omitted
+      … +23 files omitted
     data/
       robot/
         knowledge/
@@ -67,19 +68,21 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +27 files omitted
+      … +28 files omitted
     portfolio2d/
       components/
-        animation/ (6 files omitted)
+        animation/ (9 files omitted)
+        bloom/ (5 files omitted)
+        boarding/ (5 files omitted)
         brand/ (6 files omitted)
         button/ (5 files omitted)
         card/ (6 files omitted)
         chart/ (6 files omitted)
         demo/ (15 files omitted)
         faq/ (2 files omitted)
-        feedback/ (4 files omitted)
+        feedback/ (6 files omitted)
         form/ (2 files omitted)
-        hud/ (5 files omitted)
+        hud/ (7 files omitted)
         modal/ (2 files omitted)
         model3d/
           controls/
@@ -101,12 +104,20 @@ Elabdiouail/
         navigation/ (3 files omitted)
         preview/ (4 files omitted)
         table/ (2 files omitted)
+        type/
+          LivingText.jsx [sig]
+          spell.js [sig]
+          LivingText.module.css [omitted]
         voyage/
+          crossing/ (9 files omitted)
+          guide/ (3 files omitted)
           surfaces/
             index.js
             … +11 files omitted
-          … +18 files omitted
-      hooks/ (9 files omitted)
+          weather/ (2 files omitted)
+          … +19 files omitted
+      feel/ (11 files omitted)
+      hooks/ (10 files omitted)
       motion/ (3 files omitted)
       sections/ (16 files omitted)
       utils/ (1 files omitted)
@@ -215,7 +226,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
-**2D portfolio:** a voyage. Behind the page a ship flies from world to world, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night); each world gives the page its colours. Worlds are set in `src/config/voyage.config.js`.
+**2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
 
 ## Rendering & performance design
 
@@ -268,7 +279,7 @@ npm run build
 
 ### src/app/layout.jsx
 ```jsx
-import { Geist, Geist_Mono, Handjet, Instrument_Serif } from 'next/font/google';
+import { El_Messiri, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { OG_CONFIG } from '@/config/og.config';
 import { SITE_URL, publicUrl } from '@/config/site.config';
 import { shareCardAlt } from '@/lib/shareCard';
@@ -295,12 +306,10 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 });
 
-const handjet = Handjet({
-  variable: '--font-handjet',
+const messiri = El_Messiri({
+  variable: '--font-messiri',
   subsets: ['latin'],
-  axes: ['ELGR', 'ELSH'],
   display: 'swap',
-  preload: false,
 });
 
 const shareImages = [{ url: publicUrl('/og.png'), ...OG_CONFIG.size, alt: shareCardAlt }];
@@ -351,7 +360,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${handjet.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${messiri.variable}`}>
       <body>{children}</body>
     </html>
   );
@@ -527,19 +536,21 @@ export const VISITOR_CONFIG = {
 export const VOYAGE = {
   leg: 90,
   landing: 5.5,
+  drift: { wide: [0.5, 0.5, 0], upright: [-0.9, -1.5, 1.4], turn: 1.7, dim: 0.62 },
   approach: 150,
   clearance: 1.35,
 
-  camera: { follow: 3.4, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
+  camera: { follow: 5, ease: 0.45, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
 
   stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
 
-  tiles: { count: 420, countTouch: 180, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+  tiles: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
 
   touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
   chaosDamp: 3.4,
+  stillFade: 0.35,
 
-  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1, slowMs: 21, frames: 40 },
+  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1.5, slowMs: 21, frames: 40, worthIt: 0.88 },
 
   worlds: {
     atrium: {
@@ -593,6 +604,35 @@ export const VOYAGE = {
       sky: ['#04122e', '#1c66bb', '#ffd9a0'], accent: '#ffd08a', sun: [0.42, 0.3, -0.72],
       bodies: [{ surface: 'home', colors: ['#0b3f86', '#2f7d4c', '#c9a463', '#f4f8ff'], place: [0, -23.4, -24, 17.5], portrait: [0, -17.4, -22, 10.5], spin: 0.014, air: ['#7cc0ff', 1.8] }],
     },
+  },
+};
+```
+
+### src/config/weather.config.js
+```js
+export const WEATHER = {
+  count: 84,
+  countTouch: 46,
+  box: { wide: [22, 13, 20], upright: [9, 14, 18] },
+  readLift: 9,
+  lean: [3.4, 2.2],
+  leave: [4, 26],
+  arrive: 14,
+  opacity: 0.9,
+  hush: 0.68,
+
+  worlds: {
+    atrium: { kind: 'chip', size: 0.17, flow: [0.12, -0.34, 0], tumble: 0.9, sway: 0.3, colors: ['#2d55d8', '#14a06c', '#f7b445', '#fbf3e2'] },
+    kyntus: { kind: 'row', size: 0.09, flow: [0, 0.7, 0], tumble: 0, sway: 0, colors: ['#ffd27a', '#39d6a4', '#5fe0d0', '#ff7d6d'] },
+    kqualite: { kind: 'dial', size: 0.21, flow: [0.1, 0.16, 0], tumble: 0.35, sway: 0.25, colors: ['#ffab73', '#ffd9a0', '#e8875a', '#ff8f84'] },
+    diagblood: { kind: 'cell', size: 0.25, flow: [0.75, 0.12, 0.2], tumble: 0.7, sway: 0.35, colors: ['#e0203c', '#b80f2a', '#ff5a5a', '#c5122e'] },
+    safevision: { kind: 'frame', size: 0.27, flow: [0.16, 0.05, 0], tumble: 0, sway: 0.5, colors: ['#a5edbd', '#cdf5c2', '#f2a63a', '#7be0b0'] },
+    level: { kind: 'ember', size: 0.11, flow: [0.1, 1.15, 0], tumble: 0, sway: 0.7, colors: ['#ffcf5c', '#ff8a2a', '#ff5a2a', '#fff0c4'] },
+    lab: { kind: 'dust', size: 0.06, flow: [0.05, 0.05, 0.05], tumble: 0, sway: 0.4, colors: ['#dbe5f5', '#aebbd0', '#ffffff', '#c9d1dc'] },
+    timeline: { kind: 'sand', size: 0.028, flow: [3.6, -0.16, 0], tumble: 0, sway: 0.18, colors: ['#ffd9a0', '#f0a85a', '#ffbc7d', '#ffe9c9'] },
+    exhibits: { kind: 'page', size: 0.21, flow: [0.22, -0.3, 0], tumble: 0.55, sway: 0.6, colors: ['#eaf2ff', '#cfe0ff', '#f6edd9', '#a3d0ff'] },
+    doors: { kind: 'petal', size: 0.17, flow: [0.34, -0.42, 0], tumble: 0.85, sway: 0.7, colors: ['#ff8a9a', '#ffc2c4', '#e0566f', '#ffd9d0'] },
+    contact: { kind: 'lantern', size: 0.21, flow: [0.06, 0.34, 0], tumble: 0, sway: 0.28, colors: ['#ffb35a', '#ffd08a', '#ff9a4a', '#ffe0ad'] },
   },
 };
 ```
@@ -936,6 +976,22 @@ function extrude(shape, size, depth) { … }
 export function buildTileGeometries(size, depth) { … }
 ```
 
+### src/portfolio2d/components/type/LivingText.jsx · signatures only
+```jsx
+'use client';
+
+import { Fragment, useEffect, useMemo, useRef } from 'react';
+import { spell } from '@/portfolio2d/components/type/spell';
+import styles from '@/portfolio2d/components/type/LivingText.module.css';
+
+export function LivingText({ children }) { … }
+```
+
+### src/portfolio2d/components/type/spell.js · signatures only
+```js
+export function spell(text) { … }
+```
+
 ### src/portfolio2d/components/voyage/surfaces/index.js
 ```js
 import { archive } from './archive';
@@ -1075,5 +1131,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 671 files — see `[omitted]` in Structure
+- omitted (budget): 719 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

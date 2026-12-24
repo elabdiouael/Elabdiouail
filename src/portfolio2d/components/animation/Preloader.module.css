@@ -1,33 +1,54 @@
+/* The door to the voyage: closed over everything while it loads, then it swings open. */
 .root {
   --loaded: 0;
   position: fixed;
   inset: 0;
   z-index: 200;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 22px;
-  color: var(--p2-ink);
-  background: radial-gradient(circle at 50% 42%, var(--p2-surface), var(--p2-bg-deep) 62%);
+  overflow: hidden;
+  perspective: 1500px;
+  color: #f8f3e9;
   pointer-events: none;
 }
 
-/* The eight-pointed star of zellige: empty at first, then filled with light from below. */
-.star {
-  width: 120px;
-  height: 120px;
-  clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
-  background: linear-gradient(to top, var(--p2-brass) calc(var(--loaded) * 100%), color-mix(in srgb, var(--p2-ink) 16%, transparent) 0);
+/* Someone has to push it: nothing behind it can be scrolled or touched until then. */
+.root[data-waiting] {
+  --rise: 25vh;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* No room for the name above the card. */
+@media (max-height: 780px) {
+  .root[data-waiting] {
+    --rise: 0px;
+  }
+
+  .root[data-waiting] .plate {
+    opacity: 0;
+  }
+}
+
+.plate {
+  position: absolute;
+  top: calc(50% - var(--rise, 0px));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 200px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: top 600ms var(--ease-out-expo), opacity 200ms ease;
 }
 
 .name {
-  font-family: var(--font-tile);
-  font-size: 2.6rem;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--font-title);
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1.05;
 }
 
 .count {
   font-variant-numeric: tabular-nums;
-  color: var(--p2-ink-2);
+  color: #ffc46b;
 }

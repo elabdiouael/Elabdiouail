@@ -83,11 +83,13 @@ export const PORTFOLIO2D_CONFIG = {
   motion: {
     entranceMs: 650, entranceSessionKey: 'p2-entrance-seen',
     wipeMs: 720, revealThreshold: 0.14,
-    paletteHotkey: 'k', toastMs: 2200, decodeMs: 360, decodeGlyphs: '◇◆✦✧+×/\\|=#',
+    paletteHotkey: 'k', toastMs: 2200, toastMsPerLetter: 60, decodeMs: 360, decodeGlyphs: '◇◆✦✧+×/\\|=#',
   },
 
   /** Hover strengths. */
   hover: {
+    /** Stars that open around a button: how many, how far out (px), and how far they fly after a tap. */
+    bloom: { count: 16, out: 13, burst: 74 },
     magnetStrength: 0.32,
     tiltMaxDeg: 7, tiltPerspective: 1000,
     cursorLerp: 0.18,
@@ -177,8 +179,8 @@ export const PORTFOLIO2D_CONFIG = {
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
 
-  /** Intro preloader: minimum on-screen time, hard cap if the stage is slow. */
-  intro: { minMs: 1300, maxMs: 4200, sessionKey: 'p2-intro-seen', repeatMinMs: 450 },
+  /** The door at the entrance: minimum on-screen time, hard cap if the stage is slow, and how long it takes to swing open. */
+  intro: { openSeconds: 1.9, minMs: 1300, maxMs: 4200, sessionKey: 'p2-intro-seen', repeatMinMs: 450 },
 
   /** Lenis smooth scroll (disabled under prefers-reduced-motion). */
   scroll: { lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.4 },
@@ -221,10 +223,10 @@ export const PORTFOLIO2D_CONFIG = {
   },
 
   /** Chapters arrive from ahead and leave past the visitor (scale and share of the screen they need for it). */
-  chapterFlight: { from: 0.8, to: 1.22, enter: ['top 100%', 'top 42%'], leave: ['bottom 58%', 'bottom 6%'] },
-  /** First approach, once the curtain is gone; and headlines being laid, tile by tile (seconds). */
+  chapterFlight: { from: 0.8, to: 1.22, enter: ['top 100%', 'top 42%'], leave: ['bottom 84%', 'bottom 42%'], unfold: { from: -68, lift: 70, at: ['top 100%', 'top 58%'] }, deal: { lift: 34, turn: -5, at: ['top 98%', 'top 66%'] } },
+  /** First approach, once the door is open; and the letters of a headline flying in (seconds). */
   arrival: { seconds: 2.6, laySeconds: 1.5, layStagger: 0.16 },
 
-  /** When, during the scroll, the ship flies to the next world, and lands (worlds: voyage.config.js). */
-  flight: { start: 'top 96%', end: 'top 12%', land: 'top 85%' },
+  /** When, during the scroll, you walk to the next world, how far a chapter counts as read, and when you land (worlds: voyage.config.js, the walk: crossing.config.js). */
+  flight: { cross: { start: 'top 78%', end: 'bottom 22%' }, read: { start: 'top 20%', end: 'bottom 80%' }, land: 'top 85%' },
 };

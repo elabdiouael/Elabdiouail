@@ -28,5 +28,13 @@
   "devDependencies": {
     "eslint": "^10",
     "eslint-config-next": "16.5.1"
-  }
+  },
+  "browserslist": [
+    "chrome >= 92",
+    "edge >= 92",
+    "firefox >= 100",
+    "safari >= 15",
+    "ios_saf >= 15",
+    "samsung >= 16"
+  ]
 }

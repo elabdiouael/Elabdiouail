@@ -1,0 +1,66 @@
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* How far this letter has come: 0 = still away, 1 = in its place. */
+.letter {
+  --t: clamp(0, (var(--p2-lay) * (var(--n) + 6) - var(--i)) / 6, 1);
+  display: inline-block;
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 0.9em)) rotate(calc((1 - var(--t)) * -28deg)) scale(calc(0.4 + 0.6 * var(--t)));
+  transition: translate 500ms var(--ease-out-expo), rotate 500ms var(--ease-out-expo);
+}
+
+.letter i {
+  display: inline-block;
+  font-style: normal;
+}
+
+.text[data-awake] .letter i {
+  animation: float 6s ease-in-out calc(var(--i) * -1.37s) infinite, wave 6.5s ease-in-out calc(1.6s + var(--i) * 0.075s) infinite;
+}
+
+@media (hover: hover) {
+  .letter:hover {
+    color: var(--p2-brass);
+    translate: 0 -0.14em;
+    rotate: 9deg;
+    transition-duration: 90ms;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  27% {
+    transform: translate3d(0.012em, -0.045em, 0) rotate(1.8deg);
+  }
+
+  58% {
+    transform: translate3d(-0.012em, 0.035em, 0) rotate(-1.4deg);
+  }
+
+  80% {
+    transform: translate3d(0.008em, -0.015em, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes wave {
+  0%,
+  16%,
+  100% {
+    color: inherit;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  7% {
+    color: var(--p2-brass);
+    translate: 0 -0.17em;
+    scale: 1.07;
+  }
+}

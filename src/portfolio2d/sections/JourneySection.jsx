@@ -8,6 +8,7 @@ import { usePortfolio } from '@/portfolio2d/context';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
 import { gsap } from '@/portfolio2d/motion/gsap';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/JourneySection.module.css';
 
@@ -49,7 +50,7 @@ export function JourneySection() {
     <section id="timeline" ref={ref} className={styles.journey} aria-labelledby="p2-journey-title">
       <div className={styles.headRow} data-flight="in">
         <div>
-          <h2 id="p2-journey-title" className={ui.title} data-lay>Career &amp; education</h2>
+          <h2 id="p2-journey-title" className={ui.title} data-lay><LivingText>Career & education</LivingText></h2>
         </div>
         <span className={styles.rail} aria-hidden="true"><span className={styles.fill} /></span>
       </div>

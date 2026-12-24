@@ -28,7 +28,7 @@
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --p2-bar: 76px;
-  --font-tile: var(--font-handjet), var(--font-geist-sans), sans-serif;
+  --font-title: var(--font-messiri), var(--font-geist-sans), sans-serif;
   --font-display: var(--font-instrument-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --text-xs: 0.72rem;
@@ -141,6 +141,7 @@ a {
   pointer-events: none;
 }
 
+/* data-motion="on": the visitor chose to play the 2D voyage all the same (MotionSwitch). */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 1ms;
@@ -148,9 +149,9 @@ a {
     --duration-slow: 1ms;
   }
 
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion='on']) *,
+  :root:not([data-motion='on']) *::before,
+  :root:not([data-motion='on']) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

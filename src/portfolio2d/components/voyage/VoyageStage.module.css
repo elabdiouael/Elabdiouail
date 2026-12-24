@@ -1,6 +1,9 @@
 .stage {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* As tall as the screen ever gets, so a phone's address bar coming and going does not redraw it. */
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
 }

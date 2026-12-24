@@ -44,5 +44,5 @@ export function Stars({ count, still }) {
     goal.copy(shipSpeed).multiplyScalar(stars.stretch);
     u.uMove.value.lerp(goal, 1 - Math.exp(-stars.damp * Math.min(delta, 0.05)));
   });
-  return <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={-5} />;
+  return <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={-90} />;
 }

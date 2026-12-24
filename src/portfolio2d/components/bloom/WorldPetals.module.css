@@ -1,0 +1,72 @@
+.wrap {
+  position: relative;
+}
+
+/* The gap under the petals belongs to them, so the pointer can cross it. */
+.petals {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 24px;
+  list-style: none;
+  visibility: hidden;
+  transition: visibility 0s 350ms;
+}
+
+.petal {
+  opacity: 0;
+  transform: translate(calc(var(--i) * -70%), 90px) scale(0.2) rotate(-25deg);
+  transition: transform 380ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.petal button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px 0 10px;
+  color: var(--p2-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--p2-surface);
+  border: 1px solid var(--c);
+  border-radius: 15px;
+  corner-shape: bevel;
+}
+
+.petal button:hover,
+.petal button:focus-visible {
+  color: var(--p2-bg);
+  background: var(--c);
+}
+
+.globe {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--c), var(--b) 38%, var(--a) 78%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.wrap:hover .petals,
+.wrap:focus-within .petals {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.wrap:hover .petal,
+.wrap:focus-within .petal {
+  opacity: 1;
+  transform: none;
+  transition: transform 720ms cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i) * 55ms), opacity 220ms ease calc(var(--i) * 55ms);
+}
+
+/* A finger does not hover: a tap flies straight away. */
+@media (hover: none) {
+  .petals {
+    display: none;
+  }
+}

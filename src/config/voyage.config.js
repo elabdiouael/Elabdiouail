@@ -13,24 +13,28 @@ export const VOYAGE = {
   leg: 90,
   /** At the end of the last page the ship goes down toward home, by this much. */
   landing: 5.5,
+  /** While a chapter is read, the ship drifts: [aside, down, back], and its world turns this much more (radians). */
+  drift: { wide: [0.5, 0.5, 0], upright: [-0.9, -1.5, 1.4], turn: 1.7, dim: 0.62 },
   /** How far out the very first approach begins. */
   approach: 150,
-  /** Clearance kept when flying past a world, in radii. */
+  /** Clearance kept when walking past a world, in radii. */
   clearance: 1.35,
 
-  /** `follow` = how eagerly the ship follows the scroll. */
-  camera: { follow: 3.4, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
+  /** `follow` = how eagerly the ship follows the scroll, `ease` = how gently a crossing starts and ends (0 = evenly). */
+  camera: { follow: 5, ease: 0.45, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
 
   stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
 
   /** Tiles in orbit around a world; they are also what flies away when it breaks apart. `clear` = across a wide screen (-1..1), they fade out here to leave the words alone. */
-  tiles: { count: 420, countTouch: 180, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+  tiles: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
 
   touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
   chaosDamp: 3.4,
+  /** With less motion asked for: seconds to fade out of one world, and into the next. */
+  stillFade: 0.35,
 
-  /** Resolution steps: the stage starts on the first the screen allows and steps down until it is smooth. */
-  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1, slowMs: 21, frames: 40 },
+  /** Resolution steps: the stage starts on the first the screen allows and steps down until it is smooth; if no step made the frames shorter than `worthIt` of what they were (a phone saving battery draws 30 a second whatever we do), it goes back to the first. */
+  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1.5, slowMs: 21, frames: 40, worthIt: 0.88 },
 
   worlds: {
     atrium: {

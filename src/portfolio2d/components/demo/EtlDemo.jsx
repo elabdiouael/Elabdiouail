@@ -63,7 +63,7 @@ export function EtlDemo({ title, note }) {
         <Stat label="Billed (MAD)" value={mad.format(valid * cfg.madPerRow * billed)} tone={billed >= 1 ? 'good' : ''} />
       </div>
       <div className={styles.row}>
-        <button type="button" className={styles.run} onClick={run} disabled={running} data-cursor="Run">
+        <button type="button" className={styles.run} data-bloom onClick={run} disabled={running} data-cursor="Run">
           {running ? 'Processing…' : done ? 'Run again' : 'Run the pipeline'}
         </button>
         {done && <span className={`${etl.done} ${styles.good}`} role="status">{fmt.format(job.rows)} rows billed in one pass.</span>}

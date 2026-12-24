@@ -5,6 +5,8 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { VOYAGE } from '@/config/voyage.config';
 import { starPoints } from '@/lib/zellige';
+import { crossing } from '@/portfolio2d/components/voyage/crossing/crossingState';
+import { copyMask } from '@/portfolio2d/components/voyage/crossing/showWorld';
 import { tileFragment, tileVertex } from '@/portfolio2d/components/voyage/tileShader';
 
 const { tiles } = VOYAGE;
@@ -42,14 +44,15 @@ export function TileRing({ body, stop, sun, count, world, still }) {
     material.dispose();
   }, [geometry, material]);
 
-  useFrame(({ clock, size }) => {
+  useFrame(({ clock }) => {
     const u = mesh.current.material.uniforms;
     mesh.current.visible = u.uFade.value > 0.01;
-    const upright = size.width < size.height;
+    copyMask(world, mesh.current.material);
+    const { upright } = crossing;
     u.uRadius.value = (upright ? body.portrait : body.place)[3];
     // On an upright screen the words lie under the planet: no ring, only what flies when it breaks.
     u.uClear.value.set(...(upright ? NEVER : tiles.clear));
     u.uTime.value = still ? 0 : clock.elapsedTime;
   });
-  return <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={stop * 2 + 1} visible={false} />;
+  return <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={-stop * 4 + 1} visible={false} />;
 }

@@ -1,0 +1,59 @@
+.leaf {
+  --cell: clamp(76px, 11vmin, 116px);
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  background: #0b1440;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* The same leaf, seen in a mirror. */
+.leaf + .leaf {
+  inset: 0 0 0 50%;
+  transform-origin: 100% 50%;
+}
+
+.leaf + .leaf .wall,
+.leaf + .leaf .shade {
+  transform: scaleX(-1);
+}
+
+.leaf + .leaf .medal {
+  right: auto;
+  left: calc(var(--size) / -2);
+}
+
+/* A star sits on the seam, half on each leaf. */
+.wall {
+  position: absolute;
+  inset: 0;
+  background-position: calc(100% + var(--cell) * 0.5) calc(50% + var(--cell) * 0.5);
+  background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+
+.wall[data-laid] {
+  clip-path: inset(calc((1 - var(--loaded)) * 100%) 0 0 0);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(6, 10, 34, 0.1), rgba(6, 10, 34, 0.62)), linear-gradient(to top, rgba(6, 10, 34, 0.5), transparent 40%);
+  border-right: 2px solid #e9b558;
+}
+
+/* The plate in the middle, cut in two with the door. */
+.medal {
+  --size: clamp(250px, 58vmin, 400px);
+  position: absolute;
+  top: 50%;
+  right: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  margin-top: calc(var(--size) / -2 - var(--rise, 0px));
+  clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+  background: radial-gradient(circle, #101a4e 0 52%, #e9b558 52.5% 54%, #101a4e 54.5% 60%, #e9b558 61%);
+  transition: margin 600ms var(--ease-out-expo);
+}

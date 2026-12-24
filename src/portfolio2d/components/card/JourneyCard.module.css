@@ -5,6 +5,7 @@
   width: var(--card-w, 42vw);
   min-width: 380px;
   max-width: 620px;
+  min-height: min(500px, 64vh);
   min-height: min(500px, 64svh);
   padding: clamp(24px, 3vw, 40px);
   overflow: hidden;
@@ -34,7 +35,7 @@
   right: -0.06em;
   bottom: -0.18em;
   font-size: clamp(6rem, 13vw, 12rem);
-  font-family: var(--font-tile);
+  font-family: var(--font-title);
   font-weight: 700;
   line-height: 1;
   color: var(--p2-line);

@@ -1,9 +1,11 @@
 .region {
   position: fixed;
   bottom: 28px;
-  left: 50%;
+  left: 16px;
+  right: 16px;
   z-index: 95;
-  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -16,7 +18,8 @@
   color: var(--p2-ink);
   background: var(--p2-glass);
   border: 1px solid var(--p2-line);
-  border-radius: var(--radius-pill);
+  border-radius: 14px;
+  corner-shape: bevel;
   box-shadow: var(--p2-shadow);
   animation: rise 420ms var(--ease-out-expo);
 }

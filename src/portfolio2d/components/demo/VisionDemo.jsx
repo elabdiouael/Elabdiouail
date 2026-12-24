@@ -62,7 +62,7 @@ export function VisionDemo({ title, note, active }) {
               </button>
             ))}
           </fieldset>
-          <button type="button" className={styles.run} onClick={scan} disabled={running} data-cursor="Scan">
+          <button type="button" className={styles.run} data-bloom onClick={scan} disabled={running} data-cursor="Scan">
             {running ? 'Running YOLOv8…' : 'Run the scan'}
           </button>
           <div className={styles.stat} role="status">

@@ -46,9 +46,9 @@
 }
 
 .brandName {
-  font-family: var(--font-tile);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
