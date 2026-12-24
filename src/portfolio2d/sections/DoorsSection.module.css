@@ -32,7 +32,41 @@
   border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
   border-bottom: 0;
   border-radius: 999px 999px 0 0;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 100%), color-mix(in srgb, var(--c) 30%, transparent), transparent 65%);
+  overflow: hidden;
+  perspective: 420px;
+  /* The light of the room behind the door. */
+  background: radial-gradient(90% 120% at 50% 100%, color-mix(in srgb, var(--c) 70%, #fff) 0, var(--c) 34%, color-mix(in srgb, var(--c) 25%, transparent) 100%);
+}
+
+/* Two leaves of dark wood with a brass seam; they swing in when you come near. */
+.leaf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background:
+    radial-gradient(circle at var(--knob, 88%) 62%, var(--p2-brass) 0 4px, transparent 5px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--p2-bg) 92%, var(--c)) 0 22px, color-mix(in srgb, var(--p2-bg) 74%, var(--c)) 22px 24px);
+  border-right: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  transform-origin: 0 50%;
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.leaf + .leaf {
+  --knob: 12%;
+  inset: 0 0 0 50%;
+  border-right: 0;
+  transform-origin: 100% 50%;
+}
+
+.door:hover .leaf,
+.door:focus-within .leaf,
+.door[data-open] .leaf {
+  transform: rotateY(78deg);
+}
+
+.door:hover .leaf + .leaf,
+.door:focus-within .leaf + .leaf,
+.door[data-open] .leaf + .leaf {
+  transform: rotateY(-78deg);
 }
 
 .who {

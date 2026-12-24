@@ -77,7 +77,7 @@ export function ContactForm({ initialSubject }) {
         <textarea {...field('message')} rows={5} maxLength={contact.messageMax} />
         {show('message') && <p id="p2-message-err" className={styles.error}>{errors.message}</p>}
       </div>
-      <button type="submit" className={`${ui.btn} ${styles.submit}`}><MailIcon /> Send message</button>
+      <button type="submit" data-bloom className={`${ui.btn} ${styles.submit}`}><MailIcon /> Send message</button>
     </form>
   );
 }

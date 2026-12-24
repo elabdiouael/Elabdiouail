@@ -32,7 +32,7 @@ export function DontPress() {
         <span className={styles.dontDot} aria-hidden="true" />
         <span key={label} className={styles.dontLabel}>{label}</span>
       </button>
-      <button type="button" className={styles.write} onClick={() => scrollToTarget('#contact')} data-cursor="Write">
+      <button type="button" className={styles.write} data-bloom onClick={() => scrollToTarget('#contact')} data-cursor="Write">
         Write to me
       </button>
     </div>

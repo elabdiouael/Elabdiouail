@@ -20,7 +20,7 @@ export function LabSection({ hasWebGL }) {
             <p className={ui.lead}>Orbit, re-glaze, explode and light these pieces in real time: the same Three.js craft behind the museum.</p>
           </div>
         </div>
-        <div><ModelLab hasWebGL={hasWebGL} notify={notify} /></div>
+        <div><div data-unfold><ModelLab hasWebGL={hasWebGL} notify={notify} /></div></div>
       </div>
     </section>
   );

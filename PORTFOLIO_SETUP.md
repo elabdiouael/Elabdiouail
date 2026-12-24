@@ -191,8 +191,11 @@ not get a screen in the 3D museum, so their "View in 3D" button is hidden.
 
 ### The chapters
 
-The 2D site is a voyage: behind the page a ship flies from one world to the
-next as the visitor scrolls, one world per chapter. The order and names of the
+The 2D site is a voyage, one world per chapter. Between two chapters the
+visitor walks, by scrolling, through a row of zellige frames led by Zelli; the
+next world is seen through the last frame, and the page changes when they step
+through it. The shape, twist and bend of each walk are `gates` in
+`src/config/crossing.config.js`. The order and names of the
 chapters are `sections` in `src/config/portfolio2d.config.js`; the worlds
 (place, size, colours of the sky and the page, ring of tiles) are `worlds` in
 `src/config/voyage.config.js`.
@@ -218,7 +221,10 @@ scoring rules, radius, scan time) are in `demos` in the config.
 
 The top bar shows the route (one dot per world, click to fly there), ⌘K,
 **Don't press** (breaks the world into its tiles) and **Write to me**.
-Clicking empty space sends a ring over the world's tiles.
+Clicking empty space sends a ring over the world's tiles. Pointing at a main
+button opens a frame of stars around it (`data-bloom`), and "Fly to the
+projects" also opens one small world per project; under a finger the stars
+burst away.
 
 ### What drives the motion
 
@@ -228,14 +234,17 @@ Clicking empty space sends a ring over the world's tiles.
 - **The voyage** (`components/voyage/`) — one canvas for the whole page: a
   sky shader, one draw call of stars that stretch at speed, one ray-traced
   sphere per world on screen (its surface is a file in `surfaces/`) and a ring
-  of instanced tiles. `Pilot.jsx` flies the camera, `useFrameBudget.js` lowers
+  of instanced tiles. `crossing/` holds the frames and the opening onto the
+  next world, `guide/` holds Zelli. `Pilot.jsx` walks the camera, `useFrameBudget.js` lowers
   the resolution when a machine is slow. Without WebGL each chapter keeps the
   colours of its sky.
 - **Headlines** use the variable font Handjet: `data-lay` on a title lays its
   tiles as it arrives (`motion/useSectionMotion.js`).
 
-Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning, no flight:
-the worlds simply change).
+Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning, no walk:
+one world fades into the next). iPhones with **Settings → Accessibility → Motion →
+Reduce Motion** on ask for this, so the page then says why it stands still and
+offers **Play the voyage**; the choice is remembered (`MotionSwitch.jsx`).
 
 ### Your skill levels
 
@@ -261,6 +270,7 @@ src/portfolio2d/
   components/
     animation/               Preloader, SmoothScroll, ArchIris
     voyage/                  the fixed 3D stage: camera path, sky, stars, worlds (surfaces/), tiles
+    bloom/                   what opens around a button
     hud/                     the top bar, the route and Don't press
     demo/                    live project demos (ETL, quality, radar, vision)
     faq/                     FAQ accordion

@@ -29,6 +29,10 @@
   color: var(--p2-ink-2);
 }
 
+/* The worlds that come out of the button need the place of these words. */
+.lead { transition: opacity 250ms ease; }
+.after:has([data-petals]:hover, [data-petals]:focus-within) .lead { opacity: 0.1; }
+
 .ctas {
   display: flex;
   flex-wrap: wrap;

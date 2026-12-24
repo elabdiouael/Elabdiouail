@@ -6,18 +6,17 @@ import * as THREE from 'three';
 import { VOYAGE } from '@/config/voyage.config';
 import { stageState } from '@/portfolio2d/components/voyage/stageState';
 import { bodyPlace } from '@/portfolio2d/components/voyage/path';
+import { crossing } from '@/portfolio2d/components/voyage/crossing/crossingState';
+import { showWorld } from '@/portfolio2d/components/voyage/crossing/showWorld';
 import { TileRing } from '@/portfolio2d/components/voyage/TileRing';
 import { touchBall } from '@/portfolio2d/components/voyage/touch';
 import { useWorldMaterial } from '@/portfolio2d/components/voyage/useWorldMaterial';
 
-const { touch, chaosDamp } = VOYAGE;
+const { touch, chaosDamp, drift } = VOYAGE;
 const { damp } = THREE.MathUtils;
 const spot = new THREE.Vector3();
 const matrix = new THREE.Matrix4();
 const color = new THREE.Color();
-
-/** 1 at its own stop, 0 by the next one: a world is only drawn on the way to it and away from it. */
-const presence = (stop, m) => THREE.MathUtils.smoothstep(1 - Math.abs(m - stop), 0.02, 0.4);
 
 /**
  * One planet of the voyage. It turns, lights up under the pointer, answers a click with a ring,
@@ -29,21 +28,21 @@ export function World({ body, stop, sun, geometry, tileCount, still }) {
   const own = useRef({ clicks: 0, chaos: 0 });
   const axis = useMemo(() => new THREE.Vector3(0.25, 1, 0.08).normalize(), []);
 
-  useFrame(({ camera, clock, size }, delta) => {
+  useFrame(({ camera, clock }, delta) => {
     const dt = Math.min(delta, 0.05);
-    const here = presence(stop, stageState.morph);
+    const here = showWorld(stop, mesh.current.material);
     mesh.current.visible = here > 0;
     if (!here) return;
     const u = mesh.current.material.uniforms;
     const o = own.current;
-    const [x, y, z, r] = bodyPlace(body, stop, size.width < size.height);
+    const [x, y, z, r] = bodyPlace(body, stop, crossing.upright);
     o.chaos = damp(o.chaos, still ? 0 : stageState.chaos, chaosDamp, dt);
     u.uCenter.value.set(x, y, z);
     u.uRadius.value = r * (1 - 0.42 * o.chaos);
     u.uChaos.value = o.chaos;
     u.uFade.value = here;
     u.uTime.value = still ? 0 : clock.elapsedTime;
-    u.uTurn.value.setFromMatrix4(matrix.makeRotationAxis(axis, still ? 0 : -clock.elapsedTime * body.spin * (1 + o.chaos)));
+    u.uTurn.value.setFromMatrix4(matrix.makeRotationAxis(axis, still ? 0 : -clock.elapsedTime * body.spin - (stageState.read[stop] ?? 0) * drift.turn * (body.spin ? 1 : 0)));
     color.set(stageState.tint.color);
     u.uTint.value.lerp(color, 1 - Math.exp(-3 * dt));
     u.uTintAmount.value = damp(u.uTintAmount.value, stageState.tint.amount, 3, dt);
@@ -72,7 +71,7 @@ export function World({ body, stop, sun, geometry, tileCount, still }) {
 
   return (
     <>
-      <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={stop * 2} visible={false} />
+      <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={-stop * 4} visible={false} />
       {body.ring && <TileRing body={body} stop={stop} sun={sun} count={tileCount} world={material} still={still} />}
     </>
   );

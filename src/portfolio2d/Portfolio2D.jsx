@@ -1,18 +1,21 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { prefetchMuseum } from '@/lib/prefetchMuseum';
 import { useBootStore } from '@/store/useBootStore';
 import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from '@/portfolio2d/context';
 import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
+import { ButtonBloom } from '@/portfolio2d/components/bloom/ButtonBloom';
 import { CommandPalette } from '@/portfolio2d/components/navigation/CommandPalette';
 import { CustomCursor } from '@/portfolio2d/components/feedback/CustomCursor';
+import { MotionSwitch } from '@/portfolio2d/components/feedback/MotionSwitch';
 import { Toast } from '@/portfolio2d/components/feedback/Toast';
 import { takePendingExhibit2D } from '@/portfolio2d/hooks/useModeRouting';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
+import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
 import { useMoodTheme } from '@/portfolio2d/hooks/useMoodTheme';
 import { useSiteKeys } from '@/portfolio2d/hooks/useSiteKeys';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
@@ -29,6 +32,7 @@ import { LevelSection } from '@/portfolio2d/sections/LevelSection';
 import { JourneySection } from '@/portfolio2d/sections/JourneySection';
 import { ProjectCaseModal } from '@/portfolio2d/components/modal/ProjectCaseModal';
 import { WorkSection } from '@/portfolio2d/sections/WorkSection';
+import { Crossing } from '@/portfolio2d/components/voyage/crossing/Crossing';
 import { useStageDriver } from '@/portfolio2d/components/voyage/useStageDriver';
 import { MuseumNotice } from '@/ui/Fallback/MuseumNotice';
 import styles from '@/portfolio2d/Portfolio2D.module.css';
@@ -44,7 +48,7 @@ const prefetchOnHover = (event) => event.target.closest?.('[data-cursor="Enter 3
  * route; the flagship projects can be tried live. Same data as the 3D museum, with deep
  * links into it.
  */
-export default function Portfolio2D({ hasWebGL, isTouch }) {
+function Voyage({ hasWebGL, isTouch }) {
   const rootRef = useRef(null);
   useMoodTheme(rootRef);
   const [introDone, setIntroDone] = useState(false);
@@ -75,7 +79,7 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
     [goTo3D, notify, introDone, skill, draft, openDoor],
   );
   useSiteKeys({ togglePalette });
-  useStageDriver(true);
+  useStageDriver();
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -102,12 +106,23 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
         <Hud rootRef={rootRef} />
         <main className={styles.main}>
           <HeroSection hasWebGL={hasWebGL} />
-          {PROJECT_CHAPTERS.map((c) => <ProjectChapter key={c.id} chapter={c} hasWebGL={hasWebGL} />)}
+          {PROJECT_CHAPTERS.map((c) => (
+            <Fragment key={c.id}>
+              <Crossing to={c.id} flat={!hasWebGL} />
+              <ProjectChapter chapter={c} hasWebGL={hasWebGL} />
+            </Fragment>
+          ))}
+          <Crossing to="level" flat={!hasWebGL} />
           <LevelSection />
+          <Crossing to="lab" flat={!hasWebGL} />
           <LabSection hasWebGL={hasWebGL} />
+          <Crossing to="timeline" flat={!hasWebGL} />
           <JourneySection />
+          <Crossing to="exhibits" flat={!hasWebGL} />
           <WorkSection />
+          <Crossing to="doors" flat={!hasWebGL} />
           <DoorsSection />
+          <Crossing to="contact" flat={!hasWebGL} />
           <ContactSection hasWebGL={hasWebGL} />
         </main>
         <ProjectCaseModal id={caseId} onChange={setCaseId} />
@@ -115,9 +130,17 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
         <MuseumNotice hasWebGL={hasWebGL} />
         <Toast message={toast} />
         <CustomCursor />
+        <ButtonBloom />
+        <MotionSwitch />
         <Preloader onDone={finishIntro} />
         {portal !== undefined && <ArchIris direction="close" onDone={enter} />}
       </div>
     </PortfolioContext.Provider>
   );
+}
+
+/** The page is set up anew when the visitor switches its motion on or off. */
+export default function Portfolio2D(props) {
+  const { reduced } = useMotionPrefs();
+  return <Voyage key={reduced ? 'still' : 'moving'} {...props} />;
 }

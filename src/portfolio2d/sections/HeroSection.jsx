@@ -2,7 +2,8 @@
 
 import { useLayoutEffect, useRef } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { HERO } from '@/data/chapterContent';
+import { HERO, PROJECT_CHAPTERS } from '@/data/chapterContent';
+import { WorldPetals } from '@/portfolio2d/components/bloom/WorldPetals';
 import { Magnetic } from '@/portfolio2d/components/button/Magnetic';
 import { usePortfolio } from '@/portfolio2d/context';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
@@ -12,7 +13,8 @@ import { layTiles, useSectionMotion } from '@/portfolio2d/motion/useSectionMotio
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/HeroSection.module.css';
 
-const { arrival } = PORTFOLIO2D_CONFIG;
+const { arrival, sections } = PORTFOLIO2D_CONFIG;
+const PROJECTS = PROJECT_CHAPTERS.map((c) => sections.find((s) => s.id === c.id));
 
 /** Home port: the statement, laid tile by tile as the ship arrives, beside the zellige planet. */
 export function HeroSection({ hasWebGL }) {
@@ -40,15 +42,17 @@ export function HeroSection({ hasWebGL }) {
         <h1 id="p2-hero-title" className={styles.statement}>
           {HERO.lines.map((l) => <span key={l} data-line>{l} </span>)}
         </h1>
-        <div data-after>
+        <div className={styles.after} data-after>
           <p className={styles.lead}>{HERO.lead}</p>
           <div className={styles.ctas}>
-            <Magnetic>
-              <button type="button" className={ui.btn} onClick={() => scrollToTarget('#kyntus')} data-cursor="Take off">{HERO.ctaWork}</button>
-            </Magnetic>
+            <WorldPetals worlds={PROJECTS}>
+              <Magnetic>
+                <button type="button" className={ui.btn} onClick={() => scrollToTarget('#kyntus')} data-bloom data-cursor="Take off">{HERO.ctaWork}</button>
+              </Magnetic>
+            </WorldPetals>
             {hasWebGL && (
               <Magnetic>
-                <button type="button" className={ui.btnGhost} onClick={() => goTo3D(null)} data-cursor="Enter 3D">{HERO.ctaMuseum}</button>
+                <button type="button" className={ui.btnGhost} onClick={() => goTo3D(null)} data-bloom data-cursor="Enter 3D">{HERO.ctaMuseum}</button>
               </Magnetic>
             )}
             <button type="button" className={ui.link} onClick={() => scrollToTarget('#contact')} data-cursor="Write">{HERO.ctaWrite}</button>

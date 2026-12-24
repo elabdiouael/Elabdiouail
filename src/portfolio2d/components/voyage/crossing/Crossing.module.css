@@ -1,0 +1,22 @@
+.crossing {
+  height: 84svh;
+  pointer-events: none;
+}
+
+/* Upright, a chapter already begins with room for its world. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .crossing {
+    height: 64svh;
+  }
+}
+
+.crossing[data-flat] {
+  height: 8svh;
+}
+
+/* Nothing walks when less motion is asked for: the worlds only fade into each other. */
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion='on'])) .crossing {
+    height: 12svh;
+  }
+}

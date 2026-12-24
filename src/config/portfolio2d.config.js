@@ -88,6 +88,8 @@ export const PORTFOLIO2D_CONFIG = {
 
   /** Hover strengths. */
   hover: {
+    /** Stars that open around a button: how many, how far out (px), and how far they fly after a tap. */
+    bloom: { count: 16, out: 13, burst: 74 },
     magnetStrength: 0.32,
     tiltMaxDeg: 7, tiltPerspective: 1000,
     cursorLerp: 0.18,
@@ -221,10 +223,10 @@ export const PORTFOLIO2D_CONFIG = {
   },
 
   /** Chapters arrive from ahead and leave past the visitor (scale and share of the screen they need for it). */
-  chapterFlight: { from: 0.8, to: 1.22, enter: ['top 100%', 'top 42%'], leave: ['bottom 58%', 'bottom 6%'] },
+  chapterFlight: { from: 0.8, to: 1.22, enter: ['top 100%', 'top 42%'], leave: ['bottom 84%', 'bottom 42%'], unfold: { from: -68, lift: 70, at: ['top 100%', 'top 58%'] }, deal: { lift: 34, turn: -5, at: ['top 98%', 'top 66%'] } },
   /** First approach, once the curtain is gone; and headlines being laid, tile by tile (seconds). */
   arrival: { seconds: 2.6, laySeconds: 1.5, layStagger: 0.16 },
 
-  /** When, during the scroll, the ship flies to the next world, and lands (worlds: voyage.config.js). */
-  flight: { start: 'top 96%', end: 'top 12%', land: 'top 85%' },
+  /** When, during the scroll, you walk to the next world, how far a chapter counts as read, and when you land (worlds: voyage.config.js, the walk: crossing.config.js). */
+  flight: { cross: { start: 'top 78%', end: 'bottom 22%' }, read: { start: 'top 20%', end: 'bottom 80%' }, land: 'top 85%' },
 };

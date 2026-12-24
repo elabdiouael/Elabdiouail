@@ -49,19 +49,19 @@ export function ProjectChapter({ chapter, hasWebGL }) {
           <h2 id={`p2-${chapter.id}-title`} className={styles.title} data-lay>{project.title}</h2>
           <p className={styles.hook}>{chapter.hook}</p>
           <p className={ui.lead}>{chapter.story}</p>
-          <ul className={styles.facts}>
+          <ul className={styles.facts} data-deal>
             {project.highlights.map((h) => <li key={h}>{h}</li>)}
           </ul>
-          <ul className={styles.stack} aria-label="Tech stack">
+          <ul className={styles.stack} aria-label="Tech stack" data-deal>
             {project.techStack.map((t) => <li key={t} className={ui.chip}>{t}</li>)}
           </ul>
           <div className={styles.actions}>
-            <button type="button" className={ui.btnGhost} onClick={() => openCase(project.id)} data-cursor="Open">Open the case study</button>
+            <button type="button" className={ui.btnGhost} onClick={() => openCase(project.id)} data-bloom data-cursor="Open">Open the case study</button>
             {hasWebGL && <button type="button" className={ui.link} onClick={() => goTo3D(project.id)} data-cursor="See in 3D">See it in the 3D museum</button>}
           </div>
         </div>
         <div className={styles.demo}>
-          <Demo title={chapter.panelTitle} note={chapter.panelNote} active={active} />
+          <div data-unfold><Demo title={chapter.panelTitle} note={chapter.panelNote} active={active} /></div>
         </div>
       </div>
     </section>
