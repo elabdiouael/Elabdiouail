@@ -32,6 +32,8 @@ export const ROBOT = {
     /** Above this speed it looks where it flies instead of at the visitor. */
     travelSpeed: 1.6,
     trailStep: 0.35,
+    /** A longer step than this (m) is a teleport: the footsteps before it lead nowhere. */
+    jump: 2.5,
     trailLength: 80,
     /** Longest simulation step; slow frames are split so it keeps up at any frame rate. */
     maxStep: 0.04,
@@ -39,6 +41,37 @@ export const ROBOT = {
     /** Farther than this (teleports) it blinks out and reappears beside the visitor. */
     blinkDistance: 7.5,
     blinkSeconds: 0.28,
+  },
+
+  /** Leading the visitor somewhere: the walk is planned on a grid, then pulled straight. */
+  guide: {
+    keys: { hand: ['KeyH'], jump: ['KeyJ'], next: ['KeyG'], stop: ['KeyX'] },
+    /** Room kept on both sides of the way, and the size of a grid cell. */
+    clearance: 0.46,
+    cell: 0.2,
+    /** It flies this far ahead of you, never faster than `speed` (m/s), and waits there. */
+    ahead: 2.6,
+    speed: 4.6,
+    /** You are there within this distance of the end of the way. */
+    arrive: 1.1,
+    /** Where it stands when you are there: shares of the way to the exhibit, best first; this far off your line of sight (rad), within `side` meters. */
+    stand: { shares: [0.66, 0.5, 0.3, 0], angle: 0.68, side: [0.95, 1.25] },
+    /** When it sets off, the visitor's eyes follow it for this long (s), unless they look around themselves. */
+    glanceSeconds: 2.2,
+    /** First call after this many seconds without progress, then one every `nudgeEvery`. */
+    nudgeAfter: 3.5,
+    nudgeEvery: 9,
+    /** Off the way by this much for `strayFor` seconds: it comes to fetch you and plans again. */
+    stray: 2.2,
+    strayFor: 1.2,
+    /** While leading it may be this far away without blinking back to you. */
+    blinkDistance: 14,
+    /** Walking hand in hand: speed, point aimed at ahead, how gently the head turns, seconds before giving up. */
+    hand: { speed: 2.5, aim: 1.1, slowFrom: 1.6, turnLambda: 1.9, faceLambda: 2.4, lookFreeSeconds: 1.6, stuckSeconds: 3 },
+    /** Pause before it obeys "take me to..." from the conversation, so the answer can be read (ms). */
+    obeyMs: 2300,
+    /** Stars on the floor: one every `every` meters, `reach` meters ahead of you. */
+    trail: { every: 0.62, reach: 7.5, max: 14, size: 0.1, lift: 0.014, growSeconds: 0.45, colors: ['#c79a58', '#047857'], pulse: 0.16 },
   },
 
   lean: { perSpeed: 0.055, max: 0.3, bank: 0.12, lambda: 6 },
@@ -55,6 +88,11 @@ export const ROBOT = {
     open: [0.33, 0.3, 0.17],
     offer: [0.135, 0.34, 0.36],
     throwing: [0.2, 0.72, 0.3],
+    /** "Come!": the hand reaches out and draws you nearer. */
+    beckon: [0.27, 0.52, 0.32],
+    beckonSpeed: 6.5,
+    /** Showing something: the hand on its side reaches out. */
+    show: [0.42, 0.5, 0.16],
     sway: 0.018,
     waveAngle: 0.45,
     waveSpeed: 9,
@@ -99,11 +137,21 @@ export const ROBOT = {
   },
   shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
 
-  /** Dialog framing: the robot sits beside the panel (wide) or above it (phone). */
-  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
+  /** Dialog framing: the robot sits beside the panel (wide), above it (phone), or above the welcome bar. */
+  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92, welcomePitch: -0.17 },
+  /** After the doors open, this long before it introduces itself (ms); speed of its words on screen. */
+  welcome: { delayMs: 1500, wordMs: 70 },
 
   bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
+  /** Spoken aloud while the sound is on: by a voice of the visitor's own device, else in Zelli's glassy babble. */
+  voice: {
+    pitch: 1.35,
+    rate: { en: 1, fr: 1.02, ary: 0.96, ar: 0.95 },
+    /** Longer answers are read up to the sentence that passes this many characters. */
+    maxCharacters: 260,
+    babble: { gain: 0.045, base: 300, spread: 190, syllableSeconds: 0.085, maxSyllables: 34 },
+  },
   sound: { gain: 0.05, notes: [523.25, 659.25, 783.99, 1046.5], noteSeconds: 0.085 },
 
   api: {

@@ -14,13 +14,13 @@ export const MINIMAP_CONFIG = {
   robotRadius: 0.26,
   /** Pin radius in meters (corner widget / full overlay). */
   pinRadius: { corner: 0.32, overlay: 0.42 },
-  /** Room labels drawn on the plan (world x, z). */
+  /** Room labels drawn on the plan (world x, z); the words are in src/data/ui. */
   labels: [
-    { text: 'ATRIUM', x: 0, z: 1.3 },
-    { text: 'LOUNGE', x: 0, z: -4.4 },
-    { text: 'CAREER', x: -8, z: -5.4 },
-    { text: 'CINEMA', x: 8, z: -4.4 },
-    { text: 'FOYER', x: 8, z: 4.2 },
+    { zone: 'atrium', x: 0, z: 1.3 },
+    { zone: 'lounge', x: 0, z: -4.4 },
+    { zone: 'wingA', x: -8, z: -5.4 },
+    { zone: 'auditorium', x: 8, z: -4.4 },
+    { zone: 'wingB', x: 8, z: 4.2 },
   ],
   /** Pin color per exhibit kind (royal blue = biography, emerald = projects). */
   kindColors: {
@@ -44,4 +44,7 @@ export const MINIMAP_CONFIG = {
   darkZones: ['wingB', 'auditorium'],
   /** Stroke width of the zone outlines, in meters. */
   wallStroke: 0.22,
+  /** The way Zelli leads along. */
+  wayStroke: 0.22,
+  wayDash: '0.1 0.45',
 };

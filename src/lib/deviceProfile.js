@@ -1,4 +1,5 @@
 import { DEVICE_CONFIG as CFG } from '@/config/device.config';
+import { isTouchDevice } from './presetAvailable';
 
 const SERVER = { webgl2: true, isTouch: false, tier: 'high', power: 'strong', gpu: '', software: false, slowNetwork: false };
 let cached = null;
@@ -17,19 +18,11 @@ function readGpu() {
   }
 }
 
-const isUltraPhone = (gpu) => {
-  const { gpu: name, shortSide, pixelRatio } = CFG.ultraPhone;
-  return name.test(gpu) && window.devicePixelRatio >= pixelRatio && Math.min(window.screen.width, window.screen.height) >= shortSide;
-};
-
 /** { tier, power }: the preset to start on, and how strong the graphics are for it. */
 function rate({ gpu, isTouch }) {
   const { deviceMemory = 8, hardwareConcurrency: cores = 4 } = navigator;
   if (CFG.softwareGpu.test(gpu)) return { tier: 'lite', power: 'weak' };
-  if (isTouch) {
-    if (isUltraPhone(gpu)) return { tier: 'ultra', power: 'normal' };
-    return CFG.strongTouchGpu.test(gpu) ? { tier: 'high', power: 'normal' } : { tier: 'lite', power: 'weak' };
-  }
+  if (isTouch) return CFG.strongTouchGpu.test(gpu) ? { tier: 'high', power: 'normal' } : { tier: 'lite', power: 'weak' };
   if (CFG.ancientGpu.test(gpu) || deviceMemory < CFG.minMemoryGb || cores < CFG.minCores) return { tier: 'lite', power: 'weak' };
   if (CFG.strongGpu.test(gpu)) return { tier: 'high', power: 'strong' };
   return { tier: 'high', power: CFG.weakGpu.test(gpu) ? 'weak' : 'normal' };
@@ -43,7 +36,7 @@ function rate({ gpu, isTouch }) {
 export function getDeviceProfile() {
   if (typeof window === 'undefined') return SERVER;
   if (cached) return cached;
-  const isTouch = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+  const isTouch = isTouchDevice();
   const { saveData = false, effectiveType = '4g' } = navigator.connection || {};
   const gpu = readGpu();
   cached = {

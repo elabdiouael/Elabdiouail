@@ -8,12 +8,12 @@ const loadBrain = () => import('./brain');
 /** Set once the server says it has no AI (no key, static hosting), so it is asked only once. */
 let offline = false;
 
-async function askServer(messages, place) {
+async function askServer(messages, { place, language }) {
   const { api } = ROBOT;
   const res = await fetch(publicUrl(api.ask), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages, place }),
+    body: JSON.stringify({ messages, place, language }),
     signal: AbortSignal.timeout(api.timeoutMs),
   });
   if ([404, 405, 501].includes(res.status)) offline = true;
@@ -37,7 +37,7 @@ export async function askRobot(messages, { language, place, touch }) {
   const question = messages[messages.length - 1].text;
   const pause = wait(ROBOT.talk.minThinkMs);
   const turns = messages.slice(-ROBOT.api.maxTurns).map(({ from, text }) => ({ from, text }));
-  const answer = offline ? null : await askServer(turns, place).catch(() => null);
+  const answer = offline ? null : await askServer(turns, { place, language }).catch(() => null);
   const [reply] = await Promise.all([answer ?? askNotes(question, messages, { language, place, touch }), pause]);
   return reply;
 }

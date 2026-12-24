@@ -13,6 +13,3 @@ export const MUSEUM_NOTICE = {
     text: 'The museum needs WebGL 2. In the browser settings, search for “graphics acceleration” (or “hardware acceleration”), switch it on and restart the browser. An up-to-date Chrome, Edge, Firefox or Safari works.',
   },
 };
-
-/** On the entrance, when the browser draws 3D without the graphics card. */
-export const SOFTWARE_GPU_TIP = 'It will be slow: this browser is not using your graphics card. Switch on “graphics acceleration” in its settings and restart it.';

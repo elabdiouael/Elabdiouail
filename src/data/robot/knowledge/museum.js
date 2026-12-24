@@ -65,7 +65,7 @@ export const MUSEUM_NOTES = [
   },
   {
     id: 'tour', action: 'do:tour', next: ['rooms', 'best'],
-    words: ['guided tour', 'tour', 'show me around', 'guide me', 'look at first', 'see first', 'where do i start', 'par ou commencer', 'mnin nbda', 'visite guidee', 'faire visiter', 'visiter', 'dewwerni', 'dowwerni', 'dourni', 'dour bia', 'ziyara', 'جوله', 'زياره'],
+    words: ['see the museum', 'visit the museum', 'voir le musee', 'nchouf l mout7af', 'nchuf l mout7af', 'ntsara f l mout7af', 'dini l mout7af', 'guided tour', 'tour', 'show me around', 'guide me', 'look at first', 'see first', 'where do i start', 'par ou commencer', 'mnin nbda', 'visite guidee', 'faire visiter', 'visiter', 'dewwerni', 'dowwerni', 'dourni', 'dour bia', 'ziyara', 'جوله', 'زياره'],
     ask: { en: 'Show me around', fr: 'Fais-moi visiter', ary: 'Dewwerni f l mout7af', ar: 'خذني في جولة' },
     say: {
       en: 'Follow the guide! The tour goes from the entrance to the career wall, the skills, then every project. You can stop it whenever you like.',
@@ -146,13 +146,24 @@ export const MUSEUM_NOTES = [
   },
   {
     id: 'tea', action: 'room:courtyard', next: ['craft', 'garden', 'food'],
-    words: ['tea', 'mint', 'teapot', 'drink', 'coffee', 'thirsty', 'the a la menthe', 'theiere', 'cafe', 'boire', 'atay', 'ataay', 'berrad', 'na3na3', '9ehwa', 'qahwa', '3tchan', 'شاي', 'اتاي', 'نعناع', 'قهوه', 'عطشان'],
+    words: ['tea', 'natay', 'mint', 'teapot', 'drink', 'coffee', 'thirsty', 'the a la menthe', 'theiere', 'cafe', 'boire', 'atay', 'ataay', 'berrad', 'na3na3', '9ehwa', 'qahwa', '3tchan', 'شاي', 'اتاي', 'نعناع', 'قهوه', 'عطشان'],
     ask: { en: 'Is there any tea?', fr: 'Y a-t-il du thé ?', ary: 'Kayn chi atay?', ar: 'هل هناك شاي؟' },
     say: {
       en: 'Of course there is tea. Sit down in the courtyard lounge and I pour a mint tea from high up, so that it foams. Not one drop on the carpet so far.',
       fr: "Bien sûr qu'il y a du thé. Asseyez-vous au salon sur cour et je verse un thé à la menthe de très haut, pour la mousse. Pas une goutte sur le tapis jusqu'ici.",
       ary: 'Ma3loum kayn atay! Gles f salon dyal l courtyard w nkebb lik atay b na3na3 mn l fou9, bach tkoun fih rghwa. Ta l daba ta no9ta ma ta7t 3la zerbiya.',
       ar: 'طبعا هناك شاي. اجلس في صالون الفناء وسأصب لك شايا بالنعناع من علو حتى تعلوه الرغوة. لم تسقط قطرة واحدة على السجاد حتى الآن.',
+    },
+  },
+  {
+    id: 'fountain', action: 'room:courtyard', next: ['craft', 'garden', 'tea'],
+    words: ['fountain', 'water outside', 'fontaine', 'jet d eau', 'khessa', 'khssa', 'l khassa', 'sou9aya', 'nafora', 'nafoura', 'rose petals', 'petales', 'خصه', 'نافوره', 'سقايه'],
+    ask: { en: 'What is that fountain?', fr: "C'est quoi, cette fontaine ?", ary: 'Chno hadik l khessa?', ar: 'ما قصة تلك النافورة؟' },
+    say: {
+      en: 'That is the khessa, the heart of every Moroccan courtyard: eight sides of zellige, a marble bowl, and rose petals on the water. Turn the sound on in the lounge and you will hear it.',
+      fr: "C'est la khessa, le cœur de tout patio marocain : huit faces de zellige, une vasque en marbre et des pétales de rose sur l'eau. Mettez le son au salon, vous l'entendrez.",
+      ary: 'Hadik l khessa, l 9elb dyal kol riad: tmenya dyal jnab b zellij, tasa dyal rkham, w l werd 3la l ma. Ch3el sout f salon w ghadi tsme3ha.',
+      ar: 'تلك هي الخصة، قلب كل رياض مغربي: ثمانية أضلاع من الزليج، وحوض من الرخام، وبتلات ورد على الماء. شغل الصوت في الصالون وستسمعها.',
     },
   },
   {
@@ -168,7 +179,7 @@ export const MUSEUM_NOTES = [
   },
   {
     id: 'garden', action: 'room:courtyard', next: ['tea', 'mood'],
-    words: ['garden', 'plant*', 'tree*', 'bamboo', 'butterfl*', 'flower*', 'olive', 'jardin', 'papillon*', 'arbre*', 'jarda', 'fertottat', 'fertotta', 'chejra', 'wrid', 'ward', 'حديقه', 'فراش*', 'شجره', 'نبات*'],
+    words: ['garden', 'jnan', 'plant*', 'tree*', 'bamboo', 'butterfl*', 'flower*', 'olive', 'jardin', 'papillon*', 'arbre*', 'jarda', 'fertottat', 'fertotta', 'chejra', 'wrid', 'ward', 'حديقه', 'فراش*', 'شجره', 'نبات*'],
     say: {
       en: 'Behind the lounge glass there is a small garden with bamboo and stones, and two or three butterflies if you stay still. I cannot catch them. I have tried.',
       fr: "Derrière la vitre du salon, un petit jardin de bambous et de pierres, et deux ou trois papillons si vous restez tranquille. Je n'arrive pas à les attraper. J'ai essayé.",

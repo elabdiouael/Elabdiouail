@@ -5,6 +5,7 @@
   display: flex;
   justify-content: flex-end;
   padding: var(--space-6);
+  touch-action: none;
 }
 
 .panel {

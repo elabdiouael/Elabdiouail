@@ -5,6 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { DOORS_CONFIG } from '@/config/doors.config';
 import { playDoorGlide } from '@/lib/doorSound';
+import { robotPose } from '@/lib/robot/robotPose';
 import { useGameStore } from '@/store/useGameStore';
 import { addSolid, removeSolid } from '@/scene/physics/collisionWorld';
 import { createDoorStates, updateDoors } from './autoDoors';
@@ -78,7 +79,7 @@ export function AutoDoors() {
     state.camera.getWorldDirection(_dir);
     const store = useGameStore.getState();
     const ahead = probe(state.camera.position, store, dt);
-    const moving = updateDoors(states, layout, state.camera.position, _dir, ahead, dt, (_, open) => {
+    const moving = updateDoors(states, layout, state.camera.position, _dir, ahead, robotPose.leading ? robotPose : null, dt, (_, open) => {
       if (store.soundOn) playDoorGlide(open);
     });
     const anyOpen = states.some((s) => s.open);

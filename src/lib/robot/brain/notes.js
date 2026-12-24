@@ -1,5 +1,5 @@
 import { NOTES } from '@/data/robot/knowledge';
-import { SERVICES } from '@/data/robot/services';
+import { SERVICES, serviceText } from '@/data/robot/services';
 import { FACTS, toAction } from './facts';
 import { compile, strongest } from './match';
 import { fill } from './text';
@@ -29,5 +29,6 @@ export function answerService(asked, note, points, context) {
   const { service } = entry;
   const action = { type: 'services', target: service.id };
   if (note && points > 1 && !ORDERING.has(note.id)) return note.action === 'services' ? { ...tellNote(note, context), action } : null;
-  return { text: fill(context.phrases.orderOne, { service: service.title, serviceLine: service.line }), topic: 'order', action, next: ['price', 'duration', 'prepare'] };
+  const { title, line: about } = serviceText(service, context.language);
+  return { text: fill(context.phrases.orderOne, { service: title, serviceLine: about }), topic: 'order', action, next: ['price', 'duration', 'prepare'] };
 }

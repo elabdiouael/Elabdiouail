@@ -1,16 +1,17 @@
 import { create } from 'zustand';
-import { QUALITY_CONFIG, QUALITY_PRESETS, QUALITY_TIERS } from '@/config/quality.config';
+import { QUALITY_CONFIG, QUALITY_TIERS } from '@/config/quality.config';
 import { ROBOT } from '@/config/robot.config';
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
+import { presetAvailable } from '@/lib/presetAvailable';
 import { requestExhibitTeleport } from '@/lib/teleport';
 
-/** The preset the visitor chose in the Esc menu, or null. */
+/** The preset the visitor chose in the Esc menu, or null (also when this device no longer offers it). */
 function readStoredQuality() {
   if (typeof window === 'undefined') return null;
   try {
     const stored = window.localStorage.getItem(QUALITY_CONFIG.storageKey);
-    return stored && QUALITY_PRESETS[stored] ? stored : null;
+    return presetAvailable(stored) ? stored : null;
   } catch {
     return null;
   }
@@ -136,7 +137,7 @@ export const useGameStore = create((set, get) => ({
   },
 
   setQuality: (preset) => {
-    if (!QUALITY_PRESETS[preset] || get().quality === preset) return;
+    if (!presetAvailable(preset) || get().quality === preset) return;
     try {
       window.localStorage.setItem(QUALITY_CONFIG.storageKey, preset);
     } catch {
@@ -147,7 +148,7 @@ export const useGameStore = create((set, get) => ({
 
   /** Starting preset for this machine; the visitor's own choice wins. */
   suggestQuality: (preset) => {
-    if (!readStoredQuality() && QUALITY_PRESETS[preset]) set({ quality: preset });
+    if (!readStoredQuality() && presetAvailable(preset)) set({ quality: preset });
   },
   /** Crash recovery: this session runs on `preset` whatever was chosen (not persisted). */
   forceQuality: (preset) => set({ quality: preset }),

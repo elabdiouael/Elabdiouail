@@ -1,8 +1,9 @@
 .wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   margin-top: var(--space-6);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border-subtle);
@@ -18,6 +19,7 @@
 
 .segmented {
   display: inline-flex;
+  max-width: 100%;
   padding: 2px;
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border-subtle);
@@ -25,8 +27,9 @@
 }
 
 .option {
-  min-width: 84px;
-  padding: var(--space-1) var(--space-3);
+  flex: 1 1 auto;
+  min-width: 76px;
+  padding: var(--space-1) var(--space-2);
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-ink-secondary);

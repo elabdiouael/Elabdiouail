@@ -1,5 +1,6 @@
 'use client';
 
+import { useText } from '@/hooks/useText';
 import { CINEMA_PROJECTS, getSeat } from '@/scene/interactions/seatRegistry';
 import { useVisitorStore } from '@/store/useVisitorStore';
 import styles from './Crosshair.module.css';
@@ -7,6 +8,7 @@ import { PromptIcon } from './PromptIcon';
 
 /** Bottom-center hint while seated; cinema seats add project switching and Watch. */
 export function SeatHint() {
+  const t = useText();
   const seatId = useVisitorStore((s) => s.seatId);
   const stage = useVisitorStore((s) => s.seatStage);
   const cinemaIndex = useVisitorStore((s) => s.cinemaIndex);
@@ -25,14 +27,14 @@ export function SeatHint() {
       )}
       {cinema && (
         <>
-          <span className={styles.seatItem}><kbd className={styles.key}>←</kbd><kbd className={styles.key}>→</kbd> Project</span>
-          <span className={styles.seatItem}><kbd className={styles.key}>Enter</kbd> Watch</span>
+          <span className={styles.seatItem}><kbd className={styles.key}>←</kbd><kbd className={styles.key}>→</kbd> {t.seat.film}</span>
+          <span className={styles.seatItem}><kbd className={styles.key}>Enter</kbd> {t.seat.watch}</span>
         </>
       )}
       <span className={styles.seatItem}>
         <kbd className={styles.key}>E</kbd>
         <PromptIcon name="stand" className={styles.icon} />
-        Stand up
+        {t.seat.stand}
       </span>
     </div>
   );

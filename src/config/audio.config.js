@@ -32,6 +32,8 @@ export const AUDIO_CONFIG = {
       position: [0, 1.6, -7.6],
       windGain: 0.16,
       windCutoff: 650,
+      /** The fountain: bright noise that bubbles. */
+      water: { gain: 0.05, band: [900, 5200], bubbles: 7.3 },
       birdGain: 0.05,
       birdEvery: [2.5, 7],
       zones: { lounge: 1, atrium: 0.35 },

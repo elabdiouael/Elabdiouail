@@ -20,9 +20,10 @@ const segDist = (px, pz, ax, az, bx, bz) => {
  * `cam` = camera world position, `dir` = camera forward, `ahead` = a point
  * ~3 m ahead along the walk or guided-tour glide (the swept segment cam→ahead
  * counts as "near", so doors open before the camera reaches them).
+ * `guide` = the robot while it leads the way ({ x, z }), or null: doors open for it as well.
  * Calls `onToggle(index, open)` on each decision; returns true while a leaf moves.
  */
-export function updateDoors(states, layout, cam, dir, ahead, dt, onToggle) {
+export function updateDoors(states, layout, cam, dir, ahead, guide, dt, onToggle) {
   const { openRadius, lookRadius, lookDot, closeRadius, glideSeconds } = DOORS_CONFIG;
   const fl = Math.hypot(dir.x, dir.z) || 1;
   let moving = false;
@@ -31,7 +32,8 @@ export function updateDoors(states, layout, cam, dir, ahead, dt, onToggle) {
     const s = states[i];
     const dx = door.center.x - cam.x;
     const dz = door.center.z - cam.z;
-    const dist = segDist(door.center.x, door.center.z, cam.x, cam.z, ahead.x, ahead.z);
+    const mine = segDist(door.center.x, door.center.z, cam.x, cam.z, ahead.x, ahead.z);
+    const dist = guide ? Math.min(mine, Math.hypot(door.center.x - guide.x, door.center.z - guide.z)) : mine;
     const camDist = Math.hypot(dx, dz);
     const facing = camDist > 1e-3 ? (dx * dir.x + dz * dir.z) / (camDist * fl) : 1;
 

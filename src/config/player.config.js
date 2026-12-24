@@ -5,14 +5,14 @@ export const PLAYER_CONFIG = {
   /** First steps: the eyes open on the floor mosaic and rise to the desk. */
   arrival: { pitch: -0.68, holdSeconds: 0.7, riseSeconds: 2.6 },
 
-  /** `?view=<name>&snap` camera presets used for screenshots / QA. pos = body position. */
-  /** Visitor Terminal quick teleports: body position, yaw, pitch, label. */
+  /** Where a jump to a room lands (map, terminal, "skip the walk"): body position, yaw, pitch. */
   teleports: {
-    lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
-    career: { label: 'Career & Skills Wing', pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
-    courtyard: { label: 'Courtyard Lounge', pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
-    cinema: { label: 'Project Cinema', pos: [4.95, 0.86, 1.2], yaw: -0.55, pitch: 0.04 },
+    lobby: { pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
+    career: { pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
+    courtyard: { pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
+    cinema: { pos: [4.95, 0.86, 1.2], yaw: -0.55, pitch: 0.04 },
   },
+  /** `?view=<name>&snap` camera presets used for screenshots / QA. pos = body position. */
   viewPresets: {
     entrance: { pos: [0, 0.86, 7.0], yaw: 0, pitch: -0.03 },
     feature: { pos: [0.4, 0.86, 1.6], yaw: Math.PI, pitch: 0.02 },

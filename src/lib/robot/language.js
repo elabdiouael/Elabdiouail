@@ -30,9 +30,3 @@ export function detectLanguage(raw) {
   const [lang, best] = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
   return best > 0 ? lang : null;
 }
-
-/** The browser's language, for questions such as "Docker?". */
-export function browserLanguage() {
-  const tag = typeof navigator === 'undefined' ? 'en' : navigator.language || 'en';
-  return tag.startsWith('fr') ? 'fr' : tag.startsWith('ar') ? 'ar' : 'en';
-}

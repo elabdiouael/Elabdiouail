@@ -10,7 +10,7 @@ import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
-import { aimAtRobot } from '@/scene/robot/robotGaze';
+import { aimAtRobot, createHandGaze, updateHandGaze } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 import { createArrival, startArrival, updateArrival } from './arrivalCamera';
@@ -25,7 +25,7 @@ const onStep = (intensity) => emitVisitorEvent('footstep', { intensity });
 /**
  * First-person visitor camera: critically damped mouse look, stance-aware eye
  * height, figure-8 head motion with footstep events, sprint lens widening,
- * seat choreography, and glides for the guided tour / inspect mode.
+ * seat choreography, hand-in-hand walks, and glides for the guided tour / inspect mode.
  */
 export function CameraController({ bodyRef }) {
   const getState = useThree((s) => s.get);
@@ -33,7 +33,7 @@ export function CameraController({ bodyRef }) {
   const pitchRef = useRef(PLAYER_CONFIG.initialPitch);
   const targetYawRef = useRef(PLAYER_CONFIG.initialYaw);
   const targetPitchRef = useRef(PLAYER_CONFIG.initialPitch);
-  const rig = useRef({ bob: createHeadBob(), seat: createSeatRig(), arrival: createArrival(), eye: VISITOR_CONFIG.eye.stand, prevPhase: 'start' });
+  const rig = useRef({ bob: createHeadBob(), seat: createSeatRig(), arrival: createArrival(), hand: createHandGaze(), eye: VISITOR_CONFIG.eye.stand, prevPhase: 'start' });
   const scratch = useRef({ euler: new THREE.Euler(0, 0, 0, 'YXZ'), lookAt: new THREE.Vector3(), v: new THREE.Vector3() });
   const reducedMotionRef = useReducedMotionRef();
   usePointerLookInput(targetYawRef, targetPitchRef);
@@ -83,6 +83,7 @@ export function CameraController({ bodyRef }) {
     if (tp || instant || phase === 'robot') r.arrival.active = false;
     if (phase === 'explore') updateArrival(r.arrival, look, delta);
     if (phase === 'robot') aimAtRobot(look, camera, delta);
+    if (phase === 'explore') updateHandGaze(r.hand, look, camera, delta);
     const seated = updateSeatCamera(r.seat, { camera, look, bodyRef, delta });
     look.yaw.current = instant ? look.targetYaw.current : damp(look.yaw.current, look.targetYaw.current, PLAYER_CONFIG.lookDampLambda, delta);
     look.pitch.current = instant ? look.targetPitch.current : damp(look.pitch.current, look.targetPitch.current, PLAYER_CONFIG.lookDampLambda, delta);

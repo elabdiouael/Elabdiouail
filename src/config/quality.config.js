@@ -13,10 +13,12 @@
  * (npm run bake:probes). `portalTier` gates RectAreaLight panels tagged high / ultra.
  * `auto` overrides QUALITY_CONFIG.auto. `touch` = what changes on a phone or tablet:
  * the same picture, on a budget for a small screen and little memory.
+ * `computersOnly` = not offered on a phone or tablet: it would run out of memory there.
  */
 export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
+    computersOnly: true,
     maxDpr: 2,
     maxPixels: 8.3e6,
     scenePixels: 5.2e6,
@@ -36,7 +38,6 @@ export const QUALITY_PRESETS = {
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 2,
-    touch: { maxDpr: 2.5, maxPixels: 2.1e6, scenePixels: 1.2e6, fullTextures: false, probes: 'baked', anisotropy: 8, contactSamples: 8, dustCount: 60, maxPlayingVideos: 1, screenBounceLights: 1 },
   },
   high: {
     label: 'High',

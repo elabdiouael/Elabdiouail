@@ -1,14 +1,17 @@
 'use client';
 
+import { LanguageToggle } from '@/ui/HUD/LanguageToggle';
 import { LightingToggle } from '@/ui/HUD/LightingToggle';
 import { LookSpeedToggle } from '@/ui/HUD/LookSpeedToggle';
 import { QualityToggle } from '@/ui/HUD/QualityToggle';
+import { useText } from '@/hooks/useText';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import { useMapStore } from '@/store/useMapStore';
 import styles from './PauseMenu.module.css';
 
 export function PauseMenu({ isTouch }) {
+  const { menu, controls } = useText();
   const phase = useGameStore((s) => s.phase);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const resume = useGameStore((s) => s.resume);
@@ -39,13 +42,12 @@ export function PauseMenu({ isTouch }) {
       id="pause-menu"
     >
       <div className={styles.dialog}>
-        <span className={styles.eyebrow}>Museum Paused</span>
+        <span className={styles.eyebrow}>{menu.eyebrow}</span>
         <h2 id="pause-menu-heading" className={styles.heading}>
-          Take Your Time
+          {menu.title}
         </h2>
         <p className={styles.caption}>
-          Resume walking freely through the museum, switch to the guided
-          tour, or open the 2D architectural portfolio.
+          {menu.text}
         </p>
 
         <div className={styles.menuList}>
@@ -54,9 +56,8 @@ export function PauseMenu({ isTouch }) {
             id="btn-pause-resume"
             className={styles.primaryBtn}
             onClick={handleResume}
-            aria-label="Resume walking in first-person mode"
           >
-            Resume Exploring
+            {menu.resume}
           </button>
 
           <button
@@ -64,9 +65,8 @@ export function PauseMenu({ isTouch }) {
             id="btn-pause-tour"
             className={styles.secondaryBtn}
             onClick={() => startTour(0)}
-            aria-label="Start guided gallery tour"
           >
-            Guided Tour
+            {controls.guidedTour}
           </button>
 
           <button
@@ -74,9 +74,8 @@ export function PauseMenu({ isTouch }) {
             id="btn-pause-map"
             className={styles.secondaryBtn}
             onClick={openMap}
-            aria-label="Open the museum map and teleport to an exhibit"
           >
-            Museum Map <kbd>N</kbd>
+            {menu.map} <kbd>N</kbd>
           </button>
 
           <button
@@ -84,22 +83,22 @@ export function PauseMenu({ isTouch }) {
             id="btn-pause-classic"
             className={styles.secondaryBtn}
             onClick={openClassicView}
-            aria-label="Open the 2D architectural portfolio"
           >
-            2D Portfolio
+            {controls.classic}
           </button>
         </div>
 
+        <LanguageToggle />
         <QualityToggle />
         <LightingToggle />
         {isTouch && <LookSpeedToggle />}
 
         <div className={styles.switchRow}>
           <button type="button" className={styles.switchBtn} aria-pressed={showPerf} onClick={togglePerf}>
-            FPS &amp; draw calls <kbd>F</kbd>
+            {menu.fps} <kbd>F</kbd>
           </button>
           <button type="button" className={styles.switchBtn} aria-pressed={soundOn} onClick={toggleSound}>
-            Ambient sound <kbd>M</kbd>
+            {menu.sound} <kbd>M</kbd>
           </button>
         </div>
       </div>

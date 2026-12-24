@@ -1,11 +1,2 @@
-/** Short verb shown in the "[E] …" proximity prompt per exhibit kind. */
-const VERBS = {
-  project: 'Watch Project',
-  timeline: 'Read Milestone',
-  cvHeader: 'Open CV',
-  skills: 'View Skills',
-  about: 'Meet the Engineer',
-  terminal: 'Open Visitor Terminal',
-};
-
-export const exhibitPrompt = (exhibit) => (exhibit ? VERBS[exhibit.kind] || 'Inspect' : '');
+/** What the visitor can do with an exhibit, in the words of `prompts` (src/data/ui). */
+export const exhibitPrompt = (exhibit, prompts) => (exhibit ? prompts[exhibit.kind] ?? prompts.other : '');

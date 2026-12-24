@@ -31,18 +31,20 @@ function buildObstacles() {
 
 const OBSTACLES = buildObstacles();
 
-/** Rooms and doorways the robot's center may be in, as [minX, maxX, minZ, maxZ]. */
-const AREAS = [
-  ...Object.values(MUSEUM.zones).map((z) => [z.x[0] + HALF_WALL + R, z.x[1] - HALF_WALL - R, z.z[0] + HALF_WALL + R, z.z[1] - HALF_WALL - R]),
+/** Rooms and doorways a body of radius `r` may have its center in, as [minX, maxX, minZ, maxZ]. */
+const areasFor = (r) => [
+  ...Object.values(MUSEUM.zones).map((z) => [z.x[0] + HALF_WALL + r, z.x[1] - HALF_WALL - r, z.z[0] + HALF_WALL + r, z.z[1] - HALF_WALL - r]),
   ...[...MUSEUM.doors, ...MUSEUM.passages].map((d) => {
     const wall = MUSEUM.walls.find((w) => w.id === d.wall);
-    const across = [wall.at - HALF_WALL - R * 1.5, wall.at + HALF_WALL + R * 1.5];
-    const along = [d.center - d.width / 2 + R, d.center + d.width / 2 - R];
+    const across = [wall.at - HALF_WALL - r * 1.5, wall.at + HALF_WALL + r * 1.5];
+    const along = [d.center - d.width / 2 + r, d.center + d.width / 2 - r];
     return wall.axis === 'z' ? [...across, ...along] : [...along, ...across];
   }),
 ];
+const AREAS = areasFor(R);
 
-const inRooms = (x, z) => AREAS.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
+const inside = (areas, x, z) => areas.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
+const inRooms = (x, z) => inside(AREAS, x, z);
 
 const within = (o, x, z, margin) => {
   const dx = x - o.x;
@@ -52,6 +54,12 @@ const within = (o, x, z, margin) => {
 
 /** Room for the robot to stand at (x, z)? */
 export const isFree = (x, z) => inRooms(x, z) && !OBSTACLES.some((o) => within(o, x, z, R));
+
+/** A test for open floor where a body of radius `r` can walk. */
+export function openFloor(r) {
+  const areas = areasFor(r);
+  return (x, z) => inside(areas, x, z) && !OBSTACLES.some((o) => within(o, x, z, r));
+}
 
 /** Straight flight between two points without crossing a wall (furniture is flown over). */
 export function clearFlight(ax, az, bx, bz) {

@@ -139,7 +139,7 @@ footsteps, foley, reverb and room ambience in `audio.config.js`.
   the project.
 - **C** crouches. **M** turns on sound: footsteps change between stone and
   rugs, leather creaks when you sit, the cinema hums and the courtyard
-  carries wind and birdsong.
+  carries wind, birdsong and the fountain.
 - **L** cycles the atmosphere: Morning, Golden Hour, Night Museum (the
   coves, sconces and courtyard uplights glow at night). The pill top-left
   shows the current one; it is remembered between visits.
@@ -280,6 +280,12 @@ opens the map or your CV, changes the light, takes website orders (simple,
 dynamic, online shop, enterprise) and hands over a sheet of paper whose text it
 sends to you.
 
+At the door it asks what brings the visitor (a website, the museum and your
+career, or your projects), in the language chosen on the plaque, and then leads
+the way: it flies ahead, waits, calls whoever stays behind, and says a few words
+at every stop. With the sound on it speaks with a voice installed on the
+visitor's device; no text leaves the browser for that.
+
 It works without any setup: answers then come from its own notebook (about 90
 subjects and 30 technologies, in four languages) and your data
 (`museumContent.js`), and a letter opens in the visitor's mail app, addressed
@@ -301,7 +307,12 @@ GitHub Pages has no server, so there the robot always uses the setup-free mode.
 
 | File | What it controls |
 |---|---|
-| `src/data/robot/persona.js` | Its name, greeting, one line per room, suggested questions |
+| `src/data/robot/persona.js` | Its name and the names of the rooms |
+| `src/data/robot/lines.js` | Greeting, the question at the door, one line per room, suggested questions, in three languages |
+| `src/data/robot/routes.js` | The two walks it proposes at the door, stop by stop |
+| `src/data/robot/stops.js` | What it says at every stop |
+| `src/data/robot/guide.js` | What it says on the way ("L7e9! Wa aji aji!") |
+| `src/data/ui/*.js` | Every word of the museum interface, in Darija, French and English |
 | `src/data/robot/services.js` | The four kinds of website and their options |
 | `src/data/robot/knowledge/*.js` | Its notebook: one entry per subject, with the words that lead to it and the answer in four languages. The same entries teach Claude when a key is set |
 | `src/data/robot/deeds.js` | The buttons under its answers, in four languages |

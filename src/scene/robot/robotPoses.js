@@ -4,6 +4,7 @@ import { ROBOT } from '@/config/robot.config';
 const { clamp, damp, randFloat } = THREE.MathUtils;
 const H = ROBOT.hands;
 const _hand = new THREE.Vector3();
+const _pull = new THREE.Vector3();
 
 export const createActor = () => ({
   bob: 0, talk: 0, happy: 0, think: 0, headYaw: 0, headPitch: 0,
@@ -11,8 +12,11 @@ export const createActor = () => ({
   swing: 0, swingSpeed: 0, lastVx: 0, lastVz: 0,
 });
 
+/** Which of its hands is nearer to what it shows. */
+const showingSide = (f, look) => ((look.x - f.x) * Math.cos(f.yaw) - (look.z - f.z) * Math.sin(f.yaw) > 0 ? -1 : 1);
+
 /** Where a hand belongs in each mood. side: 1 = its right (+x is its left when it faces +z). */
-function handTarget(mood, side, t, out) {
+function handTarget(mood, side, showing, t, out) {
   const right = side > 0;
   let pose = H.rest;
   if (mood === 'wave' && right) pose = H.raised;
@@ -21,11 +25,14 @@ function handTarget(mood, side, t, out) {
   else if (mood === 'talk') pose = H.open;
   else if (mood === 'offer') pose = H.offer;
   else if (mood === 'throw' && right) pose = H.throwing;
+  else if (mood === 'beckon' && right) pose = H.beckon;
+  else if (mood === 'show' && side === showing) pose = H.show;
   out.set(-side * pose[0], pose[1], pose[2]);
   const phase = right ? 0 : 1.9;
   out.y += Math.sin(t * (mood === 'talk' ? 4.2 : 1.6) + phase) * H.sway * (mood === 'talk' ? 2.4 : 1);
   if (mood === 'talk') out.z += Math.sin(t * 3.1 + phase) * H.sway * 2;
   if (mood === 'wave' && right) out.x += Math.sin(t * H.waveSpeed) * 0.05;
+  if (mood === 'beckon' && right) out.add(_pull.set(0, 0.09, -0.12).multiplyScalar(0.5 + 0.5 * Math.sin(t * H.beckonSpeed)));
   return out;
 }
 
@@ -34,7 +41,7 @@ function updateEyes(a, mood, now, talkUntil, dt) {
   if (a.blinkIn < 0) a.blinkIn = randFloat(...ROBOT.blink.every);
   a.blink = a.blinkIn < ROBOT.blink.seconds ? Math.sin((a.blinkIn / ROBOT.blink.seconds) * Math.PI) : 0;
   a.talk = damp(a.talk, now < talkUntil ? 1 : 0, 10, dt);
-  a.happy = damp(a.happy, mood === 'happy' || mood === 'wave' ? 1 : 0, 10, dt);
+  a.happy = damp(a.happy, mood === 'happy' || mood === 'wave' || mood === 'beckon' ? 1 : 0, 10, dt);
   a.think = damp(a.think, mood === 'think' ? 1 : 0, 8, dt);
 }
 
@@ -72,9 +79,9 @@ function updateTassel(a, f, dt) {
 
 /**
  * Acts out `mood` on the robot's parts (refs of RobotBody). `eye` = visitor's eye
- * position; `still` = reduced motion: no bobbing, sway or lean.
+ * position; `look` = what it shows ('show'); `still` = reduced motion: no bobbing, sway or lean.
  */
-export function updatePose(a, f, parts, { mood, eye, time, now, talkUntil, still, dt }) {
+export function updatePose(a, f, parts, { mood, look, eye, time, now, talkUntil, still, dt }) {
   const t = still ? 0 : time;
   updateEyes(a, mood, now, talkUntil, dt);
   updateHead(a, f, eye, mood, dt);
@@ -88,9 +95,10 @@ export function updatePose(a, f, parts, { mood, eye, time, now, talkUntil, still
   parts.head.rotation.set(a.headPitch, a.headYaw, a.think * 0.14);
   parts.tassel.rotation.x = a.swing;
 
+  const showing = look ? showingSide(f, look) : 0;
   [parts.right, parts.left].forEach((hand, i) => {
     const side = i === 0 ? 1 : -1;
-    handTarget(mood, side, t, _hand);
+    handTarget(mood, side, showing, t, _hand);
     const k = 1 - Math.exp(-H.lambda * dt);
     hand.position.lerp(_hand, k);
     const waving = mood === 'wave' && side > 0 ? Math.sin(t * H.waveSpeed) * H.waveAngle : 0;

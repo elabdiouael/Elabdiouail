@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { TOUCH_CONFIG } from '@/config/touch.config';
+import { useText } from '@/hooks/useText';
 import { useTouchStore } from '@/store/useTouchStore';
 import styles from './SwipeUpPage.module.css';
 
@@ -9,6 +10,7 @@ const { swipe, giveUpMs } = TOUCH_CONFIG.focus;
 
 /** iPhone: one swipe up scrolls the page behind this one, and Safari puts its bars away. */
 export function SwipeUpPage() {
+  const { touch } = useText();
   const decline = useTouchStore((s) => s.declineFocus);
   const [refused, setRefused] = useState(false);
 
@@ -34,13 +36,9 @@ export function SwipeUpPage() {
         <span className={styles.finger} />
       </div>
       <div className={styles.copy}>
-        <h2 id="focus-title" className={styles.title}>{refused ? 'This browser keeps its bars' : 'Swipe up to fill the screen'}</h2>
-        <p className={styles.text}>
-          {refused
-            ? 'Tap Share, then “Add to Home Screen”. Opened from that icon, the museum is an app: no bars at all.'
-            : 'The browser’s bars slide away and only the museum is left. The Exit button brings them back.'}
-        </p>
-        <button type="button" className={styles.skip} onClick={decline}>Continue with the bars</button>
+        <h2 id="focus-title" className={styles.title}>{refused ? touch.keepsTitle : touch.swipeTitle}</h2>
+        <p className={styles.text}>{refused ? touch.keepsText : touch.swipeText}</p>
+        <button type="button" className={styles.skip} onClick={decline}>{touch.skip}</button>
       </div>
     </div>
   );

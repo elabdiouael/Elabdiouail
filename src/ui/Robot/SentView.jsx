@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { PROFILE } from '@/data/cv';
-import { ROBOT_NAME } from '@/data/robot/persona';
+import { fillIn } from '@/data/ui';
+import { useText } from '@/hooks/useText';
 import { composeLetter, letterMailto } from '@/lib/robot/letter';
 import { useRobotStore } from '@/store/useRobotStore';
 import styles from './SentView.module.css';
@@ -10,6 +11,7 @@ import tile from './tile.module.css';
 
 /** What happened to the letter: delivered, or how the visitor can send it themselves. */
 export function SentView() {
+  const { robot } = useText();
   const delivery = useRobotStore((s) => s.delivery);
   const letter = useRobotStore((s) => s.letter);
   const service = useRobotStore((s) => s.service);
@@ -19,9 +21,9 @@ export function SentView() {
   if (delivery === 'delivered') {
     return (
       <div className={styles.sent} role="status">
-        <h3 className={styles.title}>Your letter is on its way.</h3>
-        <p>{ROBOT_NAME} has sent it to Ouael&apos;s inbox. His answer will come to {letter.email}.</p>
-        <button type="button" className={tile.plain} data-autofocus onClick={() => setView('chat')}>Back to {ROBOT_NAME}</button>
+        <h3 className={styles.title}>{robot.sentTitle}</h3>
+        <p>{fillIn(robot.sentText, { email: letter.email })}</p>
+        <button type="button" className={tile.plain} data-autofocus onClick={() => setView('chat')}>{robot.back}</button>
       </div>
     );
   }
@@ -34,13 +36,13 @@ export function SentView() {
   };
   return (
     <div className={styles.sent} role="status">
-      <h3 className={styles.title}>Your letter still has to be sent.</h3>
-      <p>{ROBOT_NAME} could not reach Ouael&apos;s inbox from here. Open the letter in your mail app and press send there. The address is {PROFILE.email}.</p>
+      <h3 className={styles.title}>{robot.unsentTitle}</h3>
+      <p>{fillIn(robot.unsentText, { email: PROFILE.email })}</p>
       <div className={styles.row}>
-        <a className={tile.emerald} data-autofocus href={letterMailto(full)}>Open in my mail app</a>
-        <button type="button" className={tile.plain} onClick={copy}>{copied ? 'Letter copied' : 'Copy the letter'}</button>
+        <a className={tile.emerald} data-autofocus href={letterMailto(full)}>{robot.mail}</a>
+        <button type="button" className={tile.plain} onClick={copy}>{copied ? robot.copied : robot.copy}</button>
       </div>
-      <button type="button" className={tile.plain} onClick={() => setView('letter')}>Edit the letter</button>
+      <button type="button" className={tile.plain} onClick={() => setView('letter')}>{robot.edit}</button>
     </div>
   );
 }

@@ -27,9 +27,13 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **Focus mode on phones:** turning the phone sideways gives the museum the whole screen; the *Exit* button gives the browser back. Android and iPad use the Fullscreen API. iPhone has none for web pages, so one swipe up tucks Safari's bars away (`FocusGate`, `SwipeUpPage`), and *Share → Add to Home Screen* opens the museum as an app with no bars at all (`src/app/manifest.js`).
 
-**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner and the courtyard's butterflies are tuned in `src/config/details.config.js`.
+**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner, the zellige fountain in the courtyard pool (`src/scene/exterior/fountain`) and the butterflies above it are tuned in `src/config/details.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
+
+**Three languages:** the entrance asks for Darija, French or English, and the whole museum interface follows (`src/data/ui`, also in the `Esc` menu). The project texts stay in the language they are written in.
+
+**Zelli welcomes and leads:** at the door the robot asks where to go: order a website, see the museum and the career, or see the projects. Then it flies ahead, waits, and calls you when you stay behind. `H` takes its hand (it walks you there), `J` skips the walk, `G` goes on to the next stop, `X` lets you walk alone. "Take me to..." in the conversation does the same. The routes are in `src/data/robot/routes.js`, what it says at each stop in `stops.js`. With the sound on it also speaks, with a voice of the visitor's own device.
 
 **Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, buttons that act (tour, map, light, CV, a room), website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
@@ -40,7 +44,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 ## Rendering & performance design
 
 - **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose zellige wall is laid by the real progress.
-- **Weak machines:** computers open on *High* and strong phones (iPhone 12 and later) on *Ultra*, each with a pixel budget that fits its graphics card (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
+- **Weak machines:** computers and strong phones open on *High*, each with a pixel budget that fits its graphics card; *Ultra* is offered on computers only (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
 - **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
 - **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading (Lite loads them from `assets/boot/probes`); polished floors box-project the probe of their own room, so they mirror it without a second render.

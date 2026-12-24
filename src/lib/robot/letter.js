@@ -7,12 +7,12 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const EMPTY_LETTER = { name: '', email: '', message: '', deadline: '', features: [], website: '' };
 
-/** Field → what to fix, in the order of the sheet. Used by the sheet and by the server route. */
+/** The fields still to fix, in the order of the sheet: { message, name, email }. Used by the sheet and by the server route. */
 export function letterErrors({ name, email, message }) {
   const errors = {};
-  if (!message?.trim()) errors.message = 'Write at least a few words.';
-  if (!name?.trim()) errors.name = 'Add your name so Ouael knows who is writing.';
-  if (!EMAIL.test(email?.trim() || '')) errors.email = 'Add an email like name@company.com so he can answer.';
+  if (!message?.trim()) errors.message = true;
+  if (!name?.trim()) errors.name = true;
+  if (!EMAIL.test(email?.trim() || '')) errors.email = true;
   return errors;
 }
 

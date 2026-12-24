@@ -1,10 +1,11 @@
 import { AUDIO_CONFIG } from '@/config/audio.config';
 import { getAudioBus, noiseBuffer } from './audioCore';
+import { chirp, trickle } from './courtyardSounds';
 
 /**
  * Persistent room ambience: a low cinema hum (positioned on the screen the
- * seated visitor watches) and a positional courtyard layer (wind + sparse
- * birdsong) behind the lounge glazing. Gains follow the visitor's room.
+ * seated visitor watches) and a positional courtyard layer (wind, the fountain,
+ * sparse birdsong) behind the lounge glazing. Gains follow the visitor's room.
  */
 let layers = null;
 
@@ -18,25 +19,6 @@ function panner(ctx, [x, y, z], refDistance) {
   p.positionY.value = y;
   p.positionZ.value = z;
   return p;
-}
-
-function chirp(ctx, out) {
-  const now = ctx.currentTime;
-  const notes = 2 + Math.floor(Math.random() * 3);
-  for (let i = 0; i < notes; i += 1) {
-    const t = now + i * (0.09 + Math.random() * 0.05);
-    const f = 2600 + Math.random() * 1800;
-    const osc = ctx.createOscillator();
-    osc.frequency.setValueAtTime(f, t);
-    osc.frequency.exponentialRampToValueAtTime(f * (1.2 + Math.random() * 0.4), t + 0.06);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(1, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
-    osc.connect(g).connect(out);
-    osc.start(t);
-    osc.stop(t + 0.1);
-  }
 }
 
 function build(b) {
@@ -72,6 +54,8 @@ function build(b) {
   gustDepth.gain.value = c.windCutoff * 0.45;
   gust.connect(gustDepth).connect(lp.frequency);
   src.connect(lp).connect(wind).connect(yardPan);
+  const water = trickle(ctx, src, c.water);
+  water.connect(yardPan);
   const birds = ctx.createGain();
   birds.gain.value = 0;
   birds.connect(yardPan);
@@ -79,7 +63,7 @@ function build(b) {
   src.start();
   gust.start();
 
-  const l = { ctx, hum, humPan, wind, birds, timer: 0 };
+  const l = { ctx, hum, humPan, wind, water, birds, timer: 0 };
   const schedule = () => {
     const [lo, hi] = c.birdEvery;
     l.timer = setTimeout(() => {
@@ -134,6 +118,7 @@ export function updateAmbience(state) {
   const c = cfg.courtyard;
   const yard = (c.zones[state.zone] || 0) * (state.seatContext === 'courtyard' ? c.seatedBoost : 1);
   set(layers.wind.gain, on * c.windGain * yard, ctx, cfg.lambda);
+  set(layers.water.gain, on * c.water.gain * yard, ctx, cfg.lambda);
   set(layers.birds.gain, on * c.birdGain * yard, ctx, cfg.lambda);
   set(b.wet.gain, AUDIO_CONFIG.reverb.wet[state.zone] ?? AUDIO_CONFIG.reverb.wet.atrium, ctx, AUDIO_CONFIG.reverb.lambda);
 }

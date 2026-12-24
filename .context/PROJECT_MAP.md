@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 13:13 · 36 files · ~14,667 tokens_
+_llm_extractor v3.0 · 2026-12-24 15:04 · 34 files · ~14,372 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 294, jsx 243, css 82, md 6, py 5, json 4, yaml 3
+**Files:** js 324, jsx 250, css 86, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -34,9 +34,6 @@ Elabdiouail/
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
-      og.config.js
-      player.config.js
-      quality.config.js
       robot.config.js
       scene.config.js
       server.config.js
@@ -44,31 +41,34 @@ Elabdiouail/
       touch.config.js
       visitor.config.js
       zellige.config.js
-      … +16 files omitted
+      … +19 files omitted
     data/
       robot/
         knowledge/
           index.js
           … +7 files omitted
         services.js
-        deeds.js [omitted]
-        persona.js [omitted]
-        phrases.js [omitted]
+        … +8 files omitted
+      ui/
+        index.js
+        ary.js [omitted]
+        en.js [omitted]
+        fr.js [omitted]
       … +9 files omitted
-    hooks/ (10 files omitted)
+    hooks/ (11 files omitted)
     lib/
-      audio/ (4 files omitted)
+      audio/ (5 files omitted)
       robot/
         brain/
           index.js [sig]
           … +8 files omitted
-        … +8 files omitted
+        … +15 files omitted
       server/
         guard.js [sig]
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +24 files omitted
+      … +25 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -132,30 +132,30 @@ Elabdiouail/
         zellige/ (4 files omitted)
         … +5 files omitted
       exhibits/ (26 files omitted)
-      exterior/ (11 files omitted)
+      exterior/ (15 files omitted)
       furniture/ (11 files omitted)
       interactions/ (3 files omitted)
       lighting/ (27 files omitted)
       materials/ (11 files omitted)
       physics/ (3 files omitted)
       postprocessing/ (12 files omitted)
-      robot/ (12 files omitted)
+      robot/ (14 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (10 files omitted)
+    store/ (12 files omitted)
     ui/
       Fallback/ (6 files omitted)
-      HUD/ (32 files omitted)
+      HUD/ (34 files omitted)
       Inspect/ (13 files omitted)
       Loading/ (10 files omitted)
       Robot/
         ServiceDrawing.jsx [sig]
         ServicePicker.jsx [sig]
-        … +31 files omitted
-      StartScreen/ (5 files omitted)
+        … +41 files omitted
+      StartScreen/ (7 files omitted)
       Touch/ (12 files omitted)
       MuseumStage.jsx [omitted]
       MuseumStage.module.css [omitted]
@@ -199,9 +199,13 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **Focus mode on phones:** turning the phone sideways gives the museum the whole screen; the *Exit* button gives the browser back. Android and iPad use the Fullscreen API. iPhone has none for web pages, so one swipe up tucks Safari's bars away (`FocusGate`, `SwipeUpPage`), and *Share → Add to Home Screen* opens the museum as an app with no bars at all (`src/app/manifest.js`).
 
-**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner and the courtyard's butterflies are tuned in `src/config/details.config.js`.
+**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner, the zellige fountain in the courtyard pool (`src/scene/exterior/fountain`) and the butterflies above it are tuned in `src/config/details.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
+
+**Three languages:** the entrance asks for Darija, French or English, and the whole museum interface follows (`src/data/ui`, also in the `Esc` menu). The project texts stay in the language they are written in.
+
+**Zelli welcomes and leads:** at the door the robot asks where to go: order a website, see the museum and the career, or see the projects. Then it flies ahead, waits, and calls you when you stay behind. `H` takes its hand (it walks you there), `J` skips the walk, `G` goes on to the next stop, `X` lets you walk alone. "Take me to..." in the conversation does the same. The routes are in `src/data/robot/routes.js`, what it says at each stop in `stops.js`. With the sound on it also speaks, with a voice of the visitor's own device.
 
 **Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, buttons that act (tour, map, light, CV, a room), website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
@@ -212,7 +216,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 ## Rendering & performance design
 
 - **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose zellige wall is laid by the real progress.
-- **Weak machines:** computers open on *High* and strong phones (iPhone 12 and later) on *Ultra*, each with a pixel budget that fits its graphics card (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
+- **Weak machines:** computers and strong phones open on *High*, each with a pixel budget that fits its graphics card; *Ultra* is offered on computers only (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
 - **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
 - **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading (Lite loads them from `assets/boot/probes`); polished floors box-project the probe of their own room, so they mirror it without a second render.
@@ -384,216 +388,11 @@ import { overLimit, readJson, refuse, sameOrigin } from '@/lib/server/guard';
 
 export const maxDuration = 30;
 
-function toTurns(messages, place) { … }
+const SPOKEN = { en: 'English', fr: 'French', ary: 'Moroccan Darija in Latin letters', ar: 'Arabic' };
+
+function toTurns(messages, place, language) { … }
 
 export async function POST(request) { … }
-```
-
-### src/config/og.config.js
-```js
-export const OG_CONFIG = {
-  size: { width: 1200, height: 630 },
-  padding: 72,
-  colors: {
-    plaster: '#f4f1ea',
-    ink: '#16233f',
-    muted: '#5d574d',
-    brass: '#b8935a',
-    tiles: ['#b3202a', '#0a6b3b', '#b8935a', '#1e3a8a', '#efe9dd'],
-  },
-  mosaic: { cols: 6, rows: 8, tile: 58, gap: 12 },
-  font: { name: 72, title: 30, eyebrow: 18, footer: 20 },
-  eyebrow: 'INTERACTIVE 3D PORTFOLIO',
-  footer: 'Walk the museum · Next.js · React Three Fiber · WebGL',
-};
-```
-
-### src/config/player.config.js
-```js
-export const PLAYER_CONFIG = {
-  spawnPosition: [0, 0.88, 7.0],
-  initialYaw: 0,
-  initialPitch: -0.03,
-  arrival: { pitch: -0.68, holdSeconds: 0.7, riseSeconds: 2.6 },
-
-  teleports: {
-    lobby: { label: 'Lobby & Reception', pos: [0, 0.86, 6.6], yaw: 0, pitch: -0.03 },
-    career: { label: 'Career & Skills Wing', pos: [-6.2, 0.86, 3.2], yaw: 0.9, pitch: 0 },
-    courtyard: { label: 'Courtyard Lounge', pos: [0, 0.86, -2.2], yaw: 0, pitch: -0.02 },
-    cinema: { label: 'Project Cinema', pos: [4.95, 0.86, 1.2], yaw: -0.55, pitch: 0.04 },
-  },
-  viewPresets: {
-    entrance: { pos: [0, 0.86, 7.0], yaw: 0, pitch: -0.03 },
-    feature: { pos: [0.4, 0.86, 1.6], yaw: Math.PI, pitch: 0.02 },
-    doors: { pos: [0.2, 0.86, 6.8], yaw: -1.1, pitch: -0.02 },
-    cv: { pos: [-5.4, 0.86, 4.6], yaw: 0.6, pitch: 0.0 },
-    nook: { pos: [-7.2, 0.86, 4.6], yaw: 2.2, pitch: -0.08 },
-    cinema: { pos: [4.95, 0.86, 1.3], yaw: -0.5, pitch: 0.05 },
-    hall: { pos: [8.0, 1.26, 1.7], yaw: 0, pitch: 0.02 },
-    stage: { pos: [10.9, 0.86, -5.4], yaw: 2.55, pitch: 0.06 },
-    foyer: { pos: [4.75, 0.86, 6.4], yaw: -1.0, pitch: -0.02 },
-    foyerBack: { pos: [10.9, 0.86, 6.6], yaw: 0.85, pitch: -0.02 },
-    lounge: { pos: [1.1, 0.86, -1.1], yaw: 0.06, pitch: -0.02 },
-    courtyard: { pos: [0.3, 0.86, -5.7], yaw: 0, pitch: 0.02 },
-    wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
-    signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
-    seatCinema: { pos: [8.0, 0.86, -2.5], yaw: Math.PI, pitch: -0.45 },
-    seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },
-    horse: { pos: [-7.4, 0.86, 2.9], yaw: -1.15, pitch: -0.03 },
-  },
-
-  walkSpeed: 3.6,
-  sprintSpeed: 6.4,
-  movementAccelLambda: 11.5,
-  movementDecelLambda: 14.0,
-  jumpVelocity: 4.4,
-  groundedThreshold: 0.14,
-
-  capsuleHalfHeight: 0.52,
-  capsuleRadius: 0.32,
-  eyeHeightOffset: 0.82,
-  standingBodyY: 0.86,
-
-  headBobFrequency: 7.8,
-  headBobAmplitude: 0.022,
-  headBobSwayAmplitude: 0.012,
-  lookDampLambda: 26.0,
-
-  gravity: -15,
-  collision: { floorUp: 0.6, iterations: 3, maxStep: 1 / 60, maxFrame: 0.15 },
-
-  mouseSensitivity: 0.0019,
-  dragSensitivity: 0.0034,
-  minPitch: -Math.PI * 0.44,
-  maxPitch: Math.PI * 0.44,
-};
-```
-
-### src/config/quality.config.js
-```js
-export const QUALITY_PRESETS = {
-  ultra: {
-    label: 'Ultra',
-    maxDpr: 2,
-    maxPixels: 8.3e6,
-    scenePixels: 5.2e6,
-    composer: true,
-    fullTextures: true,
-    physical: true,
-    probes: 'live',
-    probeResolution: 256,
-    anisotropy: 16,
-    shadowMapSize: 2048,
-    shadowRadius: 3,
-    contactShade: 'always',
-    contactSamples: 10,
-    bloom: true,
-    grain: true,
-    portalTier: 'ultra',
-    dustCount: 120,
-    maxPlayingVideos: 2,
-    screenBounceLights: 2,
-    touch: { maxDpr: 2.5, maxPixels: 2.1e6, scenePixels: 1.2e6, fullTextures: false, probes: 'baked', anisotropy: 8, contactSamples: 8, dustCount: 60, maxPlayingVideos: 1, screenBounceLights: 1 },
-  },
-  high: {
-    label: 'High',
-    maxDpr: 1.5,
-    maxPixels: 5.2e6,
-    scenePixels: 3.2e6,
-    composer: true,
-    fullTextures: true,
-    physical: true,
-    probes: 'live',
-    probeResolution: 256,
-    anisotropy: 16,
-    shadowMapSize: 2048,
-    shadowRadius: 2,
-    contactShade: 'unbaked',
-    contactSamples: 8,
-    bloom: true,
-    grain: true,
-    portalTier: 'high',
-    dustCount: 120,
-    maxPlayingVideos: 2,
-    screenBounceLights: 1,
-    touch: { maxDpr: 2.25, maxPixels: 1.7e6, scenePixels: 1e6, fullTextures: false, probes: 'baked', anisotropy: 8, dustCount: 60, maxPlayingVideos: 1 },
-  },
-  performance: {
-    label: 'Performance',
-    maxDpr: 1.25,
-    maxPixels: 3.2e6,
-    scenePixels: 1.6e6,
-    composer: true,
-    fullTextures: false,
-    physical: true,
-    probes: 'baked',
-    probeResolution: 256,
-    anisotropy: 4,
-    shadowMapSize: 1024,
-    shadowRadius: 1.5,
-    contactShade: null,
-    contactSamples: 8,
-    bloom: false,
-    grain: false,
-    portalTier: 'performance',
-    dustCount: 60,
-    maxPlayingVideos: 1,
-    screenBounceLights: 0,
-    touch: { maxDpr: 2, maxPixels: 1.5e6, scenePixels: 0.8e6 },
-  },
-  lite: {
-    label: 'Lite',
-    maxDpr: 2.25,
-    maxPixels: 1.5e6,
-    scenePixels: 1.5e6,
-    composer: false,
-    fullTextures: false,
-    physical: false,
-    probes: 'baked',
-    probeResolution: 128,
-    anisotropy: 4,
-    shadowMapSize: 1024,
-    shadowRadius: 1,
-    contactShade: null,
-    contactSamples: 0,
-    bloom: false,
-    grain: false,
-    portalTier: 'performance',
-    dustCount: 0,
-    maxPlayingVideos: 1,
-    screenBounceLights: 0,
-    auto: { targetFps: 45, minDpr: 0.5 },
-    touch: { auto: { targetFps: 45, minDpr: 1.2 } },
-  },
-};
-
-export const QUALITY_TIERS = ['lite', 'performance', 'high', 'ultra'];
-
-export const QUALITY_CONFIG = {
-  defaultPreset: 'high',
-  storageKey: 'museum-quality-preset',
-  shadowBakeFrames: 3,
-  textureStream: { startDelayMs: 2500, intervalMs: 160 },
-  startScale: { strong: 1, normal: 0.8, weak: 0.62 },
-  auto: {
-    enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75,
-    badWindows: 2, goodWindows: 6, forgetWindows: 60, minScale: 0.5, minDpr: 0.7,
-    maxDrop: 0.75, climb: 1.12, gain: 1.15, playableFps: 26,
-    ignoreAbove: 0.4, stallFrames: 4, panicRatio: 0.55,
-  },
-};
-
-export function presetDpr({ maxDpr, maxPixels }, width, height, native = 1) {
-  return Math.min(native, maxDpr, Math.sqrt(maxPixels / Math.max(1, width * height)));
-}
-
-export function presetScale({ scenePixels }, pixels) {
-  return Math.min(1, Math.sqrt(scenePixels / Math.max(1, pixels)));
-}
-
-export function tierIncluded(presetTier, featureTier) {
-  return QUALITY_TIERS.indexOf(presetTier) >= QUALITY_TIERS.indexOf(featureTier);
-}
 ```
 
 ### src/config/robot.config.js
@@ -620,11 +419,31 @@ export const ROBOT = {
     turnLambda: 6,
     travelSpeed: 1.6,
     trailStep: 0.35,
+    jump: 2.5,
     trailLength: 80,
     maxStep: 0.04,
     maxFrame: 0.35,
     blinkDistance: 7.5,
     blinkSeconds: 0.28,
+  },
+
+  guide: {
+    keys: { hand: ['KeyH'], jump: ['KeyJ'], next: ['KeyG'], stop: ['KeyX'] },
+    clearance: 0.46,
+    cell: 0.2,
+    ahead: 2.6,
+    speed: 4.6,
+    arrive: 1.1,
+    stand: { shares: [0.66, 0.5, 0.3, 0], angle: 0.68, side: [0.95, 1.25] },
+    glanceSeconds: 2.2,
+    nudgeAfter: 3.5,
+    nudgeEvery: 9,
+    stray: 2.2,
+    strayFor: 1.2,
+    blinkDistance: 14,
+    hand: { speed: 2.5, aim: 1.1, slowFrom: 1.6, turnLambda: 1.9, faceLambda: 2.4, lookFreeSeconds: 1.6, stuckSeconds: 3 },
+    obeyMs: 2300,
+    trail: { every: 0.62, reach: 7.5, max: 14, size: 0.1, lift: 0.014, growSeconds: 0.45, colors: ['#c79a58', '#047857'], pulse: 0.16 },
   },
 
   lean: { perSpeed: 0.055, max: 0.3, bank: 0.12, lambda: 6 },
@@ -640,6 +459,9 @@ export const ROBOT = {
     open: [0.33, 0.3, 0.17],
     offer: [0.135, 0.34, 0.36],
     throwing: [0.2, 0.72, 0.3],
+    beckon: [0.27, 0.52, 0.32],
+    beckonSpeed: 6.5,
+    show: [0.42, 0.5, 0.16],
     sway: 0.018,
     waveAngle: 0.45,
     waveSpeed: 9,
@@ -680,10 +502,17 @@ export const ROBOT = {
   },
   shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
 
-  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92 },
+  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92, welcomePitch: -0.17 },
+  welcome: { delayMs: 1500, wordMs: 70 },
 
   bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
+  voice: {
+    pitch: 1.35,
+    rate: { en: 1, fr: 1.02, ary: 0.96, ar: 0.95 },
+    maxCharacters: 260,
+    babble: { gain: 0.045, base: 300, spread: 190, syllableSeconds: 0.085, maxSyllables: 34 },
+  },
   sound: { gain: 0.05, notes: [523.25, 659.25, 783.99, 1046.5], noteSeconds: 0.085 },
 
   api: {
@@ -1000,6 +829,8 @@ export const SERVICES = [
     line: 'A few fast, beautiful pages that say who you are.',
     goodFor: 'Portfolio, restaurant, clinic, event',
     features: ['Home, about & contact pages', 'Photo gallery', 'Map & opening hours', 'Two or three languages'],
+    fr: { title: 'Site simple', line: 'Quelques belles pages rapides qui disent qui vous êtes.', goodFor: 'Portfolio, restaurant, cabinet, événement', features: ['Pages accueil, à propos et contact', 'Galerie photo', 'Plan et horaires', 'Deux ou trois langues'] },
+    ary: { title: 'Site simple', line: 'Chi safa7at zwinin w zerbanin kaygoulo chkoun nta.', goodFor: 'Portfolio, restaurant, cabinet, événement', features: ['Safa7at: accueil, à propos, contact', 'Galerie dyal tsawer', 'Map w l we9t dyal l khedma', 'Jouj wla tlata dyal loughat'] },
     keywords: ['simple', 'vitrine', 'landing', 'portfolio', 'statique', 'static', 'one page', 'blog', 'تعريفي'],
   },
   {
@@ -1008,6 +839,8 @@ export const SERVICES = [
     line: 'Pages you update yourself, with accounts and data behind them.',
     goodFor: 'Booking, courses, news, communities',
     features: ['Admin area to edit content', 'User accounts', 'Bookings & calendar', 'Search & filters', 'Email notifications'],
+    fr: { title: 'Site dynamique', line: 'Des pages que vous modifiez vous-même, avec des comptes et des données.', goodFor: 'Réservations, cours, actualités, communautés', features: ['Espace admin pour modifier le contenu', 'Comptes utilisateurs', 'Réservations et calendrier', 'Recherche et filtres', 'Notifications par email'] },
+    ary: { title: 'Site dynamique', line: 'Safa7at katbeddelhom b yeddek, b les comptes w data.', goodFor: 'Réservations, dourous, akhbar, communautés', features: ['Espace admin bach tbeddel l contenu', 'Les comptes dyal nass', 'Réservations w calendrier', 'Recherche w filtres', 'Notifications b email'] },
     keywords: ['dynamic', 'dynamique', 'dinamique', 'booking', 'reservation', 'admin', 'cms', 'ديناميكي'],
   },
   {
@@ -1016,6 +849,8 @@ export const SERVICES = [
     line: 'Products, cart, payment and orders in one place.',
     goodFor: 'Brands, craftspeople, local stores',
     features: ['Product catalogue & stock', 'Online payment', 'Cash on delivery', 'Delivery tracking', 'Discount codes'],
+    fr: { title: 'Boutique en ligne', line: 'Produits, panier, paiement et commandes au même endroit.', goodFor: 'Marques, artisans, commerces', features: ['Catalogue et stock', 'Paiement en ligne', 'Paiement à la livraison', 'Suivi de livraison', 'Codes promo'] },
+    ary: { title: '7anout online', line: 'Sel3a, panier, khlass w les commandes f blassa we7da.', goodFor: 'Marques, sna3iya, 7wanet', features: ['Catalogue w stock', 'Khlass online', 'Khlass 3nd livraison', 'Suivi dyal livraison', 'Codes promo'] },
     keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'sell', 'vendre', 'nbi3', 'en ligne', 'online', 'متجر'],
   },
   {
@@ -1024,6 +859,8 @@ export const SERVICES = [
     line: 'Internal tools that carry real workflows and heavy data.',
     goodFor: 'Billing, quality, production, reporting',
     features: ['Roles & permissions', 'Dashboards & reports', 'Excel / CSV imports', 'Connection to existing systems', 'Automated billing'],
+    fr: { title: 'Plateforme entreprise', line: 'Des outils internes pour de vrais processus et beaucoup de données.', goodFor: 'Facturation, qualité, production, reporting', features: ['Rôles et permissions', 'Tableaux de bord et rapports', 'Imports Excel / CSV', 'Connexion aux systèmes existants', 'Facturation automatique'] },
+    ary: { title: 'Plateforme l entreprise', line: 'Des outils l dakhel dyal charika, l khedma t9ila w data bezaf.', goodFor: 'Facturation, qualité, production, reporting', features: ['Rôles w permissions', 'Dashboards w rapports', 'Imports Excel / CSV', 'Rabt m3a les systèmes li kaynin', 'Facturation automatique'] },
     keywords: ['enterprise', 'entreprise', 'erp', 'crm', 'platform', 'plateforme', 'dashboard', 'intranet', 'charika', 'شركة'],
   },
 ];
@@ -1031,6 +868,13 @@ export const SERVICES = [
 export const getService = (id) => SERVICES.find((s) => s.id === id) || null;
 
 export const DEADLINES = ['No rush', 'Within 3 months', 'This month', 'As soon as possible'];
+const DEADLINE_WORDS = {
+  fr: ['Pas pressé', 'Dans les 3 mois', 'Ce mois-ci', 'Dès que possible'],
+  ary: ['Machi mzerreb', 'F 3 chhor', 'Had chher', 'F a9reb we9t'],
+};
+
+export const serviceText = (service, language) => service[language] ?? service;
+export const deadlineText = (index, language) => (DEADLINE_WORDS[language] ?? DEADLINES)[index];
 ```
 
 ### src/data/robot/knowledge/index.js
@@ -1044,6 +888,23 @@ import { WORLD } from './world';
 export const NOTES = [...OUAEL, ...WEBSITES, ...MUSEUM_NOTES, ...SELF, ...WORLD];
 export { PROJECT_STORIES } from './projects';
 export { TECH } from './tech';
+```
+
+### src/data/ui/index.js
+```js
+import ary from './ary';
+import en from './en';
+import fr from './fr';
+
+export const UI = { ary, fr, en };
+
+export const LANGUAGES = [
+  { code: 'ary', name: 'Darija', tag: 'ary-Latn' },
+  { code: 'fr', name: 'Français', tag: 'fr' },
+  { code: 'en', name: 'English', tag: 'en' },
+];
+
+export const fillIn = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
 ```
 
 ### src/lib/robot/brain/index.js · signatures only
@@ -1263,7 +1124,7 @@ import { emitVisitorEvent } from '@/lib/visitorEvents';
 import { consumeTeleport } from '@/lib/teleport';
 import { readViewPreset } from '@/lib/viewPreset';
 import { usePointerLookInput } from '@/scene/Player/usePointerLookInput';
-import { aimAtRobot } from '@/scene/robot/robotGaze';
+import { aimAtRobot, createHandGaze, updateHandGaze } from '@/scene/robot/robotGaze';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 import { createArrival, startArrival, updateArrival } from './arrivalCamera';
@@ -1345,7 +1206,9 @@ export function ServiceDrawing({ id }) { … }
 ```jsx
 'use client';
 
-import { SERVICES } from '@/data/robot/services';
+import { SERVICES, serviceText } from '@/data/robot/services';
+import { useText } from '@/hooks/useText';
+import { useLanguageStore } from '@/store/useLanguageStore';
 import { useRobotStore } from '@/store/useRobotStore';
 import { ServiceDrawing } from './ServiceDrawing';
 import styles from './ServicePicker.module.css';
@@ -1370,5 +1233,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 601 files — see `[omitted]` in Structure
+- omitted (budget): 644 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

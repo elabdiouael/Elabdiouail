@@ -3,7 +3,7 @@ import { MUSEUM } from './museum.config';
 /** Inner face of a wall whose axis runs at `at`, a hair in front of the plaster. */
 const face = (at, side) => at + side * (MUSEUM.wallThickness / 2 + 0.004);
 
-/** Small living details: the mint tea of the lounge, the lanterns of the nook, the courtyard's butterflies. */
+/** Small living details: the mint tea of the lounge, the lanterns of the nook, the courtyard's fountain and butterflies. */
 export const DETAILS = {
   /** Moroccan tea service on the lounge table. Taking a lounge chair starts the pouring. */
   tea: {
@@ -45,6 +45,24 @@ export const DETAILS = {
         { center: [-9.8, 3.794, 6.4], size: [2.56, 3.16], facing: '-y' },
       ],
     },
+  },
+
+  /** The khessa in the pool: an octagon of zellige, a marble bowl, and rose petals. Lengths in meters above the pool. */
+  fountain: {
+    position: [1.5, -0.03, -9.2],
+    /** Octagon: corner radius, wall top, width of the marble rim, water level. */
+    basin: { radius: 0.56, wall: 0.36, rim: 0.1, rimHeight: 0.055, water: 0.375 },
+    /** Scalloped bowl on its column. */
+    bowl: { radius: 0.34, lip: 0.93, scallops: 12, depth: 0.05, water: 0.912 },
+    colors: { marble: '#efe9dc', brass: '#c08c45', water: '#2f6f6c', petals: ['#c2324a', '#dd6a80', '#f0b3bd'] },
+    tiles: { size: 512, cells: 4, grout: '#efe6d3', stars: ['#1e3a8a', '#047857', '#2f55b8', '#c79a58'], cross: '#f7f1e4', heart: '#f7f1e4' },
+    /** Water falling from the lip into the basin, and the little crown on top. */
+    streams: { count: 8, width: 0.034, reach: 0.085, speed: 1.9 },
+    crown: { count: 6, width: 0.014, height: 0.1, reach: 0.15 },
+    /** Brightness of the falling water by day and at night. */
+    light: { day: 1.15, night: 0.34 },
+    petals: { count: 16, size: 0.024, drift: 0.05 },
+    ripple: { tile: 1.4, speed: [0.05, 0.035], normalScale: 0.32 },
   },
 
   /** Butterflies between the bamboo and the pool; asleep at night. */

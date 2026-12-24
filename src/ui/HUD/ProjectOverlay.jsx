@@ -1,12 +1,14 @@
 'use client';
 
 import { getExhibitById } from '@/data/exhibitRegistry';
+import { useText } from '@/hooks/useText';
 import { exhibitPrompt } from '@/lib/exhibitPrompt';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './ProjectOverlay.module.css';
 
 /** Wall-label style card for the exhibit in focus; the full story opens with E (or the button). */
 export function ProjectOverlay({ isTouch }) {
+  const { prompts, inspect } = useText();
   const phase = useGameStore((s) => s.phase);
   const focusedId = useGameStore((s) => s.focusedId);
   const isClassicView = useGameStore((s) => s.isClassicView);
@@ -36,14 +38,14 @@ export function ProjectOverlay({ isTouch }) {
           <h2 className={styles.title}>{exhibit.title}</h2>
           {exhibit.kind === 'project' && <p className={styles.description}>{exhibit.subtitle}</p>}
           {tags.length > 0 && (
-            <ul className={styles.chips} aria-label="Technologies">
+            <ul className={styles.chips} aria-label={inspect.stack}>
               {tags.map((tech) => <li key={tech} className={styles.chip}>{tech}</li>)}
             </ul>
           )}
           {phase === 'tour' && (
             <div className={styles.actions}>
               <button type="button" className={styles.primaryLink} onClick={() => openInspect(exhibit.id)}>
-                {exhibitPrompt(exhibit)}{isTouch ? '' : ' (E)'}
+                {exhibitPrompt(exhibit, prompts)}{isTouch ? '' : ' (E)'}
               </button>
             </div>
           )}

@@ -1,0 +1,145 @@
+/* Zelli stands above, in the room itself; what it says and what you can answer lie at its feet. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-6);
+  /* A swipe must not scroll the page: Safari's bars would come back. */
+  touch-action: none;
+}
+
+.bar {
+  display: grid;
+  gap: var(--space-4);
+  width: min(860px, 100%);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  background: #fbf8f1;
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px #ece5d8, 0 0 0 7px #dcc08c, 0 26px 60px rgba(50, 36, 14, 0.24);
+  animation: step var(--duration-slow) var(--ease-out-expo) both;
+}
+
+.bar:focus {
+  outline: none;
+}
+
+.question {
+  max-width: 62ch;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+/* Its words come one at a time, as they are said. */
+.question span {
+  animation: word 240ms ease both;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.choice {
+  min-height: 60px;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.foot .field {
+  flex: 1;
+  align-items: center;
+  padding: 0;
+  border: 0;
+}
+
+.alone {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.alone:hover {
+  color: var(--color-ink-primary);
+}
+
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: var(--space-4);
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .choice {
+    min-height: 50px;
+  }
+
+  .foot {
+    flex-wrap: wrap;
+  }
+
+  .foot .field {
+    flex-basis: 100%;
+  }
+}
+
+/* Phone held sideways: low and wide, so that Zelli keeps the upper half. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage {
+    padding: var(--space-3) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-3), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
+  }
+
+  .bar {
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .question {
+    font-size: 1.2rem;
+  }
+
+  .choices {
+    gap: var(--space-2);
+  }
+
+  .choice {
+    min-height: 48px;
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .sound span {
+    display: none;
+  }
+}

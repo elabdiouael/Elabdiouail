@@ -1,11 +1,13 @@
 'use client';
 
 import { TOUR_STOPS } from '@/data/exhibitRegistry';
+import { useText } from '@/hooks/useText';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './TourNavigator.module.css';
 
 export function TourNavigator({ isTouch }) {
+  const { tour } = useText();
   const phase = useGameStore((s) => s.phase);
   const tourIndex = useGameStore((s) => s.tourIndex);
   const isClassicView = useGameStore((s) => s.isClassicView);
@@ -27,7 +29,7 @@ export function TourNavigator({ isTouch }) {
   return (
     <nav
       className={styles.dock}
-      aria-label="Guided tour navigation"
+      aria-label={tour.label}
       id="tour-navigator"
     >
       <button
@@ -35,9 +37,9 @@ export function TourNavigator({ isTouch }) {
         id="btn-tour-prev"
         className={styles.navBtn}
         onClick={prevExhibit}
-        aria-label="Previous exhibit"
+        aria-label={tour.previousLabel}
       >
-        ← Prev
+        {tour.previous}
       </button>
 
       <div className={styles.status} aria-live="polite">
@@ -54,9 +56,9 @@ export function TourNavigator({ isTouch }) {
         id="btn-tour-next"
         className={styles.navBtn}
         onClick={nextExhibit}
-        aria-label="Next exhibit"
+        aria-label={tour.nextLabel}
       >
-        Next →
+        {tour.next}
       </button>
 
       <button
@@ -64,9 +66,8 @@ export function TourNavigator({ isTouch }) {
         id="btn-tour-exit"
         className={styles.exitBtn}
         onClick={handleExit}
-        aria-label="Exit tour and walk freely"
       >
-        Walk Here
+        {tour.exit}
       </button>
     </nav>
   );

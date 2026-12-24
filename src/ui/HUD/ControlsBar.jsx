@@ -1,10 +1,12 @@
 'use client';
 
+import { useText } from '@/hooks/useText';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './ControlsBar.module.css';
 
 /** Keyboard help (desktop only; phones get TouchControls). */
 export function ControlsBar() {
+  const { controls } = useText();
   const phase = useGameStore((s) => s.phase);
   const isPointerLocked = useGameStore((s) => s.isPointerLocked);
   const isClassicView = useGameStore((s) => s.isClassicView);
@@ -15,17 +17,12 @@ export function ControlsBar() {
     return null;
   }
 
-  const hintText =
-    phase === 'tour'
-      ? '← / → navigate exhibits · E inspect · R ask the robot · Esc exit tour'
-      : isPointerLocked
-        ? 'WASD move · Shift sprint · Mouse look · E / Click inspect · R robot · T tour · N map · L light · P photo · F stats · M sound · Esc menu'
-        : 'Click to look around · WASD move · E inspect / sit · R robot · C crouch · T tour · N map · L light · P photo · Esc menu';
+  const hintText = phase === 'tour' ? controls.tour : isPointerLocked ? controls.locked : controls.free;
 
   const showClickableButtons = !isPointerLocked || phase === 'tour';
 
   return (
-    <div className={styles.bar} role="region" aria-label="Gallery controls">
+    <div className={styles.bar} role="region" aria-label={controls.region}>
       <span className={styles.hints}>{hintText}</span>
 
       {showClickableButtons && (
@@ -38,9 +35,8 @@ export function ControlsBar() {
               id="btn-hud-guided-tour"
               className={styles.actionBtn}
               onClick={() => startTour(0)}
-              aria-label="Switch to guided tour mode"
             >
-              Guided Tour
+              {controls.guidedTour}
             </button>
           )}
 
@@ -49,9 +45,8 @@ export function ControlsBar() {
             id="btn-hud-classic-view"
             className={styles.classicBtn}
             onClick={openClassicView}
-            aria-label="Open the 2D architectural portfolio"
           >
-            2D Portfolio
+            {controls.classic}
           </button>
         </>
       )}

@@ -12,6 +12,8 @@ import { useGameStore } from '@/store/useGameStore';
 import { usePhotoStore } from '@/store/usePhotoStore';
 import { robotMood, useRobotStore } from '@/store/useRobotStore';
 import { RobotBody } from './RobotBody';
+import { createGuideWalk, updateGuideWalk } from './guideWalk';
+import { GuideTrail } from './GuideTrail';
 import { createFollower, updateFollower } from './robotFollow';
 import { createRobotMaterials } from './robotMaterials';
 import { RobotPaper } from './RobotPaper';
@@ -33,8 +35,8 @@ function publish(f, camera, size) {
 
 /**
  * Zelli, the robot that keeps the visitor company in every room. This component
- * only wires things up: robotFollow.js moves it, robotPoses.js acts, the store
- * says what mood it is in.
+ * only wires things up: robotFollow.js moves it, guideWalk.js leads the visitor
+ * somewhere, robotPoses.js acts, the store says what mood it is in.
  */
 export function RobotCompanion() {
   const get = useThree((s) => s.get);
@@ -44,6 +46,7 @@ export function RobotCompanion() {
   const parts = useRef({});
   const follower = useRef(null);
   const actor = useRef(null);
+  const walk = useRef(null);
   const reduced = useReducedMotionRef();
   const look = useMemo(() => createRobotMaterials(), []);
   const lookRef = useRef(look);
@@ -69,11 +72,14 @@ export function RobotCompanion() {
     const a = (actor.current ??= createActor());
     const store = useRobotStore.getState();
     const now = performance.now();
-    const mood = robotMood(store, phase, now, usePhotoStore.getState().active);
-
     camera.getWorldDirection(_dir);
-    updateFollower(f, { x: camera.position.x, z: camera.position.z, yaw: Math.atan2(-_dir.x, -_dir.z) }, phase === 'robot', delta);
-    updatePose(a, f, parts.current, { mood, eye: camera.position, time: clock.elapsedTime, now, talkUntil: store.talkUntil, still: reduced.current, dt });
+    const visitor = { x: camera.position.x, z: camera.position.z, yaw: Math.atan2(-_dir.x, -_dir.z) };
+    const lead = updateGuideWalk((walk.current ??= createGuideWalk()), visitor, f, Math.min(delta, 0.25));
+    robotPose.leading = Boolean(lead);
+    const acted = robotMood(store, phase, now, usePhotoStore.getState().active);
+    const mood = lead && acted === 'follow' ? lead.mood : acted;
+    updateFollower(f, visitor, phase === 'robot', delta, lead);
+    updatePose(a, f, parts.current, { mood, look: lead?.look, eye: camera.position, time: clock.elapsedTime, now, talkUntil: store.talkUntil, still: reduced.current, dt });
 
     root.current.position.set(f.x, f.y, f.z);
     root.current.rotation.y = f.yaw;
@@ -108,6 +114,7 @@ export function RobotCompanion() {
         </mesh>
       </group>
       <RobotShadow groupRef={ground} />
+      <GuideTrail />
     </>
   );
 }

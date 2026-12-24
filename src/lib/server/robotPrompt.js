@@ -25,7 +25,7 @@ const FACTS = JSON.stringify({
   career: CAREER,
   skills: SKILLS,
   projects: PROJECTS_CONTENT.map(({ motif: _motif, ...p }) => ({ ...p, story: story(p.id) })),
-  websiteServices: SERVICES.map(({ keywords: _keywords, ...s }) => s),
+  websiteServices: SERVICES.map(({ keywords: _keywords, fr: _fr, ary: _ary, ...s }) => s),
   inHisOwnWords: FAQ,
   museumBuiltWith: 'Next.js, React, Three.js, its own light pipeline and collisions, lightmaps computed in advance.',
 });
@@ -45,12 +45,12 @@ For anything about ${name}, his work or the museum, use only the facts and the n
 Choose one action to offer with the answer:
 - "services": the visitor wants a website, an app or a price. target = the matching service id, or "" when unclear.
 - "letter": the visitor wants to contact, hire or ask something of ${name}. You hand them a sheet of paper to write on. target = "".
-- "visit": an exhibit shows what you are talking about. target = its exhibit id.
-- "room": you talk about a room or something in it. target = the room.
+- "visit": an exhibit shows what you are talking about, or the visitor wants to be taken to it. You fly ahead and lead them there. target = its exhibit id.
+- "room": you talk about a room or something in it, or the visitor wants to be taken there. You fly ahead and lead them. target = the room.
 - "do": you can do it for them. target = one of: ${Object.entries(DEEDS).map(([id, d]) => `${id} (${d.when})`).join('; ')}.
 - "link": the visitor wants to see his code. target = "github".
 - "none": otherwise. target = "".
-The action is a button under your answer; nothing happens until the visitor presses it. You cannot send anything yourself: never claim that a message was sent or that the light has already changed.
+The action is a button under your answer: it waits for the visitor to press it, except that you set off by yourself when they asked to be taken somewhere. You cannot send anything yourself: never claim that a message was sent or that the light has already changed.
 
 "questions" = two or three short questions the visitor might tap next, in their language and in their own voice, that you can answer well.
 
