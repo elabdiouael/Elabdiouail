@@ -2,9 +2,11 @@
 
 import { SERVICES } from '@/data/robot/services';
 import { useRobotStore } from '@/store/useRobotStore';
+import { ServiceDrawing } from './ServiceDrawing';
 import styles from './ServicePicker.module.css';
+import tile from './tile.module.css';
 
-/** The four kinds of website, as a menu. Picking one hands over the order sheet. */
+/** The four kinds of website. Picking one hands over the order sheet. */
 export function ServicePicker() {
   const pickService = useRobotStore((s) => s.pickService);
   const chosen = useRobotStore((s) => s.service);
@@ -14,10 +16,13 @@ export function ServicePicker() {
       <ul className={styles.list}>
         {SERVICES.map((s, i) => (
           <li key={s.id}>
-            <button type="button" className={styles.item} data-autofocus={i === 0 ? '' : undefined} aria-pressed={chosen === s.id} onClick={() => pickService(s.id)}>
-              <span className={styles.name}>{s.title}</span>
-              <span className={styles.line}>{s.line}</span>
-              <span className={styles.for}>{s.goodFor}</span>
+            <button type="button" className={`${tile.plain} ${styles.item}`} data-autofocus={i === 0 ? '' : undefined} aria-pressed={chosen === s.id} onClick={() => pickService(s.id)}>
+              <ServiceDrawing id={s.id} />
+              <span>
+                <span className={styles.name}>{s.title}</span>
+                <span className={styles.line}>{s.line}</span>
+                <span className={styles.for}>{s.goodFor}</span>
+              </span>
             </button>
           </li>
         ))}

@@ -2,7 +2,7 @@ import { SERVER } from '@/config/server.config';
 import { REPLY_SCHEMA, SYSTEM_PROMPT, toAction } from './robotPrompt';
 
 /**
- * One answer from Claude as { reply, action }, or null when it declined, was cut
+ * One answer from Claude as { reply, action, questions }, or null when it declined, was cut
  * short or failed (the client then answers from its own notes).
  * `messages` = Messages API turns, starting and ending with the visitor.
  */
@@ -36,6 +36,6 @@ export async function askClaude(messages) {
   const { stop_reason: stop, content } = await res.json();
   if (stop !== 'end_turn') return null;
   const text = content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-  const { reply, action, target } = JSON.parse(text);
-  return { reply, action: toAction({ action, target }) };
+  const { reply, action, target, questions } = JSON.parse(text);
+  return { reply, action: toAction({ action, target }), questions: questions.slice(0, 3) };
 }

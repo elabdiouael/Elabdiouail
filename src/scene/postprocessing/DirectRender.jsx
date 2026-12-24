@@ -1,8 +1,10 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { bootPreset } from '@/lib/bootPreset';
+import { createSmoothCanvas } from './createSmoothCanvas';
 import { FILM_LOOK } from './filmLook';
 
 /** AgX, then the film look, inside every material's own tone mapping. */
@@ -24,7 +26,15 @@ export function DirectRender() {
     gl.toneMapping = THREE.CustomToneMapping;
     return () => { gl.toneMapping = previous; };
   }, [get]);
-  useFrame(({ gl, scene, camera }) => {
+  // Started on Lite, the canvas smooths its own edges; reached from a higher preset, it cannot.
+  const gl = useThree((s) => s.gl);
+  const smooth = useMemo(() => (bootPreset().composer ? createSmoothCanvas(gl) : null), [gl]);
+  useEffect(() => () => smooth?.dispose(), [smooth]);
+  useFrame(({ scene, camera }) => {
+    if (smooth) {
+      smooth.render(scene, camera);
+      return;
+    }
     gl.setRenderTarget(null);
     gl.render(scene, camera);
   }, 1);

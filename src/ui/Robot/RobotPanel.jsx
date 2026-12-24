@@ -7,7 +7,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { useRobotStore } from '@/store/useRobotStore';
 import { ChatView } from './ChatView';
 import { LetterSheet } from './LetterSheet';
-import { RobotFaceIcon } from './RobotFaceIcon';
+import { PanelHeader } from './PanelHeader';
 import styles from './RobotPanel.module.css';
 import { SentView } from './SentView';
 import { ServicePicker } from './ServicePicker';
@@ -36,14 +36,7 @@ function trapTab(e) {
 export function RobotPanel() {
   const panel = useRef(null);
   const view = useRobotStore((s) => s.view);
-  const service = useRobotStore((s) => s.service);
-  const { setView, takePaper } = useRobotStore.getState();
   const View = VIEWS[view];
-  const tabs = [
-    ['Ask', view === 'chat', () => setView('chat')],
-    ['Order a website', view === 'services' || (view === 'letter' && Boolean(service)), () => setView('services')],
-    ['Write to Ouael', view === 'letter' && !service, takePaper],
-  ];
 
   useEffect(() => {
     const previous = document.activeElement;
@@ -58,19 +51,7 @@ export function RobotPanel() {
   return (
     <div className={styles.stage} onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <section ref={panel} className={styles.panel} role="dialog" aria-modal="true" aria-label={`Talk to ${ROBOT_NAME}`} tabIndex={-1} onKeyDown={trapTab}>
-        <header className={styles.header}>
-          <RobotFaceIcon size={34} />
-          <h2 className={styles.name}>{ROBOT_NAME}</h2>
-          <button type="button" className={styles.close} onClick={close} aria-label="Close and keep walking">
-            <span aria-hidden="true">×</span>
-            <kbd>Esc</kbd>
-          </button>
-        </header>
-        <nav className={styles.tabs} aria-label={`What ${ROBOT_NAME} can do`}>
-          {tabs.map(([label, current, open]) => (
-            <button key={label} type="button" className={styles.tab} aria-current={current ? 'true' : undefined} onClick={open}>{label}</button>
-          ))}
-        </nav>
+        <PanelHeader onClose={close} />
         <View />
       </section>
     </div>

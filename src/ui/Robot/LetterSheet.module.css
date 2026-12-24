@@ -42,8 +42,7 @@
   margin-top: var(--space-4);
 }
 
-.field label,
-.options legend {
+.field label {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-ink-secondary);
@@ -91,26 +90,6 @@
   color: #a3222e;
 }
 
-.options {
-  margin-top: var(--space-4);
-  border: 0;
-}
-
-.check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 36px;
-  font-size: var(--text-base);
-  cursor: pointer;
-}
-
-.check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-accent-emerald);
-}
-
 .trap {
   position: absolute;
   left: -9999px;
@@ -118,21 +97,9 @@
 
 .send {
   width: 100%;
-  height: 48px;
+  min-height: 50px;
   margin-top: var(--space-6);
-  font-weight: 600;
-  color: var(--color-ink-inverse);
-  background: var(--color-accent-emerald);
-  border-radius: var(--radius-sm);
-  transition: background-color var(--duration-fast) ease;
-}
-
-.send:hover {
-  background: var(--color-accent-emerald-hover);
-}
-
-.send:disabled {
-  cursor: progress;
+  font-size: var(--text-base);
 }
 
 @keyframes unfold {

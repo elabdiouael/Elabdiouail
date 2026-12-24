@@ -23,32 +23,3 @@
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
-
-.main,
-.quiet {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  transition: background-color var(--duration-fast) ease;
-}
-
-.main {
-  color: var(--color-ink-inverse);
-  background: var(--color-accent-emerald);
-}
-
-.main:hover {
-  background: var(--color-accent-emerald-hover);
-}
-
-.quiet {
-  color: var(--color-ink-primary);
-  background: var(--color-surface-muted);
-}
-
-.quiet:hover {
-  background: var(--color-surface-chip);
-}

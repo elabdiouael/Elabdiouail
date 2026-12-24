@@ -275,11 +275,13 @@ src/portfolio2d/
 
 A small ceramic robot with a fez follows every visitor. **R** (or the *Ask
 Zelli* button) starts a conversation in English, French, Darija or Arabic. It
-answers questions, walks visitors to an exhibit, takes website orders (simple,
+answers questions, walks visitors to an exhibit or a room, starts the tour,
+opens the map or your CV, changes the light, takes website orders (simple,
 dynamic, online shop, enterprise) and hands over a sheet of paper whose text it
 sends to you.
 
-It works without any setup: answers then come from your own data
+It works without any setup: answers then come from its own notebook (about 90
+subjects and 30 technologies, in four languages) and your data
 (`museumContent.js`), and a letter opens in the visitor's mail app, addressed
 to `IDENTITY.email`. **Replace that placeholder address first.**
 
@@ -301,5 +303,6 @@ GitHub Pages has no server, so there the robot always uses the setup-free mode.
 |---|---|
 | `src/data/robot/persona.js` | Its name, greeting, one line per room, suggested questions |
 | `src/data/robot/services.js` | The four kinds of website and their options |
-| `src/data/robot/replies.*.js` | Its answers without a key, per language |
+| `src/data/robot/knowledge/*.js` | Its notebook: one entry per subject, with the words that lead to it and the answer in four languages. The same entries teach Claude when a key is set |
+| `src/data/robot/deeds.js` | The buttons under its answers, in four languages |
 | `src/config/robot.config.js` | Size, colours, distance it keeps, bubble, limits |

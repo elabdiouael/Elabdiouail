@@ -1,21 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { ROBOT } from '@/config/robot.config';
-import { ROOM_NAMES, SUGGESTIONS } from '@/data/robot/persona';
+import { useEffect, useRef } from 'react';
+import { ROOM_NAMES } from '@/data/robot/persona';
 import { visitorPose } from '@/lib/visitorPose';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { useRobotStore } from '@/store/useRobotStore';
+import { AskForm } from './AskForm';
+import { ChatMessage } from './ChatMessage';
 import styles from './ChatView.module.css';
-import { MessageAction } from './MessageAction';
+import { KhatamStar } from './KhatamStar';
 
-const ask = (text) => useRobotStore.getState().ask(text, ROOM_NAMES[zoneAt(visitorPose.x, visitorPose.z)]);
+const ask = (text) => useRobotStore.getState().ask(text, {
+  place: ROOM_NAMES[zoneAt(visitorPose.x, visitorPose.z)],
+  touch: window.matchMedia('(pointer: coarse)').matches,
+});
 
-/** Conversation with the robot: free questions in any language, answers with one thing to do next. */
+/** Conversation with the robot: free questions in any language, each answer with one thing to do next. */
 export function ChatView() {
   const messages = useRobotStore((s) => s.messages);
   const thinking = useRobotStore((s) => s.thinking);
-  const [text, setText] = useState('');
   const log = useRef(null);
   const live = messages.some((m) => m.live);
 
@@ -23,35 +26,18 @@ export function ChatView() {
     log.current.scrollTo({ top: log.current.scrollHeight, behavior: 'smooth' });
   }, [messages, thinking]);
 
-  const send = (e) => {
-    e.preventDefault();
-    if (!text.trim() || thinking) return;
-    ask(text);
-    setText('');
-  };
-
   return (
     <>
       <div ref={log} className={styles.log} role="log" aria-label="Conversation" tabIndex={0}>
-        {messages.map((m, i) => (
-          <div key={m.id} className={m.from === 'robot' ? styles.robot : styles.visitor}>
-            <p dir="auto">{m.text}</p>
-            {m.action && i === messages.length - 1 && !thinking && <MessageAction action={m.action} />}
-          </div>
-        ))}
-        {thinking && <div className={styles.dots} role="status" aria-label="Thinking"><i /><i /><i /></div>}
-        {messages.length === 1 && !thinking && (
-          <div className={styles.chips}>
-            {SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => ask(s)}>{s}</button>)}
+        {messages.map((m, i) => <ChatMessage key={m.id} message={m} isLast={i === messages.length - 1 && !thinking} onAsk={ask} />)}
+        {thinking && (
+          <div className={styles.thinking} role="status" aria-label="Thinking">
+            <KhatamStar /><KhatamStar /><KhatamStar />
           </div>
         )}
       </div>
-      <form className={styles.ask} onSubmit={send}>
-        <label className="srOnly" htmlFor="robot-question">Your question</label>
-        <input id="robot-question" data-autofocus dir="auto" value={text} onChange={(e) => setText(e.target.value)} maxLength={ROBOT.api.maxQuestion} placeholder="Ask in any language" autoComplete="off" enterKeyHint="send" />
-        <button type="submit">Ask</button>
-      </form>
-      {live && <p className={styles.note}>Answers are written by AI and can be wrong. Ouael confirms anything important himself.</p>}
+      <AskForm onAsk={ask} />
+      {live && <p className={styles.note}>Written by AI, so it can be wrong. Ouael confirms anything important himself.</p>}
     </>
   );
 }

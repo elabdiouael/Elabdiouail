@@ -8,6 +8,8 @@ import { useRobotStore } from '@/store/useRobotStore';
 import { LetterField } from './LetterField';
 import styles from './LetterSheet.module.css';
 import { OrderOptions } from './OrderOptions';
+import { RobotIcon } from './RobotIcon';
+import tile from './tile.module.css';
 
 const { nameMax, emailMax, messageMax } = ROBOT.letter;
 
@@ -54,7 +56,10 @@ export function LetterSheet() {
         <LetterField {...field('email', emailMax)} label="Your email" type="email" autoComplete="email" inputMode="email" />
         {/* Honeypot for bots; hidden from people and assistive technology. */}
         <input className={styles.trap} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={letter.website} onChange={(e) => setLetter({ website: e.target.value })} />
-        <button type="submit" className={styles.send} disabled={sending}>{sending ? 'Folding your letter' : service ? 'Send the order' : 'Send the letter'}</button>
+        <button type="submit" className={`${tile.emerald} ${styles.send}`} disabled={sending}>
+          <RobotIcon name="letter" />
+          {sending ? 'Folding your letter' : service ? 'Send the order' : 'Send the letter'}
+        </button>
       </form>
     </div>
   );

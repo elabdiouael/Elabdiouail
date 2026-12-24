@@ -18,7 +18,7 @@ function toTurns(messages, place) {
   return turns;
 }
 
-/** POST { messages, place } → { reply, action }. 501 when no AI key is configured. */
+/** POST { messages, place } → { reply, action, questions }. 501 when no AI key is configured. */
 export async function POST(request) {
   if (!process.env.ANTHROPIC_API_KEY) return refuse(501, 'not configured');
   if (!sameOrigin(request)) return refuse(403, 'forbidden');

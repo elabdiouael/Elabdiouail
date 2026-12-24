@@ -1,0 +1,150 @@
+.header {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-2);
+  padding: var(--space-4);
+  color: var(--color-ink-inverse);
+  background: #1e3a8a;
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+  color: #2b4a9e;
+  /* The pattern gives way to the words. */
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.22) 30%, #000 72%);
+}
+
+.who {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--color-surface-solid);
+  border-radius: 12px;
+  corner-shape: bevel;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.status {
+  margin-top: 3px;
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  color: #dbe3f7;
+}
+
+.tools {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  align-self: start;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+}
+
+/* On the blue band the chosen tile is the light one, pressed in emerald. */
+.tabs button {
+  flex: 1 1 auto;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.tabs button[aria-current] {
+  --glaze: #047857;
+  --glaze-light: #0a8a66;
+  --glaze-edge: #035a42;
+}
+
+@media (max-width: 400px) {
+  .tabs button {
+    gap: 6px;
+    padding: 0 var(--space-2);
+  }
+
+  .tabs button svg {
+    display: none;
+  }
+}
+
+/* Phone held sideways: one row, so the conversation keeps the height. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .header {
+    grid-template-columns: 1fr auto auto;
+    padding: 6px var(--space-2);
+  }
+
+  .face {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+  }
+
+  .face svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .name {
+    font-size: 1.45rem;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .tabs {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+  }
+
+  .tabs button {
+    width: 48px;
+    padding: 0;
+  }
+
+  .tabs button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  .tabs button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tools {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 6px;
+    align-self: center;
+    padding-left: var(--space-2);
+  }
+}

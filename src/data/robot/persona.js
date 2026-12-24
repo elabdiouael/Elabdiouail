@@ -4,7 +4,10 @@ export const ROBOT_NAME = 'Zelli';
 export const GREETING = `Salam! I'm ${ROBOT_NAME}, the museum's guide. I'll walk with you. Ask me anything you like.`;
 
 export const FIRST_MESSAGE =
-  `Salam! I'm ${ROBOT_NAME}. Ask me anything about Ouael, his projects or this museum, in English, français, darija or العربية. I can also take your website order, or carry a letter to him.`;
+  `Salam! I'm ${ROBOT_NAME}. Ask me about Ouael, his projects, this museum or a word you don't know. I can also show you around, take your website order, or carry a letter to him.`;
+
+/** Under its name while it waits for a question. */
+export const LANGUAGES_LINE = 'English, français, darija, العربية';
 
 /** Said once, the first time the visitor enters each room. */
 export const ROOM_LINES = {
@@ -31,8 +34,12 @@ export const JOURNEY_LINES = {
   last: 'You have seen everything! Every star in the mosaic is gold. Go and walk on it.',
 };
 
-/** One-tap questions under an empty conversation. */
-export const SUGGESTIONS = ['Who is Ouael?', 'Show me the best project', 'I want a website', 'Wach kay3ref Docker?'];
+/** One-tap questions under an empty conversation, by browser language; the last one shows that darija works too. */
+export const SUGGESTIONS = {
+  en: ['Who is Ouael?', 'Show me the best project', 'I want a website', 'Kayn chi atay?'],
+  fr: ['Qui est Ouael ?', 'Montre-moi le meilleur projet', 'Je veux un site web', 'Kayn chi atay?'],
+  ar: ['من هو وائل؟', 'أرني أفضل مشروع', 'أريد موقعا', 'Kayn chi atay?'],
+};
 
 /** Room names sent along with a question, so "what is this?" makes sense. */
 export const ROOM_NAMES = { atrium: 'Atrium', lounge: 'Courtyard lounge', wingA: 'Career wing', wingB: 'Cinema foyer', auditorium: 'Cinema auditorium' };
