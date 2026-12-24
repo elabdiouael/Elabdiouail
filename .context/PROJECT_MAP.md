@@ -1,13 +1,13 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-23 17:04 · 33 files · ~13,639 tokens_
+_llm_extractor v3.0 · 2026-12-24 12:35 · 33 files · ~13,837 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 265, jsx 235, css 77, md 6, py 5, json 4, yaml 3
+**Files:** js 279, jsx 236, css 77, md 6, py 5, json 4, yaml 3
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, @react-three/postprocessing@3.2.2, @react-three/rapier@2.2.0, gsap@3.15.1, lenis@1.3.30, n8ao@2.1.1, next@16.5.1, postprocessing@6.39.6, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
@@ -59,7 +59,7 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +22 files omitted
+      … +24 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -112,7 +112,7 @@ Elabdiouail/
       core/
         ContextGuard.jsx [sig]
         SnapController.jsx [sig]
-        … +11 files omitted
+        … +12 files omitted
       decor/
         lantern/ (3 files omitted)
         tea/
@@ -127,8 +127,9 @@ Elabdiouail/
       furniture/ (11 files omitted)
       interactions/ (3 files omitted)
       lighting/ (27 files omitted)
-      materials/ (10 files omitted)
-      postprocessing/ (3 files omitted)
+      materials/ (11 files omitted)
+      physics/ (3 files omitted)
+      postprocessing/ (11 files omitted)
       robot/ (12 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
@@ -447,11 +448,8 @@ export const PLAYER_CONFIG = {
   headBobSwayAmplitude: 0.012,
   lookDampLambda: 26.0,
 
-  mass: 1,
-  linearDamping: 0,
-  friction: 0,
-  restitution: 0,
-  gravity: [0, -15, 0],
+  gravity: -15,
+  collision: { floorUp: 0.6, iterations: 3, maxStep: 1 / 60, maxFrame: 0.15 },
 
   mouseSensitivity: 0.0019,
   dragSensitivity: 0.0034,
@@ -465,8 +463,9 @@ export const PLAYER_CONFIG = {
 export const QUALITY_PRESETS = {
   ultra: {
     label: 'Ultra',
-    maxDpr: 1.5,
-    maxPixels: 5.2e6,
+    maxDpr: 2,
+    maxPixels: 8.3e6,
+    scenePixels: 5.2e6,
     composer: true,
     fullTextures: true,
     physical: true,
@@ -475,21 +474,21 @@ export const QUALITY_PRESETS = {
     anisotropy: 16,
     shadowMapSize: 2048,
     shadowRadius: 3,
-    ao: true,
-    aoHalfRes: true,
-    aoSamples: 8,
-    aoDenoiseSamples: 4,
+    contactShade: 'always',
+    contactSamples: 10,
     bloom: true,
     grain: true,
     portalTier: 'ultra',
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 2,
+    touch: { maxDpr: 2.5, maxPixels: 2.1e6, scenePixels: 1.2e6, fullTextures: false, probes: 'baked', anisotropy: 8, contactSamples: 8, dustCount: 60, maxPlayingVideos: 1, screenBounceLights: 1 },
   },
   high: {
     label: 'High',
-    maxDpr: 1.25,
-    maxPixels: 3.2e6,
+    maxDpr: 1.5,
+    maxPixels: 5.2e6,
+    scenePixels: 3.2e6,
     composer: true,
     fullTextures: true,
     physical: true,
@@ -498,44 +497,44 @@ export const QUALITY_PRESETS = {
     anisotropy: 16,
     shadowMapSize: 2048,
     shadowRadius: 2,
-    ao: true,
-    aoHalfRes: true,
-    aoSamples: 6,
-    aoDenoiseSamples: 2,
+    contactShade: 'unbaked',
+    contactSamples: 8,
     bloom: true,
     grain: true,
     portalTier: 'high',
     dustCount: 120,
     maxPlayingVideos: 2,
     screenBounceLights: 1,
+    touch: { maxDpr: 2.25, maxPixels: 1.7e6, scenePixels: 1e6, fullTextures: false, probes: 'baked', anisotropy: 8, dustCount: 60, maxPlayingVideos: 1 },
   },
   performance: {
     label: 'Performance',
-    maxDpr: 1,
-    maxPixels: 2.1e6,
+    maxDpr: 1.25,
+    maxPixels: 3.2e6,
+    scenePixels: 1.6e6,
     composer: true,
     fullTextures: false,
     physical: true,
-    probes: 'live',
+    probes: 'baked',
     probeResolution: 256,
     anisotropy: 4,
     shadowMapSize: 1024,
     shadowRadius: 1.5,
-    ao: false,
-    aoHalfRes: true,
-    aoSamples: 6,
-    aoDenoiseSamples: 2,
+    contactShade: null,
+    contactSamples: 8,
     bloom: false,
     grain: false,
     portalTier: 'performance',
     dustCount: 60,
     maxPlayingVideos: 1,
     screenBounceLights: 0,
+    touch: { maxDpr: 2, maxPixels: 1.5e6, scenePixels: 0.8e6 },
   },
   lite: {
     label: 'Lite',
     maxDpr: 2.25,
     maxPixels: 1.5e6,
+    scenePixels: 1.5e6,
     composer: false,
     fullTextures: false,
     physical: false,
@@ -544,17 +543,16 @@ export const QUALITY_PRESETS = {
     anisotropy: 4,
     shadowMapSize: 1024,
     shadowRadius: 1,
-    ao: false,
-    aoHalfRes: true,
-    aoSamples: 6,
-    aoDenoiseSamples: 2,
+    contactShade: null,
+    contactSamples: 0,
     bloom: false,
     grain: false,
     portalTier: 'performance',
     dustCount: 0,
     maxPlayingVideos: 1,
     screenBounceLights: 0,
-    auto: { targetFps: 45, minDpr: 0.5, minDprTouch: 1.2 },
+    auto: { targetFps: 45, minDpr: 0.5 },
+    touch: { auto: { targetFps: 45, minDpr: 1.2 } },
   },
 };
 
@@ -565,11 +563,21 @@ export const QUALITY_CONFIG = {
   storageKey: 'museum-quality-preset',
   shadowBakeFrames: 3,
   textureStream: { startDelayMs: 2500, intervalMs: 160 },
-  auto: { enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75, badWindows: 2, goodWindows: 6, minDpr: 0.7, maxDrop: 0.75, climb: 1.12, ignoreAbove: 0.4, stallFrames: 4, panicRatio: 0.55 },
+  startScale: { strong: 1, normal: 0.8, weak: 0.62 },
+  auto: {
+    enabled: true, targetFps: 60, lowRatio: 0.88, windowSeconds: 0.75,
+    badWindows: 2, goodWindows: 6, forgetWindows: 60, minScale: 0.5, minDpr: 0.7,
+    maxDrop: 0.75, climb: 1.12, gain: 1.15, playableFps: 26,
+    ignoreAbove: 0.4, stallFrames: 4, panicRatio: 0.55,
+  },
 };
 
 export function presetDpr({ maxDpr, maxPixels }, width, height, native = 1) {
   return Math.min(native, maxDpr, Math.sqrt(maxPixels / Math.max(1, width * height)));
+}
+
+export function presetScale({ scenePixels }, pixels) {
+  return Math.min(1, Math.sqrt(scenePixels / Math.max(1, pixels)));
 }
 
 export function tierIncluded(presetTier, featureTier) {
@@ -685,6 +693,8 @@ export const SCENE_CONFIG = {
   cameraNear: 0.08,
   cameraFar: 260,
 
+  textureSharpness: -0.4,
+
   fog: { color: '#efe2cf', density: 0.006 },
 
   albedoCap: '#e2e0da',
@@ -798,11 +808,11 @@ export const SCENE_CONFIG = {
   },
 
   postprocessing: {
+    samples: 4,
     aoRadius: 0.45,
+    aoMaxReach: 0.14,
     aoIntensity: 1.5,
-    aoDistanceFalloff: 1.0,
-    aoDenoiseRadius: 12,
-    aoColor: '#000000',
+    aoBias: 0.06,
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
     bloomIntensity: 0.26,
@@ -811,7 +821,8 @@ export const SCENE_CONFIG = {
     contrast: 0.3,
     saturation: 1.08,
     whiteBalance: [0.965, 1.0, 1.05],
-    grain: 0.02,
+    grain: 0.014,
+    enlargeSharpen: 0.35,
     vignetteOffset: 0.32,
     vignetteDarkness: 0.42,
   },
@@ -936,22 +947,15 @@ export const VISITOR_CONFIG = {
 ### src/config/zellige.config.js
 ```js
 export const ZELLIGE = {
-  colors: {
-    grout: '#ddd3c0',
-    ivory: '#f5efe3',
-    blue: '#1e3a8a',
-    emerald: '#047857',
-    brass: '#c1934a',
-    sky: '#7f9fd0',
-  },
-  rings: ['brass', 'blue', 'blue', 'emerald', 'sky', 'blue', 'emerald', 'brass', 'emerald', 'blue'],
-  fill: 0.94,
+  fill: 0.95,
 
   wall: {
-    columns: 24, minCell: 40, maxCell: 68,
+    colors: { grout: '#ece5d8', ivory: '#fbf8f1', chalk: '#f3ede1', sky: '#c3d1ea', blue: '#92a8d8', sage: '#c2dccf', emerald: '#93c5b0', brass: '#e5cf9f' },
+    rings: ['brass', 'chalk', 'sky', 'chalk', 'sage', 'chalk', 'blue', 'chalk', 'brass', 'chalk', 'emerald', 'chalk'],
+    columns: 17, minCell: 52, maxCell: 92,
     maxPixelRatio: 1.5,
-    shades: 4, shadeSpread: 0.1,
-    engraving: 'rgba(120, 98, 62, 0.2)',
+    shades: 3, shadeSpread: 0.05,
+    engraving: 'rgba(120, 98, 62, 0.14)',
     settleSeconds: 0.32, followRate: 3.2,
     robotRate: 7,
     openMs: 1150,
@@ -959,15 +963,15 @@ export const ZELLIGE = {
 
   floor: {
     zone: 'atrium', host: 'shell_floor_atrium',
-    center: [0, 5.75], radius: 1.55, cell: 0.2,
-    bed: 0.003, height: 0.007, rim: 0.035, rimSegments: 64,
-    colors: { grout: '#8d8471', ivory: '#d9d0bf', blue: '#1c3580', emerald: '#04694c', brass: '#c1934a', sky: '#5f82ba', unglazed: '#a89c86' },
-    rings: ['brass', 'blue', 'emerald', 'blue', 'sky', 'emerald', 'blue', 'blue', 'emerald', 'blue'],
-    shadeSpread: 0.22, roughness: 0.24, envMapIntensity: 1,
+    center: [0, 5.75], radius: 1.45, cell: 0.2,
+    bed: 0.002, height: 0.005, rim: 0.02, rimSegments: 64,
+    colors: { grout: '#d2c6ae', ivory: '#f7efdf', chalk: '#ebe0cb', sky: '#a9bfe0', blue: '#5a78bd', sage: '#a9cbb9', brass: '#cfa765', unglazed: '#d0c0a2' },
+    rings: ['brass', 'chalk', 'blue', 'chalk', 'sky', 'chalk', 'sage', 'chalk'],
+    shadeSpread: 0.1, roughness: 0.24, envMapIntensity: 1,
     gold: { color: '#f2bd55', roughness: 0.22, metalness: 0.55 },
     journeyRing: 5.6,
     ripple: {
-      slots: 6, speed: 1.5, width: 0.17, decay: 1.5, tilt: 7,
+      slots: 4, speed: 1.5, width: 0.17, decay: 1.5, tilt: 7,
       step: 0.007, star: 0.02, finale: 0.05,
       finaleWaves: 4, finaleGap: 0.55,
       goldSeconds: 1.2,
@@ -1303,5 +1307,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 562 files — see `[omitted]` in Structure
+- omitted (budget): 577 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
