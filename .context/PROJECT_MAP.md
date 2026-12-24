@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 12:35 · 33 files · ~13,837 tokens_
+_llm_extractor v3.0 · 2026-12-24 13:13 · 36 files · ~14,667 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 279, jsx 236, css 77, md 6, py 5, json 4, yaml 3
+**Files:** js 294, jsx 243, css 82, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -47,13 +47,22 @@ Elabdiouail/
       … +16 files omitted
     data/
       robot/
+        knowledge/
+          index.js
+          … +7 files omitted
         services.js
-        … +6 files omitted
+        deeds.js [omitted]
+        persona.js [omitted]
+        phrases.js [omitted]
       … +9 files omitted
     hooks/ (10 files omitted)
     lib/
       audio/ (4 files omitted)
-      robot/ (8 files omitted)
+      robot/
+        brain/
+          index.js [sig]
+          … +8 files omitted
+        … +8 files omitted
       server/
         guard.js [sig]
         claude.js [omitted]
@@ -129,7 +138,7 @@ Elabdiouail/
       lighting/ (27 files omitted)
       materials/ (11 files omitted)
       physics/ (3 files omitted)
-      postprocessing/ (11 files omitted)
+      postprocessing/ (12 files omitted)
       robot/ (12 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
@@ -143,8 +152,9 @@ Elabdiouail/
       Inspect/ (13 files omitted)
       Loading/ (10 files omitted)
       Robot/
+        ServiceDrawing.jsx [sig]
         ServicePicker.jsx [sig]
-        … +20 files omitted
+        … +31 files omitted
       StartScreen/ (5 files omitted)
       Touch/ (12 files omitted)
       MuseumStage.jsx [omitted]
@@ -162,7 +172,7 @@ Elabdiouail/
 ````md
 # Interactive Tech & Engineering Museum — 3D CV & Portfolio
 
-A walkable, photoreal contemporary museum built with **Next.js App Router**, **React Three Fiber**, **Rapier**, **Zustand** and **pure CSS Modules**. Visitors cross a sunlit travertine atrium, read the CV and career timeline in Wing A, watch project demos on museum-grade video walls in Wing B, and rest in a courtyard lounge behind floor-to-ceiling glazing.
+A walkable, photoreal contemporary museum built with **Next.js App Router**, **React Three Fiber**, **Zustand** and **pure CSS Modules**. Visitors cross a sunlit travertine atrium, read the CV and career timeline in Wing A, watch project demos on museum-grade video walls in Wing B, and rest in a courtyard lounge behind floor-to-ceiling glazing.
 
 **Personalize it in 2 minutes:** see [`PORTFOLIO_SETUP.md`](./PORTFOLIO_SETUP.md) (drop `cv.pdf` and your MP4s, edit `src/data/cv.js` and `src/data/exhibits.js`).
 
@@ -193,7 +203,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 
-**Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
+**Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, buttons that act (tour, map, light, CV, a room), website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
@@ -202,19 +212,20 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 ## Rendering & performance design
 
 - **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose zellige wall is laid by the real progress.
-- **Weak machines:** the first preset follows the graphics card (`src/lib/deviceProfile.js`). *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
+- **Weak machines:** computers open on *High* and strong phones (iPhone 12 and later) on *Ultra*, each with a pixel budget that fits its graphics card (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
 - **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
 - **Reflections:** one cube capture per room (`scene/lighting/roomProbes.js`), taken once while loading (Lite loads them from `assets/boot/probes`); polished floors box-project the probe of their own room, so they mirror it without a second render.
-- **Dynamic resolution:** when a frame takes too long the pixel ratio steps down and climbs back when there is headroom (`AutoQuality`, tunables in `quality.config.js`).
+- **Dynamic resolution:** when frames take too long only the museum is drawn smaller, then enlarged along its edges to the full, sharp canvas (`EnlargePass`); it climbs back when there is headroom (`AutoQuality`, tunables in `quality.config.js`).
 - **Room culling:** the auditorium and other rooms are skipped when no doorway shows them.
 - **No transmission:** glass is a transparent clearcoat material, so the scene is never rendered twice.
 - **Instancing & merging:** walls are merged per finish and ceilings into 2 meshes; slats, mullions, track rails/heads, coves, wall-washes, door parts, bamboo and contact shadows are one `InstancedMesh` each. Static meshes freeze their matrices.
 - **Triangle budget:** heavy scans are decimated (`simplify` in the fetch script); the courtyard is ~2k triangles; foliage never casts shadows.
 - **Video proximity culling:** at most 2 screens (1 on Performance) decode at once — only those within 11 m and in front of the camera; others pause. Missing MP4s show a title card drawn once, animated by the screen shader (no canvas uploads).
-- **Post:** N8AO → Bloom (threshold 1.15) → SMAA → AgX tone mapping (applied once) → film grade (white balance, S-curve, saturation) → film grain → vignette.
-- **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); two layers per group (fixtures, and daylight or cinema screen) that the site tints live. When `public/assets/baked/bake-manifest.json` matches the shell version, the runtime attaches the lightmap UVs and both layers to the procedural meshes, dims the real-time fills and skips N8AO on High/Performance. See `PORTFOLIO_SETUP.md` §5.
-- **Presets:** pixel ratio 1.5 / 1.25 / 1.0 (Lite: a pixel budget, down to 0.5 on computers and 1.2 on phones); N8AO half-res with 8 / 6 samples, off on Performance; bloom and grain off on Performance. The machine decides the first one. The composer uses `multisampling = 0`.
+- **Light pipeline:** written for this museum (`src/scene/postprocessing`): the scene in HDR with 4 samples per edge pixel → contact shade → bloom (threshold 1.15) → one *develop* pass (AgX tone mapping, white balance, S-curve, saturation, vignette, grain) → enlarge when needed. No effect library.
+- **Collisions:** the visitor is a capsule against boxes (`src/scene/physics`), a few kilobytes instead of a physics engine.
+- **Global illumination, two modes:** a zero-extra-pass *Architectural GI* shader (`materials/architecturalGI.js`) darkens wall-floor / wall-ceiling crevices and room corners and tints the lower walls with warm floor bounce. `npm run bake:lightmaps` bakes Blender Cycles multi-bounce lightmaps (`src/baking`, `scripts/bake_lightmaps.py`); two layers per group (fixtures, and daylight or cinema screen) that the site tints live. When `public/assets/baked/bake-manifest.json` matches the shell version, the runtime attaches the lightmap UVs and both layers to the procedural meshes, dims the real-time fills and skips the contact shade on High/Performance. See `PORTFOLIO_SETUP.md` §5.
+- **Presets:** every preset has a pixel budget for the canvas and one for the museum (`maxPixels`, `scenePixels`), with its own values on touch screens; contact shade with 10 samples on Ultra, only without lightmaps on High, off on Performance; bloom and grain off on Performance.
 
 ## Sharing & CI
 
@@ -1005,7 +1016,7 @@ export const SERVICES = [
     line: 'Products, cart, payment and orders in one place.',
     goodFor: 'Brands, craftspeople, local stores',
     features: ['Product catalogue & stock', 'Online payment', 'Cash on delivery', 'Delivery tracking', 'Discount codes'],
-    keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'متجر'],
+    keywords: ['ecommerce', 'e commerce', 'ecomme', 'ecom', 'shop', 'store', 'boutique', 'hanout', '7anout', 'sell', 'vendre', 'nbi3', 'en ligne', 'online', 'متجر'],
   },
   {
     id: 'enterprise',
@@ -1020,6 +1031,44 @@ export const SERVICES = [
 export const getService = (id) => SERVICES.find((s) => s.id === id) || null;
 
 export const DEADLINES = ['No rush', 'Within 3 months', 'This month', 'As soon as possible'];
+```
+
+### src/data/robot/knowledge/index.js
+```js
+import { MUSEUM_NOTES } from './museum';
+import { OUAEL } from './ouael';
+import { SELF } from './self';
+import { WEBSITES } from './websites';
+import { WORLD } from './world';
+
+export const NOTES = [...OUAEL, ...WEBSITES, ...MUSEUM_NOTES, ...SELF, ...WORLD];
+export { PROJECT_STORIES } from './projects';
+export { TECH } from './tech';
+```
+
+### src/lib/robot/brain/index.js · signatures only
+```js
+import { PHRASES, ROOM_SUBJECTS, TURNS } from '@/data/robot/phrases';
+import { nextQuestions } from './chips';
+import { answerInstant } from './instant';
+import { compile, strongest } from './match';
+import { answerService, findNote, noteById, tellNote } from './notes';
+import { answerAspect, answerProject, moreProject, tellProject } from './projects';
+import { asksUnlisted, findTech, techNamed, tellTech } from './technologies';
+import { toWords } from './text';
+
+const TURN_WORDS = Object.entries(TURNS).map(([turn, words]) => ( … ));
+const POLITE = new Set(['hello', 'thanks', 'howAreYou', 'praise', 'bye']);
+const CERTAIN = 0.5;
+const SHORT = 4;
+
+function open(code, context) { … }
+
+function answerTurn(asked, context) { … }
+
+function answerSentence(sentence, context) { … }
+
+export function think(question, { language = 'en', topic = null, told = [], place = null, touch = false } = {}) { … }
 ```
 
 ### src/lib/server/guard.js · signatures only
@@ -1280,13 +1329,27 @@ function build() { … }
 export function TeaService() { … }
 ```
 
+### src/ui/Robot/ServiceDrawing.jsx · signatures only
+```jsx
+const DRAWINGS = {
+  simple: <><path d="M15 21h18M15 27h12" /><rect x="15" y="33" width="26" height="9" fill="var(--tint)" /></>,
+  dynamic: <><rect x="15" y="21" width="11" height="9" fill="var(--tint)" /><path d="M15 36h11M15 41h8M31 41l1-5 9-9 4 4-9 9z" /></>,
+  ecommerce: <><path d="M19 27h18l2 15H17z" fill="var(--tint)" /><path d="M23 30v-5a5 5 0 0 1 10 0v5" /></>,
+  enterprise: <><path d="M15 21v21M20 42v-8M27 42V29M34 42v-5M41 42V24" /><circle cx="41" cy="22" r="1.5" fill="var(--tint)" /></>,
+};
+
+export function ServiceDrawing({ id }) { … }
+```
+
 ### src/ui/Robot/ServicePicker.jsx · signatures only
 ```jsx
 'use client';
 
 import { SERVICES } from '@/data/robot/services';
 import { useRobotStore } from '@/store/useRobotStore';
+import { ServiceDrawing } from './ServiceDrawing';
 import styles from './ServicePicker.module.css';
+import tile from './tile.module.css';
 
 export function ServicePicker() { … }
 ```
@@ -1307,5 +1370,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 577 files — see `[omitted]` in Structure
+- omitted (budget): 601 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
