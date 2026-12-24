@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { VOYAGE } from '@/config/voyage.config';
+import { WalkFeel } from '@/portfolio2d/feel/WalkFeel';
 import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
 import { LAST, STOPS } from '@/portfolio2d/components/voyage/path';
 import { Gate } from '@/portfolio2d/components/voyage/crossing/Gate';
@@ -13,6 +14,7 @@ import { Sky } from '@/portfolio2d/components/voyage/Sky';
 import { StillCut } from '@/portfolio2d/components/voyage/StillCut';
 import { Stars } from '@/portfolio2d/components/voyage/Stars';
 import { startDpr, useFrameBudget } from '@/portfolio2d/components/voyage/useFrameBudget';
+import { Weather } from '@/portfolio2d/components/voyage/weather/Weather';
 import { World } from '@/portfolio2d/components/voyage/World';
 import styles from '@/portfolio2d/components/voyage/VoyageStage.module.css';
 
@@ -37,6 +39,8 @@ function Crossings({ isTouch }) {
     <>
       {Array.from({ length: LAST }, (_, from) => <Gate key={from} from={from} isTouch={isTouch} upright={upright} />)}
       <Guide />
+      <Weather isTouch={isTouch} />
+      <WalkFeel />
     </>
   );
 }

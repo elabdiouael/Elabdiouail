@@ -13,6 +13,10 @@ export const stageState = {
   stop: 0,
   /** Pointer in normalized device coords (-1..1) and whether it is over the page. */
   pointer: { x: 0, y: 0, active: false },
+  /** How the phone leans, -1..1 to the right and up; `active` once it has told (see feel/useTilt.js). */
+  tilt: { x: 0, y: 0, active: false },
+  /** A finger moved sideways spins the worlds: how fast (radians per second) and how far they are. */
+  spin: { speed: 0, angle: 0 },
   /** 0 = calm, 1 = the world has broken apart (the button nobody should press). */
   chaos: 0,
   /** Last click on empty space: place in NDC + count, so the stage notices each one. */

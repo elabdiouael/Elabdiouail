@@ -1,6 +1,6 @@
 /*
- * Shared by every chapter of the 2D portfolio. Headlines are laid from tiles: --p2-lay goes from
- * 0 (bare points) to 1 (full tiles, only the joints left). Panels are cut at the corners like zellige.
+ * Shared by every chapter of the 2D portfolio. The letters of a headline arrive as --p2-lay goes from
+ * 0 to 1 (LivingText). Panels are cut at the corners like zellige.
  */
 .section {
   position: relative;
@@ -23,10 +23,10 @@
 
 .title {
   max-width: 14ch;
-  font-family: var(--font-tile);
-  font-size: clamp(3.2rem, 8.4vw, 8.6rem);
-  font-variation-settings: 'ELSH' 6, 'wght' calc(100 + 540 * var(--p2-lay));
-  line-height: 0.86;
+  font-family: var(--font-title);
+  font-size: clamp(2.6rem, 6.6vw, 6.8rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .lead {
@@ -132,6 +132,7 @@
 /* Upright: the world has the top of the screen, the words come under it. */
 @media (max-width: 900px) and (orientation: portrait) {
   .section {
+    padding-top: 42vh;
     padding-top: 42svh;
   }
 }
@@ -146,5 +147,24 @@
   .btn::before,
   .btnGhost::before {
     transition: none;
+  }
+}
+
+/* iPhones do not cut corners (corner-shape) yet: the solid button is cut by hand there. */
+@supports not (corner-shape: bevel) {
+  @media (pointer: coarse) {
+    .btn {
+      border-radius: 0;
+      clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+    }
+  }
+}
+
+/* Phones from before color-mix(): plain panels instead of transparent ones. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .card,
+  .chip,
+  .btnGhost {
+    background: var(--p2-surface);
   }
 }

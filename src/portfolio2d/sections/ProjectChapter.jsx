@@ -10,6 +10,7 @@ import { VisionDemo } from '@/portfolio2d/components/demo/VisionDemo';
 import { usePortfolio } from '@/portfolio2d/context';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/ProjectChapter.module.css';
 
@@ -46,7 +47,7 @@ export function ProjectChapter({ chapter, hasWebGL }) {
     <section id={chapter.id} ref={ref} className={`${ui.section} ${styles.chapter}`} aria-labelledby={`p2-${chapter.id}-title`}>
       <div className={styles.grid} data-flight>
         <div className={styles.story}>
-          <h2 id={`p2-${chapter.id}-title`} className={styles.title} data-lay>{project.title}</h2>
+          <h2 id={`p2-${chapter.id}-title`} className={styles.title} data-lay><LivingText>{project.title}</LivingText></h2>
           <p className={styles.hook}>{chapter.hook}</p>
           <p className={ui.lead}>{chapter.story}</p>
           <ul className={styles.facts} data-deal>

@@ -10,9 +10,9 @@
 }
 
 .summary dd {
-  font-family: var(--font-tile);
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+  font-weight: 700;
   line-height: 1;
 }
 

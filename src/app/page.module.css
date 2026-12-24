@@ -1,14 +1,23 @@
 .viewport {
   position: relative;
   width: 100vw;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   background-color: var(--color-bg-canvas);
+}
+
+/* Until the page knows which side to open: the night blue of the 2D door. */
+.waiting {
+  composes: viewport;
+  background-color: #0b1440;
 }
 
 /* 2D Architectural Portfolio: normal document scrolling (see html.mode2d in globals.css). */
 .page2d {
   position: relative;
   width: 100%;
+  min-height: 100vh;
   min-height: 100dvh;
+  background-color: #0b1440;
 }

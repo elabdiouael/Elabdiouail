@@ -3,6 +3,7 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { FEEL } from '@/config/feel.config';
 import { VOYAGE } from '@/config/voyage.config';
 import { stageState } from '@/portfolio2d/components/voyage/stageState';
 import { bodyPlace } from '@/portfolio2d/components/voyage/path';
@@ -13,6 +14,7 @@ import { touchBall } from '@/portfolio2d/components/voyage/touch';
 import { useWorldMaterial } from '@/portfolio2d/components/voyage/useWorldMaterial';
 
 const { touch, chaosDamp, drift } = VOYAGE;
+const { aim } = FEEL.tilt;
 const { damp } = THREE.MathUtils;
 const spot = new THREE.Vector3();
 const matrix = new THREE.Matrix4();
@@ -42,14 +44,15 @@ export function World({ body, stop, sun, geometry, tileCount, still }) {
     u.uChaos.value = o.chaos;
     u.uFade.value = here;
     u.uTime.value = still ? 0 : clock.elapsedTime;
-    u.uTurn.value.setFromMatrix4(matrix.makeRotationAxis(axis, still ? 0 : -clock.elapsedTime * body.spin - (stageState.read[stop] ?? 0) * drift.turn * (body.spin ? 1 : 0)));
+    u.uTurn.value.setFromMatrix4(matrix.makeRotationAxis(axis, still ? 0 : -clock.elapsedTime * body.spin - ((stageState.read[stop] ?? 0) * drift.turn - stageState.spin.angle) * (body.spin ? 1 : 0)));
     color.set(stageState.tint.color);
     u.uTint.value.lerp(color, 1 - Math.exp(-3 * dt));
     u.uTintAmount.value = damp(u.uTintAmount.value, stageState.tint.amount, 3, dt);
 
-    // The pointer's place on the ball, in the ball's own turn.
-    const p = stageState.pointer;
-    const under = p.active ? touchBall(p, camera, u.uCenter.value, r, spot) : null;
+    // The pointer's place on the ball, in the ball's own turn; without one, the light goes where the phone leans.
+    const { pointer: p, tilt } = stageState;
+    const leaning = !p.active && tilt.active;
+    const under = p.active ? touchBall(p, camera, u.uCenter.value, r, spot) : leaning && spot.set(tilt.x * aim, tilt.y * aim, 1).normalize();
     u.uTouch.value.w = damp(u.uTouch.value.w, under ? 1 : 0, touch.damp, dt);
     if (under) {
       under.applyMatrix3(u.uTurn.value);
@@ -63,8 +66,9 @@ export function World({ body, stop, sun, geometry, tileCount, still }) {
     }
     if (u.uWave.value.w > 0) u.uWave.value.w = u.uWave.value.w > touch.waveSeconds ? 0 : u.uWave.value.w + dt * touch.waveSpeed;
 
-    // The eye looks at the visitor, or at the pointer.
-    spot.set(camera.position.x - x + (p.active ? p.x * r * 2.2 : 0), camera.position.y - y + (p.active ? p.y * r * 2.2 : 0), camera.position.z - z).normalize();
+    // The eye looks at the visitor, at the pointer, or where the phone leans.
+    const look = p.active ? p : tilt;
+    spot.set(camera.position.x - x + look.x * r * 2.2, camera.position.y - y + look.y * r * 2.2, camera.position.z - z).normalize();
     u.uGaze.value.lerp(spot, 1 - Math.exp(-4 * dt)).normalize();
     stageState.ready = true;
   });

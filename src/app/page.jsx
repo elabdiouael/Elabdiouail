@@ -24,7 +24,7 @@ export default function GalleryPage() {
   const show3D = routed && caps.hasWebGL && !show2D;
 
   return (
-    <main className={show2D ? styles.page2d : styles.viewport}>
+    <main className={show2D ? styles.page2d : show3D ? styles.viewport : styles.waiting}>
       {show3D && <MuseumStage isTouch={caps.isTouch} />}
       {show2D ? <Portfolio2D hasWebGL={caps.hasWebGL} isTouch={caps.isTouch} /> : <ProjectsList isVisible={false} hasWebGL={caps.hasWebGL} />}
     </main>

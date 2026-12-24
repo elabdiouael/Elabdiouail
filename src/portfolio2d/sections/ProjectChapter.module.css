@@ -1,4 +1,5 @@
 .chapter {
+  min-height: 100vh;
   min-height: 100svh;
   display: grid;
   align-items: center;
@@ -19,11 +20,10 @@
 }
 
 .title {
-  font-family: var(--font-tile);
-  font-size: clamp(3.2rem, 7.4vw, 7.6rem);
-  font-variation-settings: 'ELSH' 6, 'wght' calc(100 + 540 * var(--p2-lay));
-  line-height: 0.86;
-  overflow-wrap: anywhere;
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .hook {
@@ -78,5 +78,5 @@
 
 @media (max-width: 1000px) {
   .grid { grid-template-columns: 1fr; }
-  .chapter { padding-top: 40svh; }
+  .chapter { padding-top: 40vh; padding-top: 40svh; }
 }

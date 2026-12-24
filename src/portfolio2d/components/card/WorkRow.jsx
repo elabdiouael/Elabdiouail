@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowRightIcon } from '@/portfolio2d/components/brand/icons';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import styles from '@/portfolio2d/components/card/WorkRow.module.css';
 
 /** One project row: giant title that slides on hover, meta, stack and the 3D shortcut. */
@@ -17,7 +18,7 @@ export function WorkRow({ project, index, dimmed, inMuseum, onHover, onOpen, onV
         aria-label={`Open the case study: ${project.title}`}
       >
         <span className={styles.rowTitle}>
-          <span className={styles.rowTitleInner}>{project.title}</span>
+          <span className={styles.rowTitleInner}><LivingText>{project.title}</LivingText></span>
           <span className={styles.rowSub}>{project.subtitle}</span>
         </span>
         <span className={styles.rowMeta}>

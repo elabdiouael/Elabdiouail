@@ -8,6 +8,7 @@ import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
 import { finePointer } from '@/portfolio2d/hooks/useMotionPrefs';
 import { useTilt3D } from '@/portfolio2d/hooks/usePointerFx';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/DoorsSection.module.css';
 
@@ -20,7 +21,7 @@ export function DoorsSection() {
   return (
     <section id="doors" ref={ref} className={`${ui.section} ${styles.doors}`} aria-labelledby="p2-doors-title">
       <div className={ui.inner} data-flight>
-        <h2 id="p2-doors-title" className={ui.title} data-lay>Three ways in</h2>
+        <h2 id="p2-doors-title" className={ui.title} data-lay><LivingText>Three ways in</LivingText></h2>
         <div className={styles.grid}>
           {DOORS.map((d, i) => <Door key={d.id} door={d} delay={i * 0.08} />)}
         </div>
@@ -43,7 +44,7 @@ function Door({ door, delay }) {
   const p = personas[door.persona];
   return (
     <div>
-    <article ref={ref} className={styles.door} data-open={open || undefined} style={{ '--c': p.color }}>
+    <article ref={ref} className={styles.door} data-hologram data-open={open || undefined} style={{ '--c': p.color }}>
       <span className={styles.arch} aria-hidden="true"><i className={styles.leaf} /><i className={styles.leaf} /></span>
       <p className={styles.who}>{p.label}</p>
       <h3 className={styles.name}>{door.title}</h3>

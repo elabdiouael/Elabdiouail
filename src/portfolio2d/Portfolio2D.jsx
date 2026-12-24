@@ -8,11 +8,13 @@ import { useBootStore } from '@/store/useBootStore';
 import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from '@/portfolio2d/context';
 import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
+import { BoardingAgain } from '@/portfolio2d/components/boarding/BoardingAgain';
 import { ButtonBloom } from '@/portfolio2d/components/bloom/ButtonBloom';
 import { CommandPalette } from '@/portfolio2d/components/navigation/CommandPalette';
 import { CustomCursor } from '@/portfolio2d/components/feedback/CustomCursor';
 import { MotionSwitch } from '@/portfolio2d/components/feedback/MotionSwitch';
 import { Toast } from '@/portfolio2d/components/feedback/Toast';
+import { Feel } from '@/portfolio2d/feel/Feel';
 import { takePendingExhibit2D } from '@/portfolio2d/hooks/useModeRouting';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
@@ -37,6 +39,7 @@ import { useStageDriver } from '@/portfolio2d/components/voyage/useStageDriver';
 import { MuseumNotice } from '@/ui/Fallback/MuseumNotice';
 import styles from '@/portfolio2d/Portfolio2D.module.css';
 
+const { toastMs, toastMsPerLetter } = PORTFOLIO2D_CONFIG.motion;
 const VoyageStage = dynamic(() => import('@/portfolio2d/components/voyage/VoyageStage'), { ssr: false });
 
 /** Pointing at any door to the museum starts downloading it. */
@@ -83,7 +86,7 @@ function Voyage({ hasWebGL, isTouch }) {
 
   useEffect(() => {
     if (!toast) return undefined;
-    const t = setTimeout(() => setToast(null), PORTFOLIO2D_CONFIG.motion.toastMs);
+    const t = setTimeout(() => setToast(null), Math.max(toastMs, toast.text.length * toastMsPerLetter));
     return () => clearTimeout(t);
   }, [toast]);
 
@@ -131,6 +134,8 @@ function Voyage({ hasWebGL, isTouch }) {
         <Toast message={toast} />
         <CustomCursor />
         <ButtonBloom />
+        <Feel />
+        <BoardingAgain />
         <MotionSwitch />
         <Preloader onDone={finishIntro} />
         {portal !== undefined && <ArchIris direction="close" onDone={enter} />}

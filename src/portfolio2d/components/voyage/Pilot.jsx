@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CROSSING } from '@/config/crossing.config';
+import { FEEL } from '@/config/feel.config';
 import { VOYAGE } from '@/config/voyage.config';
 import { stageState } from '@/portfolio2d/components/voyage/stageState';
 import { legAt } from '@/portfolio2d/components/voyage/path';
@@ -13,6 +14,7 @@ import { alongRow, laneAt, twistAt } from '@/portfolio2d/components/voyage/cross
 
 const { camera: C, drift } = VOYAGE;
 const { walk } = CROSSING;
+const { tilt: T, spin: S } = FEEL;
 const { clamp, damp, smoothstep } = THREE.MathUtils;
 const place = new THREE.Vector3();
 const aside = new THREE.Vector2();
@@ -64,9 +66,13 @@ export function Pilot({ still }) {
     const fast = still ? 0 : Math.min(1, Math.abs(shipSpeed.z) / C.warpAt);
     stageState.warp = damp(stageState.warp, fast, 5, dt);
 
-    const p = stageState.pointer;
-    o.x = damp(o.x, p.active && !still ? p.x * C.parallax : 0, C.damp, dt);
-    o.y = damp(o.y, p.active && !still ? p.y * C.parallax : 0, C.damp, dt);
+    const { pointer: p, tilt, spin } = stageState;
+    spin.angle += spin.speed * dt;
+    spin.speed = damp(spin.speed, 0, S.damp, dt);
+    // A leaning phone is a window you look through sideways: it moves the eye more than a pointer does.
+    const at = p.active && !still && !tilt.active ? C.parallax : 0;
+    o.x = damp(o.x, p.x * at, C.damp, dt);
+    o.y = damp(o.y, p.y * at, C.damp, dt);
     o.bank = damp(o.bank, still ? 0 : clamp(-shipSpeed.x, -8, 8) * C.bank, C.damp, dt);
     const shake = still ? 0 : stageState.chaos * C.shake;
     const t = clock.elapsedTime * 47;
@@ -77,11 +83,11 @@ export function Pilot({ still }) {
     const roll = twistAt(leg.from, leg.done);
     laneAt(leg.from, leg.done + 6, upright, next);
     camera.position.set(
-      place.x + o.x + Math.sin(t) * shake + Math.sin(step) * walk.sway * inside,
-      place.y + o.y + Math.cos(t * 1.3) * shake + Math.abs(Math.sin(step)) * walk.lift * inside,
+      place.x + o.x + tilt.x * T.shift[0] + Math.sin(t) * shake + Math.sin(step) * walk.sway * inside,
+      place.y + o.y + tilt.y * T.shift[1] + Math.cos(t * 1.3) * shake + Math.abs(Math.sin(step)) * walk.lift * inside,
       place.z,
     );
-    camera.rotation.set(o.y * -0.012, o.x * 0.012 - Math.atan2(next.x - aside.x, 6) * walk.yaw * inside, o.bank + roll);
+    camera.rotation.set(o.y * -0.012 + tilt.y * T.look[1], o.x * 0.012 - tilt.x * T.look[0] - Math.atan2(next.x - aside.x, 6) * walk.yaw * inside, o.bank + roll);
     camera.fov = C.fov + C.warpFov * stageState.warp + (upright ? walk.uprightFov * inside : 0);
     camera.updateProjectionMatrix();
   }, -2);

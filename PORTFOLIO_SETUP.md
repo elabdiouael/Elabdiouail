@@ -214,17 +214,35 @@ chapters are `sections` in `src/config/portfolio2d.config.js`; the worlds
 | Work with me | three small worlds | each door prefills the contact form |
 | Contact | home, at night | contact form + FAQ, then the ship lands |
 
-The words (hero statement, project stories, doors, FAQ, the "Don't press"
+The words (hero statement, project stories, doors, FAQ, the phone's switches, the "Don't press"
 lines) are in `src/data/chapterContent.js` — the doors and FAQ answers are
 drafts, rewrite them. The demos are simulations; their numbers (volumes,
 scoring rules, radius, scan time) are in `demos` in the config.
 
-The top bar shows the route (one dot per world, click to fly there), ⌘K,
+The top bar shows the route (one dot per world, click to fly there), ⌘K, sound,
 **Don't press** (breaks the world into its tiles) and **Write to me**.
 Clicking empty space sends a ring over the world's tiles. Pointing at a main
 button opens a frame of stars around it (`data-bloom`), and "Fly to the
 projects" also opens one small world per project; under a finger the stars
 burst away.
+
+### On a phone
+
+The entrance is a zellige door. The first time, a phone is asked there what the
+site may use; **Open the door** switches it on in the same tap (browsers insist
+on that), and the choice is remembered. **Phone effects**, at the foot of the
+page, opens the same switches again.
+
+| Switch | What it does | Where it works |
+|---|---|---|
+| Tilt and shake | leaning looks around and moves the light, shaking breaks the world apart | iPhone (it shows its own "allow motion" question, again after Safari is closed) and Android, on https only |
+| Sound | steps, and a string plucked at every frame you walk through | everywhere; an iPhone on silent stays silent |
+| Vibration | each frame, the opening door, a broken world | Android; iPhones do not let a page vibrate |
+| Full motion | plays the voyage although Reduce Motion is on in the phone | shown only then |
+
+A sideways swipe spins the world, no permission needed. The code is in
+`src/portfolio2d/feel/` and `components/boarding/`, the numbers in
+`src/config/feel.config.js`.
 
 ### What drives the motion
 
@@ -235,16 +253,19 @@ burst away.
   sky shader, one draw call of stars that stretch at speed, one ray-traced
   sphere per world on screen (its surface is a file in `surfaces/`) and a ring
   of instanced tiles. `crossing/` holds the frames and the opening onto the
-  next world, `guide/` holds Zelli. `Pilot.jsx` walks the camera, `useFrameBudget.js` lowers
+  next world, `guide/` holds Zelli, `weather/` the small things that drift in the
+  air of each world (`src/config/weather.config.js`). `Pilot.jsx` walks the camera, `useFrameBudget.js` lowers
   the resolution when a machine is slow. Without WebGL each chapter keeps the
   colours of its sky.
-- **Headlines** use the variable font Handjet: `data-lay` on a title lays its
-  tiles as it arrives (`motion/useSectionMotion.js`).
+- **Headlines** use El Messiri. `components/type/LivingText.jsx` keeps their letters
+  floating while they are on screen; `data-lay` on the title lets them fly in as it
+  arrives (`motion/useSectionMotion.js`).
 
 Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning, no walk:
 one world fades into the next). iPhones with **Settings → Accessibility → Motion →
 Reduce Motion** on ask for this, so the page then says why it stands still and
-offers **Play the voyage**; the choice is remembered (`MotionSwitch.jsx`).
+offers **Play the voyage**; the choice is remembered (`MotionSwitch.jsx`, on a phone the
+entrance door).
 
 ### Your skill levels
 
@@ -268,7 +289,9 @@ src/portfolio2d/
   Portfolio2D.jsx            page composition
   sections/                  Hero, ProjectChapter, Level, Lab, Journey, Work, Doors, Contact
   components/
-    animation/               Preloader, SmoothScroll, ArchIris
+    animation/               Preloader (the entrance door), SmoothScroll, ArchIris
+    boarding/                the switches a phone is offered at the door
+    type/                    LivingText, the headlines
     voyage/                  the fixed 3D stage: camera path, sky, stars, worlds (surfaces/), tiles
     bloom/                   what opens around a button
     hud/                     the top bar, the route and Don't press
@@ -282,6 +305,7 @@ src/portfolio2d/
     model3d/                 ModelLab, LabCanvas, models/, controls/
     navigation/              CommandPalette
     feedback/  form/  modal/  preview/
+  feel/                      tilt, shake, vibration, the music of the walk
   motion/                    GSAP + Lenis setup, scroll bus, section motion hook
   hooks/  utils/
 ```

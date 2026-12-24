@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { FEEL } from '@/config/feel.config';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
 import { sendStageShock, stageState } from '@/portfolio2d/components/voyage/stageState';
@@ -31,8 +32,22 @@ function followScroll() {
   return () => triggers.forEach((t) => t && t.kill());
 }
 
+/** A finger that moves more sideways than up or down spins the world. */
+function spinWith(last, touch, ms) {
+  const dx = touch.clientX - last.x;
+  if (Math.abs(dx) <= Math.abs(touch.clientY - last.y) * 1.2) return;
+  stageState.spin.speed = ((dx / window.innerWidth) * FEEL.spin.perScreen * 1000) / Math.max(ms, 8);
+}
+
 /** The pointer, or the finger while it scrolls, lights the tiles of the world; a click or tap on empty space sends a ring over them. */
 function followPointer() {
+  const last = { x: 0, y: 0, time: 0 };
+  const finger = (e) => {
+    const [touch] = e.touches;
+    if (e.type === 'touchmove') spinWith(last, touch, e.timeStamp - last.time);
+    Object.assign(last, { x: touch.clientX, y: touch.clientY, time: e.timeStamp });
+    at(touch);
+  };
   const at = (point) => {
     [stageState.pointer.x, stageState.pointer.y] = toStage(point);
     stageState.pointer.active = true;
@@ -40,8 +55,8 @@ function followPointer() {
   const listeners = [
     [window, 'pointermove', (e) => e.pointerType !== 'touch' && at(e)],
     [document.documentElement, 'pointerleave', (e) => e.pointerType !== 'touch' && (stageState.pointer.active = false)],
-    [window, 'touchstart', (e) => at(e.touches[0])],
-    [window, 'touchmove', (e) => at(e.touches[0])],
+    [window, 'touchstart', finger],
+    [window, 'touchmove', finger],
     [window, 'touchend', () => (stageState.pointer.active = false)],
     [window, 'touchcancel', () => (stageState.pointer.active = false)],
     [window, 'click', (e) => !e.target.closest?.(CALM) && sendStageShock(...toStage(e))],

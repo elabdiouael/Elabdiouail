@@ -1,6 +1,7 @@
 .root {
   position: relative;
   isolation: isolate;
+  min-height: 100vh;
   min-height: 100dvh;
   color: var(--p2-ink);
   background: var(--p2-bg);

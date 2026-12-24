@@ -2,6 +2,7 @@
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
+  min-height: 100vh;
   min-height: 100svh;
   padding: calc(var(--p2-bar) + 28px) 0 clamp(32px, 5vh, 64px);
   overflow: hidden;

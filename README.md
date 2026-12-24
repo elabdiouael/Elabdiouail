@@ -39,7 +39,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
-**2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`.
+**2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
 
 ## Rendering & performance design
 

@@ -9,14 +9,15 @@ import { usePortfolio } from '@/portfolio2d/context';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
 import { gsap } from '@/portfolio2d/motion/gsap';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
-import { layTiles, useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { layLetters, useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
+import { LivingText } from '@/portfolio2d/components/type/LivingText';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/HeroSection.module.css';
 
 const { arrival, sections } = PORTFOLIO2D_CONFIG;
 const PROJECTS = PROJECT_CHAPTERS.map((c) => sections.find((s) => s.id === c.id));
 
-/** Home port: the statement, laid tile by tile as the ship arrives, beside the zellige planet. */
+/** Home port: the statement, whose letters fly in as the ship arrives, beside the zellige planet. */
 export function HeroSection({ hasWebGL }) {
   const ref = useRef(null);
   const { introDone, goTo3D } = usePortfolio();
@@ -30,7 +31,7 @@ export function HeroSection({ hasWebGL }) {
         gsap.set('[data-after]', { autoAlpha: 0 });
         return;
       }
-      layTiles('[data-line]', { stagger: arrival.layStagger });
+      layLetters('[data-line]', { stagger: arrival.layStagger });
       gsap.fromTo('[data-after]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, delay: arrival.laySeconds });
     }, ref);
     return () => ctx.revert();
@@ -39,8 +40,8 @@ export function HeroSection({ hasWebGL }) {
   return (
     <section id="atrium" ref={ref} className={styles.hero} aria-labelledby="p2-hero-title">
       <div className={styles.copy} data-flight="out">
-        <h1 id="p2-hero-title" className={styles.statement}>
-          {HERO.lines.map((l) => <span key={l} data-line>{l} </span>)}
+        <h1 id="p2-hero-title" className={styles.statement} data-hologram>
+          {HERO.lines.map((l) => <span key={l} data-line><LivingText>{l}</LivingText> </span>)}
         </h1>
         <div className={styles.after} data-after>
           <p className={styles.lead}>{HERO.lead}</p>

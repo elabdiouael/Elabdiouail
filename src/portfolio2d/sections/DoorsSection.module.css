@@ -1,4 +1,4 @@
-.doors { min-height: 100svh; }
+.doors { min-height: 100vh; min-height: 100svh; }
 
 .grid {
   display: grid;
@@ -24,6 +24,11 @@
 }
 
 .door:hover { border-color: var(--c); }
+
+/* A leaning phone moves it every frame. */
+@media (hover: none) {
+  .door { transition: border-color 400ms ease; }
+}
 
 .arch {
   position: absolute;
@@ -75,9 +80,9 @@
 }
 
 .name {
-  font-family: var(--font-tile);
-  font-size: clamp(2rem, 2.8vw, 2.8rem);
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  font-weight: 700;
   line-height: 1;
 }
 

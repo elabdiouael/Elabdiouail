@@ -96,5 +96,22 @@ export const FAQ = [
   { q: 'How fast do you answer?', a: 'Usually within a day.' },
 ];
 
+/** The switches a phone is offered at the door. */
+export const BOARDING = {
+  title: 'Your phone is the window',
+  offers: {
+    motion: { label: 'Full motion', line: 'Reduce Motion is on in this phone. Play the voyage anyway, on this site only.' },
+    tilt: { label: 'Tilt and shake', line: 'Lean the phone to look around. Shake it to break a world.' },
+    sound: { label: 'Sound', line: 'Every gate you walk through plucks a string.' },
+    haptics: { label: 'Vibration', line: 'Feel each gate as you pass it.' },
+  },
+  asksFirst: 'When you open the door, your phone asks about motion access. Choose Allow.',
+  open: 'Open the door',
+  without: 'Enter without them',
+  save: 'Use these',
+  again: 'Phone effects',
+  refused: 'Tilt is off: motion access was refused. Quit the browser and come back to be asked again.',
+};
+
 /** What the "Don't press" button says after each press. */
 export const DONT_PRESS = ["Don't press", 'I said don’t', 'Stop that.', 'Seriously?', 'Okay, one more.', 'You win.'];
