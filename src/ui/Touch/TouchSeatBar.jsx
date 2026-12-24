@@ -1,5 +1,6 @@
 'use client';
 
+import { useText } from '@/hooks/useText';
 import { CINEMA_PROJECTS, getSeat } from '@/scene/interactions/seatRegistry';
 import { useGameStore } from '@/store/useGameStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
@@ -8,6 +9,7 @@ import styles from './TouchActions.module.css';
 
 /** Seated: stand up, and in the cinema change the film or watch it. */
 export function TouchSeatBar() {
+  const t = useText();
   const seat = getSeat(useVisitorStore((s) => s.seatId));
   const seated = useVisitorStore((s) => s.seatStage === 'seated');
   const index = useVisitorStore((s) => s.cinemaIndex);
@@ -19,16 +21,16 @@ export function TouchSeatBar() {
 
   return (
     <>
-      <nav className={styles.corner} aria-label="Museum menu"><FocusButton /></nav>
-      <div className={styles.seatBar} role="toolbar" aria-label="Seat">
+      <nav className={styles.corner} aria-label={t.touch.menu}><FocusButton /></nav>
+      <div className={styles.seatBar} role="toolbar" aria-label={t.seat.bar}>
         {film && (
           <>
-            <button type="button" onClick={() => cycle(-1, CINEMA_PROJECTS.length)} aria-label="Previous film">←</button>
-            <button type="button" className={styles.film} onClick={() => openInspect(film.id)}>Watch {film.title}</button>
-            <button type="button" onClick={() => cycle(1, CINEMA_PROJECTS.length)} aria-label="Next film">→</button>
+            <button type="button" onClick={() => cycle(-1, CINEMA_PROJECTS.length)} aria-label={t.seat.previous}>←</button>
+            <button type="button" className={styles.film} onClick={() => openInspect(film.id)}>{t.seat.watch}: {film.title}</button>
+            <button type="button" onClick={() => cycle(1, CINEMA_PROJECTS.length)} aria-label={t.seat.next}>→</button>
           </>
         )}
-        <button type="button" onClick={standUp}>Stand up</button>
+        <button type="button" onClick={standUp}>{t.seat.stand}</button>
       </div>
     </>
   );

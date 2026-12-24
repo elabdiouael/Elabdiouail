@@ -1,25 +1,36 @@
 import { create } from 'zustand';
 import { ROBOT } from '@/config/robot.config';
-import { FIRST_MESSAGE, SUGGESTIONS } from '@/data/robot/persona';
+import { LINES } from '@/data/robot/lines';
 import { DEADLINES } from '@/data/robot/services';
 import { askRobot } from '@/lib/robot/askRobot';
-import { browserLanguage, detectLanguage } from '@/lib/robot/language';
+import { detectLanguage } from '@/lib/robot/language';
 import { EMPTY_LETTER, sendLetter } from '@/lib/robot/letter';
+import { isLeadWish } from '@/lib/robot/wish';
+import { useLanguageStore } from './useLanguageStore';
 
 let nextId = 1;
 const line = (from, text, extra) => ({ id: nextId++, from, text, action: null, ...extra });
-const opening = () => [line('robot', FIRST_MESSAGE, { questions: SUGGESTIONS[browserLanguage()] })];
+const chosen = () => useLanguageStore.getState().language;
+const opening = () => [line('robot', LINES[chosen()].first, { questions: LINES[chosen()].suggestions })];
+/** performance.now() at which it has finished saying a text. */
+const talksUntil = (text) => performance.now() + Math.min(ROBOT.talk.maxMs, text.length * ROBOT.talk.perCharacterMs);
+/** Places Zelli can walk the visitor to. */
+const WALKS = new Set(['room', 'visit']);
 
 /**
  * Conversation, order and letter of the robot companion.
- * view: 'chat' | 'services' | 'letter' | 'sent'
+ * view: 'welcome' | 'chat' | 'services' | 'letter' | 'sent'
  * delivery: null | 'sending' | 'delivered' | 'undelivered'
  */
 export const useRobotStore = create((set, get) => ({
   view: 'chat',
   messages: opening(),
   thinking: false,
+  /** Language of the conversation, once the visitor has written something. */
   language: null,
+  /** The visitor has just come in through the door: it is about to welcome them, once per visit. */
+  expecting: false,
+  greeted: false,
   /** performance.now() until which its mouth moves / it waves. */
   talkUntil: 0,
   waveUntil: 0,
@@ -29,25 +40,33 @@ export const useRobotStore = create((set, get) => ({
   bubble: null,
 
   setView: (view) => set({ view }),
-  say: (text) => set({ bubble: { id: nextId++, text } }),
+  say: (text) => set({ bubble: { id: nextId++, text }, talkUntil: talksUntil(text) }),
   hush: () => set({ bubble: null }),
   wave: () => set({ waveUntil: performance.now() + ROBOT.bubble.waveSeconds * 1000 }),
 
-  /** `place` = room name, `touch` = the visitor has no keyboard. */
-  ask: async (raw, { place, touch } = {}) => {
+  /** Returns true when it will come and welcome the visitor. */
+  expect: () => {
+    const expecting = !get().greeted;
+    set({ expecting });
+    return expecting;
+  },
+  /** Stands in front of the visitor and asks where they would like to go. */
+  welcome: () => {
+    get().wave();
+    set({ expecting: false, greeted: true, bubble: null, view: 'welcome', talkUntil: talksUntil(LINES[chosen()].welcome.ask) });
+  },
+
+  /** `place` = room name, `touch` = the visitor has no keyboard, `wish` = they are saying where to go. */
+  ask: async (raw, { place, touch, wish } = {}) => {
     const text = raw.trim().slice(0, ROBOT.api.maxQuestion);
     if (!text || get().thinking) return;
-    const language = detectLanguage(text) || get().language || browserLanguage();
+    const language = detectLanguage(text) || get().language || chosen();
     const messages = [...get().messages, line('visitor', text)];
     set({ messages, thinking: true, language, view: 'chat' });
     const { text: reply, ...answer } = await askRobot(messages, { language, place, touch });
     if (get().messages !== messages) return;
-    const { perCharacterMs, maxMs } = ROBOT.talk;
-    set((s) => ({
-      messages: [...s.messages, line('robot', reply, { ...answer, language })],
-      thinking: false,
-      talkUntil: performance.now() + Math.min(maxMs, reply.length * perCharacterMs),
-    }));
+    const obey = WALKS.has(answer.action?.type) && Boolean(wish || isLeadWish(text));
+    set((s) => ({ messages: [...s.messages, line('robot', reply, { ...answer, language, obey })], thinking: false, talkUntil: talksUntil(reply) }));
   },
 
   /** After a wish that leaves the dialog open: a word from the robot, with the same button again. */
@@ -73,12 +92,18 @@ export const useRobotStore = create((set, get) => ({
   },
 }));
 
+// The opening line follows the visitor's choice until the conversation has started.
+useLanguageStore.subscribe(() => {
+  if (useRobotStore.getState().messages.length === 1) useRobotStore.setState({ messages: opening() });
+});
+
 /** What the body acts out: the one word the 3D rig needs. */
 export function robotMood(s, phase, now, photo) {
   if (photo) return 'happy';
   if (phase !== 'robot') return now < s.waveUntil ? 'wave' : 'follow';
   if (s.view === 'sent') return s.delivery === 'delivered' ? 'happy' : 'listen';
   if (s.delivery === 'sending') return 'throw';
+  if (s.view === 'welcome') return now < s.waveUntil ? 'wave' : now < s.talkUntil ? 'talk' : 'listen';
   if (s.view !== 'chat') return 'listen';
   if (s.thinking) return 'think';
   if (s.messages[s.messages.length - 1].action?.type === 'letter') return 'offer';

@@ -1,0 +1,119 @@
+.bar {
+  /* Above the keys, left of the plan; the wall label of an exhibit opens at the top. */
+  position: fixed;
+  bottom: 5.4rem;
+  left: 50%;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--color-surface-solid);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transform: translateX(-50%);
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-2);
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+
+/* Long names give way to the buttons. */
+.where strong,
+.action span {
+  max-width: 13em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action span {
+  max-width: 19em;
+}
+
+.where span {
+  min-width: 4ch;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-secondary);
+}
+
+.star {
+  flex: none;
+  color: #c79a58;
+}
+
+.action {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.action kbd {
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+/* A small window: clear of the plan in the corner. */
+@media (max-width: 1240px) and (pointer: fine) {
+  .bar {
+    left: calc(50% - 5rem);
+  }
+}
+
+/* A phone has its buttons in the upper corners and the joystick below: this lies between the thumbs. */
+@media (pointer: coarse) {
+  .bar {
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-2);
+    left: 47%;
+    width: min(21rem, 40vw);
+    padding: 0 var(--space-2) var(--space-2);
+  }
+
+  .where {
+    grid-column: 1 / -1;
+    height: 40px;
+    margin: 0 44px 0 var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .where strong {
+    max-width: none;
+  }
+
+  .close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 40px;
+    color: var(--color-ink-secondary);
+  }
+
+  .action {
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  /* Alone on its row: "next". */
+  .where + .action,
+  .close + .action:last-child {
+    grid-column: 1 / -1;
+  }
+}

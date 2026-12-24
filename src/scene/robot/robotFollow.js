@@ -10,7 +10,7 @@ const dampAngle = (a, b, lambda, dt) => a + wrap(b - a) * (1 - Math.exp(-lambda 
 export function createFollower() {
   return {
     x: 0, z: 0, y: ROBOT.hover.height, yaw: 0, vx: 0, vz: 0, turn: 0, floor: 0,
-    goal: null, from: { x: 0, z: 0 }, talking: false, lost: 0, trail: [],
+    goal: null, from: { x: 0, z: 0 }, talking: false, led: false, lost: 0, trail: [],
     /** 1 = here, 0 = blinked away. */
     presence: 0, placed: false,
   };
@@ -52,31 +52,36 @@ function place(f, at, v) {
   f.y = f.floor + ROBOT.hover.height;
 }
 
-/** Advances the follower by a whole frame, in steps small enough to stay stable. */
-export function updateFollower(f, v, talking, delta) {
+/** Advances the follower by a whole frame, in steps small enough to stay stable. `lead` = place to be instead, or null. */
+export function updateFollower(f, v, talking, delta, lead = null) {
+  if (f.led && !lead) f.goal = null; // back to a place beside the visitor
+  f.led = Boolean(lead);
   const time = Math.min(delta, F.maxFrame);
   const steps = Math.ceil(time / F.maxStep);
-  for (let i = 0; i < steps; i += 1) step(f, v, talking, time / steps);
+  for (let i = 0; i < steps; i += 1) step(f, v, talking, time / steps, lead);
 }
 
 /**
- * One step of following. `v` = visitor { x, z, yaw }, `talking` = its dialog is
- * open. Keeps a place beside the gaze, trails through doorways along the visitor's
+ * One step of following (or leading). `v` = visitor { x, z, yaw }, `talking` = its
+ * dialog is open. Keeps a place beside the gaze, trails through doorways along the visitor's
  * footsteps, lifts over furniture and blinks across after a teleport.
  */
-function step(f, v, talking, dt) {
+function step(f, v, talking, dt, lead) {
   const last = f.trail[f.trail.length - 1];
-  if (!last || Math.hypot(v.x - last.x, v.z - last.z) > F.trailStep) {
+  const moved = last ? Math.hypot(v.x - last.x, v.z - last.z) : Infinity;
+  if (moved > F.trailStep) {
+    if (moved > F.jump) f.trail.length = 0; // a teleport: nobody walked from there to here
     f.trail.push({ x: v.x, z: v.z });
     if (f.trail.length > F.trailLength) f.trail.shift();
   }
-  if (needsSpot(f, v, talking, dt)) {
+  if (lead) f.goal = { x: lead.x, z: lead.z };
+  else if (needsSpot(f, v, talking, dt)) {
     f.goal = pickSpot(v, talking) || f.goal || { x: v.x, z: v.z };
     Object.assign(f, { from: { x: v.x, z: v.z }, talking, lost: 0 });
   }
 
   const target = waypoint(f);
-  const away = !target || Math.hypot(v.x - f.x, v.z - f.z) > F.blinkDistance;
+  const away = !target || Math.hypot(v.x - f.x, v.z - f.z) > (lead ? ROBOT.guide.blinkDistance : F.blinkDistance);
   if (!f.placed) place(f, f.goal, v);
   f.presence = THREE.MathUtils.clamp(f.presence + ((away ? -1 : 1) * dt) / F.blinkSeconds, 0, 1);
   if (away) {

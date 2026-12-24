@@ -3,6 +3,8 @@
 import { MINIMAP_CONFIG as MAP } from '@/config/minimap.config';
 import { MUSEUM } from '@/config/museum.config';
 import { ALL_EXHIBITS } from '@/data/exhibitRegistry';
+import { useText } from '@/hooks/useText';
+import { useGuideStore } from '@/store/useGuideStore';
 import { robotPose } from '@/lib/robot/robotPose';
 import { usePoseMarker } from '@/ui/HUD/MiniMap/usePoseMarker';
 import { MapPin } from '@/ui/HUD/MiniMap/MapPin';
@@ -22,11 +24,13 @@ const ARROW = `M0 ${-s * 0.6} L${s * 0.42} ${s * 0.45} L0 ${s * 0.2} L${-s * 0.4
  * pins interactive (full map overlay); without it the plan is decorative.
  */
 export function MapPlan({ variant = 'corner', onPick, onHover, hoveredId }) {
+  const { map } = useText();
   const markerRef = usePoseMarker(true);
   const robotRef = usePoseMarker(true, robotPose);
+  const way = useGuideStore((g) => g.way);
   const pinRadius = MAP.pinRadius[variant];
   return (
-    <svg className={styles.plan} viewBox={MAP.viewBox.join(' ')} role={onPick ? 'group' : 'img'} aria-label="Museum floor plan">
+    <svg className={styles.plan} viewBox={MAP.viewBox.join(' ')} role={onPick ? 'group' : 'img'} aria-label={map.plan}>
       {ZONES.map(([id, z]) => (
         <rect
           key={id}
@@ -40,10 +44,11 @@ export function MapPlan({ variant = 'corner', onPick, onHover, hoveredId }) {
         />
       ))}
       {MAP.labels.map((l) => (
-        <text key={l.text} x={l.x} y={l.z} className={styles.roomLabel} fill={MAP.colors.label} textAnchor="middle">
-          {l.text}
+        <text key={l.zone} x={l.x} y={l.z} className={styles.roomLabel} fill={MAP.colors.label} textAnchor="middle">
+          {map.labels[l.zone]}
         </text>
       ))}
+      {way && <polyline points={way.map((p) => `${p.x},${p.z}`).join(' ')} fill="none" stroke={MAP.colors.robot} strokeWidth={MAP.wayStroke} strokeDasharray={MAP.wayDash} strokeLinecap="round" />}
       {ALL_EXHIBITS.map((e) => (
         <MapPin
           key={e.id}

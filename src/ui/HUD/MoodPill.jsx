@@ -1,6 +1,6 @@
 'use client';
 
-import { MOOD_CONFIG } from '@/config/mood.config';
+import { useText } from '@/hooks/useText';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
 import styles from './MoodPill.module.css';
@@ -24,15 +24,16 @@ const ICONS = {
 
 /** HUD pill showing the active time-of-day atmosphere; click or L to cycle. */
 export function MoodPill() {
+  const t = useText();
   const mood = useMoodStore((s) => s.mood);
   const cycleMood = useMoodStore((s) => s.cycleMood);
   const phase = useGameStore((s) => s.phase);
   const isClassicView = useGameStore((s) => s.isClassicView);
   if (phase === 'start' || isClassicView) return null;
-  const label = MOOD_CONFIG.moods[mood].label;
+  const label = t.mood[mood];
 
   return (
-    <button type="button" className={styles.pill} onClick={cycleMood} aria-label={`Atmosphere: ${label}. Change (L)`} title="Change atmosphere (L)">
+    <button type="button" className={styles.pill} onClick={cycleMood} aria-label={`${label}. ${t.mood.change}`} title={t.mood.change}>
       <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {ICONS[mood]}
       </svg>

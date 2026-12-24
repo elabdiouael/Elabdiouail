@@ -5,11 +5,13 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { useKeyboardControls } from '@/hooks/useKeyboardControls';
+import { guidePose } from '@/lib/robot/guidePose';
 import { touchMove } from '@/lib/touchInput';
 import { readViewPreset } from '@/lib/viewPreset';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
 import { createVisitorBody } from '@/scene/physics/visitorBody';
 import { useGameStore } from '@/store/useGameStore';
+import { useGuideStore } from '@/store/useGuideStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 
 const WORLD_FORWARD = new THREE.Vector3(0, 0, -1);
@@ -65,14 +67,20 @@ export function Player({ bodyRef }) {
     moveDir.addScaledVector(forward, moveZ);
     moveDir.addScaledVector(right, moveX);
 
-    const hasInput = moveDir.lengthSq() > 0;
+    const { pull } = guidePose;
+    const steers = moveDir.lengthSq() > 0;
+    // Hand in hand with the robot, until the visitor takes a step of their own.
+    if (steers && pull) useGuideStore.getState().setHand(false);
+    const led = pull && !steers ? pull.speed : 0;
+    if (led) moveDir.set(pull.x - camera.position.x, 0, pull.z - camera.position.z);
+    const hasInput = steers || led > 0;
     // Keys are all or nothing; the joystick walks as slowly as it is pushed.
-    if (moveDir.lengthSq() > 1) moveDir.normalize();
+    if (led || moveDir.lengthSq() > 1) moveDir.normalize();
 
     const crouched = stance === 'crouch';
-    const targetSpeed = (input.sprint || touchMove.sprint) && !crouched
+    const targetSpeed = led || ((input.sprint || touchMove.sprint) && !crouched
       ? PLAYER_CONFIG.sprintSpeed
-      : PLAYER_CONFIG.walkSpeed * (crouched ? VISITOR_CONFIG.crouchSpeedScale : 1);
+      : PLAYER_CONFIG.walkSpeed * (crouched ? VISITOR_CONFIG.crouchSpeedScale : 1));
 
     const targetX = moveDir.x * targetSpeed;
     const targetZ = moveDir.z * targetSpeed;

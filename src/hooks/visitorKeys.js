@@ -1,6 +1,9 @@
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
+import { ROBOT } from '@/config/robot.config';
 import { VISITOR_CONFIG } from '@/config/visitor.config';
+import { endGuide, jumpAhead, leadOn, toggleHand } from '@/lib/robot/lead';
 import { CINEMA_PROJECTS, getSeat } from '@/scene/interactions/seatRegistry';
+import { useGuideStore } from '@/store/useGuideStore';
 import { useVisitorStore } from '@/store/useVisitorStore';
 
 const has = (list, code) => Array.isArray(list) && list.includes(code);
@@ -15,6 +18,18 @@ export function sitOnGazedSeat() {
   return true;
 }
 
+/** While Zelli leads: hold its hand (H), skip the walk (J), next stop (G), walk alone (X). */
+function handleGuideKey(code) {
+  const { stage } = useGuideStore.getState();
+  const k = ROBOT.guide.keys;
+  if (!stage) return false;
+  if (has(k.stop, code)) return endGuide(), true;
+  if (stage === 'there' && has(k.next, code)) return leadOn(), true;
+  if (stage === 'lead' && has(k.hand, code)) return toggleHand(), true;
+  if (stage === 'lead' && has(k.jump, code)) return jumpAhead(), true;
+  return false;
+}
+
 /**
  * Visitor keys while exploring: sit / stand (E, Space, WASD), crouch (C),
  * avatar (V), and cinema-seat controls (←/→ switch film, Enter watch).
@@ -24,6 +39,7 @@ export function handleVisitorKey(code, store) {
   const visitor = useVisitorStore.getState();
   const k = VISITOR_CONFIG.keys;
   const move = INTERACTION_CONFIG.keys;
+  if (handleGuideKey(code)) return 'consume';
 
   if (visitor.seatId) {
     const seat = getSeat(visitor.seatId);

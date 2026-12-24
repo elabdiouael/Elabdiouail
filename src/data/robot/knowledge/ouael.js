@@ -31,7 +31,7 @@ export const OUAEL = [
   },
   {
     id: 'career', action: 'visit:tl-kyntus', next: ['education', 'currentJob', 'cv'],
-    words: ['career', 'experience*', 'background', 'journey', 'parcours', 'where did he work', 'worked before', 'work history', 'ou a t il travaille', 'fin khdem', 'fin kan khdam', 'tajriba', 'l parcours', 'مسار', 'خبره', 'تجربه', 'اين عمل'],
+    words: ['career', 'injaz*', 'achievement*', 'accomplishment*', 'ce qu il a accompli', 'experience*', 'background', 'journey', 'parcours', 'where did he work', 'worked before', 'work history', 'ou a t il travaille', 'fin khdem', 'fin kan khdam', 'tajriba', 'l parcours', 'مسار', 'خبره', 'تجربه', 'اين عمل'],
     ask: { en: 'Where has he worked?', fr: 'Quel est son parcours ?', ary: 'Fin khdem 9bel?', ar: 'أين عمل من قبل؟' },
     say: {
       en: 'Today: {current}. Before that: {past}. The whole journey hangs on the long wall of the career wing, one plaque per step.',

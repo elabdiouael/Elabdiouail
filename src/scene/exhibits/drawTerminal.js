@@ -1,17 +1,17 @@
 import { font } from '@/scene/exhibits/canvasText';
 
 /** Visitor Terminal idle screen: museum map entries + "[E] open" hint. */
-export function drawTerminal(ctx, w, h, { rooms, accent }) {
+export function drawTerminal(ctx, w, h, { name, title, open, rooms, accent }) {
   ctx.fillStyle = '#0d1117';
   ctx.fillRect(0, 0, w, h);
   const pad = w * 0.06;
   ctx.textBaseline = 'top';
   ctx.fillStyle = accent;
   ctx.font = font(600, h * 0.055);
-  ctx.fillText('VISITOR TERMINAL', pad, pad);
+  ctx.fillText(name, pad, pad);
   ctx.fillStyle = '#eef2f7';
   ctx.font = font(700, h * 0.1);
-  ctx.fillText('Welcome to the Gallery', pad, pad + h * 0.1);
+  ctx.fillText(title, pad, pad + h * 0.1);
   const rowH = h * 0.1;
   rooms.forEach((r, i) => {
     const y = pad + h * 0.3 + i * rowH;
@@ -23,5 +23,5 @@ export function drawTerminal(ctx, w, h, { rooms, accent }) {
   });
   ctx.fillStyle = accent;
   ctx.font = font(600, h * 0.05);
-  ctx.fillText('Press E to open', pad, h - pad - h * 0.05);
+  ctx.fillText(open, pad, h - pad - h * 0.05);
 }

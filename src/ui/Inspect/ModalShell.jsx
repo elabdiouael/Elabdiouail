@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useText } from '@/hooks/useText';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './Modal.module.css';
@@ -12,6 +13,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input, video[controls], [tab
  * trapped, focus returns on close. Esc is handled by useKeyboardControls.
  */
 export function ModalShell({ labelId, eyebrow, title, accent, wide = false, children }) {
+  const { inspect } = useText();
   const dialogRef = useRef(null);
   const closeInspect = useGameStore((s) => s.closeInspect);
   const phaseBefore = useGameStore((s) => s.phaseBeforeInspect);
@@ -59,7 +61,7 @@ export function ModalShell({ labelId, eyebrow, title, accent, wide = false, chil
             {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
             <h2 id={labelId} className={styles.title}>{title}</h2>
           </div>
-          <button type="button" className={styles.close} onClick={close} aria-label="Close and return to the museum">
+          <button type="button" className={styles.close} onClick={close} aria-label={inspect.close}>
             <span aria-hidden="true">×</span>
             <kbd className={styles.kbd}>Esc</kbd>
           </button>

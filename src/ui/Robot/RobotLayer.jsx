@@ -1,24 +1,33 @@
 'use client';
 
 import { useGameStore } from '@/store/useGameStore';
+import { useRobotStore } from '@/store/useRobotStore';
+import { GuideBar } from './GuideBar';
 import { RobotBubble } from './RobotBubble';
 import { RobotPanel } from './RobotPanel';
 import { RobotPill } from './RobotPill';
 import { useJourney } from './useJourney';
 import { useRobotLines } from './useRobotLines';
+import { useRobotVoice } from './useRobotVoice';
+import { useWelcome } from './useWelcome';
+import { WelcomeBar } from './WelcomeBar';
 
 /** Everything the robot companion shows outside the canvas. */
 export function RobotLayer({ isTouch }) {
   const phase = useGameStore((s) => s.phase);
   const isClassicView = useGameStore((s) => s.isClassicView);
+  const welcoming = useRobotStore((s) => s.view === 'welcome');
+  useWelcome();
   useRobotLines(isTouch);
+  useRobotVoice();
   useJourney();
   if (isClassicView) return null;
-  if (phase === 'robot') return <RobotPanel />;
+  if (phase === 'robot') return welcoming ? <WelcomeBar /> : <RobotPanel />;
   if (phase !== 'explore' && phase !== 'tour') return null;
   return (
     <>
       <RobotBubble />
+      {phase === 'explore' && <GuideBar isTouch={isTouch} />}
       {/* On a phone its button sits next to the menu (TouchActions). */}
       {!isTouch && <RobotPill />}
     </>

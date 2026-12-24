@@ -15,9 +15,7 @@ export const DEVICE_CONFIG = {
   /** Below these the machine starts on Lite whatever its GPU says. */
   minMemoryGb: 4,
   minCores: 4,
-  /** Phones that run Ultra: an Apple GPU behind a screen like the iPhone 12's or larger (points, pixel ratio). */
-  ultraPhone: { gpu: /apple/i, shortSide: 390, pixelRatio: 3 },
-  /** Phones and tablets that run High. Every other one starts on Lite. */
+  /** Phones and tablets that run High, their best preset. Every other one starts on Lite. */
   strongTouchGpu: /apple|adreno.*\b(6[5-9]\d|[78]\d\d)\b|mali-g(7[7-9]|[6-9]\d\d)|immortalis|xclipse/i,
   /** Connections on which nothing is prefetched and full-size textures are never streamed. */
   slowConnections: ['slow-2g', '2g', '3g'],

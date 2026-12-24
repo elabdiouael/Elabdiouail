@@ -1,6 +1,7 @@
 import { PLAYER_CONFIG } from '@/config/player.config';
 import { getExhibitById } from '@/data/exhibitRegistry';
 import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
+import { openSpot } from '@/lib/robot/planWalk';
 
 /**
  * Pending teleport (Visitor Terminal rooms, 2D portfolio "Visit in 3D" deep
@@ -21,13 +22,14 @@ export function requestViewTeleport(name) {
 export function requestExhibitTeleport(exhibitId) {
   const exhibit = getExhibitById(exhibitId);
   if (!exhibit) return false;
-  const { position, target } = getExhibitViewpoint(exhibit);
+  const { position: eye, target } = getExhibitViewpoint(exhibit);
+  const position = openSpot(eye);
   const dx = position.x - target.x;
   const dz = position.z - target.z;
   pending = {
     pos: [position.x, PLAYER_CONFIG.standingBodyY, position.z],
     yaw: Math.atan2(dx, dz),
-    pitch: Math.atan2(target.y - position.y, Math.hypot(dx, dz)) * 0.5,
+    pitch: Math.atan2(target.y - eye.y, Math.hypot(dx, dz)) * 0.5,
   };
   return true;
 }

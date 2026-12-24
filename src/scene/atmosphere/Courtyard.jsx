@@ -8,6 +8,7 @@ import { CourtyardPlanting } from '@/scene/exterior/CourtyardPlanting';
 import { CourtyardEnclosure } from '@/scene/exterior/CourtyardEnclosure';
 import { CourtyardUplights } from '@/scene/exterior/CourtyardUplights';
 import { disposeCourtyardTextures } from '@/scene/exterior/courtyardTextures';
+import { Fountain } from '@/scene/exterior/fountain/Fountain';
 import { TreeCrowns } from '@/scene/exterior/TreeCrowns';
 import { ZenGround } from '@/scene/exterior/ZenGround';
 
@@ -23,6 +24,7 @@ export function Courtyard() {
       <BambooGrove />
       <CourtyardPlanting />
       <CourtyardUplights />
+      <Fountain />
       <Butterflies />
     </group>
   );

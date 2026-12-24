@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PLAYER_CONFIG } from '@/config/player.config';
+import { ROOM_LABELS } from '@/data/robot/places';
 import { getExhibitById } from '@/data/exhibitRegistry';
+import { useText } from '@/hooks/useText';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { requestExhibitTeleport, requestTeleport } from '@/lib/teleport';
 import { useGameStore } from '@/store/useGameStore';
+import { useLanguageStore } from '@/store/useLanguageStore';
 import { useMapStore } from '@/store/useMapStore';
 import { MapPlan } from '@/ui/HUD/MiniMap/MapPlan';
 import styles from '@/ui/HUD/MiniMap/MapOverlay.module.css';
 
-const ROOMS = Object.entries(PLAYER_CONFIG.teleports);
+const ROOMS = Object.keys(PLAYER_CONFIG.teleports);
 
 /** Leaves the map and walks on: resume explore and re-lock the cursor (same click gesture). */
 function travel() {
@@ -24,6 +27,8 @@ function travel() {
  * room jumps. Picking a pin teleports in front of that exhibit, facing it.
  */
 export function MapOverlay() {
+  const { map } = useText();
+  const language = useLanguageStore((s) => s.language);
   const open = useMapStore((s) => s.open);
   const phase = useGameStore((s) => s.phase);
   const [hovered, setHovered] = useState(null);
@@ -55,11 +60,11 @@ export function MapOverlay() {
       <div className={styles.sheet}>
         <header className={styles.sheetHead}>
           <div>
-            <span className={styles.eyebrow}>Wayfinding</span>
-            <h2 id="museum-map-title" className={styles.title}>Museum map</h2>
+            <span className={styles.eyebrow}>{map.eyebrow}</span>
+            <h2 id="museum-map-title" className={styles.title}>{map.title}</h2>
           </div>
           <button ref={closeRef} type="button" className={styles.close} onClick={() => useMapStore.getState().closeMap()}>
-            Close <kbd>N</kbd>
+            {map.close} <kbd>N</kbd>
           </button>
         </header>
         <div className={styles.overlayPlan}>
@@ -72,13 +77,13 @@ export function MapOverlay() {
               {focus.subtitle ? ` · ${focus.subtitle}` : ''}
             </>
           ) : (
-            'Pick a pin to stand in front of an exhibit, or jump to a room.'
+            map.help
           )}
         </p>
         <div className={styles.rooms}>
-          {ROOMS.map(([name, room]) => (
+          {ROOMS.map((name) => (
             <button key={name} type="button" className={styles.room} onClick={() => pickRoom(name)}>
-              {room.label}
+              {ROOM_LABELS[name][language]}
             </button>
           ))}
         </div>
