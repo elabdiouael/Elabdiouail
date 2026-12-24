@@ -45,19 +45,17 @@ export function WorkSection() {
 
   return (
     <section id="exhibits" ref={ref} className={ui.section} aria-labelledby="p2-work-title" onPointerLeave={() => setHovered(null)}>
-      <div className={ui.inner}>
+      <div className={ui.inner} data-flight>
         <header className={ui.head}>
           <div>
-            <span className={ui.index} data-fade>08 — All work</span>
-            <h2 id="p2-work-title" className={ui.title} data-split="words">Things I <em>shipped.</em></h2>
+            <h2 id="p2-work-title" className={ui.title} data-lay>Things I shipped</h2>
           </div>
-          <p className={styles.count} data-fade aria-hidden="true">({String(WORK.length).padStart(2, '0')})</p>
         </header>
-        <div className={styles.toolbar} data-fade>
+        <div className={styles.toolbar}>
           <SegmentedControl label="Filter by category" options={OPTIONS} value={category} onChange={changeCategory} />
           {skill && (
             <p className={styles.skill} role="status">
-              <span>Highlighting <strong>{skill}</strong> · {matches} match{matches === 1 ? '' : 'es'}</span>
+              <span>Highlighting <strong>{skill}</strong>, {matches} match{matches === 1 ? '' : 'es'}</span>
               <button type="button" className={ui.link} onClick={() => setSkillFilter(null)}>Clear</button>
             </p>
           )}

@@ -11,8 +11,8 @@
   background: color-mix(in srgb, var(--p2-surface) 70%, transparent);
   border: 1px solid var(--p2-line);
   border-radius: 26px;
+  corner-shape: bevel;
   box-shadow: var(--p2-shadow);
-  backdrop-filter: blur(22px) saturate(1.15);
   transform-style: preserve-3d;
   transition: border-color 400ms ease;
 }
@@ -22,7 +22,7 @@
 }
 
 .card[data-kind='Education'] {
-  --tone: var(--p2-red);
+  --tone: var(--p2-brass);
 }
 
 .card[data-kind='Current'] {
@@ -34,17 +34,16 @@
   right: -0.06em;
   bottom: -0.18em;
   font-size: clamp(6rem, 13vw, 12rem);
+  font-family: var(--font-tile);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.07em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--p2-line-strong);
+  color: var(--p2-line);
   pointer-events: none;
-  transition: -webkit-text-stroke-color 500ms ease, transform 900ms var(--ease-out-expo);
+  transition: color 500ms ease, transform 900ms var(--ease-out-expo);
 }
 
 .card:hover .year {
-  -webkit-text-stroke-color: var(--p2-brass);
+  color: color-mix(in srgb, var(--p2-brass) 40%, transparent);
   transform: translateY(-10px);
 }
 
@@ -53,10 +52,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-2);
 }
 
@@ -135,9 +131,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
   color: var(--p2-green);
 }
 

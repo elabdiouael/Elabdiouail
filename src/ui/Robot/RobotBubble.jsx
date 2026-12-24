@@ -4,30 +4,56 @@ import { useEffect, useRef } from 'react';
 import { ROBOT } from '@/config/robot.config';
 import { robotPose } from '@/lib/robot/robotPose';
 import { useRobotStore } from '@/store/useRobotStore';
+import { KhatamStar } from './KhatamStar';
+import { SpokenWords } from './SpokenWords';
+import { ZelligeFrame } from './ZelligeFrame';
 import styles from './RobotBubble.module.css';
 
-/** Speech bubble riding above the robot's fez; docks by its button when it is out of view. */
+const { margin, seconds, wordSeconds, tail } = ROBOT.bubble;
+
+/** Long lines stay long enough to be read. */
+const secondsFor = (text) => Math.max(seconds, 2 + text.split(' ').length * wordSeconds);
+
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+/** Above the fez; next to the face where the window ends too soon; by its button (docked) when Zelli is out of view. */
+function placeFor({ x, y, face, visible }, width, height) {
+  if (!visible) return 'docked';
+  if (y >= height + margin) return 'above';
+  const needed = face + width + margin;
+  if (window.innerWidth - x >= needed) return 'right';
+  return x >= needed ? 'left' : 'above';
+}
+
+/** Keeps the box with Zelli and inside the window, its stars rising from the head even at the edge. */
+function follow(el) {
+  const { screen } = robotPose;
+  const { offsetWidth: width, offsetHeight: height } = el;
+  const place = placeFor(screen, width, height);
+  el.dataset.place = place;
+  if (place === 'docked') {
+    el.style.transform = '';
+    return;
+  }
+  const beside = { left: screen.x - screen.face - width, right: screen.x + screen.face }[place];
+  const x = beside ?? clamp(screen.x - width / 2, margin, window.innerWidth - width - margin);
+  const y = Math.max(margin, screen.y - (place === 'above' ? height : 0));
+  el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  const reach = width / 2 - tail.inset;
+  el.style.setProperty('--tail', `${clamp(screen.x - x - width / 2, -reach, reach).toFixed(1)}px`);
+}
+
+/** What Zelli says while walking: a zellige plaque that goes where its head goes. */
 export function RobotBubble() {
   const bubble = useRobotStore((s) => s.bubble);
   const ref = useRef(null);
 
   useEffect(() => {
     if (!bubble) return undefined;
-    const timer = setTimeout(() => useRobotStore.getState().hush(), ROBOT.bubble.seconds * 1000);
+    const timer = setTimeout(() => useRobotStore.getState().hush(), secondsFor(bubble.text) * 1000);
     let raf = 0;
     const track = () => {
-      const el = ref.current;
-      if (el) {
-        const { screen } = robotPose;
-        const { margin } = ROBOT.bubble;
-        el.dataset.docked = String(!screen.visible);
-        if (screen.visible) {
-          const half = el.offsetWidth / 2 + margin;
-          const x = Math.min(window.innerWidth - half, Math.max(half, screen.x));
-          const y = Math.max(el.offsetHeight + margin, screen.y);
-          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
-        } else el.style.transform = '';
-      }
+      if (ref.current) follow(ref.current);
       raf = requestAnimationFrame(track);
     };
     raf = requestAnimationFrame(track);
@@ -41,7 +67,13 @@ export function RobotBubble() {
     <div className={styles.live} aria-live="polite">
       {bubble && (
         <div ref={ref} key={bubble.id} className={styles.anchor}>
-          <p className={styles.bubble}>{bubble.text}</p>
+          <div className={styles.box}>
+            <ZelligeFrame seconds={secondsFor(bubble.text)} />
+            <p className={styles.plaque} dir="auto"><SpokenWords text={bubble.text} /></p>
+          </div>
+          <div className={styles.tail}>
+            {tail.stars.map((size) => <KhatamStar key={size} size={size} />)}
+          </div>
         </div>
       )}
     </div>

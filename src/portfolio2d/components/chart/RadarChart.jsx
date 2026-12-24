@@ -62,7 +62,7 @@ export function RadarChart({ axes, accent, active, onActive }) {
           <g key={a.label} className={styles.vertex} data-on={on || undefined} onPointerEnter={() => onActive?.(a.label)} onPointerLeave={() => onActive?.(null)}>
             <circle cx={x} cy={y} r={on ? 7 : 4.5} />
             <text x={lx} y={ly} textAnchor={lx < C - 4 ? 'end' : lx > C + 4 ? 'start' : 'middle'} dominantBaseline="middle">
-              {a.label}{on ? ` · ${a.value}` : ''}
+              {a.label}{on ? `, ${a.value}` : ''}
             </text>
           </g>
         );

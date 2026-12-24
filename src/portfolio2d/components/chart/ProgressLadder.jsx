@@ -26,7 +26,7 @@ export function ProgressLadder({ overall, skills }) {
       <div className={styles.rail} style={{ '--level': overall / 100 }}>
         <span className={styles.fill} data-ladder-fill />
         <span className={styles.pin} data-ladder-pin style={{ left: `${overall}%` }}>
-          <span className={styles.pinLabel}>You are here · {overall}</span>
+          <span className={styles.pinLabel}>You are here, {overall}</span>
         </span>
       </div>
       <ol className={styles.tiers}>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { buildTileGeometries } from '@/portfolio2d/components/background/InteractiveBackground/tileGeometry';
+import { buildTileGeometries } from '@/portfolio2d/components/model3d/models/tileGeometry';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 
 const { explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;

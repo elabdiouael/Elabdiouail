@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { RangeControl } from '@/portfolio2d/components/model3d/controls/RangeControl';
-import { setStageTint } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import { DemoPanel } from '@/portfolio2d/components/demo/DemoPanel';
 import { useTicker } from '@/portfolio2d/components/demo/useTicker';
 import styles from '@/portfolio2d/components/demo/Demo.module.css';
@@ -63,7 +63,7 @@ export function EtlDemo({ title, note }) {
         <Stat label="Billed (MAD)" value={mad.format(valid * cfg.madPerRow * billed)} tone={billed >= 1 ? 'good' : ''} />
       </div>
       <div className={styles.row}>
-        <button type="button" className={styles.run} onClick={run} disabled={running} data-cursor="RUN">
+        <button type="button" className={styles.run} onClick={run} disabled={running} data-cursor="Run">
           {running ? 'Processing…' : done ? 'Run again' : 'Run the pipeline'}
         </button>
         {done && <span className={`${etl.done} ${styles.good}`} role="status">{fmt.format(job.rows)} rows billed in one pass.</span>}

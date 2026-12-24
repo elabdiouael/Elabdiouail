@@ -27,6 +27,8 @@
   /* Typography */
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --p2-bar: 76px;
+  --font-tile: var(--font-handjet), var(--font-geist-sans), sans-serif;
   --font-display: var(--font-instrument-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --text-xs: 0.72rem;
@@ -185,6 +187,7 @@ html.p2-cursor * {
 }
 
 /* Mood tokens animate smoothly when the atmosphere changes (2D portfolio). */
+@property --p2-lay { syntax: '<number>'; inherits: true; initial-value: 1; }
 @property --p2-bg { syntax: '<color>'; inherits: true; initial-value: #f4f1ea; }
 @property --p2-bg-deep { syntax: '<color>'; inherits: true; initial-value: #ebe5d8; }
 @property --p2-surface { syntax: '<color>'; inherits: true; initial-value: #fcfbf8; }

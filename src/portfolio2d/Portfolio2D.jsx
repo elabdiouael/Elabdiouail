@@ -29,19 +29,19 @@ import { LevelSection } from '@/portfolio2d/sections/LevelSection';
 import { JourneySection } from '@/portfolio2d/sections/JourneySection';
 import { ProjectCaseModal } from '@/portfolio2d/components/modal/ProjectCaseModal';
 import { WorkSection } from '@/portfolio2d/sections/WorkSection';
-import { useStageDriver } from '@/portfolio2d/components/background/InteractiveBackground/useStageDriver';
+import { useStageDriver } from '@/portfolio2d/components/voyage/useStageDriver';
 import { MuseumNotice } from '@/ui/Fallback/MuseumNotice';
 import styles from '@/portfolio2d/Portfolio2D.module.css';
 
-const InteractiveBackground = dynamic(() => import('@/portfolio2d/components/background/InteractiveBackground/InteractiveBackground'), { ssr: false });
+const VoyageStage = dynamic(() => import('@/portfolio2d/components/voyage/VoyageStage'), { ssr: false });
 
 /** Pointing at any door to the museum starts downloading it. */
-const prefetchOnHover = (event) => event.target.closest?.('[data-cursor="ENTER 3D"], [data-cursor="TELEPORT"]') && prefetchMuseum();
+const prefetchOnHover = (event) => event.target.closest?.('[data-cursor="Enter 3D"], [data-cursor="See in 3D"]') && prefetchMuseum();
 
 /**
- * The 2D portfolio as a film in chapters: a fixed GPU shard field that
- * rebuilds into one sculpture per chapter, a cinema HUD in the corners, live
- * demos for the flagship projects. Same data as the 3D museum, with deep
+ * The 2D portfolio as a voyage: behind the page a ship flies from world to
+ * world, one per chapter, as far as the visitor scrolls; one bar shows the
+ * route; the flagship projects can be tried live. Same data as the 3D museum, with deep
  * links into it.
  */
 export default function Portfolio2D({ hasWebGL, isTouch }) {
@@ -96,10 +96,10 @@ export default function Portfolio2D({ hasWebGL, isTouch }) {
   return (
     <PortfolioContext.Provider value={actions}>
       <div ref={rootRef} className={styles.root} onPointerOver={prefetchOnHover} onFocus={prefetchOnHover}>
-        {hasWebGL && <InteractiveBackground isTouch={isTouch} />}
+        {hasWebGL && <VoyageStage isTouch={isTouch} />}
         <SmoothScroll />
         <a href="#exhibits" className={styles.skip}>Skip to work</a>
-        <Hud />
+        <Hud rootRef={rootRef} />
         <main className={styles.main}>
           <HeroSection hasWebGL={hasWebGL} />
           {PROJECT_CHAPTERS.map((c) => <ProjectChapter key={c.id} chapter={c} hasWebGL={hasWebGL} />)}

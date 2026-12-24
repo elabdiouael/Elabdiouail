@@ -89,7 +89,7 @@ export function CommandPalette({ open, onClose, hasWebGL }) {
               </span>
             </li>
           ))}
-          {!results.length && <li className={styles.empty}>No match — try “cinema”, “night” or “cv”.</li>}
+          {!results.length && <li className={styles.empty}>No match. Try “cinema”, “night” or “cv”.</li>}
         </ul>
         <div className={styles.footer} aria-hidden="true">
           <span>↑ ↓ move</span><span>↵ run</span><span>esc close</span>

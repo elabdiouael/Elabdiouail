@@ -6,6 +6,17 @@
   background: var(--p2-bg);
 }
 
+/* The sky of each world, for a page without the voyage (no WebGL) and until its first frame. */
+.root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 80% at 82% 30%, color-mix(in srgb, var(--p2-brass) 26%, transparent), transparent 70%),
+    radial-gradient(90% 90% at 20% 100%, var(--p2-surface), transparent 75%);
+}
+
 .root[data-ready] {
   transition-property: --p2-bg, --p2-bg-deep, --p2-surface, --p2-glass, --p2-ink, --p2-ink-2, --p2-ink-3, --p2-line, --p2-line-strong, --p2-red, --p2-green, --p2-brass, --p2-glow, --p2-on-accent;
   transition-duration: 1200ms;
@@ -14,7 +25,7 @@
 
 .root ::selection {
   color: var(--p2-on-accent);
-  background: var(--p2-red);
+  background: var(--p2-brass);
 }
 
 .main {
@@ -28,7 +39,7 @@
   z-index: 120;
   padding: 10px 14px;
   color: var(--p2-on-accent);
-  background: var(--p2-red);
+  background: var(--p2-brass);
   border-radius: var(--radius-sm);
 }
 

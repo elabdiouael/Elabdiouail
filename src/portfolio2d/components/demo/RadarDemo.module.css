@@ -67,10 +67,7 @@
 
 .fix {
   justify-self: start;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-red);
   text-decoration: underline;
 }

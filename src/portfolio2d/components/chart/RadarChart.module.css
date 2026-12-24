@@ -18,11 +18,11 @@
 }
 
 .shape {
-  fill: color-mix(in srgb, var(--accent, var(--p2-red)) 22%, transparent);
-  stroke: var(--accent, var(--p2-red));
+  fill: color-mix(in srgb, var(--accent, var(--p2-brass)) 22%, transparent);
+  stroke: var(--accent, var(--p2-brass));
   stroke-width: 2.2;
   stroke-linejoin: round;
-  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--accent, var(--p2-red)) 35%, transparent));
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--accent, var(--p2-brass)) 35%, transparent));
 }
 
 .vertex {
@@ -31,15 +31,13 @@
 
 .vertex circle {
   fill: var(--p2-surface);
-  stroke: var(--accent, var(--p2-red));
+  stroke: var(--accent, var(--p2-brass));
   stroke-width: 2.5;
   transition: r 300ms var(--ease-out-expo);
 }
 
 .vertex text {
-  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
   fill: var(--p2-ink-2);
   transition: fill 200ms ease;
 }

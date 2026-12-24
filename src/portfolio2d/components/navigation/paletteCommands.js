@@ -6,7 +6,7 @@ import { PROJECTS, SKILLS_EXHIBIT, CV_HEADER_EXHIBIT } from '@/data/exhibitRegis
 import { WORK } from '@/data/projects2d';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
-import { setStageChaos } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageChaos } from '@/portfolio2d/components/voyage/stageState';
 
 const jump = (id) => scrollToTarget(`#${id}`);
 
@@ -22,7 +22,7 @@ export function buildCommands({ openCase, goTo3D, notify, hasWebGL }) {
     },
     { group: 'Actions', label: 'Download CV (PDF)', hint: 'CV studio', run: () => jump('contact') },
     { group: 'Actions', label: 'Toggle ambient sound', hint: 'M', run: () => useGameStore.getState().toggleSound() },
-    { group: 'Actions', label: "Press the button you shouldn't", hint: 'Explodes the shards', run: () => { setStageChaos(1); setTimeout(() => setStageChaos(0), 1700); } },
+    { group: 'Actions', label: "Press the button you shouldn't", hint: 'Breaks the planet apart', run: () => { setStageChaos(1); setTimeout(() => setStageChaos(0), 1700); } },
   ];
   if (hasWebGL) {
     const visits = [CV_HEADER_EXHIBIT, SKILLS_EXHIBIT, ...PROJECTS].map((e) => ({ group: 'Teleport into the 3D museum', label: e.title, run: () => goTo3D(e.id) }));

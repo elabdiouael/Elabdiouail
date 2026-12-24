@@ -8,10 +8,7 @@
 }
 
 .loading {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   white-space: nowrap;
   color: var(--p2-ink-2);
 }
@@ -24,6 +21,7 @@
   padding: 10px 14px;
   border: 1px solid var(--p2-line-strong);
   border-radius: 14px;
+  corner-shape: bevel;
   background: var(--p2-surface);
   box-shadow: var(--p2-shadow);
   color: var(--p2-ink);

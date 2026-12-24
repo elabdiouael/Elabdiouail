@@ -3,7 +3,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100svh;
-  padding: 110px 0 clamp(32px, 5vh, 64px);
+  padding: calc(var(--p2-bar) + 28px) 0 clamp(32px, 5vh, 64px);
   overflow: hidden;
 }
 
@@ -15,19 +15,6 @@
   gap: 24px;
   padding: 0 clamp(20px, 5vw, 80px);
   margin-bottom: clamp(24px, 4vh, 48px);
-}
-
-.title {
-  font-size: clamp(2.4rem, 6vw, 5.6rem);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
-}
-
-.title em {
-  font-family: ui-serif, Georgia, serif;
-  font-weight: 400;
-  color: var(--p2-brass);
 }
 
 .rail {

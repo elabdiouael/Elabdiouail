@@ -6,7 +6,7 @@ export function DemoPanel({ title, note, children, label }) {
     <section className={styles.panel} aria-label={label ?? title} data-no-shock>
       <div className={styles.top}>
         <h3 className={styles.title}>{title}</h3>
-        <span className={styles.tag}>Live · simulated</span>
+        <span className={styles.tag}>Live, simulated</span>
       </div>
       {note && <p className={styles.note}>{note}</p>}
       {children}

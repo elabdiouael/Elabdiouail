@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { setStageTint } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import { DemoPanel } from '@/portfolio2d/components/demo/DemoPanel';
 import { useTicker } from '@/portfolio2d/components/demo/useTicker';
 import { GEAR_BOXES, WorkerFigure } from '@/portfolio2d/components/demo/WorkerFigure';
@@ -51,7 +51,7 @@ export function VisionDemo({ title, note, active }) {
               </g>
             );
           })}
-          <text x="8" y="252" className={vd.hud}>CAM-03 · {running ? 'SCANNING' : 'LIVE'}</text>
+          <text x="8" y="252" className={vd.hud}>CAM-03, {running ? 'SCANNING' : 'LIVE'}</text>
         </svg>
         <div className={vd.side}>
           <fieldset className={vd.gear}>
@@ -62,17 +62,17 @@ export function VisionDemo({ title, note, active }) {
               </button>
             ))}
           </fieldset>
-          <button type="button" className={styles.run} onClick={scan} disabled={running} data-cursor="SCAN">
+          <button type="button" className={styles.run} onClick={scan} disabled={running} data-cursor="Scan">
             {running ? 'Running YOLOv8…' : 'Run the scan'}
           </button>
           <div className={styles.stat} role="status">
             <span className={styles.statLabel}>Verdict</span>
             <span className={`${styles.statValue} ${done ? (missing.length ? styles.bad : styles.good) : ''}`}>
-              {done ? (missing.length ? `Blocked · missing ${missing.join(', ')}` : 'Compliant · access granted') : running ? 'Analysing frame…' : 'Waiting for scan'}
+              {done ? (missing.length ? `Blocked, missing ${missing.join(', ')}` : 'Compliant, access granted') : running ? 'Analysing frame…' : 'Waiting for scan'}
             </span>
           </div>
           <div className={styles.stat}>
-            <span className={styles.statLabel}>OCR · badge</span>
+            <span className={styles.statLabel}>OCR, badge</span>
             <span className={`${styles.statValue} ${done ? styles.good : ''}`}>{done ? `${cfg.badge} ✓ matched` : '—'}</span>
           </div>
         </div>

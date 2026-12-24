@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 15:41 · 34 files · ~14,405 tokens_
+_llm_extractor v3.0 · 2026-12-24 16:39 · 35 files · ~13,535 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 328, jsx 252, css 87, md 6, py 5, json 4, yaml 3
+**Files:** js 345, jsx 255, css 88, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -34,14 +34,13 @@ Elabdiouail/
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
-      robot.config.js
-      scene.config.js
       server.config.js
       site.config.js
       touch.config.js
       visitor.config.js
+      voyage.config.js
       zellige.config.js
-      … +19 files omitted
+      … +21 files omitted
     data/
       robot/
         knowledge/
@@ -71,8 +70,7 @@ Elabdiouail/
       … +27 files omitted
     portfolio2d/
       components/
-        animation/ (8 files omitted)
-        background/ (13 files omitted)
+        animation/ (6 files omitted)
         brand/ (6 files omitted)
         button/ (5 files omitted)
         card/ (6 files omitted)
@@ -81,7 +79,7 @@ Elabdiouail/
         faq/ (2 files omitted)
         feedback/ (4 files omitted)
         form/ (2 files omitted)
-        hud/ (6 files omitted)
+        hud/ (5 files omitted)
         modal/ (2 files omitted)
         model3d/
           controls/
@@ -94,6 +92,7 @@ Elabdiouail/
             EngineeringCore.jsx [sig]
             GlbModel.jsx [sig]
             ZelligeMedallion.jsx [sig]
+            tileGeometry.js [sig]
           LabCanvas.jsx [sig]
           ModelLab.jsx [sig]
           useLabMaterial.js [sig]
@@ -102,7 +101,12 @@ Elabdiouail/
         navigation/ (3 files omitted)
         preview/ (4 files omitted)
         table/ (2 files omitted)
-      hooks/ (8 files omitted)
+        voyage/
+          surfaces/
+            index.js
+            … +11 files omitted
+          … +18 files omitted
+      hooks/ (9 files omitted)
       motion/ (3 files omitted)
       sections/ (16 files omitted)
       utils/ (1 files omitted)
@@ -154,7 +158,7 @@ Elabdiouail/
       Robot/
         ServiceDrawing.jsx [sig]
         ServicePicker.jsx [sig]
-        … +41 files omitted
+        … +45 files omitted
       StartScreen/ (7 files omitted)
       Touch/ (12 files omitted)
       MuseumStage.jsx [omitted]
@@ -211,7 +215,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
-**2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
+**2D portfolio:** a voyage. Behind the page a ship flies from world to world, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night); each world gives the page its colours. Worlds are set in `src/config/voyage.config.js`.
 
 ## Rendering & performance design
 
@@ -264,7 +268,7 @@ npm run build
 
 ### src/app/layout.jsx
 ```jsx
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Geist, Geist_Mono, Handjet, Instrument_Serif } from 'next/font/google';
 import { OG_CONFIG } from '@/config/og.config';
 import { SITE_URL, publicUrl } from '@/config/site.config';
 import { shareCardAlt } from '@/lib/shareCard';
@@ -289,6 +293,14 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   display: 'swap',
+});
+
+const handjet = Handjet({
+  variable: '--font-handjet',
+  subsets: ['latin'],
+  axes: ['ELGR', 'ELSH'],
+  display: 'swap',
+  preload: false,
 });
 
 const shareImages = [{ url: publicUrl('/og.png'), ...OG_CONFIG.size, alt: shareCardAlt }];
@@ -339,7 +351,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${handjet.variable}`}>
       <body>{children}</body>
     </html>
   );
@@ -393,281 +405,6 @@ const SPOKEN = { en: 'English', fr: 'French', ary: 'Moroccan Darija in Latin let
 function toTurns(messages, place, language) { … }
 
 export async function POST(request) { … }
-```
-
-### src/config/robot.config.js
-```js
-export const ROBOT = {
-  id: 'robot',
-  keys: { talk: ['KeyR'] },
-  layer: 1,
-  scale: 1.12,
-
-  hover: { height: 0.42, bob: 0.018, bobSpeed: 1.7, talkLift: 0.16, liftLambda: 4, overFurniture: 0.12 },
-
-  follow: {
-    clearance: 0.3,
-    spots: [[-0.42, 2.5], [0.42, 2.5], [-0.5, 1.9], [0.5, 1.9], [-0.7, 1.45], [0.7, 1.45], [1.45, 1.4], [-1.45, 1.4], [2.3, 1.3], [-2.3, 1.3], [3.14, 1.4]],
-    talkSpots: [[0, 1.55], [0.4, 1.55], [-0.4, 1.55], [0, 1.2], [0.8, 1.4], [-0.8, 1.4], [1.3, 1.3], [-1.3, 1.3]],
-    leash: 0.7,
-    lostSeconds: 2.6,
-    lostAngle: 1.05,
-    personalSpace: 0.8,
-    maxSpeed: 7.2,
-    gain: 2.8,
-    accelLambda: 5.5,
-    turnLambda: 6,
-    travelSpeed: 1.6,
-    trailStep: 0.35,
-    jump: 2.5,
-    trailLength: 80,
-    maxStep: 0.04,
-    maxFrame: 0.35,
-    blinkDistance: 7.5,
-    blinkSeconds: 0.28,
-  },
-
-  guide: {
-    keys: { hand: ['KeyH'], jump: ['KeyJ'], next: ['KeyG'], stop: ['KeyX'] },
-    clearance: 0.46,
-    cell: 0.2,
-    ahead: 2.6,
-    speed: 4.6,
-    arrive: 1.1,
-    stand: { shares: [0.66, 0.5, 0.3, 0], angle: 0.68, side: [0.95, 1.25] },
-    glanceSeconds: 2.2,
-    nudgeAfter: 3.5,
-    nudgeEvery: 9,
-    stray: 2.2,
-    strayFor: 1.2,
-    blinkDistance: 14,
-    hand: { speed: 2.5, aim: 1.1, slowFrom: 1.6, turnLambda: 1.9, faceLambda: 2.4, lookFreeSeconds: 1.6, stuckSeconds: 3 },
-    obeyMs: 2300,
-    trail: { every: 0.62, reach: 7.5, max: 14, size: 0.1, lift: 0.014, growSeconds: 0.45, colors: ['#c79a58', '#047857'], pulse: 0.16 },
-  },
-
-  lean: { perSpeed: 0.055, max: 0.3, bank: 0.12, lambda: 6 },
-  head: { yawMax: 0.95, pitchMax: 0.55, lambda: 7, glanceEvery: [4, 9], glanceSeconds: 1.1, glanceYaw: 0.6 },
-  blink: { every: [2.2, 5.5], seconds: 0.14 },
-  tassel: { stiffness: 46, damping: 4.2, drive: 0.5, max: 0.9 },
-
-  hands: {
-    lambda: 9,
-    rest: [0.29, 0.2, 0.05],
-    raised: [0.36, 0.62, 0.08],
-    chin: [0.1, 0.5, 0.25],
-    open: [0.33, 0.3, 0.17],
-    offer: [0.135, 0.34, 0.36],
-    throwing: [0.2, 0.72, 0.3],
-    beckon: [0.27, 0.52, 0.32],
-    beckonSpeed: 6.5,
-    show: [0.42, 0.5, 0.16],
-    sway: 0.018,
-    waveAngle: 0.45,
-    waveSpeed: 9,
-  },
-
-  paper: { size: [0.21, 0.297], position: [0, 0.4, 0.37], tilt: -0.35, canvas: [420, 594], flightSeconds: 1.9, flightRise: 1.5, flightReach: 3.2 },
-
-  body: {
-    head: { y: 0.71, radius: 0.185, scale: [1.12, 0.94, 1] },
-    visor: { phi: 1.95, theta: 1.02, center: 1.62, proud: 1.018 },
-    fez: { top: 0.08, bottom: 0.106, height: 0.108, y: 0.196, tilt: 0.13, tasselTurn: -0.75, tasselLean: 0.27 },
-    profile: [[0.0, 0.0], [0.1, 0.006], [0.168, 0.06], [0.2, 0.15], [0.205, 0.235], [0.186, 0.33], [0.142, 0.41], [0.088, 0.455], [0.07, 0.48]],
-    collar: { radius: 0.09, tube: 0.011, y: 0.458 },
-    band: { y: [0.165, 0.25], proud: 0.004, canvas: [1536, 128], tiles: 12 },
-    star: { radius: 0.036, y: 0.335, z: 0.183, depth: 0.008, tilt: -0.3 },
-  },
-
-  colors: {
-    ceramic: '#f1ebdf',
-    brass: '#c79a58',
-    felt: '#6e101c',
-    tassel: '#b98a45',
-    visor: '#06080c',
-    eyes: '#8cf0c6',
-    glow: '#0f9d74',
-    zellige: ['#1e3a8a', '#047857', '#c79a58', '#f1ebdf'],
-    paper: '#faf5e8',
-    ink: '#1e3a8a',
-  },
-  light: {
-    offset: [0.7, 1.5, 1.1],
-    color: '#fff1dc',
-    intensity: 2.6,
-    zones: { wingB: 0.5, auditorium: 0.3 },
-    lambda: 2.5,
-    eyes: 1.6,
-    glow: 1,
-  },
-  shadow: { radius: 0.34, opacity: 0.5, glowOpacity: 0.28, y: 0.016, textureSize: 128 },
-
-  gaze: { lambda: 3.4, panelYaw: 0.27, sheetPitch: -0.14, headAim: 0.92, welcomePitch: -0.17 },
-  welcome: { delayMs: 1500, wordMs: 70 },
-
-  bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
-  talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
-  voice: {
-    pitch: 1.35,
-    rate: { en: 1, fr: 1.02, ary: 0.96, ar: 0.95 },
-    maxCharacters: 260,
-    babble: { gain: 0.045, base: 300, spread: 190, syllableSeconds: 0.085, maxSyllables: 34 },
-  },
-  sound: { gain: 0.05, notes: [523.25, 659.25, 783.99, 1046.5], noteSeconds: 0.085 },
-
-  api: {
-    ask: '/api/robot',
-    send: '/api/contact',
-    timeoutMs: 28000,
-    maxTurns: 12,
-    maxQuestion: 600,
-  },
-  letter: { nameMax: 80, emailMax: 160, messageMax: 3000 },
-};
-```
-
-### src/config/scene.config.js
-```js
-export const SCENE_CONFIG = {
-  cameraFov: 52,
-  cameraNear: 0.08,
-  cameraFar: 260,
-
-  textureSharpness: -0.4,
-
-  fog: { color: '#efe2cf', density: 0.006 },
-
-  albedoCap: '#e2e0da',
-
-  colors: {
-    plaster: '#e4ded3',
-    concrete: '#cbbfab',
-    charcoal: '#2c2d31',
-    floorStone: '#d3c5ab',
-    parquet: '#a88058',
-    oak: '#b98352',
-    leather: '#3b2b21',
-    steel: '#1d1f23',
-    frame: '#8a7458',
-    reveal: '#0c0b0a',
-    ceiling: '#e2ddd4',
-    ceilingDark: '#1d1d20',
-    accentBlue: '#1E3A8A',
-    accentEmerald: '#047857',
-    trunk: '#5b4b3d',
-  },
-
-  anisotropy: { color: 8, detail: 3, lightmap: 2 },
-
-  renderOrder: { depth: -10, shell: 10 },
-
-  materials: {
-    floor: { tile: 3.2, roughness: 0.3, roughnessRange: [0.16, 0.3], jointRoughness: 0.8, normalScale: 0.12, envMapIntensity: 0.95, joint: [1.2, 1.2], jointWidth: 0.0025, jointDarken: 0.72, tileVariation: 0.035 },
-    parquet: { tile: 2.4, roughness: 0.62, normalScale: 0.55 },
-    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12, aoMapIntensity: 0.12 },
-    concrete: { tile: 3.2, roughness: 0.86, normalScale: 0.5 },
-    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, aoMapIntensity: 0.45, envMapIntensity: 0.4 },
-    carpet: { tile: 0.42, useAlbedo: false, roughness: 1, normalScale: 1.5, envMapIntensity: 0.15 },
-    acoustic: { tile: 0.7, roughness: 1, normalScale: 0.8, envMapIntensity: 0.15 },
-    velvet: { tile: 0.6, roughness: 0.85, normalScale: 0.6, sheen: 0.6, sheenRoughness: 0.4, envMapIntensity: 0.2 },
-    timber: { tile: 1.4, roughness: 0.5, normalScale: 0.4, envMapIntensity: 0.5 },
-    oak: { tile: 1.4, roughness: 0.58, normalScale: 0.5, toneRange: [0.84, 1.06] },
-    felt: { color: '#1c1a18', roughness: 1 },
-    leather: { tile: 0.9, roughness: 0.62, normalScale: 0.7 },
-    steel: { metalness: 0.85, roughness: 0.34 },
-    frame: { metalness: 0.75, roughness: 0.32 },
-    ceiling: { envMapIntensity: 0.18, normalScale: 0.08, bounce: '#f4ecdf', bounceIntensity: 0.14, bounceDark: '#1c1814' },
-    glass: {
-      color: '#eef5fb',
-      transparent: true,
-      opacity: 0.07,
-      roughness: 0.03,
-      metalness: 0,
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      envMapIntensity: 1.0,
-      depthWrite: false,
-    },
-  },
-
-  station: {
-    centerY: 1.75,
-    bezel: 0.03,
-    depth: 0.045,
-    wallGap: 0.03,
-    bezelColor: '#1a1c20',
-    bezelMetalness: 0.75,
-    bezelRoughness: 0.32,
-    screenEmissive: 1.55,
-    coverGlassOpacity: 0.07,
-    coverGlassRoughness: 0.08,
-    plaque: { w: 0.42, h: 0.3, y: 1.32, gap: 0.18, tilt: 0.12, depth: 0.018 },
-    slats: { w: 3.4, h: 3.24, slat: 0.045, gap: 0.035, depth: 0.04, standoff: 0.015 },
-    canvas: { width: 1280, height: 720, anisotropy: 8 },
-  },
-
-  cvHeader: {
-    w: 5.4, h: 1.95, centerY: 2.15, standoff: 0.09, pinRadius: 0.011, canvasWidth: 2368,
-    panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#9a7656', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
-    cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
-  },
-  timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
-  dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
-  skills: {
-    position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#cdbd9f',
-    displayDepth: 0.44,
-    vitrine: {
-      z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
-      frameColor: '#6a5236', glassOpacity: 0.12,
-      artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
-      uplightColor: '#ffc98e', spinSpeed: 0.25,
-    },
-  },
-  reception: {
-    position: [0, 0, 3.3], w: 2.6, d: 0.85, h: 1.06, canvasWidth: 1800,
-    terminal: { offset: [0.72, -0.05], size: [0.46, 0.3], tilt: 0.2, standHeight: 0.07, emissive: 1.25, canvas: [920, 600] },
-    props: [
-      ['deskLamp', -1.0, -0.12, 0.48, 0.6],
-      ['books', -0.45, -0.18, 0.12, 0.2],
-      ['woodenBowl', 0.2, -0.2, 0.08, 0],
-    ],
-  },
-
-  contactShadow: { opacity: 0.42, y: 0.003, textureSize: 128 },
-
-  grounding: {
-    toeHeight: 0.08,
-    toeInset: 0.07,
-    toeColor: '#1f1c19',
-    ledColor: '#ffc98e',
-    ledIntensity: 2.6,
-    capHeight: 0.04,
-    capOverhang: 0.015,
-    capBevel: 0.008,
-    floorGlow: { opacity: 0.42, spread: 0.55, color: '#ffc58a', textureSize: 128 },
-  },
-
-  postprocessing: {
-    samples: 4,
-    aoRadius: 0.45,
-    aoMaxReach: 0.14,
-    aoIntensity: 1.5,
-    aoBias: 0.06,
-    brightestLight: 4000,
-    bloomThreshold: 1.15,
-    bloomSmoothing: 0.08,
-    bloomIntensity: 0.26,
-    bloomRadius: 0.6,
-    bloomLevels: 5,
-    contrast: 0.3,
-    saturation: 1.08,
-    whiteBalance: [0.965, 1.0, 1.05],
-    grain: 0.014,
-    enlargeSharpen: 0.35,
-    vignetteOffset: 0.32,
-    vignetteDarkness: 0.42,
-  },
-};
 ```
 
 ### src/config/server.config.js
@@ -781,6 +518,81 @@ export const VISITOR_CONFIG = {
     cinemaPrev: ['ArrowLeft'],
     cinemaNext: ['ArrowRight'],
     cinemaWatch: ['Enter'],
+  },
+};
+```
+
+### src/config/voyage.config.js
+```js
+export const VOYAGE = {
+  leg: 90,
+  landing: 5.5,
+  approach: 150,
+  clearance: 1.35,
+
+  camera: { follow: 3.4, fov: 40, near: 0.1, far: 400, parallax: 0.5, damp: 2.2, bank: 0.05, warpFov: 16, warpAt: 90, shake: 0.16 },
+
+  stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
+
+  tiles: { count: 420, countTouch: 180, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+
+  touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
+  chaosDamp: 3.4,
+
+  budget: { dpr: [1.5, 1.25, 1, 0.8, 0.6], startTouch: 1, slowMs: 21, frames: 40 },
+
+  worlds: {
+    atrium: {
+      sky: ['#070c26', '#1c2f86', '#f2b765'], accent: '#ffc46b', sun: [-0.62, 0.62, 0.48],
+      bodies: [{ surface: 'zellige', cells: 1500, colors: ['#1d3fb0', '#0d8a5f', '#f0a93a', '#f2ede0'], place: [9.8, -3.2, -17, 8.6], portrait: [1.6, 4.9, -17, 4.3], spin: 0.028, air: ['#8fb0ff', 1], ring: [1.22, 1.5], tilt: [0.42, 0, -0.32] }],
+    },
+    kyntus: {
+      sky: ['#03181f', '#0c5560', '#ffcf6b'], accent: '#ffd27a', sun: [0.7, 0.5, 0.3],
+      bodies: [{ surface: 'ledger', colors: ['#06323a', '#ffd27a', '#39d6a4', '#ff5d5d'], place: [3.6, 3.4, -19, 5.4], portrait: [0.6, 4.7, -17, 3.6], spin: 0.02, air: ['#5fe0d0', 0.8], ring: [1.3, 1.9], tilt: [0.2, 0, 0.5] }],
+    },
+    kqualite: {
+      sky: ['#190c22', '#63264a', '#ffa066'], accent: '#ffab73', sun: [-0.7, 0.4, 0.5],
+      bodies: [{ surface: 'bands', colors: ['#7c2c46', '#e8875a', '#ffd9a0', '#401a3a'], place: [3.8, 3.6, -20, 4.6], portrait: [0.2, 4.8, -18, 2.9], spin: 0.05, air: ['#ffb38a', 0.8], ring: [1.45, 2.15], dial: true, tilt: [0.36, 0, -0.42] }],
+    },
+    diagblood: {
+      sky: ['#17040e', '#671026', '#ff8f7d'], accent: '#ff8f84', sun: [0.55, 0.6, 0.5],
+      bodies: [{ surface: 'blood', colors: ['#5a0616', '#c5122e', '#ff6a5e', '#ffd8cf'], place: [3.4, 3.4, -19, 5.2], portrait: [0.4, 4.8, -17, 3.6], spin: 0.03, air: ['#ff5a5a', 1.1], ring: [1.2, 1.34], tilt: [0.1, 0, 0.2] }],
+    },
+    safevision: {
+      sky: ['#031a17', '#0f5e4c', '#cdf5c2'], accent: '#a5edbd', sun: [-0.5, 0.7, 0.6],
+      bodies: [{ surface: 'eye', colors: ['#dfe9e0', '#f2a63a', '#0a7a5a', '#06120f'], place: [3.6, 3.2, -19, 5], portrait: [0, 4.8, -17, 3.5], spin: 0, air: ['#9ff0c8', 0.9], ring: [1.25, 1.55], tilt: [1.35, 0, 0.2] }],
+    },
+    level: {
+      sky: ['#1c0a08', '#8a3514', '#ffc65a'], accent: '#ffc65a', sun: [0, 0, 1],
+      bodies: [{ surface: 'star', colors: ['#ffcf5c', '#ff8a2a', '#d8401c', '#fff3cf'], place: [9.6, 7, -22, 4], portrait: [1.6, 5.4, -18, 2.6], spin: 0.03, air: ['#ff9a3c', 2.6], ring: [1.35, 1.8], tilt: [0.5, 0, 0.35] }],
+    },
+    lab: {
+      sky: ['#0b1018', '#37475f', '#dbe5f5'], accent: '#d5e2f7', sun: [-0.85, 0.35, 0.25],
+      bodies: [{ surface: 'moon', colors: ['#8d97a8', '#c9d1dc', '#5c6678', '#f3f6fb'], place: [8.2, 4, -21, 4.8], portrait: [1.6, 5.2, -18, 2.8], spin: 0.02, air: ['#c8d6f0', 0.25], ring: [1.4, 1.9], tilt: [0.3, 0, 0.3] }],
+    },
+    timeline: {
+      sky: ['#170b26', '#7a2c55', '#ffb067'], accent: '#ffbc7d', sun: [0.75, 0.42, -0.1],
+      bodies: [
+        { surface: 'dunes', colors: ['#c8692e', '#f0a85a', '#6e2a35', '#ffe0ad'], place: [0, -21.5, -24, 19], portrait: [0, -14.4, -22, 12], spin: 0.012, air: ['#ffa066', 1.2] },
+        { surface: 'moon', colors: ['#b98ba0', '#f0d4cf', '#7a5068', '#ffffff'], place: [8.4, 5.6, -26, 1.2], portrait: [1.7, 6, -22, 0.7], spin: 0.05, air: ['#ffd0c0', 0.3] },
+      ],
+    },
+    exhibits: {
+      sky: ['#060f20', '#1e4480', '#9accff'], accent: '#a3d0ff', sun: [-0.6, 0.55, 0.5],
+      bodies: [{ surface: 'archive', colors: ['#10254a', '#3f78c9', '#e8b45a', '#eaf2ff'], place: [8.8, 3.4, -21, 6], portrait: [1.4, 5.2, -18, 3.2], spin: 0.03, air: ['#8dc0ff', 0.9], ring: [1.3, 1.42], tilt: [0.25, 0, 0.3] }],
+    },
+    doors: {
+      sky: ['#0b0a24', '#3a2c82', '#ff9aa0'], accent: '#ffb0b0', sun: [-0.4, 0.75, 0.5],
+      bodies: [
+        { surface: 'zellige', cells: 320, colors: ['#d63c43', '#8c1a28', '#ffb35a', '#ffe9dd'], place: [0.4, 4.6, -22, 1.6], portrait: [-1.9, 3.7, -19, 1.05], spin: 0.09, air: ['#ff8a8a', 0.8] },
+        { surface: 'zellige', cells: 320, colors: ['#149a68', '#0a5a46', '#f0c25a', '#e6f5e8'], place: [5.2, 4.9, -23, 1.6], portrait: [0.1, 4.6, -20, 0.95], spin: -0.08, air: ['#7df0c0', 0.8], ring: [1.35, 1.75], tilt: [0.4, 0, 0.3] },
+        { surface: 'zellige', cells: 320, colors: ['#f0a93a', '#a85a14', '#3c5fd0', '#fff2d6'], place: [9.6, 4.3, -22, 1.7], portrait: [1.95, 3.4, -19, 1.1], spin: 0.07, air: ['#ffd27a', 0.8] },
+      ],
+    },
+    contact: {
+      sky: ['#04122e', '#1c66bb', '#ffd9a0'], accent: '#ffd08a', sun: [0.42, 0.3, -0.72],
+      bodies: [{ surface: 'home', colors: ['#0b3f86', '#2f7d4c', '#c9a463', '#f4f8ff'], place: [0, -23.4, -24, 17.5], portrait: [0, -17.4, -22, 10.5], spin: 0.014, air: ['#7cc0ff', 1.8] }],
+    },
   },
 };
 ```
@@ -1096,7 +908,7 @@ export function GlbModel({ path, height, color, finish, wireframe, explode }) { 
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { buildTileGeometries } from '@/portfolio2d/components/background/InteractiveBackground/tileGeometry';
+import { buildTileGeometries } from '@/portfolio2d/components/model3d/models/tileGeometry';
 import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
 
 const { explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
@@ -1109,6 +921,35 @@ const RINGS = [
 ];
 
 export function ZelligeMedallion({ color, finish, wireframe, explode }) { … }
+```
+
+### src/portfolio2d/components/model3d/models/tileGeometry.js · signatures only
+```js
+import * as THREE from 'three';
+
+function starShape(points, inner) { … }
+
+function squareShape() { … }
+
+function extrude(shape, size, depth) { … }
+
+export function buildTileGeometries(size, depth) { … }
+```
+
+### src/portfolio2d/components/voyage/surfaces/index.js
+```js
+import { archive } from './archive';
+import { bands } from './bands';
+import { blood } from './blood';
+import { dunes } from './dunes';
+import { eye } from './eye';
+import { home } from './home';
+import { ledger } from './ledger';
+import { moon } from './moon';
+import { star } from './star';
+import { zellige } from './zellige';
+
+export const SURFACES = { archive, bands, blood, dunes, eye, home, ledger, moon, star, zellige };
 ```
 
 ### src/scene/Player/CameraController.jsx · signatures only
@@ -1234,5 +1075,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 651 files — see `[omitted]` in Structure
+- omitted (budget): 671 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

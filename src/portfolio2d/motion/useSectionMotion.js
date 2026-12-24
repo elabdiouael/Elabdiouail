@@ -1,47 +1,36 @@
 'use client';
 
 import { useLayoutEffect } from 'react';
+import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
-import { gsap, ScrollTrigger, SplitText } from '@/portfolio2d/motion/gsap';
+import { gsap, ScrollTrigger } from '@/portfolio2d/motion/gsap';
+
+const { arrival, chapterFlight: F } = PORTFOLIO2D_CONFIG;
+
+/** Lays the tiles a headline is written with: from bare points to full tiles (see .title). */
+export const layTiles = (el, vars) => gsap.fromTo(el, { '--p2-lay': 0 }, { '--p2-lay': 1, duration: arrival.laySeconds, ease: 'power2.inOut', ...vars });
 
 /**
- * Declarative scroll motion inside a section (scoped GSAP context, reverted
- * on unmount):
- *   data-split="chars|words|lines"  masked split-text rise when it enters
- *   data-fade                        fade + rise (data-fade="0.2" = delay)
- *   data-parallax="-0.25"            scrubbed vertical drift (fraction of its height)
- *   data-scale-in                    scales from 0.86 as it enters (scrubbed)
+ * Motion of a chapter (scoped GSAP context, reverted on unmount), tied to the flight behind it. Only opacity
+ * and scale move, so everything stays within reach of the keyboard and of screen readers:
+ *   data-flight        arrives from ahead and leaves past the visitor ("in", "out" = one way only)
+ *   data-lay           a headline laid tile by tile, once, when it arrives
  */
-export function useSectionMotion(ref, deps = []) {
+export function useSectionMotion(ref) {
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root || !motionAllowed()) return undefined;
     const ctx = gsap.context(() => {
-      root.querySelectorAll('[data-split]').forEach((el) => {
-        const type = el.dataset.split || 'words';
-        const types = { chars: 'chars,words', words: 'words,lines', lines: 'lines' };
-        const split = SplitText.create(el, { type: types[type], mask: type === 'chars' ? 'words' : 'lines' });
-        const targets = split[type];
-        gsap.from(targets, {
-          yPercent: 110,
-          rotate: type === 'chars' ? 6 : 2,
-          duration: 1.2,
-          stagger: type === 'chars' ? 0.018 : 0.04,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        });
-      });
-      root.querySelectorAll('[data-fade]').forEach((el) => {
-        gsap.from(el, { autoAlpha: 0, y: 48, duration: 1.3, delay: Number(el.dataset.fade) || 0, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-      });
-      root.querySelectorAll('[data-parallax]').forEach((el) => {
-        gsap.to(el, { yPercent: Number(el.dataset.parallax) * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
-      root.querySelectorAll('[data-scale-in]').forEach((el) => {
-        gsap.fromTo(el, { scale: 0.86, autoAlpha: 0.4 }, { scale: 1, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 45%', scrub: 0.8 } });
+      root.querySelectorAll('[data-lay]').forEach((el) => layTiles(el, { scrollTrigger: { trigger: el, start: 'top 80%', once: true } }));
+      root.querySelectorAll('[data-flight]').forEach((el) => {
+        const { flight } = el.dataset; // '' = both ways
+        const trigger = flight === 'in' ? el.parentElement : root;
+        if (flight !== 'out') gsap.fromTo(el, { scale: F.from, opacity: 0, transformOrigin: '50% 0%' }, { scale: 1, opacity: 1, ease: 'power1.out', scrollTrigger: { trigger, start: F.enter[0], end: F.enter[1], scrub: true } });
+        if (flight === 'in') return;
+        gsap.fromTo(el, { scale: 1, opacity: 1, transformOrigin: '50% 100%' }, { scale: F.to, opacity: 0, ease: 'power1.in', immediateRender: false, scrollTrigger: { trigger, start: F.leave[0], end: F.leave[1], scrub: true } });
       });
     }, root);
     ScrollTrigger.refresh();
     return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- callers pass explicit deps
-  }, deps);
+  }, [ref]);
 }

@@ -7,6 +7,7 @@ import { JourneyCard } from '@/portfolio2d/components/card/JourneyCard';
 import { usePortfolio } from '@/portfolio2d/context';
 import { motionAllowed } from '@/portfolio2d/hooks/useMotionPrefs';
 import { gsap } from '@/portfolio2d/motion/gsap';
+import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/JourneySection.module.css';
 
@@ -21,6 +22,7 @@ export function JourneySection() {
   const ref = useRef(null);
   const track = useRef(null);
   const { goTo3D } = usePortfolio();
+  useSectionMotion(ref);
 
   useLayoutEffect(() => {
     const root = ref.current;
@@ -45,10 +47,9 @@ export function JourneySection() {
 
   return (
     <section id="timeline" ref={ref} className={styles.journey} aria-labelledby="p2-journey-title">
-      <div className={styles.headRow}>
+      <div className={styles.headRow} data-flight="in">
         <div>
-          <span className={ui.index}>07 — Journey</span>
-          <h2 id="p2-journey-title" className={styles.title}>Career <em>&amp;</em> education</h2>
+          <h2 id="p2-journey-title" className={ui.title} data-lay>Career &amp; education</h2>
         </div>
         <span className={styles.rail} aria-hidden="true"><span className={styles.fill} /></span>
       </div>

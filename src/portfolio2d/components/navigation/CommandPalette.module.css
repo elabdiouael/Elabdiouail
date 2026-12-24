@@ -7,7 +7,6 @@
   align-items: start;
   padding-top: 12vh;
   background: color-mix(in srgb, var(--p2-bg-deep) 55%, transparent);
-  backdrop-filter: blur(6px);
   animation: fade 220ms ease;
 }
 
@@ -17,6 +16,7 @@
   background: var(--p2-surface);
   border: 1px solid var(--p2-line);
   border-radius: 18px;
+  corner-shape: bevel;
   box-shadow: var(--p2-shadow);
   animation: drop 380ms var(--ease-out-expo);
 }
@@ -42,10 +42,7 @@
 .group {
   display: block;
   padding: 12px 12px 4px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-3);
 }
 

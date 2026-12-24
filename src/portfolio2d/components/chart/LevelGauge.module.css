@@ -24,8 +24,8 @@
 }
 
 .fill {
-  stroke: var(--accent, var(--p2-red));
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent, var(--p2-red)) 45%, transparent));
+  stroke: var(--accent, var(--p2-brass));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent, var(--p2-brass)) 45%, transparent));
 }
 
 .value {
