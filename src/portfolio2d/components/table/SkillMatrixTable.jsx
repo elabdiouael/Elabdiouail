@@ -52,7 +52,7 @@ export function SkillMatrixTable({ rows, accentOf, onPick }) {
             {shown.map((r) => (
               <tr key={r.skill} style={{ '--accent': accentOf(r.pillar) }}>
                 <th scope="row">
-                  <button type="button" className={styles.skill} onClick={() => onPick(r.skill)} data-cursor="FILTER">{r.skill}</button>
+                  <button type="button" className={styles.skill} onClick={() => onPick(r.skill)} data-cursor="Filter">{r.skill}</button>
                 </th>
                 <td className={styles.wide}>{r.pillar}</td>
                 <td>

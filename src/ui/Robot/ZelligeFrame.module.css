@@ -1,0 +1,52 @@
+.frame {
+  /* `--rim` = the parent's border, when it draws the ground of the frame with one. */
+  position: absolute;
+  inset: calc(-1 * var(--rim, 0px));
+  width: calc(100% + 2 * var(--rim, 0px));
+  height: calc(100% + 2 * var(--rim, 0px));
+  pointer-events: none;
+}
+
+.star,
+.gold {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.star {
+  animation: lay 420ms var(--ease-out-expo) both;
+}
+
+.gold {
+  fill: #f0b63c;
+  animation: gild 380ms ease-out both;
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(135deg);
+  }
+}
+
+@keyframes gild {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+
+  .gold {
+    display: none;
+  }
+}

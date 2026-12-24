@@ -6,10 +6,9 @@
  */
 
 export const HERO = {
-  kicker: 'Software & systems engineer — Oujda, Morocco',
   lines: ['I build systems', 'that hold the weight', 'and interfaces', 'that feel alive.'],
-  lead: 'Three disciplines in one engineer: the architect who designs the data, the artisan who shapes the screen, the analyst who makes the machine see. Scroll — each chapter is a project you can actually touch.',
-  ctaWork: 'Enter the work',
+  lead: 'I’m Ouael El Abdi, a software and systems engineer in Oujda, Morocco. I design the data, shape the screen and teach the machine to see. Scroll to take off: every world is a project you can try with your own hands.',
+  ctaWork: 'Fly to the projects',
   ctaMuseum: 'Walk the 3D museum',
   ctaWrite: 'Write to me',
 };
@@ -24,7 +23,7 @@ export const PROJECT_CHAPTERS = [
     project: 'kyntus-nexus',
     demo: 'etl',
     hook: 'A hundred thousand rows before breakfast.',
-    story: 'Every month, telecom field production arrived as a pile of Excel and CSV exports. KyntusOS swallows them, validates every row, reconciles them against contracts and produces the billing — in one run.',
+    story: 'Every month, telecom field production arrived as a pile of Excel and CSV exports. KyntusOS swallows them, validates every row, reconciles them against contracts and produces the billing, all in one run.',
     panelTitle: 'Run the ETL',
     panelNote: 'Simulation of the real pipeline stages. Push the volume, dirty the data, press run.',
   },
@@ -33,9 +32,9 @@ export const PROJECT_CHAPTERS = [
     project: 'k-qualite',
     demo: 'quality',
     hook: 'Quality, turned into a number nobody can argue with.',
-    story: 'Contracts promise service levels. K-Qualité measures them, applies the penalty and bonus rules automatically and shows management where the money goes — no more spreadsheet debates.',
+    story: 'Contracts promise service levels. K-Qualité measures them, applies the penalty and bonus rules automatically and shows management where the money goes. No more spreadsheet debates.',
     panelTitle: 'Score a contract',
-    panelNote: 'Move the indicators: the score, the penalty or the bonus — and the sculpture — react live.',
+    panelNote: 'Move the indicators: the score, the penalty or bonus and the planet react live.',
   },
   {
     id: 'diagblood',
@@ -51,7 +50,7 @@ export const PROJECT_CHAPTERS = [
     project: 'safevision',
     demo: 'vision',
     hook: 'A camera that knows when a helmet is missing.',
-    story: 'SafeVision runs YOLOv8 on site cameras to check protective equipment in real time, then reads badges and plates with OCR to validate the data — on a mobile app inspectors actually use.',
+    story: 'SafeVision runs YOLOv8 on site cameras to check protective equipment in real time, then reads badges and plates with OCR to validate the data, all in a mobile app inspectors actually use.',
     panelTitle: 'Inspect a worker',
     panelNote: 'Take equipment off the worker and run the scan. Detections are simulated; the logic is the real one.',
   },
@@ -92,8 +91,8 @@ export const DOORS = [
 export const FAQ = [
   { q: 'Are you available right now?', a: 'I work full-time as an engineer and take a few selected freelance builds and workshops. Write to me with your timeline and I will tell you honestly.' },
   { q: 'Do you work remotely?', a: 'Yes. I am based in Oujda, Morocco, and have delivered projects for clients in Paris and remotely.' },
-  { q: 'What stack do you prefer?', a: 'Spring Boot or FastAPI on PostgreSQL behind, Next.js in front, Docker and Jenkins to ship — and Three.js when the interface deserves it.' },
-  { q: 'Can you take over an existing codebase?', a: 'Yes — I migrated a 70-table clinic system from Laravel Blade to React. I start by reading, then I change things.' },
+  { q: 'What stack do you prefer?', a: 'Spring Boot or FastAPI on PostgreSQL behind, Next.js in front, Docker and Jenkins to ship, and Three.js when the interface deserves it.' },
+  { q: 'Can you take over an existing codebase?', a: 'Yes. I migrated a 70-table clinic system from Laravel Blade to React. I start by reading, then I change things.' },
   { q: 'How fast do you answer?', a: 'Usually within a day.' },
 ];
 

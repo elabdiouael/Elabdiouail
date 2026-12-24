@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { getWorkById } from '@/data/projects2d';
-import { setStageTint } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import { EtlDemo } from '@/portfolio2d/components/demo/EtlDemo';
 import { QualityDemo } from '@/portfolio2d/components/demo/QualityDemo';
 import { RadarDemo } from '@/portfolio2d/components/demo/RadarDemo';
@@ -15,21 +14,17 @@ import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/ProjectChapter.module.css';
 
 const DEMOS = { etl: EtlDemo, quality: QualityDemo, radar: RadarDemo, vision: VisionDemo };
-const { sections, personas } = PORTFOLIO2D_CONFIG;
 
 /**
- * One project = one chapter: the story on the left (over the sculpture), a
- * live demo on the right. While the chapter holds the screen the demo may
- * tint the shards; leaving it clears the tint.
+ * One project = one chapter: the story on the left, a live demo on the
+ * right, its world behind. While the chapter holds the screen the demo may
+ * colour that world; leaving it clears the colour.
  */
 export function ProjectChapter({ chapter, hasWebGL }) {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
   const { openCase, goTo3D } = usePortfolio();
   const project = getWorkById(chapter.project);
-  const index = sections.findIndex((s) => s.id === chapter.id);
-  const meta = sections[index];
-  const persona = personas[meta.persona];
   const Demo = DEMOS[chapter.demo];
   useSectionMotion(ref);
 
@@ -49,27 +44,23 @@ export function ProjectChapter({ chapter, hasWebGL }) {
   if (!project) return null;
   return (
     <section id={chapter.id} ref={ref} className={`${ui.section} ${styles.chapter}`} aria-labelledby={`p2-${chapter.id}-title`}>
-      <div className={styles.grid}>
+      <div className={styles.grid} data-flight>
         <div className={styles.story}>
-          <p className={ui.index} data-fade>
-            {String(index).padStart(2, '0')} — {meta.title}
-            <span className={styles.persona} style={{ '--c': persona.color }}>{persona.label}</span>
-          </p>
-          <h2 id={`p2-${chapter.id}-title`} className={styles.title} data-split>{project.title}</h2>
-          <p className={styles.hook} data-fade>{chapter.hook}</p>
-          <p className={ui.lead} data-fade>{chapter.story}</p>
-          <ul className={styles.facts} data-fade>
+          <h2 id={`p2-${chapter.id}-title`} className={styles.title} data-lay>{project.title}</h2>
+          <p className={styles.hook}>{chapter.hook}</p>
+          <p className={ui.lead}>{chapter.story}</p>
+          <ul className={styles.facts}>
             {project.highlights.map((h) => <li key={h}>{h}</li>)}
           </ul>
-          <ul className={styles.stack} aria-label="Tech stack" data-fade>
+          <ul className={styles.stack} aria-label="Tech stack">
             {project.techStack.map((t) => <li key={t} className={ui.chip}>{t}</li>)}
           </ul>
-          <div className={styles.actions} data-fade>
-            <button type="button" className={ui.btnGhost} onClick={() => openCase(project.id)} data-cursor="VIEW CASE">Open the case study</button>
-            {hasWebGL && <button type="button" className={ui.link} onClick={() => goTo3D(project.id)} data-cursor="TELEPORT">See it in the 3D museum →</button>}
+          <div className={styles.actions}>
+            <button type="button" className={ui.btnGhost} onClick={() => openCase(project.id)} data-cursor="Open">Open the case study</button>
+            {hasWebGL && <button type="button" className={ui.link} onClick={() => goTo3D(project.id)} data-cursor="See in 3D">See it in the 3D museum</button>}
           </div>
         </div>
-        <div className={styles.demo} data-fade="0.15">
+        <div className={styles.demo}>
           <Demo title={chapter.panelTitle} note={chapter.panelNote} active={active} />
         </div>
       </div>

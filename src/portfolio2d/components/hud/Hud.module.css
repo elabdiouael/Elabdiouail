@@ -1,147 +1,154 @@
-/* Fixed cinema HUD: four corners over the shard stage. */
+/* One bar at the top. Pages pass under it, so nothing ever covers them. */
 .hud {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  height: var(--p2-bar);
+  padding: 0 clamp(16px, 2.6vw, 34px);
   pointer-events: none;
-  font-family: var(--font-mono);
-  color: var(--p2-ink);
 }
 
-.corner {
+.hud::before {
+  content: '';
   position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--p2-bg) 45%, transparent);
+}
+
+.left,
+.right,
+.route {
   display: flex;
   align-items: center;
   gap: 14px;
   pointer-events: auto;
 }
 
-.tl { top: clamp(14px, 2.4vw, 28px); left: clamp(14px, 2.6vw, 34px); }
-.tr { top: clamp(14px, 2.4vw, 28px); right: clamp(14px, 2.6vw, 34px); }
-.bl { bottom: clamp(14px, 2.4vw, 28px); left: clamp(14px, 2.6vw, 34px); flex-direction: column; align-items: flex-start; gap: 10px; }
-.br { bottom: clamp(14px, 2.4vw, 28px); right: clamp(14px, 2.6vw, 34px); }
+.left {
+  justify-self: start;
+}
+
+.right {
+  justify-self: end;
+}
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
   color: var(--p2-ink);
 }
 
 .brandName {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-style: italic;
-  letter-spacing: -0.01em;
+  font-family: var(--font-tile);
+  font-size: 1.5rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .key kbd {
   display: inline-grid;
   place-items: center;
-  height: 26px;
+  height: 28px;
   padding: 0 9px;
   font: inherit;
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   color: var(--p2-ink-2);
   border: 1px solid var(--p2-line-strong);
   border-radius: 6px;
-  transition: color 200ms ease, border-color 200ms ease;
 }
 
-.key:hover kbd { color: var(--p2-ink); border-color: var(--p2-brass); }
-
-.persona {
-  display: grid;
-  justify-items: end;
-  gap: 2px;
-  text-align: right;
-}
-
-.personaLabel {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-style: italic;
-}
-
-.personaNote {
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--p2-ink-3);
-}
-
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 30px;
-}
-
-.bar {
-  width: 4px;
-  height: 30%;
-  border-radius: 2px;
-  background: var(--bar);
-  opacity: 0.3;
-  transition: height 700ms var(--ease-out-expo), opacity 400ms ease, box-shadow 400ms ease;
-}
-
-.bar[data-on='true'] {
-  height: 100%;
-  opacity: 1;
-  box-shadow: 0 0 14px var(--bar);
-}
-
-.count {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  overflow: hidden;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--p2-ink-2);
-}
-
-.countNum {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-style: italic;
-  letter-spacing: 0;
+.key:hover kbd {
   color: var(--p2-ink);
-  animation: rise 600ms var(--ease-out-expo);
+  border-color: var(--p2-brass);
 }
 
-.countOf { color: var(--p2-ink-3); }
-
-.countTitle {
-  margin-left: 6px;
-  animation: rise 600ms var(--ease-out-expo) 80ms both;
+.route {
+  gap: 22px;
 }
 
-.dashes { display: flex; gap: 5px; }
-
-.dash {
-  width: 18px;
-  height: 14px;
+.line {
   position: relative;
+  flex: 1;
+  height: 44px;
 }
 
-.dash::before {
+.line::before,
+.line::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--p2-line-strong);
-  transition: background 300ms ease, transform 500ms var(--ease-out-expo);
+  border-top: 2px dotted var(--p2-line-strong);
 }
 
-.dash[data-past='true']::before { background: var(--p2-ink-3); }
-.dash[data-on='true']::before { background: var(--p2-red); transform: scaleY(2); }
-.dash:hover::before { background: var(--p2-brass); }
+/* The part already flown. */
+.line::after {
+  border-top: 2px solid var(--p2-brass);
+  transform: scaleX(var(--at, 0));
+  transform-origin: left;
+}
+
+.stop {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--i) * 100%);
+  width: 32px;
+  height: 100%;
+  margin-left: -16px;
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, var(--world), color-mix(in srgb, var(--world) 30%, #000));
+  box-shadow: 0 0 0 3px var(--p2-bg);
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.stop:hover::before,
+.stop:focus-visible::before,
+.stop[aria-current]::before {
+  transform: scale(1.7);
+}
+
+.stop:focus-visible {
+  outline: 2px solid var(--p2-brass);
+  outline-offset: -4px;
+}
+
+.ship {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: calc(var(--at, 0) * 100%);
+  width: 14px;
+  height: 10px;
+  margin-left: -6px;
+  fill: var(--p2-ink);
+  pointer-events: none;
+}
+
+.where {
+  width: 7.2em;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--p2-ink);
+  animation: name 400ms ease both;
+}
 
 .dont,
 .write {
@@ -150,70 +157,94 @@
   gap: 10px;
   height: 42px;
   padding: 0 18px;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border-radius: var(--radius-pill);
-  transition: background 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out-expo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 12px;
+  corner-shape: bevel;
+  transition: background-color 250ms ease, transform 250ms var(--ease-out-expo);
 }
 
 .dont {
   color: var(--p2-ink);
-  border: 1px solid color-mix(in srgb, var(--p2-red) 55%, transparent);
-  background: color-mix(in srgb, var(--p2-red) 10%, transparent);
-  backdrop-filter: blur(10px);
 }
 
-.dont:hover { background: color-mix(in srgb, var(--p2-red) 24%, transparent); }
-.dont:active { transform: scale(0.94); }
+.dont:hover {
+  background: color-mix(in srgb, var(--p2-red) 22%, transparent);
+}
+
+.dont:active {
+  transform: scale(0.94);
+}
 
 .dontDot {
-  width: 8px;
-  height: 8px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--p2-red);
-  box-shadow: 0 0 10px var(--p2-red);
-  animation: blink 1.6s ease-in-out infinite;
+  background: radial-gradient(circle at 35% 30%, #ffb3ae, #e02c34 55%, #7d0b14);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p2-red) 30%, transparent);
 }
 
-.dontLabel { display: inline-block; animation: rise 450ms var(--ease-out-expo); }
+.dontLabel {
+  animation: name 300ms ease both;
+}
 
 .write {
   color: var(--p2-on-accent);
+  background: var(--p2-brass);
+}
+
+.write:hover {
   background: var(--p2-ink);
 }
 
-.write:hover { background: var(--p2-brass); }
-
-@keyframes rise {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: none; opacity: 1; }
+@keyframes name {
+  from {
+    opacity: 0;
+  }
 }
 
-@keyframes blink {
-  50% { opacity: 0.35; }
+@media (max-width: 1240px) {
+  .hud {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .brandName,
+  .dontLabel {
+    display: none;
+  }
+
+  .dont {
+    padding: 0 12px;
+  }
 }
 
 @media (max-width: 720px) {
-  .brandName, .personaNote, .countTitle, .write, .key { display: none; }
-  .persona { display: none; }
-  .dashes { gap: 3px; }
-  .dash { width: 11px; }
-  .dont { height: 36px; padding: 0 13px; font-size: 0.62rem; }
+  .hud {
+    gap: 14px;
+  }
+
+  .key,
+  .write,
+  .where {
+    display: none;
+  }
+
+  .stop {
+    width: 24px;
+    margin-left: -12px;
+  }
+
+  .stop::before {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .countNum, .countTitle, .dontLabel, .dontDot { animation: none; }
-}
-
-/* Mobile: a soft fade under the bottom HUD so copy never collides with it. */
-@media (max-width: 720px) {
-  .hud::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 86px;
-    background: linear-gradient(to top, var(--p2-bg) 30%, transparent);
-    z-index: -1;
+  .where,
+  .dontLabel {
+    animation: none;
   }
 }

@@ -142,7 +142,16 @@ export const ROBOT = {
   /** After the doors open, this long before it introduces itself (ms); speed of its words on screen. */
   welcome: { delayMs: 1500, wordMs: 70 },
 
-  bubble: { seconds: 6.5, greetDelay: 1800, waveSeconds: 3.4, margin: 16 },
+  /** What it says while walking: at least `seconds` on screen, more for a long line. */
+  bubble: {
+    seconds: 6.5, wordSeconds: 0.36, greetDelay: 1800, waveSeconds: 3.4, margin: 16,
+    /** Meters from the middle of the head: up to the tip of the fez, and out to the ears. */
+    at: { fez: 0.3, face: 0.24 },
+    /** Stars from the fez up to the box (px, the nearest to the box first); `inset` = distance kept from its corners. */
+    tail: { stars: [17, 12, 8], inset: 38 },
+    /** Zellige border: size of a star (px; also the padding in RobotBubble.module.css), time between two stars, their colours in turn. */
+    frame: { cell: 20, layMs: 14, glazes: ['#fbf8f1', '#8fd0b4', '#fbf8f1', '#a9c1f2'] },
+  },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
   /** Spoken aloud while the sound is on: by a voice of the visitor's own device, else in Zelli's glassy babble. */
   voice: {

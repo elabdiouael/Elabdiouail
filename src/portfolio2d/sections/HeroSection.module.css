@@ -1,56 +1,30 @@
 .hero {
   position: relative;
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  align-items: center;
   min-height: 100svh;
-  padding: 110px clamp(20px, 5vw, 80px) 130px;
-  gap: 32px;
+  padding: calc(var(--p2-bar) + 16px) clamp(20px, 5vw, 80px) 48px;
 }
 
 .copy {
-  align-self: center;
-  max-width: min(760px, 58vw);
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 26px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--p2-ink-2);
-}
-
-.pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--p2-green);
-  animation: pulse 2.2s ease-out infinite;
+  max-width: min(980px, 64vw);
 }
 
 .statement {
-  font-family: var(--font-display);
-  font-size: clamp(2.9rem, 6.6vw, 6.6rem);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-family: var(--font-tile);
+  font-size: clamp(3.3rem, min(8.8vw, 15.5svh), 9.6rem);
+  font-variation-settings: 'ELSH' 6, 'wght' calc(100 + 540 * var(--p2-lay));
+  line-height: 0.84;
 }
 
-.statement > span { display: block; }
-
-.em {
-  font-style: italic;
-  color: var(--p2-brass);
+.statement > span {
+  display: block;
 }
 
 .lead {
-  max-width: 52ch;
+  max-width: min(50ch, 44vw);
   margin-top: 28px;
-  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
   line-height: 1.65;
   color: var(--p2-ink-2);
 }
@@ -60,48 +34,26 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 22px;
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
-.minds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 34px;
-  list-style: none;
-}
+/* Upright: the planet has the top of the screen, the words the bottom. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero {
+    align-items: end;
+    padding-top: 44svh;
+  }
 
-.minds li {
-  display: grid;
-  gap: 4px;
-  padding-left: 14px;
-  border-left: 2px solid var(--c);
-}
+  .copy {
+    max-width: none;
+  }
 
-.mindName {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-style: italic;
-  color: var(--c);
-}
+  .statement {
+    font-size: clamp(2.4rem, 13vw, 7rem);
+  }
 
-.mindNote {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--p2-ink-3);
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--p2-green) 60%, transparent); }
-  100% { box-shadow: 0 0 0 12px transparent; }
-}
-
-@media (max-width: 900px) {
-  .hero { padding-top: 46svh; }
-  .copy { max-width: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse { animation: none; }
+  .lead {
+    max-width: none;
+    margin-top: 20px;
+  }
 }

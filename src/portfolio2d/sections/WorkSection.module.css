@@ -1,9 +1,3 @@
-.count {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 2vw, 1.6rem);
-  color: var(--p2-brass);
-}
-
 .toolbar {
   display: flex;
   flex-wrap: wrap;

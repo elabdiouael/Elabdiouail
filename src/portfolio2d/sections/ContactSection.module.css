@@ -3,31 +3,8 @@
   padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 80px) 28px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.shout {
-  margin: 0 calc(-1 * clamp(20px, 5vw, 80px)) clamp(56px, 8vw, 120px);
-}
-
-.shoutText {
-  font-size: clamp(3.6rem, 12vw, 12rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-}
-
-.shoutStar {
-  margin: 0 0.4em;
-  font-size: clamp(2rem, 6vw, 6rem);
-  color: var(--p2-brass);
+.intro {
+  margin-bottom: clamp(40px, 6vw, 84px);
 }
 
 .grid {
@@ -56,7 +33,7 @@
 }
 
 .email:hover .emailText {
-  color: var(--p2-red);
+  color: var(--p2-brass);
   background-size: 100% 2px;
 }
 
@@ -89,7 +66,7 @@
 .socials a:hover,
 .cv:hover {
   padding-left: 14px;
-  color: var(--p2-red);
+  color: var(--p2-brass);
 }
 
 .socials a:hover > svg:last-child {
@@ -112,8 +89,7 @@
   justify-items: center;
   align-content: end;
   gap: 32px;
-  /* A full-height stage: the top half stays empty for the tiles spelling the finale word. */
-  min-height: 86svh;
+  min-height: 70svh;
   margin: clamp(96px, 14vw, 200px) auto 0;
   padding-bottom: clamp(24px, 4vw, 56px);
   text-align: center;
@@ -124,17 +100,11 @@
   margin-bottom: 28px;
   padding: 14px 22px;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--p2-bg) 72%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  corner-shape: bevel;
+  background: color-mix(in srgb, var(--p2-bg) 82%, transparent);
   font-size: clamp(1.3rem, 2.4vw, 2rem);
   letter-spacing: -0.03em;
   line-height: 1.2;
-}
-
-.portalLead em {
-  font-family: ui-serif, Georgia, serif;
-  color: var(--p2-brass);
 }
 
 .orb {
@@ -146,9 +116,9 @@
   width: clamp(180px, 22vw, 260px);
   aspect-ratio: 1;
   color: var(--p2-on-accent);
-  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--p2-red) 70%, #fff), var(--p2-red) 55%, color-mix(in srgb, var(--p2-red) 60%, #000));
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--p2-brass) 70%, #fff), var(--p2-brass) 55%, color-mix(in srgb, var(--p2-brass) 60%, #000));
   border-radius: 50%;
-  box-shadow: 0 30px 80px color-mix(in srgb, var(--p2-red) 45%, transparent);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--p2-brass) 45%, transparent);
   transition: transform 700ms var(--ease-out-expo);
 }
 
@@ -180,10 +150,7 @@
 
 .orbMood {
   position: relative;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   opacity: 0.8;
 }
 
@@ -196,9 +163,7 @@
   width: min(1320px, 100%);
   margin: clamp(80px, 12vw, 160px) auto 0;
   padding-top: 22px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.82rem;
   color: var(--p2-ink-2);
   border-top: 1px solid var(--p2-line-strong);
 }

@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Geist, Geist_Mono, Handjet, Instrument_Serif } from 'next/font/google';
 import { OG_CONFIG } from '@/config/og.config';
 import { SITE_URL, publicUrl } from '@/config/site.config';
 import { shareCardAlt } from '@/lib/shareCard';
@@ -23,6 +23,15 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   display: 'swap',
+});
+
+/** Letters laid from tiles: the headlines of the 2D portfolio (ELSH = shape of a tile, ELGR = tiles per stroke). */
+const handjet = Handjet({
+  variable: '--font-handjet',
+  subsets: ['latin'],
+  axes: ['ELGR', 'ELSH'],
+  display: 'swap',
+  preload: false,
 });
 
 /** Share card from the /og.png route; publicUrl keeps it right under a sub-path (GitHub Pages). */
@@ -74,7 +83,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${handjet.variable}`}>
       <body>{children}</body>
     </html>
   );

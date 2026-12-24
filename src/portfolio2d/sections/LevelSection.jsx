@@ -12,7 +12,7 @@ import { SkillMatrixTable } from '@/portfolio2d/components/table/SkillMatrixTabl
 import { usePortfolio } from '@/portfolio2d/context';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
-import { setStageHighlight } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/LevelSection.module.css';
 
@@ -44,18 +44,17 @@ export function LevelSection() {
   };
   const choosePillar = (p) => {
     setPillar(p);
-    setStageHighlight(p === 'All' ? null : accentOf(p));
+    setStageTint(p === 'All' ? null : accentOf(p), 0.7);
   };
 
   return (
     <section id="level" ref={ref} className={ui.section} aria-labelledby="p2-level-title">
-      <div className={ui.inner}>
+      <div className={ui.inner} data-flight>
         <div className={ui.head}>
           <div>
-            <span className={ui.index} data-fade>05 — Level</span>
-            <h2 id="p2-level-title" className={ui.title} data-split="words">Where my craft <em>stands.</em></h2>
+            <h2 id="p2-level-title" className={ui.title} data-lay>Where my craft stands</h2>
           </div>
-          <dl className={styles.summary} data-fade>
+          <dl className={styles.summary}>
             <div><dt>Overall</dt><dd>{LEVEL_SUMMARY.overall}<small>/100</small></dd></div>
             <div><dt>Skills</dt><dd>{LEVEL_SUMMARY.skills}</dd></div>
             <div><dt>Expert</dt><dd>{LEVEL_SUMMARY.expert}</dd></div>
@@ -63,9 +62,9 @@ export function LevelSection() {
           </dl>
         </div>
 
-        <div data-fade><ProgressLadder overall={LEVEL_SUMMARY.overall} skills={SKILL_LEVELS} /></div>
+        <div><ProgressLadder overall={LEVEL_SUMMARY.overall} skills={SKILL_LEVELS} /></div>
 
-        <div className={styles.toolbar} data-fade>
+        <div className={styles.toolbar}>
           <SegmentedControl label="Pillar" options={PILLAR_OPTIONS} value={pillar} onChange={choosePillar} size="sm" />
           <SegmentedControl label="View" options={level.views} value={view} onChange={setView} size="sm" />
         </div>
@@ -85,7 +84,7 @@ export function LevelSection() {
                   </button>
                 </li>
               ))}
-              <li className={styles.hint}>{pillar === 'All' ? `Top ${level.radarTopN} skills · pick a pillar to zoom in` : `${rows.length} skills in ${pillar}`}</li>
+              <li className={styles.hint}>{pillar === 'All' ? `Top ${level.radarTopN} skills, pick a pillar to zoom in` : `${rows.length} skills in ${pillar}`}</li>
             </ul>
           </div>
         )}

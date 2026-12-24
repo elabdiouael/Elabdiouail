@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ROBOT } from '@/config/robot.config';
 import { LINES } from '@/data/robot/lines';
 import { ROUTES } from '@/data/robot/routes';
 import { useText } from '@/hooks/useText';
@@ -13,8 +12,10 @@ import { AskForm } from './AskForm';
 import { askZelli } from './askZelli';
 import { closeDialog } from './closeDialog';
 import { RobotIcon } from './RobotIcon';
+import { SpokenWords } from './SpokenWords';
 import tile from './tile.module.css';
 import { trapTab } from './trapTab';
+import { ZelligeFrame } from './ZelligeFrame';
 import styles from './WelcomeBar.module.css';
 
 const goThere = (text) => askZelli(text, { wish: true });
@@ -44,10 +45,9 @@ export function WelcomeBar() {
   return (
     <div className={styles.stage} onMouseDown={(e) => e.target === e.currentTarget && closeDialog()}>
       <section ref={bar} id="zelli-welcome" className={styles.bar} role="dialog" aria-modal="true" aria-label={robot.dialog} tabIndex={-1} onKeyDown={trapTab}>
+        <ZelligeFrame />
         <p className={styles.question}>
-          {lines.ask.split(' ').map((word, i) => (
-            <span key={`${i}-${word}`} style={{ animationDelay: `${i * ROBOT.welcome.wordMs}ms` }}>{word} </span>
-          ))}
+          <SpokenWords text={lines.ask} />
         </p>
         <div className={styles.choices}>
           {choices.map(([icon, label, go]) => (

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { RangeControl } from '@/portfolio2d/components/model3d/controls/RangeControl';
-import { setStageTint } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import { DemoPanel } from '@/portfolio2d/components/demo/DemoPanel';
 import { scoreContract } from '@/portfolio2d/components/demo/qualityScore';
 import styles from '@/portfolio2d/components/demo/Demo.module.css';
@@ -18,7 +18,7 @@ const mad = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0, signDispl
 const R = 54;
 const ARC = Math.PI * 1.5 * R;
 
-/** K-Qualité: move the service indicators, watch the score, the money and the shards react. */
+/** K-Qualité: move the service indicators, watch the score, the money and the planet react. */
 export function QualityDemo({ title, note, active }) {
   const [v, setV] = useState({ sla: cfg.sla.initial, incidents: cfg.incidents.initial, response: cfg.response.initial, value: cfg.value.initial });
   const res = scoreContract(v);

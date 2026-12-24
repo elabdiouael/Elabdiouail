@@ -31,7 +31,7 @@ export function ColdChain({ active }) {
             <span className={`${styles.statValue} ${bad ? styles.bad : styles.good}`}>{f.temp.toFixed(1)}°C</span>
             {bad && (
               <button type="button" className={rd.fix} onClick={() => setFridges((l) => l.map((x, k) => (k === i ? { ...x, temp: 4 } : x)))}>
-                Alert · cool it
+                Alert, cool it
               </button>
             )}
           </div>

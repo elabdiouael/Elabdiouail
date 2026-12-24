@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { RangeControl } from '@/portfolio2d/components/model3d/controls/RangeControl';
-import { setStageTint } from '@/portfolio2d/components/background/InteractiveBackground/stageState';
+import { setStageTint } from '@/portfolio2d/components/voyage/stageState';
 import { BLOOD_TYPES, DONORS, canReceive } from '@/portfolio2d/components/demo/bloodData';
 import { ColdChain } from '@/portfolio2d/components/demo/ColdChain';
 import { DemoPanel } from '@/portfolio2d/components/demo/DemoPanel';
@@ -47,11 +47,11 @@ export function RadarDemo({ title, note, active }) {
           </fieldset>
           <RangeControl label="Search radius" {...cfg.radius} value={radius} onChange={setRadius} format={(n) => `${n} km`} />
           <ul className={rd.list} aria-live="polite">
-            {found.length === 0 && <li className={styles.bad}>No compatible donor in range — widen the radius.</li>}
+            {found.length === 0 && <li className={styles.bad}>No compatible donor in range. Widen the radius.</li>}
             {found.slice(0, cfg.listSize).map((d) => (
               <li key={d.id}>
-                <span>{d.id} · <b className={styles.good}>{d.type}</b></span>
-                <span>{d.km.toFixed(1)} km · {Math.round(d.km / cfg.kmPerMin)} min</span>
+                <span>{d.id}, <b className={styles.good}>{d.type}</b></span>
+                <span>{d.km.toFixed(1)} km, {Math.round(d.km / cfg.kmPerMin)} min</span>
               </li>
             ))}
           </ul>

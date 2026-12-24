@@ -1,0 +1,54 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import * as THREE from 'three';
+import { VOYAGE } from '@/config/voyage.config';
+import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
+import { STOPS } from '@/portfolio2d/components/voyage/path';
+import { Pilot } from '@/portfolio2d/components/voyage/Pilot';
+import { Sky } from '@/portfolio2d/components/voyage/Sky';
+import { Stars } from '@/portfolio2d/components/voyage/Stars';
+import { startDpr, useFrameBudget } from '@/portfolio2d/components/voyage/useFrameBudget';
+import { World } from '@/portfolio2d/components/voyage/World';
+import styles from '@/portfolio2d/components/voyage/VoyageStage.module.css';
+
+const { camera, stars, tiles } = VOYAGE;
+
+function Budget() {
+  useFrameBudget();
+  return null;
+}
+
+function Worlds({ isTouch, still }) {
+  const square = useMemo(() => new THREE.PlaneGeometry(2, 2), []);
+  return STOPS.flatMap((s, stop) => s.bodies.map((body, i) => (
+    <World key={`${stop}-${i}`} body={body} stop={stop} sun={s.sun} geometry={square} tileCount={isTouch ? tiles.countTouch : tiles.count} still={still} />
+  )));
+}
+
+/** Compiles the worlds still ahead while the visitor reads the first one, so that no flight stutters. */
+const compileAhead = ({ gl, scene, camera: eye }) => gl.compileAsync(scene, eye).catch(() => {});
+
+/** The fixed full-screen voyage behind the 2D site. Default export so that next/dynamic can split it. */
+export default function VoyageStage({ isTouch }) {
+  const { reduced } = useMotionPrefs();
+  const [dpr] = useState(() => startDpr(isTouch));
+  return (
+    <div className={styles.stage} aria-hidden="true">
+      <Canvas
+        flat
+        dpr={dpr}
+        camera={{ fov: camera.fov, near: camera.near, far: camera.far, position: [0, 0, 0] }}
+        gl={{ antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance' }}
+        onCreated={compileAhead}
+      >
+        <Pilot still={reduced} />
+        <Sky />
+        <Stars count={isTouch ? stars.countTouch : stars.count} still={reduced} />
+        <Worlds isTouch={isTouch} still={reduced} />
+        <Budget />
+      </Canvas>
+    </div>
+  );
+}

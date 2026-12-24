@@ -1,0 +1,15 @@
+.word {
+  animation: said 240ms ease both;
+}
+
+@keyframes said {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+}

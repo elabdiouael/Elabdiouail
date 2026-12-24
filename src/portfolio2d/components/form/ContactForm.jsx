@@ -15,7 +15,7 @@ function validate(v) {
   const e = {};
   if (v.name.trim().length < contact.nameMin) e.name = 'Add your name so I know who is writing.';
   if (!EMAIL_RE.test(v.email.trim())) e.email = 'Use an email like name@company.com so I can reply.';
-  if (v.message.trim().length < contact.messageMin) e.message = `Tell me a bit more — at least ${contact.messageMin} characters.`;
+  if (v.message.trim().length < contact.messageMin) e.message = `Tell me a bit more: at least ${contact.messageMin} characters.`;
   return e;
 }
 
@@ -57,7 +57,7 @@ export function ContactForm({ initialSubject }) {
     return (
       <div className={styles.sent} role="status">
         <span className={styles.sentIcon}><CheckIcon size={22} /></span>
-        <p>Your mail app should open with the message ready — just press send.</p>
+        <p>Your mail app should open with the message ready. Just press send.</p>
         <button type="button" className={ui.link} onClick={() => { setSent(false); setValues(EMPTY); setTouched({}); }}>Write another message</button>
       </div>
     );

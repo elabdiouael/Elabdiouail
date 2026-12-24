@@ -1,4 +1,7 @@
-/* Shared editorial primitives for the 2D portfolio (sections float over the 3D stage). */
+/*
+ * Shared by every chapter of the 2D portfolio. Headlines are laid from tiles: --p2-lay goes from
+ * 0 (bare points) to 1 (full tiles, only the joints left). Panels are cut at the corners like zellige.
+ */
 .section {
   position: relative;
   padding: clamp(96px, 14vw, 200px) clamp(20px, 5vw, 80px);
@@ -14,44 +17,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 24px;
+  gap: 24px 60px;
   margin-bottom: clamp(40px, 6vw, 80px);
 }
 
-.index {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--p2-ink-2);
-}
-
-.index::before {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: var(--p2-brass);
-}
-
 .title {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7.4vw, 7.4rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-}
-
-.title em,
-.serif {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  color: var(--p2-brass);
+  max-width: 14ch;
+  font-family: var(--font-tile);
+  font-size: clamp(3.2rem, 8.4vw, 8.6rem);
+  font-variation-settings: 'ELSH' 6, 'wght' calc(100 + 540 * var(--p2-lay));
+  line-height: 0.86;
 }
 
 .lead {
@@ -64,25 +39,23 @@
 
 .card {
   position: relative;
-  background: color-mix(in srgb, var(--p2-surface) 72%, transparent);
+  background: color-mix(in srgb, var(--p2-surface) 88%, transparent);
   border: 1px solid var(--p2-line);
-  border-radius: 22px;
+  border-radius: 26px;
+  corner-shape: bevel;
   box-shadow: var(--p2-shadow);
-  backdrop-filter: blur(20px) saturate(1.15);
-  -webkit-backdrop-filter: blur(20px) saturate(1.15);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   padding: 5px 11px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
   color: var(--p2-ink-2);
   background: color-mix(in srgb, var(--p2-bg) 60%, transparent);
   border: 1px solid var(--p2-line);
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
+  corner-shape: bevel;
 }
 
 .btn,
@@ -91,13 +64,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
-  padding: 0 26px;
+  height: 54px;
+  padding: 0 28px;
   overflow: hidden;
   isolation: isolate;
-  font-size: var(--text-sm);
+  corner-shape: bevel;
+  font-size: 0.98rem;
   font-weight: 600;
-  border-radius: var(--radius-pill);
+  border-radius: 16px;
   transition: color 400ms var(--ease-out-expo), border-color 300ms ease;
 }
 
@@ -115,18 +89,17 @@
 
 .btn {
   color: var(--p2-on-accent);
-  background: var(--p2-ink);
+  background: var(--p2-brass);
 }
 
 .btn::before {
-  background: var(--p2-red);
+  background: var(--p2-ink);
 }
 
 .btnGhost {
   color: var(--p2-ink);
   border: 1px solid var(--p2-line-strong);
-  background: color-mix(in srgb, var(--p2-bg) 40%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--p2-bg) 60%, transparent);
 }
 
 .btnGhost::before {
@@ -146,14 +119,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--p2-red);
-  font-size: var(--text-sm);
+  color: var(--p2-brass);
+  font-size: 0.98rem;
   font-weight: 600;
 }
 
 .link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* Upright: the world has the top of the screen, the words come under it. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .section {
+    padding-top: 42svh;
+  }
 }
 
 @media (max-width: 720px) {

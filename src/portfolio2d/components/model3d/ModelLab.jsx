@@ -55,14 +55,14 @@ export function ModelLab({ hasWebGL, notify }) {
           ref={viewport}
           className={styles.viewport}
           data-lenis-prevent={s.zoom || undefined}
-          data-cursor="DRAG 3D"
+          data-cursor="Drag"
           onPointerDown={() => !s.zoom && set('zoom')(true)}
           onPointerLeave={() => s.zoom && set('zoom')(false)}
         >
           {hasWebGL ? <LabCanvas model={model} settings={s} active={active} controlsRef={controls} onReady={onReady} /> : <p className={styles.noGl}>This lab needs WebGL.</p>}
           <div className={styles.hud} aria-hidden="true">
             <span>{model.label}</span>
-            <span>{s.zoom ? 'Drag to orbit · scroll to zoom' : 'Drag to orbit · click to unlock zoom'}</span>
+            <span>{s.zoom ? 'Drag to orbit, scroll to zoom' : 'Drag to orbit, click to unlock zoom'}</span>
           </div>
         </div>
         <div className={styles.panel}>

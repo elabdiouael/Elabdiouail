@@ -39,7 +39,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
-**2D portfolio:** the zellige tile swarm morphs per section; at *Contact* it spells a word (`stage.formations.word.text` in `src/config/portfolio2d.config.js`, default `SALAM`).
+**2D portfolio:** a voyage. Behind the page a ship flies from world to world, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night); each world gives the page its colours. Worlds are set in `src/config/voyage.config.js`.
 
 ## Rendering & performance design
 

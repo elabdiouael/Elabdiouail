@@ -191,47 +191,51 @@ not get a screen in the 3D museum, so their "View in 3D" button is hidden.
 
 ### The chapters
 
-The 2D site plays like a film in eleven chapters (order, HUD titles,
-sculpture, discipline and cursor verb are in `sections` in
-`src/config/portfolio2d.config.js`):
+The 2D site is a voyage: behind the page a ship flies from one world to the
+next as the visitor scrolls, one world per chapter. The order and names of the
+chapters are `sections` in `src/config/portfolio2d.config.js`; the worlds
+(place, size, colours of the sky and the page, ring of tiles) are `worlds` in
+`src/config/voyage.config.js`.
 
-| # | Chapter | Sculpture | What you can do |
-|---|---|---|---|
-| 00 | Hello | armillary (three rings) | — |
-| 01 | KyntusOS | ledger | run the ETL on 10k–250k rows |
-| 02 | K-Qualité | gauge | score a contract, see penalty / bonus |
-| 03 | DiagBlood | radar | find compatible donors, watch the cold chain |
-| 04 | SafeVision | iris | take PPE off a worker and scan |
-| 05 | Level | galaxy | radar / cards / table of skills |
-| 06 | 3D Lab | dust | orbit and restyle models |
-| 07 | Journey | helix | career cards |
-| 08 | All work | archive | filters, case studies, videos |
-| 09 | Three doors | arches | each door prefills the contact form |
-| 10 | In sync | braid | contact form + FAQ |
+| Chapter | World | What you can do |
+|---|---|---|
+| Home port | planet of zellige | light its tiles with the cursor |
+| KyntusOS | planet of ledger rows | run the ETL on 10k–250k rows |
+| K-Qualité | gas giant of layers | score a contract, see penalty / bonus |
+| DiagBlood | world of blood cells | find compatible donors, watch the cold chain |
+| SafeVision | an eye that follows you | take PPE off a worker and scan |
+| Skills | a star | radar / cards / table of skills |
+| 3D lab | the moon | orbit and restyle models |
+| Journey | dunes at sunset | career cards |
+| All projects | planet of books | filters, case studies, videos |
+| Work with me | three small worlds | each door prefills the contact form |
+| Contact | home, at night | contact form + FAQ, then the ship lands |
 
 The words (hero statement, project stories, doors, FAQ, the "Don't press"
 lines) are in `src/data/chapterContent.js` — the doors and FAQ answers are
 drafts, rewrite them. The demos are simulations; their numbers (volumes,
 scoring rules, radius, scan time) are in `demos` in the config.
 
-The HUD: brand + ⌘K top-left, the leading discipline top-right, the chapter
-counter with clickable dashes bottom-left, **Don't press** (explodes the
-shards) and **Write to me** bottom-right. Clicking empty space sends a
-shockwave through the shards.
+The top bar shows the route (one dot per world, click to fly there), ⌘K,
+**Don't press** (breaks the world into its tiles) and **Write to me**.
+Clicking empty space sends a ring over the world's tiles.
 
 ### What drives the motion
 
-- **GSAP** (ScrollTrigger, SplitText, Flip) — text reveals, the pinned
+- **GSAP** (ScrollTrigger, Flip) — arrivals of the chapters, the pinned
   journey track, counters, filter animation.
 - **Lenis** — smooth scroll, fed into ScrollTrigger.
-- **The shard field** (`components/background/ShardField/`) — ~4000 thin
-  glowing shards (1500 on phones) drawn in one instanced draw call. Every
-  sculpture is computed once into a float texture; the vertex shader blends
-  chapter A into chapter B as you scroll, spins each ring, parts the shards
-  around the cursor, rings out the click shockwave and explodes on "Don't
-  press". Sizes, colors, placement and spins are in `shards` in the config.
+- **The voyage** (`components/voyage/`) — one canvas for the whole page: a
+  sky shader, one draw call of stars that stretch at speed, one ray-traced
+  sphere per world on screen (its surface is a file in `surfaces/`) and a ring
+  of instanced tiles. `Pilot.jsx` flies the camera, `useFrameBudget.js` lowers
+  the resolution when a machine is slow. Without WebGL each chapter keeps the
+  colours of its sky.
+- **Headlines** use the variable font Handjet: `data-lay` on a title lays its
+  tiles as it arrives (`motion/useSectionMotion.js`).
 
-Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning).
+Everything honours `prefers-reduced-motion` (no smooth scroll, no pinning, no flight:
+the worlds simply change).
 
 ### Your skill levels
 
@@ -255,10 +259,9 @@ src/portfolio2d/
   Portfolio2D.jsx            page composition
   sections/                  Hero, ProjectChapter, Level, Lab, Journey, Work, Doors, Contact
   components/
-    animation/               Preloader, Marquee, SmoothScroll, ArchIris
-    background/InteractiveBackground/   the fixed 3D stage (canvas, background shader, scroll driver)
-    background/ShardField/   the GPU shard field and its sculptures
-    hud/                     the four-corner HUD and Don't press
+    animation/               Preloader, SmoothScroll, ArchIris
+    voyage/                  the fixed 3D stage: camera path, sky, stars, worlds (surfaces/), tiles
+    hud/                     the top bar, the route and Don't press
     demo/                    live project demos (ETL, quality, radar, vision)
     faq/                     FAQ accordion
     brand/                   Monogram, icons, LiveClock, zellige/KhatamStar

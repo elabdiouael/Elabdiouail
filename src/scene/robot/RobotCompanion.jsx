@@ -27,7 +27,10 @@ const _head = new THREE.Vector3();
 function publish(f, camera, size) {
   const headY = f.y + ROBOT.body.head.y * ROBOT.scale;
   Object.assign(robotPose, { x: f.x, z: f.z, headY, yaw: f.yaw, ready: true });
-  _head.set(f.x, headY + 0.3, f.z).project(camera);
+  const { fez, face } = ROBOT.bubble.at;
+  _head.set(f.x, headY + fez, f.z).applyMatrix4(camera.matrixWorldInverse);
+  robotPose.screen.face = (face * camera.projectionMatrix.elements[5] * size.height) / 2 / Math.max(0.1, -_head.z);
+  _head.applyMatrix4(camera.projectionMatrix);
   robotPose.screen.visible = _head.z < 1 && Math.abs(_head.x) < 1 && Math.abs(_head.y) < 1;
   robotPose.screen.x = ((_head.x + 1) / 2) * size.width;
   robotPose.screen.y = ((1 - _head.y) / 2) * size.height;

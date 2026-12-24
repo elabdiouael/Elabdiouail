@@ -12,35 +12,30 @@ export const PORTFOLIO2D_CONFIG = {
    */
   routing: { modeParam: 'mode', exhibitParam: 'exhibit', narrowMaxWidth: 900, default2D: true },
 
-  /**
-   * Chapters in scroll order. `formation` = the sculpture the shard field
-   * rebuilds into while this chapter is on screen (see shards.formations),
-   * `persona` lights one of the three bars in the HUD, `verb` is what the
-   * cursor says over empty space, `title` is the HUD caption.
-   */
+  /** Chapters in scroll order: each is a stop of the voyage (its world: voyage.config.js). `label` = its name on the route. */
   sections: [
-    { id: 'atrium', label: 'Atrium', title: 'Hello', formation: 'armillary', persona: 'all', verb: 'DISTURB' },
-    { id: 'kyntus', label: 'KyntusOS', title: 'The ledger', formation: 'ledger', persona: 'architect', verb: 'FASTER' },
-    { id: 'kqualite', label: 'K-Qualité', title: 'The gauge', formation: 'gauge', persona: 'analyst', verb: 'MEASURE' },
-    { id: 'diagblood', label: 'DiagBlood', title: 'The radar', formation: 'radar', persona: 'architect', verb: 'PULSE' },
-    { id: 'safevision', label: 'SafeVision', title: 'The eye', formation: 'iris', persona: 'analyst', verb: 'SCAN' },
-    { id: 'level', label: 'Level', title: 'The orbit', formation: 'galaxy', persona: 'all', verb: 'ORBIT' },
-    { id: 'lab', label: '3D Lab', title: 'The workbench', formation: 'scatter', persona: 'artisan', verb: 'PLAY' },
-    { id: 'timeline', label: 'Journey', title: 'The path', formation: 'helix', persona: 'all', verb: 'TRAVEL' },
-    { id: 'exhibits', label: 'All work', title: 'The archive', formation: 'archive', persona: 'artisan', verb: 'BROWSE' },
-    { id: 'doors', label: 'Three doors', title: 'Pick a door', formation: 'arches', persona: 'all', verb: 'KNOCK' },
-    { id: 'contact', label: 'Contact', title: 'In sync', formation: 'braid', persona: 'all', verb: 'WRITE' },
+    { id: 'atrium', label: 'Home port' },
+    { id: 'kyntus', label: 'KyntusOS' },
+    { id: 'kqualite', label: 'K-Qualité' },
+    { id: 'diagblood', label: 'DiagBlood' },
+    { id: 'safevision', label: 'SafeVision' },
+    { id: 'level', label: 'Skills' },
+    { id: 'lab', label: '3D lab' },
+    { id: 'timeline', label: 'Journey' },
+    { id: 'exhibits', label: 'All projects' },
+    { id: 'doors', label: 'Work with me' },
+    { id: 'contact', label: 'Contact' },
   ],
 
-  /** The three disciplines shown as bars in the HUD (and the hero's three rings). */
+  /** The three disciplines, one per way of working together. */
   personas: {
-    architect: { label: 'The Architect', color: '#e0474c', note: 'systems · data · billing' },
-    artisan: { label: 'The Artisan', color: '#3fc47f', note: 'interfaces · 3D · motion' },
-    analyst: { label: 'The Analyst', color: '#dfb466', note: 'AI · vision · metrics' },
+    architect: { label: 'The Architect', color: '#e0474c' },
+    artisan: { label: 'The Artisan', color: '#3fc47f' },
+    analyst: { label: 'The Analyst', color: '#dfb466' },
   },
 
-  /** The 2D site always uses this dark cinema palette (the 3D museum keeps its own moods). */
-  theme: 'cinema',
+  /** The 2D site always uses this palette (the 3D museum keeps its own moods); each world lends it its sky and accent. */
+  theme: 'voyage',
 
   /**
    * Mood tokens written as CSS custom properties on the 2D root, cross-faded
@@ -63,13 +58,13 @@ export const PORTFOLIO2D_CONFIG = {
       '--p2-glow': 'rgba(196, 140, 66, 0.22)', '--p2-shadow': '0 24px 60px rgba(90, 58, 20, 0.13)',
       '--p2-on-accent': '#fbf5ea',
     },
-    cinema: {
-      '--p2-bg': '#08080a', '--p2-bg-deep': '#040405', '--p2-surface': '#141418',
-      '--p2-glass': 'rgba(16, 16, 20, 0.56)', '--p2-ink': '#f1ece3', '--p2-ink-2': '#b8b0a3',
-      '--p2-ink-3': '#7f786e', '--p2-line': 'rgba(241, 236, 227, 0.1)', '--p2-line-strong': 'rgba(241, 236, 227, 0.24)',
-      '--p2-red': '#e0474c', '--p2-green': '#3fc47f', '--p2-brass': '#dfb466',
-      '--p2-glow': 'rgba(224, 71, 76, 0.22)', '--p2-shadow': '0 30px 80px rgba(0, 0, 0, 0.6)',
-      '--p2-on-accent': '#08080a',
+    voyage: {
+      '--p2-bg': '#070c26', '--p2-bg-deep': '#04071a', '--p2-surface': '#121a42',
+      '--p2-glass': 'rgba(10, 14, 38, 0.8)', '--p2-ink': '#f8f3e9', '--p2-ink-2': '#d3d3e0',
+      '--p2-ink-3': '#a5a8c0', '--p2-line': 'rgba(248, 243, 233, 0.16)', '--p2-line-strong': 'rgba(248, 243, 233, 0.34)',
+      '--p2-red': '#ff6f6a', '--p2-green': '#52d99a', '--p2-brass': '#ffc46b',
+      '--p2-glow': 'rgba(248, 243, 233, 0.12)', '--p2-shadow': '0 24px 60px rgba(0, 0, 0, 0.35)',
+      '--p2-on-accent': '#070c26',
     },
     night: {
       '--p2-bg': '#121316', '--p2-bg-deep': '#0d0e10', '--p2-surface': '#1b1d22',
@@ -81,7 +76,7 @@ export const PORTFOLIO2D_CONFIG = {
     },
   },
 
-  /** Accent per skill pillar (red, green, brass, deep red) — also flashed on the 3D swarm. */
+  /** Accent per skill pillar (red, green, brass, deep red) — also cast on the world behind. */
   skillAccents: ['#b3202a', '#0a6b3b', '#c08a45', '#7a1f24'],
 
   /** Motion (ms unless noted). */
@@ -179,9 +174,6 @@ export const PORTFOLIO2D_CONFIG = {
   /** 2D accents alternate Moroccan red and green unless a project sets its own. */
   workAccents: ['#b3202a', '#0a6b3b'],
 
-  /** 2D accents alternate Moroccan red and green unless a project sets its own. */
-  workAccents: ['#b3202a', '#0a6b3b'],
-
   /** Contact form (mailto fallback — no backend). */
   contact: { nameMin: 2, messageMin: 20, messageMax: 2000, subjectPrefix: 'Portfolio — ' },
 
@@ -190,9 +182,6 @@ export const PORTFOLIO2D_CONFIG = {
 
   /** Lenis smooth scroll (disabled under prefers-reduced-motion). */
   scroll: { lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.4 },
-
-  /** Infinite marquees (px / s; scroll velocity adds a boost). */
-  marquee: { speed: 60, velocityBoost: 0.9, maxBoost: 6 },
 
   /** Pinned horizontal journey (timeline). */
   journey: { cardWidthVw: 42, mobileCardWidthVw: 82, gapPx: 32 },
@@ -231,92 +220,11 @@ export const PORTFOLIO2D_CONFIG = {
     },
   },
 
-  /**
-   * GPU shard field behind the whole site: thousands of thin glowing shards
-   * that rebuild into a different sculpture per chapter (shardFormations.js).
-   * `place` = where the sculpture sits (x to the left of the right-hand panel
-   * on wide screens; mobile* = portrait screens). `spin` = per part
-   * [axisX, axisY, axisZ, radians per second].
-   */
-  shards: {
-    count: { desktop: 4000, mobile: 1500 },
-    size: { width: 0.014, length: 0.15, depth: 0.004 },
-    palette: ['#e0474c', '#3fc47f', '#dfb466', '#efe6d6'],
-    glow: { desktop: 0.62, mobile: 0.5 },
-    morph: { stagger: 0.45, fly: 1.6 },
-    pointer: { radius: 1.25, push: 0.9, damp: 8 },
-    chaosDamp: 2.6,
-    formations: {
-      armillary: {
-        radius: 2.25, core: 0.62, ringColors: [0, 1, 2],
-        normals: [[0.15, 1, 0.25], [1, 0.2, 0.35], [0.35, -0.5, 1]],
-        spin: [[0.15, 1, 0.25, 0.32], [1, 0.2, 0.35, -0.26], [0.35, -0.5, 1, 0.2], [0, 1, 0, 0.12]],
-        place: { x: 2.7, y: 0.1, mobileY: 1.3, mobileScale: 0.68 },
-      },
-      ledger: {
-        heights: [1.4, 2.2, 1.7, 3.1, 2.6, 3.9, 3.3, 4.6], spacing: 0.52, base: 2.1, depth: 0.5,
-        streamRadius: 0.55, streamTop: 3.2, turns: 3,
-        spin: [[0, 1, 0, 0.12], [0, 1, 0, 0.9]],
-        place: { x: 0.3, y: -0.2, z: -2, scale: 0.85, mobileY: 1.2, mobileScale: 0.5 },
-      },
-      gauge: {
-        radius: 2.2, band: 0.3, start: Math.PI * 1.25, sweep: Math.PI * 1.5, needle: Math.PI * 0.62,
-        spin: [[0, 0, 1, 0.04], [0, 0, 1, -0.3], [0, 0, 1, 0]],
-        place: { x: 0.3, y: 0, z: -2, scale: 0.95, mobileY: 1.3, mobileScale: 0.6 },
-      },
-      radar: {
-        radius: 2.4, rings: 4, sweepWidth: 0.9, blips: 9,
-        spin: [[0, 0, 1, 0.05], [0, 0, 1, -1.1], [0, 0, 1, 0.05]],
-        place: { x: 0.3, y: 0, z: -2, scale: 0.95, mobileY: 1.3, mobileScale: 0.58 },
-      },
-      iris: {
-        inner: 0.55, outer: 2.2,
-        spin: [[0, 0, 1, 0.08], [0, 0, 1, -0.25], [0, 0, 1, 0.6]],
-        place: { x: 0.3, y: 0, z: -2, scale: 0.95, mobileY: 1.3, mobileScale: 0.6 },
-      },
-      galaxy: {
-        radius: 3.2, arms: 3, twist: 1.6,
-        spin: [[0.2, 0.3, 1, 0.12]],
-        place: { x: 3.2, y: 0.2, z: -1, mobileY: 1.4, mobileScale: 0.6 },
-      },
-      scatter: { radius: 5.5, depth: 2.5, spin: [[0, 1, 0.1, 0.03]], place: {} },
-      helix: {
-        length: 15, radius: 1.5, turns: 4.5,
-        spin: [[1, 0, 0, 0.25], [1, 0, 0, 0.25]],
-        place: { y: -2.4, z: -1.5, mobileY: -3.2, mobileScale: 0.7 },
-      },
-      archive: {
-        builder: 'ledger',
-        heights: [2.4, 3.2, 2.1, 3.8, 2.9, 3.4, 2.6, 4.1, 3.1, 2.2, 3.6, 2.8], spacing: 0.7, base: 2.4, depth: 1.2,
-        streamRadius: 0.4, streamTop: 3.4, turns: 2,
-        spin: [[0, 1, 0, 0.05], [0, 1, 0, 0.5]],
-        place: { x: 0, y: -0.4, z: -4, scale: 1.2, mobileScale: 0.6 },
-      },
-      arches: {
-        gap: 2.6, radius: 0.95, spring: 0.9, height: 2.6, band: 0.08,
-        arcFrom: -0.55, arcTo: Math.PI + 0.55, colors: [0, 2, 1],
-        spin: [[0, 1, 0, 0], [0, 1, 0, 0], [0, 1, 0, 0]],
-        place: { y: 0.4, z: -2.5, scale: 1.15, mobileY: 1.6, mobileScale: 0.55 },
-      },
-      braid: {
-        radius: 2.3, tube: 0.34, twists: 7, colors: [0, 1, 2],
-        spin: [[0, 0, 1, 0.14], [0, 0, 1, 0.14], [0, 0, 1, 0.14]],
-        place: { x: 0.4, y: 0, z: -3, scale: 1.1, mobileY: 1.4, mobileScale: 0.6 },
-      },
-    },
-  },
+  /** Chapters arrive from ahead and leave past the visitor (scale and share of the screen they need for it). */
+  chapterFlight: { from: 0.8, to: 1.22, enter: ['top 100%', 'top 42%'], leave: ['bottom 58%', 'bottom 6%'] },
+  /** First approach, once the curtain is gone; and headlines being laid, tile by tile (seconds). */
+  arrival: { seconds: 2.6, laySeconds: 1.5, layStagger: 0.16 },
 
-  /**
-   * Fixed full-screen 3D stage behind the whole site: camera, and the
-   * domain-warped background shader behind the shard field.
-   */
-  stage: {
-    maxDpr: 1.5,
-    /** Sections where the swarm plays at full strength; elsewhere it steps back behind the copy. */
-    vividSections: ['atrium', 'manifesto', 'finale'],
-    camera: { fov: 35, z: 11, parallax: 0.45 },
-    morph: { scrub: 1.1 },
-    /** Background shader: lattice reveal radius around the cursor, resting lattice, grain, color wash. */
-    background: { latticeScale: 7.5, latticeReveal: 0.2, latticeBase: 0.008, grain: 0.018, warp: 1.6, wash: 0.07 },
-  },
+  /** When, during the scroll, the ship flies to the next world, and lands (worlds: voyage.config.js). */
+  flight: { start: 'top 96%', end: 'top 12%', land: 'top 85%' },
 };

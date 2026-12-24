@@ -10,7 +10,6 @@
   background: var(--p2-glass);
   border: 1px solid var(--p2-line);
   border-radius: var(--radius-pill);
-  backdrop-filter: blur(18px);
 }
 
 .pill {
@@ -19,7 +18,7 @@
   bottom: 4px;
   left: 0;
   width: var(--pill-w, 0px);
-  background: var(--p2-red);
+  background: var(--p2-brass);
   border-radius: var(--radius-pill);
   transform: translate3d(var(--pill-x, 0px), 0, 0);
   transition: transform 520ms var(--ease-out-expo), width 520ms var(--ease-out-expo);

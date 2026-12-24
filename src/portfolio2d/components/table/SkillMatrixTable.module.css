@@ -7,10 +7,7 @@
   display: grid;
   gap: 6px;
   max-width: 360px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-2);
 }
 
@@ -18,6 +15,7 @@
   padding: 12px 16px;
   border: 1px solid var(--p2-line-strong);
   border-radius: 14px;
+  corner-shape: bevel;
   background: var(--p2-glass);
   color: var(--p2-ink);
   font: inherit;
@@ -28,7 +26,7 @@
 }
 
 .search input:focus-visible {
-  outline: 2px solid var(--p2-red);
+  outline: 2px solid var(--p2-brass);
   outline-offset: 2px;
 }
 
@@ -37,9 +35,8 @@
   overflow: auto;
   border: 1px solid var(--p2-line);
   border-radius: 22px;
+  corner-shape: bevel;
   background: var(--p2-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .table {
@@ -51,10 +48,7 @@
 .caption {
   padding: 14px 18px 4px;
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-3);
 }
 
@@ -72,16 +66,13 @@
   gap: 6px;
   width: 100%;
   padding: 14px 18px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-2);
 }
 
 .table thead th[aria-sort='ascending'] button,
 .table thead th[aria-sort='descending'] button {
-  color: var(--p2-red);
+  color: var(--p2-brass);
 }
 
 .arrow {
@@ -127,7 +118,8 @@
   position: relative;
   width: clamp(70px, 10vw, 140px);
   height: 6px;
-  border-radius: 999px;
+  border-radius: 26px;
+  corner-shape: bevel;
   overflow: hidden;
   background: var(--p2-line);
 }
@@ -144,15 +136,12 @@
 }
 
 .tier {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--p2-ink-3);
 }
 
 .tier[data-tier='expert'] {
-  color: var(--p2-red);
+  color: var(--p2-brass);
 }
 
 .tier[data-tier='advanced'] {
@@ -166,7 +155,7 @@
 
 .empty button {
   margin-left: 8px;
-  color: var(--p2-red);
+  color: var(--p2-brass);
   text-decoration: underline;
 }
 

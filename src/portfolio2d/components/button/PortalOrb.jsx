@@ -12,10 +12,10 @@ export function PortalOrb() {
   const mood = useMoodStore((s) => s.mood);
   const { goTo3D } = usePortfolio();
   return (
-    <div id="finale" className={styles.portalWrap} data-fade>
-      <p className={styles.portalLead}>Or step inside the living <em>3D museum</em> — walk the atrium, the career wing and the project cinema.</p>
+    <div id="finale" className={styles.portalWrap}>
+      <p className={styles.portalLead}>Or land, and walk through the 3D museum: the atrium, the career wing and the project cinema.</p>
       <Magnetic>
-        <button type="button" className={styles.orb} onClick={() => goTo3D(null)} data-cursor="ENTER 3D">
+        <button type="button" className={styles.orb} onClick={() => goTo3D(null)} data-cursor="Enter 3D">
           <span className={styles.orbStar} aria-hidden="true"><KhatamStar size={92} /></span>
           <span className={styles.orbLabel}>Enter</span>
           <span className={styles.orbMood}>{MOOD_CONFIG.moods[mood]?.label}</span>

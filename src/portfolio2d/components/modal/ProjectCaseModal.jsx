@@ -56,7 +56,7 @@ export function ProjectCaseModal({ id, onChange }) {
     <div className={styles.backdrop} onClick={close} data-lenis-prevent>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="p2-case-title" className={styles.dialog} style={{ '--accent': project.accentColor }} onClick={(e) => e.stopPropagation()}>
         <header className={styles.bar}>
-          <span className={styles.count}>{String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')} · {project.category}</span>
+          <span className={styles.count}>{String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}, {project.category}</span>
           <div className={styles.nav}>
             <button type="button" className={styles.iconBtn} onClick={() => step(-1)} aria-label="Previous project"><ChevronLeftIcon /></button>
             <button type="button" className={styles.iconBtn} onClick={() => step(1)} aria-label="Next project"><ChevronRightIcon /></button>
@@ -83,7 +83,7 @@ export function ProjectCaseModal({ id, onChange }) {
             <div className={styles.links}>
               {project.githubUrl && <a className={ui.btnGhost} href={project.githubUrl} target="_blank" rel="noopener noreferrer"><GithubIcon /> GitHub</a>}
               {project.liveUrl && <a className={ui.btnGhost} href={project.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalIcon /> Live demo</a>}
-              {getExhibitById(project.id) && <button type="button" className={ui.btn} onClick={() => goTo3D(project.id)} data-cursor="TELEPORT">Walk to this exhibit in 3D <ArrowRightIcon /></button>}
+              {getExhibitById(project.id) && <button type="button" className={ui.btn} onClick={() => goTo3D(project.id)} data-cursor="See in 3D">Walk to this exhibit in 3D <ArrowRightIcon /></button>}
             </div>
           </aside>
         </div>
