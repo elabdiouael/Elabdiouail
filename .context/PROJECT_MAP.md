@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 15:04 · 34 files · ~14,372 tokens_
+_llm_extractor v3.0 · 2026-12-24 15:41 · 34 files · ~14,405 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 324, jsx 250, css 86, md 6, py 5, json 4, yaml 3
+**Files:** js 328, jsx 252, css 87, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -68,7 +68,7 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +25 files omitted
+      … +27 files omitted
     portfolio2d/
       components/
         animation/ (8 files omitted)
@@ -138,17 +138,17 @@ Elabdiouail/
       lighting/ (27 files omitted)
       materials/ (11 files omitted)
       physics/ (3 files omitted)
-      postprocessing/ (12 files omitted)
+      postprocessing/ (13 files omitted)
       robot/ (14 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (12 files omitted)
+    store/ (13 files omitted)
     ui/
       Fallback/ (6 files omitted)
-      HUD/ (34 files omitted)
+      HUD/ (37 files omitted)
       Inspect/ (13 files omitted)
       Loading/ (10 files omitted)
       Robot/
@@ -193,7 +193,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Controls
 
-`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
+`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `B` frees the mouse (point and click without turning the view, `B` again to look around) · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
 
 **Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. The view turns the way the finger goes; *Look speed* is in the menu. Tunables: `src/config/touch.config.js`.
 
@@ -653,6 +653,7 @@ export const SCENE_CONFIG = {
     aoMaxReach: 0.14,
     aoIntensity: 1.5,
     aoBias: 0.06,
+    brightestLight: 4000,
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
     bloomIntensity: 0.26,
@@ -1233,5 +1234,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 644 files — see `[omitted]` in Structure
+- omitted (budget): 651 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
