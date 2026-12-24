@@ -17,8 +17,9 @@ const ary = {
   controls: {
     region: 'Les touches dyal l mout7af',
     tour: '← / → li mora · E 7ell · R sowel Zelli · Esc khrej mn l jawla',
-    locked: 'ZQSD tmecha · Shift jri · Souris chouf · E 7ell / gles · R Zelli · T jawla · N map · L do · P tswira · M sout · Esc menu',
+    locked: 'ZQSD tmecha · Shift jri · Souris chouf · E 7ell / gles · R Zelli · T jawla · N map · L do · P tswira · M sout · B souris 7orra · Esc menu',
     free: 'Cliki bach tchouf · ZQSD tmecha · E 7ell / gles · R Zelli · C hbet · T jawla · N map · L do · P tswira · Esc menu',
+    cursor: 'Cliki 3la li bghiti · ZQSD tmecha · B souris trje3 tdouwer · R Zelli · N map · Esc menu',
     guidedTour: 'L jawla',
     classic: 'Portfolio 2D',
   },
@@ -42,6 +43,7 @@ const ary = {
   tour: { label: 'L jawla', previous: '← Rje3', next: 'Li mora →', exit: 'Tmecha mn hna', previousLabel: 'Li 9bel', nextLabel: 'Li mora' },
   mood: { morning: 'Sba7', golden: 'Lmghreb', night: 'Lil', change: 'Beddel do (L)' },
   sound: { on: 'Ch3el sout (M)', off: 'Tfi sout (M)' },
+  cursor: { looks: 'Souris kaddouwer', clicks: 'Souris katcliki', release: '7orrer souris bach tcliki (B)', look: 'Rje3 souris tdouwer l écran (B)' },
   seat: { bar: 'L korsi', film: 'Film', watch: 'Tferrej', stand: 'Nod', previous: 'L film li 9bel', next: 'L film li mora' },
   photo: { bar: 'Mode photo', hint: '9ad tswira · P / Esc bach tkhrej', shoot: 'Sewwer (kaytsajjel PNG)', exit: 'Khrej' },
   map: {

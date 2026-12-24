@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
 import { ROBOT } from '@/config/robot.config';
+import { toggleFreeCursor } from '@/lib/freeCursor';
 import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
 import { usePhotoStore } from '@/store/usePhotoStore';
@@ -65,6 +66,7 @@ export function useKeyboardControls() {
         if (matchesKey(code, keys.perfToggle)) store.togglePerf();
         if (matchesKey(code, keys.soundToggle)) store.toggleSound();
         if (matchesKey(code, keys.moodToggle)) useMoodStore.getState().cycleMood();
+        if (matchesKey(code, keys.cursorToggle) && store.phase === 'explore' && !usePhotoStore.getState().active) toggleFreeCursor();
         if (matchesKey(code, keys.photoToggle) && (store.phase === 'explore' || store.phase === 'tour')) usePhotoStore.getState().toggle();
         if (matchesKey(code, ROBOT.keys.talk) && !usePhotoStore.getState().active && (store.phase === 'explore' || store.phase === 'tour')) {
           event.preventDefault(); // the R must not land in the question field

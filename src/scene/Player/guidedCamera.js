@@ -4,6 +4,7 @@ import { PLAYER_CONFIG } from '@/config/player.config';
 import { getExhibitViewpoint } from '@/lib/getExhibitViewpoint';
 import { GUIDED_PHASES as GUIDED, guidedExhibit, setInspectOrigin } from '@/lib/guidedTarget';
 import { releaseGalleryPointerLock } from '@/lib/pointerLock';
+import { openSpot } from '@/lib/robot/planWalk';
 import { clampWalkableXZ, floorHeightAt } from '@/lib/walkableArea';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 
@@ -17,8 +18,9 @@ export function handlePhaseChange(prev, phase, { camera, bodyRef, look, s }) {
     s.v.set(0, 0, -1).applyQuaternion(camera.quaternion);
     s.lookAt.copy(camera.position).addScaledVector(s.v, 3.5);
   } else if (GUIDED.has(prev) && (phase === 'explore' || phase === 'robot')) {
-    // Hand control back: drop the body where the camera is, keep its heading.
-    const [x, z] = clampWalkableXZ(camera.position.x, camera.position.z);
+    // Hand control back: drop the body where the camera is (beside a bench, not on it), keep its heading.
+    const [cx, cz] = clampWalkableXZ(camera.position.x, camera.position.z);
+    const { x, z } = openSpot({ x: cx, z: cz });
     bodyRef.current?.setTranslation({ x, y: floorHeightAt(x, z) + PLAYER_CONFIG.standingBodyY, z });
     bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 });
     s.euler.setFromQuaternion(camera.quaternion, 'YXZ');

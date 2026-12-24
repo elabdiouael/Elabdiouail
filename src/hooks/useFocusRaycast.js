@@ -4,13 +4,13 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { INTERACTION_CONFIG } from '@/config/interaction.config';
+import { aimPoint } from '@/lib/aimPoint';
 import { useGameStore } from '@/store/useGameStore';
 
 const exhibitMeshRegistry = new Map();
-const CENTER_NDC = new THREE.Vector2(0, 0);
 const picker = { camera: null, ray: new THREE.Raycaster(), ndc: new THREE.Vector2() };
 
-/** Exhibit under a finger, or null. x / y in normalized device coordinates (-1..1). */
+/** Exhibit under a finger or the free cursor, or null. x / y in normalized device coordinates (-1..1). */
 export function pickExhibitAt(x, y) {
   if (!picker.camera) return null;
   picker.ray.setFromCamera(picker.ndc.set(x, y), picker.camera);
@@ -66,7 +66,8 @@ export function useFocusRaycast() {
       }
     });
 
-    if (targets.length === 0) {
+    const aim = aimPoint();
+    if (targets.length === 0 || !aim) {
       state.setFocused(null);
       return;
     }
@@ -76,7 +77,7 @@ export function useFocusRaycast() {
     }
     const raycaster = raycasterRef.current;
     raycaster.far = INTERACTION_CONFIG.focusDistance;
-    raycaster.setFromCamera(CENTER_NDC, camera);
+    raycaster.setFromCamera(aim, camera);
 
     const hits = raycaster.intersectObjects(targets, false);
     const closest = hits[0];

@@ -1,5 +1,8 @@
+import { useCursorStore } from '@/store/useCursorStore';
+
+/** The mouse turns the view from now on, unless the visitor has freed the cursor. */
 export function requestGalleryPointerLock() {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined' || useCursorStore.getState().free) return;
   if (new URLSearchParams(window.location.search).has('nolock')) return;
   const isCoarse = window.matchMedia?.('(pointer: coarse)')?.matches;
   if (isCoarse) return;

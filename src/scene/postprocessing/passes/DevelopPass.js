@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { SCENE_CONFIG } from '@/config/scene.config';
 import { FILM_LOOK, GRAIN, VIGNETTE } from '../filmLook';
 import { DEPTH_TOOLS } from './depthTools';
+import { FINITE_LIGHT } from './finiteLight';
 import { FullscreenPass } from './FullscreenPass';
 
 /** Contact shade of the four closest half-size pixels, without letting it cross the edge of an object. */
@@ -30,6 +31,7 @@ const FRAGMENT = /* glsl */ `
 uniform sampler2D source;
 uniform sampler2D bloom;
 uniform float bloomLevel;
+${FINITE_LIGHT}
 vec3 toDisplay(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 ${FILM_LOOK}
 ${VIGNETTE}
@@ -38,7 +40,7 @@ ${GRAIN}
 ${CONTACT}
 #endif
 void main() {
-  vec3 c = texture(source, vUv).rgb;
+  vec3 c = finiteLight(texture(source, vUv).rgb);
 #ifdef HAS_CONTACT
   c *= contactAt(vUv);
 #endif
