@@ -133,6 +133,8 @@ footsteps, foley, reverb and room ambience in `audio.config.js`.
 
 ## 7. Living in the space
 
+- **B** frees the mouse: it stops turning the view and clicks on whatever is
+  under it (`src/lib/freeCursor.js`); **B** or the pill at the top left goes back.
 - **E** on a sofa or armchair sits down; **E**, **Space** or **WASD** stands
   back up. In the cinema auditorium, **← / →** change the
   film on the big screen (its light changes the whole room) and **Enter** opens

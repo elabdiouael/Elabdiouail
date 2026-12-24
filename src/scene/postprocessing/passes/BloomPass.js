@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { FINITE_LIGHT } from './finiteLight';
 import { colorTarget, FullscreenPass } from './FullscreenPass';
 
 /** 13 taps, two texels apart (Jimenez 2014): halves an image without shimmering. */
@@ -7,9 +8,11 @@ const SHRINK = /* glsl */ `
 uniform sampler2D source;
 uniform vec2 texel;
 uniform vec2 threshold; // start, width; only the first step has one
+${FINITE_LIGHT}
 vec3 tap(float x, float y) {
   vec3 c = texture(source, vUv + texel * vec2(x, y)).rgb;
 #ifdef BRIGHT_ONLY
+  c = finiteLight(c);
   c *= smoothstep(threshold.x, threshold.x + threshold.y, dot(c, vec3(0.2126, 0.7152, 0.0722)));
 #endif
   return c;

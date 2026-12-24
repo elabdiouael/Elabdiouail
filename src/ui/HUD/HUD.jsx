@@ -2,6 +2,7 @@
 
 import { ControlsBar } from '@/ui/HUD/ControlsBar';
 import { Crosshair } from '@/ui/HUD/Crosshair';
+import { CursorPill } from '@/ui/HUD/CursorPill';
 import { PauseMenu } from '@/ui/HUD/PauseMenu';
 import { PerfCounter } from '@/ui/HUD/PerfCounter';
 import { ProjectOverlay } from '@/ui/HUD/ProjectOverlay';
@@ -27,6 +28,7 @@ export function HUD({ isTouch }) {
       <MoodPill />
       <Crosshair isTouch={isTouch} />
       <ProjectOverlay isTouch={isTouch} />
+      {!isTouch && <CursorPill />}
       {!isTouch && <ControlsBar />}
       <TourNavigator isTouch={isTouch} />
       <SoundToggle />

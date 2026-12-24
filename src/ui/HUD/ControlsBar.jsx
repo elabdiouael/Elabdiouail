@@ -1,6 +1,7 @@
 'use client';
 
 import { useText } from '@/hooks/useText';
+import { useCursorStore } from '@/store/useCursorStore';
 import { useGameStore } from '@/store/useGameStore';
 import styles from './ControlsBar.module.css';
 
@@ -9,6 +10,7 @@ export function ControlsBar() {
   const { controls } = useText();
   const phase = useGameStore((s) => s.phase);
   const isPointerLocked = useGameStore((s) => s.isPointerLocked);
+  const cursorFree = useCursorStore((s) => s.free);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const startTour = useGameStore((s) => s.startTour);
   const openClassicView = useGameStore((s) => s.openClassicView);
@@ -17,7 +19,8 @@ export function ControlsBar() {
     return null;
   }
 
-  const hintText = phase === 'tour' ? controls.tour : isPointerLocked ? controls.locked : controls.free;
+  const exploring = cursorFree ? controls.cursor : isPointerLocked ? controls.locked : controls.free;
+  const hintText = phase === 'tour' ? controls.tour : exploring;
 
   const showClickableButtons = !isPointerLocked || phase === 'tour';
 

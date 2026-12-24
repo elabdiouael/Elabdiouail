@@ -79,9 +79,9 @@ export const MUSEUM_NOTES = [
     words: ['this button', 'had l bouton', 'les boutons', 'ce bouton', 'control*', 'keys', 'the menu', 'le menu', 'l menu', 'nbeddel l view', 'keyboard', 'how do i move', 'how to move', 'how do i walk', 'shortcuts', 'joystick', 'touches', 'clavier', 'se deplacer', 'bouger', 'commandes clavier', 'marcher', 'courir', 'run', 'njri', 'kifach nt7erek', 'nt7erek', 'kifach nmchi', 'les touches', 'l3eb', 'ازرار', 'اتحرك', 'لوحه المفاتيح'],
     ask: { en: 'How do I move?', fr: 'Comment me déplacer ?', ary: 'Kifach nt7erek?', ar: 'كيف أتحرك؟' },
     say: {
-      en: 'Walk with WASD or the arrows, Shift to run, Space to jump, E to open or sit. T is the guided tour, N the map, L the light, P a photo, M the sound, Esc the menu. And R is me.',
-      fr: "Marchez avec WASD ou les flèches, Shift pour courir, Espace pour sauter, E pour ouvrir ou s'asseoir. T visite guidée, N plan, L lumière, P photo, M son, Échap menu. Et R, c'est moi.",
-      ary: 'Mchi b WASD wla les flèches, Shift bach tjri, Espace bach tne99ez, E bach t7el wla tgles. T jawla, N map, L do, P photo, M sout, Esc menu. W R hiya ana.',
+      en: 'Walk with WASD or the arrows, Shift to run, Space to jump, E to open or sit. T is the guided tour, N the map, L the light, P a photo, M the sound, Esc the menu. B frees the mouse to click on things without turning, B again to look around. And R is me.',
+      fr: "Marchez avec WASD ou les flèches, Shift pour courir, Espace pour sauter, E pour ouvrir ou s'asseoir. T visite guidée, N plan, L lumière, P photo, M son, Échap menu. B libère la souris pour cliquer sans tourner, encore B pour regarder. Et R, c'est moi.",
+      ary: 'Mchi b WASD wla les flèches, Shift bach tjri, Espace bach tne99ez, E bach t7el wla tgles. T jawla, N map, L do, P photo, M sout, Esc menu. B kat7orrer souris bach tcliki bla ma ydour l écran, w B 3awed bach trje3. W R hiya ana.',
       ar: 'امش بـ WASD أو الأسهم، وShift للركض، والمسافة للقفز، وE للفتح أو الجلوس. T للجولة، وN للخريطة، وL للضوء، وP للصورة، وM للصوت، وEsc للقائمة. أما R فهو أنا.',
     },
     touch: {

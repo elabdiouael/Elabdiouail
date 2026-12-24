@@ -162,6 +162,8 @@ export const SCENE_CONFIG = {
     aoMaxReach: 0.14,
     aoIntensity: 1.5,
     aoBias: 0.06,
+    /** Nothing real in the museum shines above this (highlights reach about 1300): a pixel that does is a fault of the graphics card. */
+    brightestLight: 4000,
     bloomThreshold: 1.15,
     bloomSmoothing: 0.08,
     bloomIntensity: 0.26,

@@ -17,8 +17,9 @@ const fr = {
   controls: {
     region: 'Commandes du musée',
     tour: "← / → œuvre suivante · E ouvrir · R demander à Zelli · Échap quitter la visite",
-    locked: 'ZQSD marcher · Maj courir · Souris regarder · E ouvrir / s’asseoir · R Zelli · T visite · N plan · L lumière · P photo · M son · Échap menu',
+    locked: 'ZQSD marcher · Maj courir · Souris regarder · E ouvrir / s’asseoir · R Zelli · T visite · N plan · L lumière · P photo · M son · B libérer la souris · Échap menu',
     free: 'Cliquez pour regarder autour · ZQSD marcher · E ouvrir / s’asseoir · R Zelli · C se baisser · T visite · N plan · L lumière · P photo · Échap menu',
+    cursor: 'Cliquez sur ce que vous voulez · ZQSD marcher · B regarder à nouveau avec la souris · R Zelli · N plan · Échap menu',
     guidedTour: 'Visite guidée',
     classic: 'Portfolio 2D',
   },
@@ -42,6 +43,7 @@ const fr = {
   tour: { label: 'Visite guidée', previous: '← Retour', next: 'Suivant →', exit: "Marcher d'ici", previousLabel: 'Œuvre précédente', nextLabel: 'Œuvre suivante' },
   mood: { morning: 'Matin', golden: 'Heure dorée', night: 'Nuit', change: 'Changer la lumière (L)' },
   sound: { on: 'Activer le son (M)', off: 'Couper le son (M)' },
+  cursor: { looks: 'Souris : regarder', clicks: 'Souris : cliquer', release: 'Libérer la souris pour cliquer (B)', look: 'Regarder à nouveau avec la souris (B)' },
   seat: { bar: 'Siège', film: 'Film', watch: 'Regarder', stand: 'Se lever', previous: 'Film précédent', next: 'Film suivant' },
   photo: { bar: 'Mode photo', hint: 'Cadrez votre photo · P / Échap pour quitter', shoot: 'Prendre la photo (enregistre un PNG)', exit: 'Quitter' },
   map: {

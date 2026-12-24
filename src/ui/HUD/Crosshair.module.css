@@ -89,6 +89,16 @@
   }
 }
 
+/* Beside the free cursor, clear of its arrow; moved by CursorPrompt. */
+.atCursor {
+  position: fixed;
+  top: 18px;
+  left: 16px;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
 .seatHint {
   position: fixed;
   left: 50%;

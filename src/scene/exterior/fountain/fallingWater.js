@@ -60,7 +60,8 @@ float noise(vec2 p) {
 }
 void main() {
   // Threads of water that break up on the way down.
-  float fallen = 1.0 - vUv.y;
+  // Along an edge the graphics card reads a hair past the ribbon: below 0, sqrt has no answer.
+  float fallen = clamp(1.0 - vUv.y, 0.0, 1.0);
   float thread = noise(vec2(vUv.x * 5.0, sqrt(fallen) * 9.0 - uTime * 4.0));
   float edge = 1.0 - smoothstep(0.25, 0.5, abs(vUv.x - 0.5));
   float fall = edge * mix(0.55, smoothstep(0.3, 0.75, thread), 0.35 + 0.6 * fallen);

@@ -17,8 +17,9 @@ const en = {
   controls: {
     region: 'Museum controls',
     tour: '← / → next exhibit · E open · R ask Zelli · Esc leave the tour',
-    locked: 'WASD walk · Shift run · Mouse look · E open / sit · R Zelli · T tour · N map · L light · P photo · M sound · Esc menu',
+    locked: 'WASD walk · Shift run · Mouse look · E open / sit · R Zelli · T tour · N map · L light · P photo · M sound · B free the mouse · Esc menu',
     free: 'Click to look around · WASD walk · E open / sit · R Zelli · C crouch · T tour · N map · L light · P photo · Esc menu',
+    cursor: 'Click on anything · WASD walk · B look around with the mouse again · R Zelli · N map · Esc menu',
     guidedTour: 'Guided tour',
     classic: '2D portfolio',
   },
@@ -42,6 +43,7 @@ const en = {
   tour: { label: 'Guided tour', previous: '← Back', next: 'Next →', exit: 'Walk from here', previousLabel: 'Previous exhibit', nextLabel: 'Next exhibit' },
   mood: { morning: 'Morning', golden: 'Golden hour', night: 'Night', change: 'Change the light (L)' },
   sound: { on: 'Turn the sound on (M)', off: 'Turn the sound off (M)' },
+  cursor: { looks: 'Mouse looks', clicks: 'Mouse clicks', release: 'Free the mouse to click on things (B)', look: 'Look around with the mouse again (B)' },
   seat: { bar: 'Seat', film: 'Film', watch: 'Watch', stand: 'Stand up', previous: 'Previous film', next: 'Next film' },
   photo: { bar: 'Photo mode', hint: 'Frame your shot · P / Esc to leave', shoot: 'Take the photo (saves a PNG)', exit: 'Leave' },
   map: {

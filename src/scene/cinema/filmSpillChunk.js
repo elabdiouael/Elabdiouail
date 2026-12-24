@@ -64,7 +64,7 @@ uniform vec3 uHouseTint;`,
     float up = dot(geometryNormal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
     vec3 ambient = uHouseColor * uHouseTint * (0.65 + 0.35 * up) * PI + film * 0.12;
     reflectedLight.directDiffuse += (film * lit + ambient) * BRDF_Lambert(material.diffuseColor);
-    float rim = pow(1.0 - max(dot(geometryNormal, geometryViewDir), 0.0), 3.0);
+    float rim = pow(1.0 - saturate(dot(geometryNormal, geometryViewDir)), 3.0);
     reflectedLight.directSpecular += film * lit * rim * 0.05;
   }`,
       );

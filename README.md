@@ -21,7 +21,7 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 ## Controls
 
-`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
+`WASD` move · `Shift` sprint · mouse look · `E` / click inspect · `T` guided tour (`←/→`) · `N` museum map · `F` FPS & draw calls · `M` ambient sound · `B` frees the mouse (point and click without turning the view, `B` again to look around) · `Esc` menu (Ultra / High / Performance / Lite presets). Without pointer lock, drag to look.
 
 **Phones and tablets:** the museum runs full screen in landscape (it asks for a turn first): left thumb on the joystick (push further to run), right thumb to look, tap an exhibit to open it, and one button for whatever is in view. The view turns the way the finger goes; *Look speed* is in the menu. Tunables: `src/config/touch.config.js`.
 

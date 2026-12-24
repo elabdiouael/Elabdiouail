@@ -47,5 +47,7 @@ export const INTERACTION_CONFIG = {
     moodToggle: ['KeyL'],
     photoToggle: ['KeyP'],
     mapToggle: ['KeyN'],
+    /** Mouse: turn the view, or point and click. */
+    cursorToggle: ['KeyB'],
   },
 };
