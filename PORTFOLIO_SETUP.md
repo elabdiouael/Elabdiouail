@@ -189,6 +189,13 @@ e.g. `/assets/videos/my-project.mp4` (H.264, 720p/1080p, < 8 MB). Until the
 file exists the card shows the animated preview instead. Extra projects do
 not get a screen in the 3D museum, so their "View in 3D" button is hidden.
 
+### The lost stars
+
+`src/data/stars.js` lists eight hidden stars with their hints in three
+languages. In the museum a star is its `place` in meters and its `reach`; on
+the 2D pages it is `<LostStar id="..." />` in the section where it hides.
+Which ones a visitor has found is kept in their browser (`lost-stars`).
+
 ### The chapters
 
 The 2D site is a voyage, one world per chapter. Between two chapters the

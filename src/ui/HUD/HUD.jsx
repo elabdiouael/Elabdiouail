@@ -15,6 +15,8 @@ import { usePhotoStore } from '@/store/usePhotoStore';
 import { RobotLayer } from '@/ui/Robot/RobotLayer';
 import { MapOverlay } from '@/ui/HUD/MiniMap/MapOverlay';
 import { MiniMap } from '@/ui/HUD/MiniMap/MiniMap';
+import { StarBadge } from '@/ui/Stars/StarBadge';
+import { StarOverlay } from '@/ui/Stars/StarOverlay';
 import { FocusGate } from '@/ui/Touch/FocusGate';
 import { RotateGate } from '@/ui/Touch/RotateGate';
 import { TouchControls } from '@/ui/Touch/TouchControls';
@@ -26,6 +28,7 @@ export function HUD({ isTouch }) {
     <>
       {isTouch && <TouchControls />}
       <MoodPill />
+      <StarBadge />
       <Crosshair isTouch={isTouch} />
       <ProjectOverlay isTouch={isTouch} />
       {!isTouch && <CursorPill />}
@@ -36,6 +39,7 @@ export function HUD({ isTouch }) {
       {!isTouch && <MiniMap />}
       <PauseMenu isTouch={isTouch} />
       <MapOverlay />
+      <StarOverlay />
       <InspectLayer />
       <RobotLayer isTouch={isTouch} />
       {isTouch && <FocusGate />}

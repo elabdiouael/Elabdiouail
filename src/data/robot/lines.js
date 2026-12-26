@@ -2,6 +2,7 @@
  * What Zelli says by itself, in the visitor's language.
  * `welcome` = the three questions at the entrance; `rooms` is said once, on entering each room
  * (`roomsTouch` where there is no keyboard); `tea` while the first glass is poured;
+ * `carpet` = on the flying carpet: taking off, once per room, and back home; `stars` = each lost star found;
  * `journey` counts the stars of the floor mosaic; `suggestions` = one-tap first questions.
  */
 export const LINES = {
@@ -27,6 +28,22 @@ export const LINES = {
       auditorium: 'Take a seat, then change the film with the arrows.',
     },
     tea: 'Bismillah! A real atay is poured from high up, so that it foams.',
+    carpet: {
+      start: 'Hold on tight! Bismillah, and up we go.',
+      rooms: {
+        lounge: 'Down there is the lounge. See the fountain behind the glass?',
+        wingA: 'The whole career, from above. Every plaque is a step.',
+        atrium: 'Back through the hall. Mind your head!',
+        wingB: 'Heads down, we go under the cinema curtain.',
+        auditorium: 'And up to the stars! Nobody gets this view from a seat.',
+      },
+      land: 'Home again. Tell your friends you flew.',
+    },
+    stars: {
+      first: 'A star! My seal lost eight of them to the wind. That makes {n}.',
+      next: 'Another star! {n} of eight now.',
+      last: 'All eight! My seal is whole, and look: my fez is gold.',
+    },
     journey: {
       first: 'Look at the mosaic in the entrance hall: one star just turned gold. {left} to go.',
       half: 'Half of the stars in the mosaic are gold now.',
@@ -56,6 +73,22 @@ export const LINES = {
       auditorium: 'Asseyez-vous, puis changez de film avec les flèches.',
     },
     tea: 'Bismillah ! Le vrai thé se verse de haut, pour la mousse.',
+    carpet: {
+      start: 'Tenez-vous bien ! Bismillah, on décolle.',
+      rooms: {
+        lounge: 'En bas, le salon. Vous voyez la fontaine derrière la vitre ?',
+        wingA: 'Tout le parcours, vu d\'en haut. Chaque plaque est une étape.',
+        atrium: 'On repasse par le hall. Attention à la tête !',
+        wingB: 'Baissez-vous, on passe sous le rideau du cinéma.',
+        auditorium: 'Et on monte aux étoiles ! Personne n\'a cette vue depuis un siège.',
+      },
+      land: 'Nous voilà rentrés. Dites à vos amis que vous avez volé.',
+    },
+    stars: {
+      first: 'Une étoile ! Le vent en a pris huit à mon sceau. Ça fait {n}.',
+      next: 'Encore une étoile ! {n} sur huit.',
+      last: 'Les huit ! Mon sceau est complet, et regardez : mon fez est en or.',
+    },
     journey: {
       first: "Regardez la mosaïque de l'entrée : une étoile vient de passer à l'or. Plus que {left}.",
       half: "La moitié des étoiles de la mosaïque sont en or.",
@@ -85,6 +118,22 @@ export const LINES = {
       auditorium: 'Gles, w beddel l film b les flèches.',
     },
     tea: 'Bismillah! Atay dyal bessa7 kaytkhewwa mn l fo9, bach tkoun fih rezza.',
+    carpet: {
+      start: 'Chedd mezyan! Bismillah, tel3in.',
+      rooms: {
+        lounge: 'Hak salon mn l fo9. Katchouf l khessa mor zjaj?',
+        wingA: 'L masira kamla mn l fo9. Kol law7a mer7ala.',
+        atrium: 'Rj3na l doukhla. 7di rassek hhh!',
+        wingB: 'Hbet rassek, ghadi ndouzo ta7t l khamiya dyal l cinema.',
+        auditorium: 'W tel3in l njoum! Ta wa7ed ma kaychouf had l manzar mn korsi.',
+      },
+      land: 'Rj3na l dar. Goul l s7abek bli tirti hhh.',
+    },
+    stars: {
+      first: 'Nejma! Rri7 dda tmenya mn l khatem dyali. Hadi raha {n}.',
+      next: 'Nejma khra! Daba 3ndek {n} mn tmenya.',
+      last: 'B tmenya! L khatem dyali kmel, w chouf: tarbouch dyali wella dheb.',
+    },
     journey: {
       first: 'Chouf zellij dyal doukhla: we7da mn njoum wellat dehbiya. B9aw {left}.',
       half: 'Ness dyal njoum f zellij wellaw dehbiyin.',

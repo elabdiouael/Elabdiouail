@@ -1,0 +1,66 @@
+.star {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffd27a;
+}
+
+.star svg {
+  fill: currentColor;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 55%, transparent));
+  animation: glint 5s ease-in-out infinite;
+}
+
+.star:hover svg {
+  animation-duration: 1.2s;
+}
+
+.star:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.star i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  rotate: 45deg;
+  animation: fly 800ms var(--ease-out-expo) both;
+}
+
+.star[data-taken] {
+  pointer-events: none;
+  animation: gone 900ms ease both;
+}
+
+.star[data-taken] svg {
+  animation: take 900ms var(--ease-out-expo) both;
+}
+
+@keyframes glint {
+  0%, 62%, 100% { opacity: 0.6; transform: rotate(0) scale(0.86); }
+  80% { opacity: 1; transform: rotate(45deg) scale(1.08); }
+}
+
+@keyframes take {
+  30% { opacity: 1; transform: rotate(120deg) scale(2); }
+  100% { opacity: 0; transform: rotate(405deg) scale(0); }
+}
+
+@keyframes fly {
+  from { transform: rotate(var(--a)) translateY(0); }
+  to { opacity: 0; transform: rotate(var(--a)) translateY(-62px) scale(0.2); }
+}
+
+@keyframes gone {
+  from { opacity: 1; }
+  to { opacity: 0.99; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star svg { animation: none; }
+}

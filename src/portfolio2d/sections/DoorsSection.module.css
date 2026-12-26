@@ -118,3 +118,22 @@
   .grid { grid-template-columns: 1fr; }
   .door { min-height: 0; }
 }
+
+/* One of the lost stars, on the threshold: seen, and within reach, only while the door is open. */
+.star {
+  position: absolute;
+  top: 74px;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff3cf;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease 250ms;
+}
+
+.door:hover .star,
+.door:focus-within .star,
+.door[data-open] .star {
+  opacity: 1;
+  pointer-events: auto;
+}

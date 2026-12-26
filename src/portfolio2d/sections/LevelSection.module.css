@@ -37,6 +37,7 @@
 }
 
 .radarBox {
+  position: relative;
   padding: clamp(16px, 3vw, 40px);
   border: 1px solid var(--p2-line);
   border-radius: 26px;
@@ -120,4 +121,12 @@
   .summary {
     grid-template-columns: repeat(2, auto);
   }
+}
+
+/* One of the lost stars, in the heart of the radar. */
+.star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
 }

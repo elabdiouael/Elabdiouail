@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { playInspectClick, playLeatherCreak } from '@/lib/audio/foley';
+import { strum } from '@/lib/audio/pluck';
 import { playFootstep, surfaceAt } from '@/lib/audio/footsteps';
 import { updateAmbience } from '@/lib/audio/zoneAmbience';
 import { onVisitorEvent } from '@/lib/visitorEvents';
@@ -31,8 +32,8 @@ export function SpatialAudio() {
       const { camera } = getState();
       playFootstep(surfaceAt(camera.position.x, camera.position.z), intensity);
     });
-    const offSit = onVisitorEvent('sit', () => soundOn() && playLeatherCreak(true));
-    const offStand = onVisitorEvent('stand', () => soundOn() && playLeatherCreak(false));
+    const offSit = onVisitorEvent('sit', ({ seat }) => soundOn() && (seat.context === 'carpet' ? strum() : playLeatherCreak(true)));
+    const offStand = onVisitorEvent('stand', ({ seat }) => soundOn() && (seat.context === 'carpet' ? strum() : playLeatherCreak(false)));
     const offInspect = useGameStore.subscribe((s, prev) => {
       if (s.inspectId && s.inspectId !== prev.inspectId && s.soundOn) playInspectClick();
     });

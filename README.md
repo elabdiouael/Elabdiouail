@@ -39,6 +39,10 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
 
+**Bsat rri7, the flying carpet:** it waits beside the desk in the entrance hall. `E` sits you on it and Zelli steers you for a minute through every room, up under the cinema ceiling and home again; `E` or Space gets you off anywhere. Route, speed, weave and sounds are in `src/config/carpet.config.js` (`src/scene/carpet`). With reduced motion it stands still in one room after the other. On the 2D pages Zelli takes it between some of the worlds.
+
+**The lost stars:** Zelli's seal lost its eight stars, four on the 2D pages and four in the museum. What you find is kept on your device and shown as a seal that fills up (`O` in the museum shows the hints). All eight turn Zelli's fez and the carpet gold. Places and hints are in `src/data/stars.js`.
+
 **2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
 
 ## Rendering & performance design

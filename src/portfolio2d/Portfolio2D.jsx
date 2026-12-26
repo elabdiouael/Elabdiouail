@@ -17,6 +17,7 @@ import { Toast } from '@/portfolio2d/components/feedback/Toast';
 import { Feel } from '@/portfolio2d/feel/Feel';
 import { takePendingExhibit2D } from '@/portfolio2d/hooks/useModeRouting';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
+import { StarHunt } from '@/portfolio2d/components/star/StarHunt';
 import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
 import { useMoodTheme } from '@/portfolio2d/hooks/useMoodTheme';
 import { useSiteKeys } from '@/portfolio2d/hooks/useSiteKeys';
@@ -136,6 +137,7 @@ function Voyage({ hasWebGL, isTouch }) {
         <ButtonBloom />
         <Feel />
         <BoardingAgain />
+        <StarHunt />
         <MotionSwitch />
         <Preloader onDone={finishIntro} />
         {portal !== undefined && <ArchIris direction="close" onDone={enter} />}

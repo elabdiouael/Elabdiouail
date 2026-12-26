@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { DOORS } from '@/data/chapterContent';
+import { LostStar } from '@/portfolio2d/components/star/LostStar';
 import { usePortfolio } from '@/portfolio2d/context';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
 import { ScrollTrigger } from '@/portfolio2d/motion/gsap';
@@ -13,6 +14,8 @@ import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/sections/DoorsSection.module.css';
 
 const { personas } = PORTFOLIO2D_CONFIG;
+/** The door one of the lost stars hides behind. */
+const STAR_DOOR = 'build';
 
 /** Three worlds above, three doors below: role, build, workshop. Each prefills the contact form. */
 export function DoorsSection() {
@@ -46,6 +49,7 @@ function Door({ door, delay }) {
     <div>
     <article ref={ref} className={styles.door} data-hologram data-open={open || undefined} style={{ '--c': p.color }}>
       <span className={styles.arch} aria-hidden="true"><i className={styles.leaf} /><i className={styles.leaf} /></span>
+      {door.id === STAR_DOOR && <LostStar id="door" className={styles.star} />}
       <p className={styles.who}>{p.label}</p>
       <h3 className={styles.name}>{door.title}</h3>
       <p className={styles.line}>{door.line}</p>

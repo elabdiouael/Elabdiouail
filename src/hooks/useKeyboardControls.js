@@ -8,6 +8,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { useMoodStore } from '@/store/useMoodStore';
 import { usePhotoStore } from '@/store/usePhotoStore';
 import { useMapStore } from '@/store/useMapStore';
+import { useStarStore } from '@/store/useStarStore';
 import { handleVisitorKey } from './visitorKeys';
 
 const INITIAL_INPUT = {
@@ -78,6 +79,12 @@ export function useKeyboardControls() {
           store.pause();
           return;
         }
+      }
+
+      if (!event.repeat && matchesKey(code, keys.starsToggle) && store.phase === 'explore' && !store.isClassicView && !usePhotoStore.getState().active) {
+        useStarStore.getState().setOpen(true);
+        store.pause();
+        return;
       }
 
       // Esc leaves Photo Mode before anything else.

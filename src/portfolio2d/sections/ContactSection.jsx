@@ -7,6 +7,7 @@ import { ArrowRightIcon, CopyIcon, GithubIcon, LinkedinIcon } from '@/portfolio2
 import { CvLink } from '@/portfolio2d/components/button/CvLink';
 import { LiveClock } from '@/portfolio2d/components/brand/LiveClock';
 import { Magnetic } from '@/portfolio2d/components/button/Magnetic';
+import { LostStar } from '@/portfolio2d/components/star/LostStar';
 import { usePortfolio } from '@/portfolio2d/context';
 import { useFeelStore } from '@/portfolio2d/feel/feelStore';
 import { useMotionPrefs } from '@/portfolio2d/hooks/useMotionPrefs';
@@ -71,6 +72,7 @@ export function ContactSection({ hasWebGL }) {
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} {PROFILE.name}</span>
         <span>{PROFILE.location}, <LiveClock /></span>
+        <LostStar id="footer" />
         {coarse && <button type="button" className={styles.top} onClick={() => useFeelStore.getState().ask()}>{BOARDING.again}</button>}
         <Magnetic>
           <button type="button" className={styles.top} onClick={() => scrollToTarget(0)} data-cursor="Back up">Back to top</button>

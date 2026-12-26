@@ -7,22 +7,27 @@ import { CROSSING } from '@/config/crossing.config';
 import { RobotBody } from '@/scene/robot/RobotBody';
 import { createActor, updatePose } from '@/scene/robot/robotPoses';
 import { crossing } from '@/portfolio2d/components/voyage/crossing/crossingState';
+import { ROBOT } from '@/config/robot.config';
+import { useAllStars } from '@/store/useStarStore';
 import { twistAt } from '@/portfolio2d/components/voyage/crossing/lane';
+import { GuideCarpet } from '@/portfolio2d/components/voyage/guide/GuideCarpet';
 import { createGuideMaterials } from '@/portfolio2d/components/voyage/guide/guideMaterials';
-import { guideGoal } from '@/portfolio2d/components/voyage/guide/guideWay';
+import { flies, guideGoal } from '@/portfolio2d/components/voyage/guide/guideWay';
 
-const { guide: G, portal } = CROSSING;
+const { guide: G, carpet: C, portal } = CROSSING;
 const { damp } = THREE.MathUtils;
 const goal = new THREE.Vector3();
 const START = { x: 0, y: 0, z: 0, vx: 0, vz: 0, yaw: 0, turn: 0 };
 
-/** Zelli, the museum's robot, walks ahead of you between two worlds. Stop, and it turns round and calls you. */
+/** Zelli, the museum's robot, walks ahead of you between two worlds, or takes its carpet. Stop, and it turns round and calls you. */
 export function Guide() {
   const root = useRef(null);
   const parts = useRef({});
   const kit = useMemo(() => createGuideMaterials(), []);
   const own = useRef({ actor: createActor(), body: { ...START }, from: -1, standing: 1, size: 0 });
   const eyes = useRef(null);
+  const golden = useAllStars();
+  useEffect(() => void kit.mats.felt.color.set(golden ? ROBOT.colors.feltGold : ROBOT.colors.felt), [kit, golden]);
   useEffect(() => {
     eyes.current = kit.face;
     return () => kit.dispose();
@@ -66,7 +71,7 @@ export function Guide() {
     face.uBlink.value = o.actor.blink;
     face.uHappy.value = o.actor.happy;
 
-    root.current.position.set(f.x, f.y, f.z);
+    root.current.position.set(f.x, f.y + (flies(crossing.from) ? Math.sin(time * C.bobSpeed) * C.bob : 0), f.z);
     root.current.rotation.set(0, f.yaw, 0);
     root.current.rotation.z = twistAt(crossing.from, Math.min(crossing.done + G.ahead, portal));
     root.current.scale.setScalar(o.size * (crossing.upright ? G.uprightScale : G.scale));
@@ -79,6 +84,7 @@ export function Guide() {
       <group ref={root} rotation-order="ZYX" visible={false}>
         <RobotBody parts={parts} mats={kit.mats} />
       </group>
+      <GuideCarpet rider={root} golden={golden} />
     </>
   );
 }

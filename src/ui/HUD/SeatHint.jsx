@@ -34,7 +34,7 @@ export function SeatHint() {
       <span className={styles.seatItem}>
         <kbd className={styles.key}>E</kbd>
         <PromptIcon name="stand" className={styles.icon} />
-        {t.seat.stand}
+        {seat.context === 'carpet' ? t.seat.leave : t.seat.stand}
       </span>
     </div>
   );

@@ -1,0 +1,45 @@
+.group + .group {
+  margin-top: 18px;
+}
+
+.group h3 {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.group ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.group li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.group svg {
+  margin-top: 2px;
+  fill: transparent;
+  stroke: var(--star-line, currentColor);
+  stroke-width: 3;
+}
+
+.group [data-found] svg {
+  fill: var(--star-gold);
+  stroke: var(--star-gold);
+}
+
+.group [data-found] span {
+  opacity: 0.62;
+}
+
+.group strong {
+  font-size: 0.82rem;
+  color: var(--star-good, inherit);
+}
