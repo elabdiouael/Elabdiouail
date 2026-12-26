@@ -6,7 +6,6 @@ import * as THREE from 'three';
 import { ROBOT } from '@/config/robot.config';
 import { registerExhibitMesh, unregisterExhibitMesh } from '@/hooks/useFocusRaycast';
 import { useReducedMotionRef } from '@/hooks/useReducedMotion';
-import { carpetPose } from '@/lib/carpet/carpetPose';
 import { robotPose } from '@/lib/robot/robotPose';
 import { zoneAt } from '@/scene/visibility/zoneGraph';
 import { useGameStore } from '@/store/useGameStore';
@@ -18,7 +17,6 @@ import { createGuideWalk, updateGuideWalk } from './guideWalk';
 import { GuideTrail } from './GuideTrail';
 import { createFollower, updateFollower } from './robotFollow';
 import { createRobotMaterials } from './robotMaterials';
-import { createPilot, steerCarpet } from './robotPilot';
 import { RobotPaper } from './RobotPaper';
 import { createActor, updatePose } from './robotPoses';
 import { RobotShadow } from './RobotShadow';
@@ -42,7 +40,7 @@ function publish(f, camera, size) {
 /**
  * Zelli, the robot that keeps the visitor company in every room. This component
  * only wires things up: robotFollow.js moves it, guideWalk.js leads the visitor
- * somewhere, robotPilot.js steers the carpet, robotPoses.js acts, the store says what mood it is in.
+ * somewhere, robotPoses.js acts, the store says what mood it is in.
  */
 export function RobotCompanion() {
   const get = useThree((s) => s.get);
@@ -53,7 +51,6 @@ export function RobotCompanion() {
   const follower = useRef(null);
   const actor = useRef(null);
   const walk = useRef(null);
-  const pilot = useRef(null);
   const reduced = useReducedMotionRef();
   const look = useMemo(() => createRobotMaterials(), []);
   const lookRef = useRef(look);
@@ -87,15 +84,12 @@ export function RobotCompanion() {
     robotPose.leading = Boolean(lead);
     const acted = robotMood(store, phase, now, usePhotoStore.getState().active);
     const mood = lead && acted === 'follow' ? lead.mood : acted;
-    if (!carpetPose.ridden) pilot.current = null;
-    if (carpetPose.ridden) steerCarpet((pilot.current ??= createPilot(f)), f, carpetPose, dt);
-    else updateFollower(f, visitor, phase === 'robot', delta, lead);
+    updateFollower(f, visitor, phase === 'robot', delta, lead);
     updatePose(a, f, parts.current, { mood, look: lead?.look, eye: camera.position, time: clock.elapsedTime, now, talkUntil: store.talkUntil, still: reduced.current, dt });
 
     root.current.position.set(f.x, f.y, f.z);
     root.current.rotation.y = f.yaw;
     root.current.scale.setScalar(Math.max(0.001, ROBOT.scale * f.presence));
-    ground.current.visible = !carpetPose.ridden;
     ground.current.position.set(f.x, f.floor + ROBOT.shadow.y, f.z);
     ground.current.scale.setScalar(Math.max(0.001, f.presence * (1 + (f.y - f.floor - ROBOT.hover.height) * 0.6)));
 

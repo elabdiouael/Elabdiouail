@@ -14,9 +14,9 @@ export const FURNITURE = {
     { key: 'table', slot: 'coffeeTable', height: 0.4, pos: [0, 0, -5.35], rotY: PI / 2, shadow: [1.4, 0.8] },
     { key: 'books', slot: 'books', height: 0.2, pos: [-0.25, 0.4, -5.4], rotY: 0.3 },
     { key: 'vaseTable', slot: 'vaseB', height: 0.3, pos: [0.3, 0.4, -5.2], rotY: 0 },
-    // Reading nook (Wing A, south-west corner)
-    { key: 'armA1', slot: 'armChair', height: 0.9, pos: [-10.85, 0, 6.05], rotY: 2.2, shadow: [0.95, 0.95] },
-    { key: 'armA2', slot: 'armChair', height: 0.9, pos: [-9.2, 0, 7.15], rotY: -2.84, shadow: [0.95, 0.95] },
+    // Reading nook (Wing A, south wall, clear of the career niches)
+    { key: 'armA1', slot: 'armChair', height: 0.9, pos: [-8.25, 0, 6.05], rotY: 2.2, shadow: [0.95, 0.95] },
+    { key: 'armA2', slot: 'armChair', height: 0.9, pos: [-6.6, 0, 7.15], rotY: -2.84, shadow: [0.95, 0.95] },
     // Planting at corners and transitions
     { key: 'plantLoungeW', slot: 'plantTall', height: 1.9, pos: [-3.35, 0, -6.35], rotY: 0.9, shadow: [0.8, 0.8] },
     { key: 'plantLoungeE', slot: 'plantBushy', height: 1.75, pos: [3.35, 0, -6.35], rotY: 2.2, shadow: [0.8, 0.8], planter: 'stone' },
@@ -32,10 +32,10 @@ export const FURNITURE = {
     { key: 'plantFoyerSE', slot: 'plantTall', height: 1.85, pos: [11.35, 0, 7.35], rotY: 1.2, shadow: [0.8, 0.8] },
     { key: 'plantFoyerSW', slot: 'plantBushy', height: 1.7, pos: [4.7, 0, 7.35], rotY: 0.5, shadow: [0.8, 0.8], planter: 'stone' },
     // Wing A: a sofa and round marble table facing the career timeline
-    { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-9.3, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
-    { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-10.55, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
-    { key: 'tableTimelineBooks', slot: 'books', height: 0.16, pos: [-10.6, 0.42, -1.4], rotY: 0.5 },
-    { key: 'tableTimelineVase', slot: 'vaseB', height: 0.3, pos: [-10.4, 0.42, -0.9], rotY: 0 },
+    { key: 'sofaTimeline', slot: 'sofa', height: 0.78, pos: [-7.75, 0, -1.2], rotY: -PI / 2, shadow: [2.0, 0.95] },
+    { key: 'tableTimeline', slot: 'roundTable', height: 0.42, pos: [-9.0, 0, -1.2], rotY: 0, shadow: [1.1, 1.1] },
+    { key: 'tableTimelineBooks', slot: 'books', height: 0.16, pos: [-9.05, 0.42, -1.4], rotY: 0.5 },
+    { key: 'tableTimelineVase', slot: 'vaseB', height: 0.3, pos: [-8.85, 0.42, -0.9], rotY: 0 },
     // Wing A: oak sideboard on the east wall with brass, books and a succulent (art above)
     { key: 'sideboardA', slot: 'sideboard', height: 0.7, pos: [-4.45, 0, -3.0], rotY: -PI / 2, shadow: [2.5, 0.55] },
     { key: 'sideboardABrass', slot: 'brassVase', height: 0.52, pos: [-4.45, 0.7, -3.8], rotY: 0 },
@@ -59,16 +59,16 @@ export const FURNITURE = {
   /** Rugs: woven low-pile wool slabs (top at y = thickness, nothing coplanar). */
   rugs: [
     { key: 'lounge', center: [0, -4.95], size: [3.8, 2.7], rotY: 0, palette: ['#d8cbb5', '#b9a688', '#8c5a3c'] },
-    { key: 'nook', center: [-10.3, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
+    { key: 'nook', center: [-7.7, 6.65], size: [2.9, 2.3], rotY: 0, palette: ['#d2bf9e', '#9c7a56', '#5e3d2a'] },
   ],
   rugThickness: 0.012,
 
   /** Reading nook: travertine-topped walnut side table, stacked books, cup and the lamp. */
   nook: {
-    table: { pos: [-10.55, 0, 7.4], topRadius: 0.3, topThickness: 0.035, height: 0.52, baseColor: '#4a3426' },
+    table: { pos: [-7.95, 0, 7.4], topRadius: 0.3, topThickness: 0.035, height: 0.52, baseColor: '#4a3426' },
     lamp: { slot: 'deskLamp', height: 0.5, rotY: 0.6 },
     /** Warm bulb (2700K point light) inside the lamp shade. */
-    bulb: [-10.44, 0.98, 7.32],
+    bulb: [-7.84, 0.98, 7.32],
     books: [
       { size: [0.24, 0.03, 0.17], color: '#2f4b46' },
       { size: [0.22, 0.025, 0.16], color: '#c8b48f' },

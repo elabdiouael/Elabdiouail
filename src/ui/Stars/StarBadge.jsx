@@ -12,7 +12,7 @@ export function openStarCard() {
   useGameStore.getState().pause();
 }
 
-/** Zelli's seal in the corner of the museum, from the first star on. Click or O for the hints. */
+/** The ring of stars in the corner of the museum, from the first star on. Click or O for the hints. */
 export function StarBadge() {
   const { stars } = useText();
   const count = useStarStore((s) => s.found.length);

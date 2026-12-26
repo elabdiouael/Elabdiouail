@@ -1,4 +1,4 @@
-/** Shared by every surface: noise, and an even mosaic of a sphere (spherical Fibonacci, after Keinert et al. 2015). */
+/** Shared by every surface: noise, and even cells on a sphere (spherical Fibonacci, after Keinert et al. 2015). */
 export const COMMON = /* glsl */ `
 #define PI 3.14159265
 #define PHI 1.61803399
@@ -47,6 +47,4 @@ vec2 inCell(vec3 q, vec3 c, float n) {
   vec3 t = normalize(cross(c, abs(c.y) > 0.9 ? vec3(1, 0, 0) : vec3(0, 1, 0)));
   return vec2(dot(q - c, t), dot(q - c, cross(c, t))) * sqrt(n) * 0.5;
 }
-/** Eight-pointed star of zellige (two squares): distance from its middle, 1 on a unit star. */
-float khatam(vec2 u) { u = abs(u); return min(max(u.x, u.y), (u.x + u.y) * 0.70710678); }
 `;

@@ -11,12 +11,6 @@
   stroke-width: 1;
 }
 
-.web .twin {
-  stroke: var(--p2-brass);
-  stroke-dasharray: 3 5;
-  opacity: 0.6;
-}
-
 .shape {
   fill: color-mix(in srgb, var(--accent, var(--p2-brass)) 22%, transparent);
   stroke: var(--accent, var(--p2-brass));

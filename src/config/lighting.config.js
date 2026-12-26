@@ -84,7 +84,7 @@ export const LIGHTING_CONFIG = {
     sizes: {
       project: { w: 3.6, h: 3.4, offsetY: 0.35 },
       cvHeader: { w: 6.4, h: 2.6, offsetY: 0.0 },
-      timeline: { w: 1.9, h: 3.3, offsetY: 0.5 },
+      timeline: { w: 1.9, h: 3.3, offsetY: 0.76 },
       /** Framed prints: width = frame + `pad`. */
       art: { pad: 0.9, h: 2.6, offsetY: 0.45 },
     },

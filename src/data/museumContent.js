@@ -109,7 +109,7 @@ export const PROJECTS_CONTENT = [
   },
   {
     id: 'k-qualite',
-    motif: 'star',
+    motif: 'quality',
     category: 'Enterprise',
     title: 'K-Qualité (ContratQ)',
     subtitle: 'Enterprise quality governance, penalty & bonus analytics',

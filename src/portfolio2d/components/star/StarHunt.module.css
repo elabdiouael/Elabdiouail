@@ -82,7 +82,7 @@
   from { opacity: 0; transform: scale(0.92) translateY(14px); }
 }
 
-/* Phones: the seal alone. Its button says the number to screen readers. */
+/* Phones: the ring alone. Its button says the number to screen readers. */
 @media (max-width: 720px) {
   .badge {
     width: 52px;

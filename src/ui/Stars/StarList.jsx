@@ -1,5 +1,8 @@
 import { LOST_STARS } from '@/data/stars';
+import { sparkPath } from '@/lib/spark';
 import styles from './StarList.module.css';
+
+const STAR = sparkPath(44);
 
 /** The eight lost stars: found ones are ticked off, the others give a hint. `text` = UI.<language>.stars. */
 export function StarList({ found, text, language }) {
@@ -11,7 +14,7 @@ export function StarList({ found, text, language }) {
           const has = found.includes(s.id);
           return (
             <li key={s.id} data-found={has || undefined}>
-              <svg viewBox="-24 -24 48 48" width="18" height="18" aria-hidden="true"><path d="M0-22 6.4-15.6H15.6V-6.4L22 0 15.6 6.4V15.6H6.4L0 22-6.4 15.6H-15.6V6.4L-22 0-15.6-6.4V-15.6H-6.4Z" /></svg>
+              <svg viewBox="-24 -24 48 48" width="18" height="18" aria-hidden="true"><path d={STAR} /></svg>
               <span>{s.hint[language]}</span>
               {has && <strong>{text.found}</strong>}
             </li>

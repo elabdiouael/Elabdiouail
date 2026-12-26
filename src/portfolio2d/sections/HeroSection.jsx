@@ -17,7 +17,7 @@ import styles from '@/portfolio2d/sections/HeroSection.module.css';
 const { arrival, sections } = PORTFOLIO2D_CONFIG;
 const PROJECTS = PROJECT_CHAPTERS.map((c) => sections.find((s) => s.id === c.id));
 
-/** Home port: the statement, whose letters fly in as the ship arrives, beside the zellige planet. */
+/** Home port: the statement, whose letters fly in as the ship arrives, beside the planet of layers. */
 export function HeroSection({ hasWebGL }) {
   const ref = useRef(null);
   const { introDone, goTo3D } = usePortfolio();

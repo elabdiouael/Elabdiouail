@@ -2,8 +2,8 @@ export const PLAYER_CONFIG = {
   spawnPosition: [0, 0.88, 7.0],
   initialYaw: 0,
   initialPitch: -0.03,
-  /** First steps: the eyes open on the floor mosaic and rise to the desk. */
-  arrival: { pitch: -0.68, holdSeconds: 0.7, riseSeconds: 2.6 },
+  /** First steps: the eyes open on the stone floor and rise to the desk. */
+  arrival: { pitch: -0.42, holdSeconds: 0.7, riseSeconds: 2.6 },
 
   /** Where a jump to a room lands (map, terminal, "skip the walk"): body position, yaw, pitch. */
   teleports: {
@@ -18,7 +18,7 @@ export const PLAYER_CONFIG = {
     feature: { pos: [0.4, 0.86, 1.6], yaw: Math.PI, pitch: 0.02 },
     doors: { pos: [0.2, 0.86, 6.8], yaw: -1.1, pitch: -0.02 },
     cv: { pos: [-5.4, 0.86, 4.6], yaw: 0.6, pitch: 0.0 },
-    nook: { pos: [-7.2, 0.86, 4.6], yaw: 2.2, pitch: -0.08 },
+    nook: { pos: [-5.9, 0.86, 4.6], yaw: 2.2, pitch: -0.08 },
     cinema: { pos: [4.95, 0.86, 1.3], yaw: -0.5, pitch: 0.05 },
     hall: { pos: [8.0, 1.26, 1.7], yaw: 0, pitch: 0.02 },
     stage: { pos: [10.9, 0.86, -5.4], yaw: 2.55, pitch: 0.06 },
@@ -26,7 +26,7 @@ export const PLAYER_CONFIG = {
     foyerBack: { pos: [10.9, 0.86, 6.6], yaw: 0.85, pitch: -0.02 },
     lounge: { pos: [1.1, 0.86, -1.1], yaw: 0.06, pitch: -0.02 },
     courtyard: { pos: [0.3, 0.86, -5.7], yaw: 0, pitch: 0.02 },
-    wingA: { pos: [-10.6, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
+    wingA: { pos: [-10.0, 0.86, -5.6], yaw: -2.0, pitch: -0.05 },
     signs: { pos: [0.6, 0.86, 6.6], yaw: 1.15, pitch: 0.14 },
     seatCinema: { pos: [8.0, 0.86, -2.5], yaw: Math.PI, pitch: -0.45 },
     seatLounge: { pos: [-1.0, 0.86, -3.1], yaw: 0.26, pitch: -0.6 },

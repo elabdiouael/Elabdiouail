@@ -46,5 +46,5 @@ export const useStarStore = create((set, get) => ({
 }));
 
 export const hasAllStars = (s) => s.found.length === LOST_STARS.length;
-/** Is the seal complete? Zelli's fez and the carpet turn gold. */
+/** All eight found? Zelli's fez turns gold. */
 export const useAllStars = () => useStarStore(hasAllStars);

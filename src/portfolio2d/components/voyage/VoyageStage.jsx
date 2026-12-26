@@ -18,7 +18,7 @@ import { Weather } from '@/portfolio2d/components/voyage/weather/Weather';
 import { World } from '@/portfolio2d/components/voyage/World';
 import styles from '@/portfolio2d/components/voyage/VoyageStage.module.css';
 
-const { camera, stars, tiles } = VOYAGE;
+const { camera, stars, shards } = VOYAGE;
 
 function Budget() {
   useFrameBudget();
@@ -28,7 +28,7 @@ function Budget() {
 function Worlds({ isTouch, still }) {
   const square = useMemo(() => new THREE.PlaneGeometry(2, 2), []);
   return STOPS.flatMap((s, stop) => s.bodies.map((body, i) => (
-    <World key={`${stop}-${i}`} body={body} stop={stop} sun={s.sun} geometry={square} tileCount={isTouch ? tiles.countTouch : tiles.count} still={still} />
+    <World key={`${stop}-${i}`} body={body} stop={stop} sun={s.sun} geometry={square} shardCount={isTouch ? shards.countTouch : shards.count} still={still} />
   )));
 }
 

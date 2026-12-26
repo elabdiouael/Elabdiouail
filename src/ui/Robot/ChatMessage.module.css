@@ -17,6 +17,15 @@
   overflow-wrap: anywhere;
 }
 
+/* The same engraved letters as in its speech box, in blue ink: a long answer is read, not admired. */
+.said > p {
+  font-family: var(--font-robot);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #17224f;
+}
+
 /* Two answers in one keep their space. */
 .said p {
   white-space: pre-line;

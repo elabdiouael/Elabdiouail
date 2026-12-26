@@ -45,7 +45,7 @@ How playback works:
 
 | File | What it controls |
 |---|---|
-| `src/data/museumContent.js` | **All the text in one place:** `IDENTITY` (name, title, summary, email, GitHub, LinkedIn), `CAREER` (plaques on the Wing A wall, oldest → newest), `SKILLS` (vitrine pedestal), `PROJECTS_CONTENT` (title, subtitle, year, role, tech stack, highlights, links). Replace the placeholder email `hello@elabdiouael.dev` with your real one. |
+| `src/data/museumContent.js` | **All the text in one place:** `IDENTITY` (name, title, summary, email, GitHub, LinkedIn), `CAREER` (niches of the career wall in Wing A, oldest → newest), `SKILLS` (glass core samples: one per pillar, one layer per skill), `PROJECTS_CONTENT` (title, subtitle, year, role, tech stack, highlights, links). Replace the placeholder email `hello@elabdiouael.dev` with your real one. |
 | `src/data/exhibits.js` | Where each project hangs: `MOUNTS` (accent colour, oak slats, `screenMount(wall, along, side)`), in the same order as `PROJECTS_CONTENT`. Videos are `project-1.mp4` … `project-6.mp4` in that order. |
 
 Adding a project = adding one object to `PROJECT_EXHIBITS`. It automatically
@@ -67,6 +67,28 @@ The script checks that `api.polyhaven.com` is reachable, downloads the asset
 IDs listed at the top of `scripts/fetch-museum-assets.mjs`, verifies every file,
 optimizes heavy `.glb` files with `npx @gltf-transform/cli` (Draco + WebP
 ≤ 1024 px) and writes `public/assets/asset-manifest.json`.
+
+### The museum's own objects and walls (Blender)
+
+What hangs on the career wall and what the walls are made of is modelled by
+Python scripts, not downloaded:
+
+| Script | Makes |
+|---|---|
+| `scripts/blender/artifacts/<step>.py` | the object of the career step `tl-<step>` (one file each, built with the small kit in `kit.py`) |
+| `scripts/blender/surfaces/finishes.py` | rammed earth, board-marked concrete, combed plaster |
+
+To give a new career step its object, copy one of the files, name it like the
+step's id without `tl-`, and run:
+
+```bash
+npm run model:museum -- artifacts
+```
+
+Until then the niche shows a plain block. `npm run model:museum -- surfaces`
+redraws the walls (copy the printed mean albedo into
+`src/config/assets.config.js`). Both need Blender or `pip install bpy`, like the
+light below. Re-bake afterwards: the objects cast baked shadows.
 
 ## 5. Baked global illumination
 
@@ -175,7 +197,7 @@ Exhibit ids: the project ids in `PROJECTS_CONTENT`, the timeline ids in
 Keys in 2D: `Ctrl/⌘ + K` command palette, `M`
 sound, `← / →` browse case studies, `Esc` close.
 
-Every timing, colour per mood, hover strength and zellige parameter is in
+Every timing, colour per mood and hover strength is in
 `src/config/portfolio2d.config.js`. A project's filter category is the
 `category` field of its entry in `PROJECTS_CONTENT`.
 
@@ -199,8 +221,8 @@ Which ones a visitor has found is kept in their browser (`lost-stars`).
 ### The chapters
 
 The 2D site is a voyage, one world per chapter. Between two chapters the
-visitor walks, by scrolling, through a row of zellige frames led by Zelli; the
-next world is seen through the last frame, and the page changes when they step
+visitor walks, by scrolling, through a row of steel gates led by Zelli; the
+next world is seen through the last gate, and the page changes when they step
 through it. The shape, twist and bend of each walk are `gates` in
 `src/config/crossing.config.js`. The order and names of the
 chapters are `sections` in `src/config/portfolio2d.config.js`; the worlds
@@ -209,7 +231,7 @@ chapters are `sections` in `src/config/portfolio2d.config.js`; the worlds
 
 | Chapter | World | What you can do |
 |---|---|---|
-| Home port | planet of zellige | light its tiles with the cursor |
+| Home port | planet of layered earth | light its layers with the cursor |
 | KyntusOS | planet of ledger rows | run the ETL on 10k–250k rows |
 | K-Qualité | gas giant of layers | score a contract, see penalty / bonus |
 | DiagBlood | world of blood cells | find compatible donors, watch the cold chain |
@@ -235,7 +257,7 @@ burst away.
 
 ### On a phone
 
-The entrance is a zellige door. The first time, a phone is asked there what the
+The entrance is a door of layered earth, seen at night. The first time, a phone is asked there what the
 site may use; **Open the door** switches it on in the same tap (browsers insist
 on that), and the choice is remembered. **Phone effects**, at the foot of the
 page, opens the same switches again.
@@ -243,8 +265,8 @@ page, opens the same switches again.
 | Switch | What it does | Where it works |
 |---|---|---|
 | Tilt and shake | leaning looks around and moves the light, shaking breaks the world apart | iPhone (it shows its own "allow motion" question, again after Safari is closed) and Android, on https only |
-| Sound | steps, and a string plucked at every frame you walk through | everywhere; an iPhone on silent stays silent |
-| Vibration | each frame, the opening door, a broken world | Android; iPhones do not let a page vibrate |
+| Sound | steps, and a string plucked at every gate you walk through | everywhere; an iPhone on silent stays silent |
+| Vibration | each gate, the opening door, a broken world | Android; iPhones do not let a page vibrate |
 | Full motion | plays the voyage although Reduce Motion is on in the phone | shown only then |
 
 A sideways swipe spins the world, no permission needed. The code is in
@@ -259,7 +281,7 @@ A sideways swipe spins the world, no permission needed. The code is in
 - **The voyage** (`components/voyage/`) — one canvas for the whole page: a
   sky shader, one draw call of stars that stretch at speed, one ray-traced
   sphere per world on screen (its surface is a file in `surfaces/`) and a ring
-  of instanced tiles. `crossing/` holds the frames and the opening onto the
+  of instanced tiles. `crossing/` holds the gates and the opening onto the
   next world, `guide/` holds Zelli, `weather/` the small things that drift in the
   air of each world (`src/config/weather.config.js`). `Pilot.jsx` walks the camera, `useFrameBudget.js` lowers
   the resolution when a machine is slow. Without WebGL each chapter keeps the
@@ -287,7 +309,8 @@ are in the same file; years and project counts are computed.
 The **3D Lab** section lets visitors orbit, recolor, explode, relight and
 save a PNG of a model. Models, swatches, finishes and the Engineering Core's
 layer labels are in `lab` in `src/config/portfolio2d.config.js`; a GLB
-entry only needs `kind: 'glb'`, a `path` and a `height` in meters.
+entry only needs `kind: 'glb'`, a `path` and a `height` in meters (plus `node`
+for one of the objects in `career_objects.glb`).
 
 ### Where the code lives
 
@@ -304,7 +327,7 @@ src/portfolio2d/
     hud/                     the top bar, the route and Don't press
     demo/                    live project demos (ETL, quality, radar, vision)
     faq/                     FAQ accordion
-    brand/                   Monogram, icons, LiveClock, zellige/KhatamStar
+    brand/                   Monogram, icons, LiveClock
     button/                  Magnetic, SegmentedControl, CvLink, PortalOrb
     card/                    WorkRow, JourneyCard, SkillLevelCard
     chart/                   RadarChart, LevelGauge, ProgressLadder
@@ -329,8 +352,8 @@ sends to you.
 At the door it asks what brings the visitor (a website, the museum and your
 career, or your projects), in the language chosen on the plaque, and then leads
 the way: it flies ahead, waits, calls whoever stays behind, and says a few words
-at every stop. With the sound on it speaks with a voice installed on the
-visitor's device; no text leaves the browser for that.
+at every stop. With the sound on it speaks in its own robot voice, made in the
+browser (`src/lib/robot/speech`); no text leaves the browser for that.
 
 It works without any setup: answers then come from its own notebook (about 90
 subjects and 30 technologies, in four languages) and your data

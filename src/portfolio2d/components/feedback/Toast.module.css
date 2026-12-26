@@ -42,7 +42,7 @@
   }
 }
 
-/* Above the seal of the lost stars and the thumb. */
+/* Above the ring of the lost stars and the thumb. */
 @media (max-width: 720px) {
   .region {
     bottom: calc(80px + env(safe-area-inset-bottom));

@@ -10,11 +10,7 @@ import { MuseumShell } from '@/scene/architecture/MuseumShell';
 import { OakSlats } from '@/scene/architecture/OakSlats';
 import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
-import { FlyingCarpet } from '@/scene/carpet/FlyingCarpet';
 import { Cinema } from '@/scene/cinema/Cinema';
-import { ZelligeFloor } from '@/scene/decor/zellige/ZelligeFloor';
-import { StarLanterns } from '@/scene/decor/lantern/StarLanterns';
-import { TeaService } from '@/scene/decor/tea/TeaService';
 import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
@@ -44,10 +40,6 @@ export function MuseumScene() {
       <ExhibitsManager />
       <FurnitureLayout />
       <WallDecor />
-      <ZelligeFloor />
-      <TeaService />
-      <StarLanterns />
-      <FlyingCarpet />
       <LostStars />
       <ZoneCuller />
     </>

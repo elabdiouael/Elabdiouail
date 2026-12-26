@@ -13,12 +13,12 @@ def _bounds(objs):
     return lo, hi
 
 
-def _keep_roots(imported, names):
+def _keep_roots(imported, names, exact=False):
     """The variant roots listed in assets.config `nodes` (all of them when None)."""
     roots = [o for o in imported if o.parent is None]
     if not names:
         return roots
-    return [o for o in roots if o.name.split('.')[0] in names] or roots
+    return [o for o in roots if o.name.split('.')[0] in names] or ([] if exact else roots)
 
 
 def _meshes_under(roots):
@@ -29,17 +29,24 @@ def _meshes_under(roots):
 
 
 def place_props(props, props_dir):
-    """Mirrors utils/normalizeAndGroundModel.js: scale to height, center, stand on the floor."""
+    """Mirrors utils/normalizeAndGroundModel.js: scale to height, center, stand on the floor (`exact` = keep size and origin)."""
     placed = 0
     for p in props:
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(props_dir, os.path.basename(p['file'])))
         imported = [o for o in bpy.data.objects if o not in before]
-        meshes = _meshes_under(_keep_roots(imported, p['nodes']))
+        meshes = _meshes_under(_keep_roots(imported, p['nodes'], p.get('exact')))
+        if not meshes:  # a career step without a modelled object
+            for o in imported:
+                bpy.data.objects.remove(o)
+            continue
         lo, hi = _bounds(meshes)
-        scale = p['height'] / max(hi.z - lo.z, 1e-6)
         x, y, z = p['pos']
-        center = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+        if p.get('exact'):
+            scale, center = 1, Vector()
+        else:
+            scale = p['height'] / max(hi.z - lo.z, 1e-6)
+            center = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
         place = Matrix.Translation((x, -z, y)) @ Matrix.Rotation(p['rotY'], 4, 'Z') @ Matrix.Scale(scale, 4) @ Matrix.Translation(-center)
         worlds = {o: place @ o.matrix_world for o in meshes}
         for o, world in worlds.items():

@@ -17,8 +17,8 @@
   overflow: hidden;
   background: var(--p2-glass);
   border: 1px solid var(--p2-line);
-  /* Horseshoe arch silhouette. */
-  border-radius: 999px 999px 20px 20px / 260px 260px 20px 20px;
+  border-radius: 20px;
+  corner-shape: bevel;
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 500ms var(--ease-out-expo), border-color 400ms ease;
 }
@@ -36,7 +36,6 @@
   height: 120px;
   border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
   border-bottom: 0;
-  border-radius: 999px 999px 0 0;
   overflow: hidden;
   perspective: 420px;
   /* The light of the room behind the door. */

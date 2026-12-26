@@ -1,0 +1,28 @@
+.plan {
+  overflow: visible;
+  height: auto;
+}
+
+.plan path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.draw path {
+  stroke-dasharray: 1;
+  animation: draw 1.1s var(--ease-out-expo) both;
+}
+
+.draw path:nth-child(2n) {
+  animation-delay: 140ms;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw path { animation: none; }
+}

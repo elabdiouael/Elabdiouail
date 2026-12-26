@@ -22,7 +22,7 @@ export const WORLD = [
     },
   },
   {
-    id: 'craft', next: ['mosaic', 'tarbouch'],
+    id: 'craft', next: ['strata', 'tarbouch'],
     words: ['how is zellige made', 'craft*', 'artisan*', 'comment on fait le zellige', 'artisanat', 'kifach kaysaybo zellij', 'sna3a', 'm3ellem', 'صناعه الزليج', 'حرف*', 'صانع'],
     say: {
       en: 'Real zellige is clay, fired and glazed, then chipped by hand into small shapes with a heavy hammer. The craftsman lays the pieces face down, so he sees the pattern only when the panel is lifted.',
@@ -35,10 +35,10 @@ export const WORLD = [
     id: 'food', next: ['tea', 'morocco'],
     words: ['food', 'favourite dish', 'plat prefere', 'eat', 'pizza', 'couscous', 'tajine', 'hungry', 'restaurant near', 'recipe', 'manger', 'faim', 'recette', 'makla', 'kseksou', 'tajin', 'ji3an', 'jou3', 'msemen', 'harira', 'اكل', 'طعام', 'كسكس', 'طاجين', 'جائع', 'جوعان'],
     say: {
-      en: 'I run on electricity, but I have principles: couscous on Friday, harira when it is cold, msemen with the mint tea. The museum has the tea. The rest you must bring.',
-      fr: "Je marche à l'électricité, mais j'ai des principes : couscous le vendredi, harira quand il fait froid, msemen avec le thé à la menthe. Le musée a le thé. Apportez le reste.",
-      ary: 'Ana khddam b do, walakin 3ndi mabadi2: kseksou nhar jem3a, 7rira f l berd, w msemen m3a atay. L mout7af 3ndo atay. L ba9i jibouh nta.',
-      ar: 'أعمل بالكهرباء لكن لي مبادئ: الكسكس يوم الجمعة، والحريرة في البرد، والمسمن مع الشاي بالنعناع. في المتحف شاي، وعليك إحضار الباقي.',
+      en: 'I run on electricity, but I have principles: couscous on Friday, harira when it is cold, msemen with the mint tea. The museum serves none of it. Bring some, and I will keep you company.',
+      fr: "Je marche à l'électricité, mais j'ai des principes : couscous le vendredi, harira quand il fait froid, msemen avec le thé à la menthe. Le musée ne sert rien de tout ça. Apportez-en, je vous tiens compagnie.",
+      ary: 'Ana khddam b do, walakin 3ndi mabadi2: kseksou nhar jem3a, 7rira f l berd, w msemen m3a atay. L mout7af ma fih walo mn hadchi. Jibo nta, w ana nj9sser m3ak.',
+      ar: 'أعمل بالكهرباء لكن لي مبادئ: الكسكس يوم الجمعة، والحريرة في البرد، والمسمن مع الشاي بالنعناع. المتحف لا يقدم شيئا من هذا، فأحضره وأنا أؤنسك.',
     },
   },
   {

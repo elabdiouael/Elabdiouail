@@ -6,7 +6,7 @@
  * highlights while it is on screen, `sun` = where its light comes from, `bodies` = its planets.
  * A body: `surface` = a file of components/voyage/surfaces, `colors` = its four colours,
  * `place` / `portrait` = [x, y, z, radius] seen from the stop, `spin` = radians per second,
- * `air` = [colour, strength], `ring` = tiles in orbit (inner and outer radius, in radii).
+ * `air` = [colour, strength], `ring` = splinters in orbit (inner and outer radius, in radii).
  */
 export const VOYAGE = {
   /** Distance flown from one world to the next. */
@@ -25,8 +25,8 @@ export const VOYAGE = {
 
   stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
 
-  /** Tiles in orbit around a world; they are also what flies away when it breaks apart. `clear` = across a wide screen (-1..1), they fade out here to leave the words alone. */
-  tiles: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+  /** Splinters in orbit around a world; they are also what flies away when it breaks apart. `clear` = across a wide screen (-1..1), they fade out here to leave the words alone. */
+  shards: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
 
   touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
   chaosDamp: 3.4,
@@ -39,7 +39,7 @@ export const VOYAGE = {
   worlds: {
     atrium: {
       sky: ['#070c26', '#1c2f86', '#f2b765'], accent: '#ffc46b', sun: [-0.62, 0.62, 0.48],
-      bodies: [{ surface: 'zellige', cells: 1500, colors: ['#1d3fb0', '#0d8a5f', '#f0a93a', '#f2ede0'], place: [9.8, -3.2, -17, 8.6], portrait: [1.6, 4.9, -17, 4.3], spin: 0.028, air: ['#8fb0ff', 1], ring: [1.22, 1.5], tilt: [0.42, 0, -0.32] }],
+      bodies: [{ surface: 'strata', cells: 11, colors: ['#1d3fb0', '#0d8a5f', '#f0a93a', '#f2ede0'], place: [9.8, -3.2, -17, 8.6], portrait: [1.6, 4.9, -17, 4.3], spin: 0.028, air: ['#8fb0ff', 1], ring: [1.22, 1.5], tilt: [0.42, 0, -0.32] }],
     },
     kyntus: {
       sky: ['#03181f', '#0c5560', '#ffcf6b'], accent: '#ffd27a', sun: [0.7, 0.5, 0.3],
@@ -79,9 +79,9 @@ export const VOYAGE = {
     doors: {
       sky: ['#0b0a24', '#3a2c82', '#ff9aa0'], accent: '#ffb0b0', sun: [-0.4, 0.75, 0.5],
       bodies: [
-        { surface: 'zellige', cells: 320, colors: ['#d63c43', '#8c1a28', '#ffb35a', '#ffe9dd'], place: [0.4, 4.6, -22, 1.6], portrait: [-1.9, 3.7, -19, 1.05], spin: 0.09, air: ['#ff8a8a', 0.8] },
-        { surface: 'zellige', cells: 320, colors: ['#149a68', '#0a5a46', '#f0c25a', '#e6f5e8'], place: [5.2, 4.9, -23, 1.6], portrait: [0.1, 4.6, -20, 0.95], spin: -0.08, air: ['#7df0c0', 0.8], ring: [1.35, 1.75], tilt: [0.4, 0, 0.3] },
-        { surface: 'zellige', cells: 320, colors: ['#f0a93a', '#a85a14', '#3c5fd0', '#fff2d6'], place: [9.6, 4.3, -22, 1.7], portrait: [1.95, 3.4, -19, 1.1], spin: 0.07, air: ['#ffd27a', 0.8] },
+        { surface: 'strata', cells: 6, colors: ['#d63c43', '#8c1a28', '#ffb35a', '#ffe9dd'], place: [0.4, 4.6, -22, 1.6], portrait: [-1.9, 3.7, -19, 1.05], spin: 0.09, air: ['#ff8a8a', 0.8] },
+        { surface: 'strata', cells: 6, colors: ['#149a68', '#0a5a46', '#f0c25a', '#e6f5e8'], place: [5.2, 4.9, -23, 1.6], portrait: [0.1, 4.6, -20, 0.95], spin: -0.08, air: ['#7df0c0', 0.8], ring: [1.35, 1.75], tilt: [0.4, 0, 0.3] },
+        { surface: 'strata', cells: 6, colors: ['#f0a93a', '#a85a14', '#3c5fd0', '#fff2d6'], place: [9.6, 4.3, -22, 1.7], portrait: [1.95, 3.4, -19, 1.1], spin: 0.07, air: ['#ffd27a', 0.8] },
       ],
     },
     contact: {

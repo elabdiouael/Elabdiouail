@@ -1,27 +1,28 @@
-/* --star-gold and --star-line come from the page the seal is on. */
-.seal {
+/* --star-gold and --star-line come from the page the ring is on. */
+.ring {
   flex: none;
   overflow: visible;
 }
 
-.kite {
-  fill: var(--star-gold, #c79a58);
-  opacity: 0;
-  transition: opacity 700ms ease;
+.track {
+  fill: none;
+  stroke: var(--star-line, currentColor);
+  stroke-width: 1;
+  opacity: 0.45;
 }
 
-.kite[data-on] {
+.star {
+  fill: var(--star-line, currentColor);
+  opacity: 0.4;
+  transition: fill 700ms ease, opacity 700ms ease;
+}
+
+.star[data-on] {
+  fill: var(--star-gold, #c79a58);
   opacity: 1;
 }
 
-.outline {
-  fill: none;
-  stroke: var(--star-line, currentColor);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.seal[data-whole] {
+.ring[data-whole] {
   animation: turn 24s linear infinite;
 }
 
@@ -30,5 +31,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seal[data-whole] { animation: none; }
+  .ring[data-whole] { animation: none; }
 }

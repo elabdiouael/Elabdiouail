@@ -86,7 +86,7 @@ export const ASPECTS = {
 };
 
 /** Subject that explains each room. */
-export const ROOM_SUBJECTS = { Atrium: 'mosaic', 'Courtyard lounge': 'lounge', 'Career wing': 'careerRoom', 'Cinema foyer': 'cinemaRoom', 'Cinema auditorium': 'cinemaRoom' };
+export const ROOM_SUBJECTS = { Atrium: 'rooms', 'Courtyard lounge': 'lounge', 'Career wing': 'careerRoom', 'Cinema foyer': 'cinemaRoom', 'Cinema auditorium': 'cinemaRoom' };
 
 /** Where the conversation can always go next. */
 export const DEFAULT_NEXT = ['best', 'order', 'tour', 'owner', 'joke'];

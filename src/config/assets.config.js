@@ -1,7 +1,7 @@
 import { publicUrl } from '@/config/site.config';
 
 /**
- * Real CC0 Poly Haven assets downloaded by `npm run fetch-assets`, then shrunk by `npm run assets:boot`
+ * Real CC0 Poly Haven assets downloaded by `npm run fetch-assets`, and the museum's own ones made in Blender (scripts/blender), then shrunk by `npm run assets:boot`
  * (see public/assets/asset-manifest.json for provenance & licenses).
  */
 const FULL = publicUrl('/assets');
@@ -31,8 +31,10 @@ export const ASSETS_CONFIG = {
 
   textures: {
     floorStone: pbrSet('marble_01', '2k', [0.442, 0.337, 0.194]),
-    concrete: pbrSet('concrete_wall_008', '2k', [0.265, 0.236, 0.161]),
-    plaster: pbrSet('white_plaster_02', '1k', [0.27, 0.244, 0.197]),
+    /** Drawn in Blender by scripts/blender/make_surfaces.py, which prints the means. */
+    earth: pbrSet('strata_earth', '2k', [0.527, 0.395, 0.268]),
+    concrete: pbrSet('board_concrete', '2k', [0.495, 0.437, 0.352]),
+    plaster: pbrSet('combed_plaster', '1k', [0.81, 0.773, 0.73]),
     oak: pbrSet('oak_veneer_01', '1k', [0.358, 0.21, 0.097]),
     leather: pbrSet('brown_leather', '1k', [0.082, 0.027, 0.005]),
     parquet: pbrSet('herringbone_parquet', '2k', [0.294, 0.163, 0.075]),
@@ -77,6 +79,8 @@ export const ASSETS_CONFIG = {
     boulder: { path: `${MODELS}/rock_07.glb` },
     filmProjector: { path: `${MODELS}/filmstrip_projector_8mm.glb` },
     filmCamera: { path: `${MODELS}/vintage_video_camera.glb` },
+    /** One object per career step, named like it (`npm run model:museum`). */
+    careerObjects: { path: `${MODELS}/career_objects.glb` },
     horse: { path: `${MODELS}/horse_statue_01.glb` },
   },
 

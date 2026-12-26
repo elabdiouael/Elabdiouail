@@ -3,7 +3,7 @@
  * screen shader, so a "playing" preview costs no canvas redraws or texture uploads.
  * `motif` in museumContent.js picks one; unknown names fall back to the first.
  */
-export const MOTIFS = ['star', 'ledger', 'radar', 'voice', 'vision', 'routes'];
+export const MOTIFS = ['quality', 'ledger', 'radar', 'voice', 'vision', 'routes'];
 
 export const motifIndex = (name) => Math.max(0, MOTIFS.indexOf(name));
 
@@ -15,17 +15,22 @@ float mLine(float d, float w) { return smoothstep(w + fwidth(d) * 1.5, w, abs(d)
 float mBox(vec2 p, vec2 b) { vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
 float mSegment(vec2 p, vec2 a, vec2 b) { vec2 q = p - a, e = b - a; return length(q - e * clamp(dot(q, e) / dot(e, e), 0.0, 1.0)); }
 
-/* Zellige khatam: two crossed squares, breathing outward ring after ring. */
-float motifStar(vec2 p, float t) {
-  float ink = 0.0;
-  for (int i = 0; i < 4; i++) {
-    float k = fract(float(i) / 4.0 + t * 0.05);
-    vec2 q = mRot(t * 0.05 + k * 0.5) * p;
-    float s = 0.12 + k * 0.95;
-    float d = min(mBox(q, vec2(s)), mBox(mRot(0.7854) * q, vec2(s)));
-    ink += mLine(d, 0.004) * (1.0 - k) * smoothstep(0.0, 0.15, k);
+/* Control chart: a measured curve between its two limits; what strays outside is ringed. */
+float motifQuality(vec2 p, float t) {
+  float ink = (mLine(p.y - 0.42, 0.004) + mLine(p.y + 0.42, 0.004)) * step(0.5, fract(p.x * 9.0)) * 0.7 + mLine(p.y, 0.002) * 0.35;
+  const float STEP = 0.19;
+  float at = p.x + t * 0.09;
+  float first = floor(at / STEP);
+  for (int i = -1; i < 3; i++) {
+    float n = first + float(i);
+    vec2 a = vec2(n * STEP - t * 0.09, (mHash(n) - 0.5) * 1.1);
+    vec2 b = vec2((n + 1.0) * STEP - t * 0.09, (mHash(n + 1.0) - 0.5) * 1.1);
+    ink = max(ink, mLine(mSegment(p, a, b), 0.004) * 0.7);
+    float d = length(p - a);
+    ink = max(ink, smoothstep(0.026, 0.016, d));
+    ink = max(ink, mLine(d - 0.055, 0.005) * step(0.42, abs(a.y)));
   }
-  return ink;
+  return ink * smoothstep(1.7, 1.2, abs(p.x));
 }
 /* Billing ledger: rows of figures streaming past a reconciliation line. */
 float motifLedger(vec2 p, float t) {
@@ -106,5 +111,5 @@ float previewMotif(int kind, vec2 p, float t) {
   if (kind == 3) return motifVoice(p, t);
   if (kind == 4) return motifVision(p, t);
   if (kind == 5) return motifRoutes(p, t);
-  return motifStar(p, t);
+  return motifQuality(p, t);
 }`;

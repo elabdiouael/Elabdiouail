@@ -1,4 +1,4 @@
-import { El_Messiri, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Bodoni_Moda, El_Messiri, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { OG_CONFIG } from '@/config/og.config';
 import { SITE_URL, publicUrl } from '@/config/site.config';
 import { shareCardAlt } from '@/lib/shareCard';
@@ -29,6 +29,14 @@ const instrumentSerif = Instrument_Serif({
 const messiri = El_Messiri({
   variable: '--font-messiri',
   subsets: ['latin'],
+  display: 'swap',
+});
+
+/** Zelli's words: the hairlines and swelling strokes of engraved jewellery. */
+const bodoni = Bodoni_Moda({
+  variable: '--font-bodoni',
+  subsets: ['latin'],
+  axes: ['opsz'],
   display: 'swap',
 });
 
@@ -81,7 +89,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${messiri.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${messiri.variable} ${bodoni.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -12,7 +12,7 @@ import { gsap } from '@/portfolio2d/motion/gsap';
 import styles from '@/portfolio2d/components/animation/Preloader.module.css';
 
 const { intro, arrival } = PORTFOLIO2D_CONFIG;
-/** The tiles stay laid when the page is set up anew behind the closed door (motion switched on there). */
+/** The layers stay laid when the page is set up anew behind the closed door (motion switched on there). */
 let laid = false;
 
 /** The leaves swing away while the ship races in to the first world; with less motion the door just fades. */
@@ -30,7 +30,7 @@ function openDoor(root, onDone) {
 }
 
 /**
- * The entrance: a zellige door whose tiles are laid while the voyage draws its first frame (or up to a
+ * The entrance: a door of layered earth that rises while the voyage draws its first frame (or up to a
  * hard cap). A computer opens it by itself; a phone, the first time, asks what it may use (BoardingCard)
  * and the visitor opens it. Shorter on repeat visits in the same session.
  */

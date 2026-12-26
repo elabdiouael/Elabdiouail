@@ -1,15 +1,44 @@
+/* Gold foil on lacquer: each word is struck hot, cools down, and a glint runs over the line now and then. */
 .word {
-  animation: said 240ms ease both;
+  color: transparent;
+  background: linear-gradient(100deg, #d9b56a 0 30%, #fbeac0 44%, #fffaf0 50%, #fbeac0 56%, #d9b56a 70% 100%) 100% 0 / 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation:
+    strike 420ms var(--ease-out-expo) var(--said-at) both,
+    glint 7s ease-in-out calc(1.4s + var(--said-at) + var(--i) * 40ms) infinite;
 }
 
-@keyframes said {
+@keyframes strike {
   from {
     opacity: 0;
+    filter: brightness(2.4) blur(3px);
+  }
+}
+
+@keyframes glint {
+  from {
+    background-position: 100% 0;
+  }
+
+  28%,
+  to {
+    background-position: 0 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .word {
+    background-position: 62% 0;
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .word {
+    color: CanvasText;
+    background: none;
   }
 }

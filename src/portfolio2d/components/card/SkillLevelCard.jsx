@@ -5,7 +5,7 @@ import { LevelGauge } from '@/portfolio2d/components/chart/LevelGauge';
 import { useTilt3D } from '@/portfolio2d/hooks/usePointerFx';
 import styles from '@/portfolio2d/components/card/SkillLevelCard.module.css';
 
-/** A skill as a tilting glazed tile: gauge, tier badge, years of practice and projects that use it. */
+/** A skill as a tilting card: gauge, tier badge, years of practice and projects that use it. */
 export function SkillLevelCard({ data, accent, onPick }) {
   const ref = useRef(null);
   useTilt3D(ref);

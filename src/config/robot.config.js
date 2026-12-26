@@ -147,6 +147,8 @@ export const ROBOT = {
   /** What it says while walking: at least `seconds` on screen, more for a long line. */
   bubble: {
     seconds: 6.5, wordSeconds: 0.36, greetDelay: 1800, waveSeconds: 3.4, margin: 16,
+    /** On a phone the box stays under the round buttons at the top (px). */
+    touchTop: 72,
     /** Meters from the middle of the head: up to the tip of the fez, and out to the ears. */
     at: { fez: 0.3, face: 0.24 },
     /** Stars from the fez up to the box (px, the nearest to the box first); `inset` = distance kept from its corners. */
@@ -155,13 +157,19 @@ export const ROBOT = {
     frame: { cell: 20, layMs: 14, glazes: ['#fbf8f1', '#8fd0b4', '#fbf8f1', '#a9c1f2'] },
   },
   talk: { perCharacterMs: 32, maxMs: 7000, minThinkMs: 550 },
-  /** Spoken aloud while the sound is on: by a voice of the visitor's own device, else in Zelli's glassy babble. */
+  /** Spoken aloud while the sound is on, by Zelli's own speech machine (lib/robot/speech). */
   voice: {
-    pitch: 1.35,
-    rate: { en: 1, fr: 1.02, ary: 0.96, ar: 0.95 },
+    gain: 0.34, reverb: 0.16, sampleRate: 22050,
+    /** The mouth is moved every `frameMs`; it needs `glideMs` to get from one sound to the next. */
+    frameMs: 5, glideMs: 22,
+    /** Above 1 = a smaller head; `pace` above 1 = slower speech; `bright` 0..1. */
+    throat: 1.1, pace: 1.04, bright: 0.72,
+    /** Every syllable takes one of these tones (Hz), the end of a sentence drops by `endFall`. */
+    notes: [147, 165, 147, 175, 196, 165], endFall: 0.75,
+    /** The metal body: a very short echo, and a ring modulator. */
+    metal: { ms: 6.4, echo: 0.42 }, ring: { hz: 58, mix: 0.3 },
     /** Longer answers are read up to the sentence that passes this many characters. */
-    maxCharacters: 260,
-    babble: { gain: 0.045, base: 300, spread: 190, syllableSeconds: 0.085, maxSyllables: 34 },
+    maxCharacters: 260, gapSeconds: 0.12,
   },
   sound: { gain: 0.05, notes: [523.25, 659.25, 783.99, 1046.5], noteSeconds: 0.085 },
 

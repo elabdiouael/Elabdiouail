@@ -85,9 +85,9 @@ export const STOP_LINES = {
     fr: 'Le grand : KyntusOS. Plus de 100 000 lignes de terrain entrent, la facturation sort. Asseyez-vous !',
     ary: 'Hada l kbir: KyntusOS. Kter mn 100 000 ligne kaydkhlo, w l facturation katkhrej. Gles w tferrej!',
   },
-  lobby: { en: 'The entrance hall, and my mosaic. Walk on it, it likes that.', fr: "L'entrée, et ma mosaïque. Marchez dessus, elle aime ça.", ary: 'Doukhla, w zellij dyali. Tmecha 3lih, kay3ejbo l 7al.' },
+  lobby: { en: 'The entrance hall. Everything starts here.', fr: "L'entrée. Tout commence ici.", ary: 'Hadi doukhla. Kolchi kaybda mn hna.' },
   career: { en: 'The career wing. The story runs along the long wall.', fr: "L'aile carrière. L'histoire suit le grand mur.", ary: 'Hna l masira. L 9issa mktouba m3a l 7it twil.' },
-  courtyard: { en: 'The lounge, and the fountain outside. Take a chair, the tea is on me.', fr: 'Le salon, et la fontaine dehors. Prenez un fauteuil, le thé est pour moi.', ary: 'Salon, w l khessa f berra. Gles, atay 3la 7sabi.' },
+  courtyard: { en: 'The lounge, and the fountain outside. Take a chair, the view is on me.', fr: 'Le salon, et la fontaine dehors. Prenez un fauteuil, la vue est offerte.', ary: 'Salon, w l fontaine f berra. Gles, l manzar 3la 7sabi.' },
   cinema: { en: 'The cinema! Any seat you like, they are all free.', fr: "Le cinéma ! La place que vous voulez, elles sont toutes libres.", ary: 'L cinema! Gles fin ma bghiti, kolchi khawi.' },
 };
 

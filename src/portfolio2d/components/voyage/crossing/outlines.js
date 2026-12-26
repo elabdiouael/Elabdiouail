@@ -4,18 +4,17 @@ const arc = (cx, cy, rx, ry, from, to, n = 24) => Array.from({ length: n + 1 }, 
   return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry];
 });
 const polygon = (n, turn) => Array.from({ length: n }, (_, i) => [Math.cos(turn + (i * 2 * Math.PI) / n), Math.sin(turn + (i * 2 * Math.PI) / n)]);
-const WAIST = Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8);
 
 const OUTLINES = {
-  /** Horseshoe arch: the curve closes in below its middle, then the jambs go straight down. */
-  arch: [[-0.72, -1], [0.72, -1], [0.72, -0.12], ...arc(0, 0.22, 0.86, 0.78, -0.45, Math.PI + 0.45, 30), [-0.72, -0.12]],
+  /** Barrel vault: straight walls under half a circle. */
+  arch: [[-0.86, -1], [0.86, -1], ...arc(0, 0.12, 0.86, 0.88, 0, Math.PI, 30)],
   square: [[-0.92, -0.92], [0.92, -0.92], [0.92, 0.92], [-0.92, 0.92]],
   drop: [...arc(0, -0.25, 0.8, 0.75, -Math.PI - 0.35, 0.35, 30), [0.4, 0.5], [0, 1.05], [-0.4, 0.5]],
   eye: [...arc(0, -0.62, 1.18, 1.36, 0.5, Math.PI - 0.5, 20), ...arc(0, 0.68, 1.18, 1.36, Math.PI + 0.5, 2 * Math.PI - 0.5, 20)],
-  star: Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? WAIST : 1; const a = (i * Math.PI) / 8; return [r * Math.cos(a), r * Math.sin(a)]; }),
+  octagon: polygon(8, Math.PI / 8),
   hexagon: polygon(6, 0),
-  /** Pointed arch, like the opening of a lantern. */
-  lantern: [[-0.62, -1], [0.62, -1], [0.82, -0.35], [0.8, 0.15], [0.55, 0.52], [0.2, 0.74], [0, 1.08], [-0.2, 0.74], [-0.55, 0.52], [-0.8, 0.15], [-0.82, -0.35]],
+  /** A tall portal whose walls lean in. */
+  portal: [[-0.95, -1], [0.95, -1], [0.6, 1.02], [-0.6, 1.02]],
   circle: arc(0, 0, 0.98, 0.98, 0, 2 * Math.PI, 40).slice(0, -1),
 };
 

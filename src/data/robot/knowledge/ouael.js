@@ -34,10 +34,10 @@ export const OUAEL = [
     words: ['career', 'injaz*', 'achievement*', 'accomplishment*', 'ce qu il a accompli', 'experience*', 'background', 'journey', 'parcours', 'where did he work', 'worked before', 'work history', 'ou a t il travaille', 'fin khdem', 'fin kan khdam', 'tajriba', 'l parcours', 'مسار', 'خبره', 'تجربه', 'اين عمل'],
     ask: { en: 'Where has he worked?', fr: 'Quel est son parcours ?', ary: 'Fin khdem 9bel?', ar: 'أين عمل من قبل؟' },
     say: {
-      en: 'Today: {current}. Before that: {past}. The whole journey hangs on the long wall of the career wing, one plaque per step.',
-      fr: "Aujourd'hui : {current}. Avant : {past}. Tout le parcours est accroché au long mur de l'aile carrière, une plaque par étape.",
-      ary: 'Daba: {current}. 9bel: {past}. L parcours kaml m3elle9 f l 7it twil dyal career wing, kol mer7la b lew7a dyalha.',
-      ar: 'حاليا: {current}. قبل ذلك: {past}. المسار كله معلق على الجدار الطويل في جناح المسيرة.',
+      en: 'Today: {current}. Before that: {past}. The whole journey is in the long wall of the career wing, one niche and one object per step.',
+      fr: "Aujourd'hui : {current}. Avant : {past}. Tout le parcours est dans le long mur de l'aile carrière : une niche et un objet par étape.",
+      ary: 'Daba: {current}. 9bel: {past}. L parcours kaml f l 7it twil dyal career wing, kol mer7la b nich w 7aja dyalha.',
+      ar: 'حاليا: {current}. قبل ذلك: {past}. المسار كله في الجدار الطويل في جناح المسيرة، لكل محطة كوة وقطعة.',
     },
   },
   {

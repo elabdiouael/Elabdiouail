@@ -20,10 +20,10 @@ export const GI_CONFIG = {
   /**
    * Blender Cycles bake (scripts/bake_lightmaps.py). `units` = strengths in Cycles
    * watts: per head / bulb (spot, point = 4π × the real-time candela, sconce), per
-   * meter of LED strip (toe, cove) and per screen (foyerScreen).
+   * meter of LED strip (toe, cove, niche) and per screen (foyerScreen).
    */
   bake: {
-    units: { spot: 170, point: 12.6, sconce: 13, toe: 2.2, cove: 9, foyerScreen: 5 },
+    units: { spot: 170, point: 12.6, sconce: 13, toe: 2.2, cove: 9, niche: 3.6, foyerScreen: 5 },
     sky: { airDensity: 1.0, dustDensity: 1.2, ozoneDensity: 1.0, strength: 0.35 },
     /** Blend of the daylight layer: sky vs. sunlight bounced off the floor and walls. */
     daylightMix: { sky: 1, sunBounce: 1 },
@@ -41,7 +41,7 @@ export const GI_CONFIG = {
      * version is ignored until `npm run bake:lightmaps` is re-run; the procedural
      * GI is used meanwhile.
      */
-    shellVersion: 3,
+    shellVersion: 4,
     /** Exposure of each baked layer (1 = physical). */
     gain: { fixtures: 3.6, daylight: 3.9, house: 4.2, film: 3.6 },
     /** Camera-style white balance of the gallery fixtures (their Cycles colour stays physical). */

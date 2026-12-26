@@ -1,9 +1,11 @@
+import { CAREER_WALL } from '@/config/career.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { CAREER_NICHES } from '@/data/careerNiches';
 import { PROFILE, SKILL_PILLARS, TIMELINE } from '@/data/cv';
 import { PROJECT_EXHIBITS } from '@/data/exhibits';
 import { wallMount } from '@/data/placements';
 
-const { cvHeader, timeline, skills, reception } = SCENE_CONFIG;
+const { cvHeader, skills, reception } = SCENE_CONFIG;
 
 /**
  * Every inspectable exhibit (focus raycast targets, tour stops, modals).
@@ -41,8 +43,7 @@ export const TIMELINE_EXHIBITS = TIMELINE.map((entry, i) => ({
   kind: 'timeline',
   title: entry.role,
   subtitle: `${entry.org} · ${entry.period}`,
-  // Left → right for a visitor facing the west wall = +Z → -Z.
-  ...wallMount('west', ((TIMELINE.length - 1) / 2 - i) * timeline.spacing, 1, timeline.centerY, timeline.standoff),
+  ...wallMount(CAREER_WALL.wall, CAREER_NICHES[i].z, CAREER_WALL.side, CAREER_WALL.lookY, CAREER_WALL.depth),
 }));
 
 export const SKILLS_EXHIBIT = {

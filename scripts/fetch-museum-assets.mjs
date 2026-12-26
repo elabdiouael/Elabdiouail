@@ -27,10 +27,7 @@ const HDRI = { slot: 'sky', res: '1k', candidates: ['kloofendal_43d_clear', 'hom
 const TEXTURES = [
   // Honed warm stone for the museum floor (travertine-like veining, matte sheen).
   { slot: 'floorStone', res: '2k', candidates: ['marble_01', 'terrazzo_tiles', 'long_white_tiles'] },
-  // Board-formed architectural concrete with form-tie holes for feature walls.
-  { slot: 'concrete', res: '2k', candidates: ['concrete_wall_008', 'concrete_wall_006', 'smooth_concrete_floor'] },
-  // Matte gallery lime plaster (only its micro-relief + roughness; tinted white).
-  { slot: 'plaster', res: '1k', candidates: ['white_plaster_02', 'white_rough_plaster', 'grey_plaster'] },
+  // The wall finishes (earth, concrete, plaster) are the museum's own: scripts/blender/make_surfaces.py.
   // Natural oak for acoustic slats, reception top and ceiling soffits.
   { slot: 'oak', res: '1k', candidates: ['oak_veneer_01', 'oak_veneer_02', 'white_oak_veneer'] },
   // Dark leather for gallery benches.

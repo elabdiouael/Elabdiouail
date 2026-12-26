@@ -8,7 +8,6 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { EngineeringCore } from '@/portfolio2d/components/model3d/models/EngineeringCore';
 import { GlbModel } from '@/portfolio2d/components/model3d/models/GlbModel';
-import { ZelligeMedallion } from '@/portfolio2d/components/model3d/models/ZelligeMedallion';
 import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
 
 const { lab } = PORTFOLIO2D_CONFIG;
@@ -46,8 +45,7 @@ function Bridge({ onReady }) {
 
 function Model({ model, ...rest }) {
   if (model.kind === 'core') return <EngineeringCore {...rest} />;
-  if (model.kind === 'medallion') return <ZelligeMedallion {...rest} />;
-  return <GlbModel path={model.path} height={model.height} {...rest} />;
+  return <GlbModel path={model.path} height={model.height} node={model.node} {...rest} />;
 }
 
 /**

@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ATMOSPHERE } from '@/config/atmosphere.config';
+import { CAREER_WALL } from '@/config/career.config';
 import { CINEMA } from '@/config/cinema.config';
 import { FURNITURE } from '@/config/furniture.config';
 import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { CAREER_FACE, CAREER_NICHES, CAREER_TURN } from '@/data/careerNiches';
 import { PROJECTS } from '@/data/exhibitRegistry';
 import { subtractHole } from '@/scene/architecture/geometry/buildCeilings';
 import { buildWallCores, buildWallShell } from '@/scene/architecture/geometry/buildWallShell';
@@ -109,7 +111,11 @@ export function buildOccluders() {
 export function buildBakeProps(assets) {
   const file = (slot) => assets.models[slot].path.replace(/^.*\/assets\//, 'assets/');
   const place = (slot, height, pos, rotY) => ({ file: file(slot), nodes: assets.models[slot].nodes || null, height, pos, rotY });
+  const { niche, objectLine } = CAREER_WALL;
+  // Modelled where they stand: kept at their own size and origin.
+  const career = CAREER_NICHES.map(({ id, z }) => ({ file: file('careerObjects'), nodes: [id], exact: true, pos: [CAREER_FACE - niche.depth + objectLine, niche.y[0], z], rotY: CAREER_TURN }));
   return [
+    ...career,
     ...FURNITURE.models.map((m) => place(m.slot, m.height, m.planter ? [m.pos[0], FURNITURE.planters[m.planter].height - FURNITURE.planters.soilInset, m.pos[2]] : m.pos, m.rotY)),
     ...FURNITURE.plinths.filter((p) => p.object).map((p) => place(p.object.slot, p.object.height, [p.pos[0], p.size[1], p.pos[2]], p.object.rotY)),
   ];
