@@ -7,7 +7,7 @@ const { pitch: FROM, holdSeconds, riseSeconds } = PLAYER_CONFIG.arrival;
 
 export const createArrival = () => ({ active: false, time: 0, written: 0 });
 
-/** Behind the loading page: the visitor is already looking down at the mosaic. */
+/** Behind the loading page: the visitor is already looking down at the floor. */
 export function startArrival(arrival, look) {
   look.pitch.current = FROM;
   look.targetPitch.current = FROM;

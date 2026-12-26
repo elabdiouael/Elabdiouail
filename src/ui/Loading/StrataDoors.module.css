@@ -1,0 +1,94 @@
+.wall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(#fbf9f4, #efe9dd);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  left: 50%;
+}
+
+/* Each leaf holds the whole wall and shows its own half of it. */
+.earth {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.right .earth {
+  left: -100%;
+}
+
+/* A new layer comes down from above and is pressed flat. */
+.layer {
+  opacity: 0;
+  transform: translateY(-46px);
+  transition: transform 420ms cubic-bezier(0.5, 0, 0.3, 1.35), opacity 160ms ease;
+}
+
+.layer[data-laid] {
+  opacity: 1;
+  transform: none;
+}
+
+.seam {
+  fill: none;
+  stroke: #5d432c;
+  stroke-width: 2;
+  opacity: 0.28;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A brass edge appears as the leaves part. Timing: STRATA.museum.openMs. */
+.open .leaf {
+  transition: transform 1100ms cubic-bezier(0.7, 0, 0.18, 1);
+  box-shadow: 0 0 0 2px #dcc08c, 0 0 60px rgba(40, 28, 10, 0.18);
+}
+
+.open .left {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.open .right {
+  transform: translate3d(102%, 0, 0);
+}
+
+.robot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.open .robot {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transform: none;
+    transition: none;
+  }
+
+  .open .left,
+  .open .right {
+    transform: none;
+    opacity: 0;
+  }
+}

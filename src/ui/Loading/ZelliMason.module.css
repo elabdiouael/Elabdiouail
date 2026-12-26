@@ -1,4 +1,4 @@
-/* Drawn from its feet: stands on the tile being laid. */
+/* Drawn from its feet: stands on the newest layer. */
 .zelli {
   display: block;
   width: 78px;

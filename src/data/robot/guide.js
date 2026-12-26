@@ -6,7 +6,7 @@
 export const GUIDE_LINES = {
   en: {
     start: ["Yallah, follow me! {name} is this way.", 'I go first, you follow. To {name}!'],
-    wait: ['Come on, catch up!', 'This way, this way! Did you stop for a photo?', "I'm waiting. The tea is getting cold!", 'Follow the little stars, they are mine.'],
+    wait: ['Come on, catch up!', 'This way, this way! Did you stop for a photo?', "I'm waiting. My battery is patient, I am not!", 'Follow the little stars, they are mine.'],
     back: 'You went another way, so I came to fetch you. Follow me!',
     hand: "Give me your hand. I'll go slowly.",
     jump: 'Hop! No legs needed.',
@@ -15,7 +15,7 @@ export const GUIDE_LINES = {
   },
   fr: {
     start: ["Yallah, suivez-moi ! {name}, c'est par ici.", 'Je passe devant, vous suivez. Direction : {name} !'],
-    wait: ['Allez, rattrapez-moi !', 'Par ici, par ici ! Vous prenez une photo ?', "Je vous attends. Le thé refroidit !", 'Suivez les petites étoiles, elles sont à moi.'],
+    wait: ['Allez, rattrapez-moi !', 'Par ici, par ici ! Vous prenez une photo ?', "Je vous attends. Ma batterie est patiente, moi non !", 'Suivez les petites étoiles, elles sont à moi.'],
     back: 'Vous êtes parti ailleurs, alors je suis venu vous chercher. Suivez-moi !',
     hand: 'Donnez-moi la main. Je vais doucement.',
     jump: 'Hop ! Pas besoin de jambes.',

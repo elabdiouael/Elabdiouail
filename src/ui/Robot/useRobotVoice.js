@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { ROBOT } from '@/config/robot.config';
 import { LINES } from '@/data/robot/lines';
 import { playRobotChirp } from '@/lib/robot/robotSound';
-import { hushVoice, prepareVoice, speak } from '@/lib/robot/voice';
+import { hushVoice, speak } from '@/lib/robot/voice';
 import { useGameStore } from '@/store/useGameStore';
 import { useLanguageStore } from '@/store/useLanguageStore';
 import { useRobotStore } from '@/store/useRobotStore';
@@ -22,7 +22,6 @@ const sayWelcome = () => isWelcoming() && say(LINES[chosen()].welcome.ask);
 /** While the sound is on, Zelli says its lines and answers aloud, and chirps when a letter has arrived. */
 export function useRobotVoice() {
   useEffect(() => {
-    prepareVoice();
     const offGame = useGameStore.subscribe((s, prev) => {
       if ((prev.soundOn && !s.soundOn) || (prev.phase === 'robot' && s.phase !== 'robot') || s.isClassicView) hushVoice();
       if (s.soundOn && !prev.soundOn) setTimeout(sayWelcome, AUDIO_START_MS);

@@ -25,7 +25,7 @@ const TOP = [...SKILL_LEVELS].sort((a, b) => b.level - a.level).slice(0, level.r
 
 /**
  * Level: how far each skill has come. A progress ladder (where I stand
- * overall), then three views of the same data — a morphing zellige radar,
+ * overall), then three views of the same data — a morphing radar,
  * gauge cards and a sortable matrix — filtered by pillar. Picking a skill
  * lights up the projects that use it.
  */

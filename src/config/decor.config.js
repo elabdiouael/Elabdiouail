@@ -33,9 +33,9 @@ export const DECOR = {
   artworks: [
     { key: 'artWingA', wall: 'loungeWest', along: -3.0, side: -1, y: 1.8, w: 1.75, h: 1.2, finish: 'oak', style: 'arches', palette: ['#efe6d6', '#c2643c', '#d9a35c', '#3f5a54'] },
     { key: 'artLounge', wall: 'loungeEast', along: -2.6, side: -1, y: 1.78, w: 0.95, h: 1.25, finish: 'black', style: 'sun', palette: ['#ece2d0', '#b8553a', '#2f4b5a', '#d6b07a'] },
-    { key: 'artNook', wall: 'southA', along: -10.2, side: -1, y: 1.95, w: 1.1, h: 0.8, finish: 'brass', style: 'bands', palette: ['#f0e8da', '#8f4a32', '#c99a5b', '#2c3a44'] },
+    { key: 'artNook', wall: 'southA', along: -7.95, side: -1, y: 1.95, w: 1.1, h: 0.8, finish: 'brass', style: 'bands', palette: ['#f0e8da', '#8f4a32', '#c99a5b', '#2c3a44'] },
     { key: 'artAtriumW', wall: 'atriumWest', along: 6.95, side: 1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'blocks', palette: ['#efe7d9', '#1e3a5f', '#c8783f', '#e1c38f'] },
     { key: 'artAtriumE', wall: 'atriumEast', along: 6.95, side: -1, y: 1.7, w: 0.8, h: 1.05, finish: 'black', style: 'arches', palette: ['#ede4d3', '#2f5a4a', '#c79a54', '#a24a32'] },
-    { key: 'artWingASouth', wall: 'southA', along: -6.6, side: -1, y: 1.7, w: 0.85, h: 1.1, finish: 'oak', style: 'sun', palette: ['#f1e9dc', '#d08a3a', '#5a3a2c', '#9fb2a4'] },
+    { key: 'artWingASouth', wall: 'southA', along: -6.35, side: -1, y: 1.7, w: 0.85, h: 1.1, finish: 'oak', style: 'sun', palette: ['#f1e9dc', '#d08a3a', '#5a3a2c', '#9fb2a4'] },
   ],
 };

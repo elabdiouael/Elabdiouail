@@ -12,11 +12,12 @@ import { SurfaceMaterial } from '@/scene/materials/SurfaceMaterial';
 import { SkillsVitrine } from './SkillsVitrine';
 import { Solid } from '@/scene/physics/Solid';
 
-/** Travertine plinth: angled illuminated skills display + glass artifact vitrine, shadow-gap toe-kick with 2700K LED. */
+const PRINT = { pillars: SKILL_PILLARS, tints: SCENE_CONFIG.skills.vitrine.tones.map(([, high]) => high) };
+
+/** Travertine plinth: angled illuminated skills display + vitrine of core samples, shadow-gap toe-kick with 2700K LED. */
 export function SkillsPedestal() {
-  const { skills: k, colors } = SCENE_CONFIG;
-  const data = useMemo(() => ({ pillars: SKILL_PILLARS, accent: colors.accentEmerald }), [colors.accentEmerald]);
-  const texture = useCanvasTexture(drawSkills, k.canvasWidth, Math.round((k.canvasWidth * k.displayDepth) / k.w), data);
+  const { skills: k } = SCENE_CONFIG;
+  const texture = useCanvasTexture(drawSkills, k.canvasWidth, Math.round((k.canvasWidth * k.displayDepth) / k.w), PRINT);
   const ref = useFocusRegistration(SKILLS_EXHIBIT.id);
   const [x, , z] = k.position;
   // Lift the tilted display so its low edge rests on the cap instead of cutting into it.

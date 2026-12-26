@@ -8,17 +8,18 @@
   pointer-events: none;
 }
 
-.star {
-  --tile: var(--p2-brass);
+.bar {
+  --metal: var(--p2-brass);
   position: absolute;
-  width: 17px;
-  height: 17px;
-  margin: -8.5px;
+  width: 16px;
+  height: 5px;
+  margin: -2.5px -8px;
   visibility: hidden;
-  /* A small star set in a larger one, like the tiles of the gates. */
-  background: radial-gradient(circle, var(--p2-ink) 0 21%, color-mix(in srgb, var(--tile) 55%, #000) 22% 28%, var(--tile) 29%);
-  clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+  /* A bar with a line of light in it, like the frames of the gates. */
+  background: linear-gradient(var(--metal) 0 35%, var(--p2-ink) 35% 65%, var(--metal) 65%);
+  border-radius: 1px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--metal) 60%, transparent);
 }
 
-.star:nth-child(4n + 2) { --tile: #3f63d8; }
-.star:nth-child(4n + 4) { --tile: #18a06c; }
+.bar:nth-child(4n + 2) { --metal: #3f63d8; }
+.bar:nth-child(4n + 4) { --metal: #18a06c; }

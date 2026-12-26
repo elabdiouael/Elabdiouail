@@ -7,7 +7,7 @@ import { prefetchMuseum } from '@/lib/prefetchMuseum';
 import { useBootStore } from '@/store/useBootStore';
 import { useGameStore } from '@/store/useGameStore';
 import { PortfolioContext } from '@/portfolio2d/context';
-import { ArchIris } from '@/portfolio2d/components/animation/ArchIris';
+import { DoorIris } from '@/portfolio2d/components/animation/DoorIris';
 import { BoardingAgain } from '@/portfolio2d/components/boarding/BoardingAgain';
 import { ButtonBloom } from '@/portfolio2d/components/bloom/ButtonBloom';
 import { CommandPalette } from '@/portfolio2d/components/navigation/CommandPalette';
@@ -140,7 +140,7 @@ function Voyage({ hasWebGL, isTouch }) {
         <StarHunt />
         <MotionSwitch />
         <Preloader onDone={finishIntro} />
-        {portal !== undefined && <ArchIris direction="close" onDone={enter} />}
+        {portal !== undefined && <DoorIris onDone={enter} />}
       </div>
     </PortfolioContext.Provider>
   );

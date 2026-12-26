@@ -11,15 +11,15 @@ import styles from '@/portfolio2d/components/bloom/ButtonBloom.module.css';
 const { bloom } = PORTFOLIO2D_CONFIG.hover;
 
 /**
- * Point at a button marked `data-bloom` (or reach it with the keyboard) and a frame of zellige stars
- * opens around it, while the next gate gathers in the sky behind. Under a finger the stars burst away.
+ * Point at a button marked `data-bloom` (or reach it with the keyboard) and a frame of light bars
+ * opens around it, while the next gate gathers in the sky behind. Under a finger the bars burst away.
  */
 export function ButtonBloom() {
   const layer = useRef(null);
 
   useEffect(() => {
     if (!motionAllowed()) return undefined;
-    const stars = [...layer.current.children];
+    const bars = [...layer.current.children];
     let button = null;
 
     const follow = () => {
@@ -30,17 +30,17 @@ export function ButtonBloom() {
     const open = (el, out, vars) => {
       button = el;
       follow();
-      const places = perimeter(el.offsetWidth, el.offsetHeight, stars.length, out);
-      gsap.killTweensOf(stars);
-      gsap.fromTo(stars, { x: (i) => places[i][0] * 0.5, y: (i) => places[i][1] * 0.3, scale: 0, rotation: -140, autoAlpha: 1 }, { x: (i) => places[i][0], y: (i) => places[i][1], scale: 1, rotation: 0, ...vars });
+      const places = perimeter(el.offsetWidth, el.offsetHeight, bars.length, out);
+      gsap.killTweensOf(bars);
+      gsap.fromTo(bars, { x: (i) => places[i][0] * 0.5, y: (i) => places[i][1] * 0.3, scale: 0, rotation: -140, autoAlpha: 1 }, { x: (i) => places[i][0], y: (i) => places[i][1], scale: 1, rotation: (i) => places[i][2], ...vars });
     };
     const close = () => {
       if (!button) return;
       button = null;
       gsap.ticker.remove(follow);
       setStageHint(0);
-      gsap.killTweensOf(stars); // a quick click can leave them half open
-      gsap.to(stars, { x: (_, el) => gsap.getProperty(el, 'x') * 0.6, y: 0, scale: 0, rotation: 90, duration: 0.3, ease: 'power2.in', stagger: 0.008 });
+      gsap.killTweensOf(bars); // a quick click can leave them half open
+      gsap.to(bars, { x: (_, el) => gsap.getProperty(el, 'x') * 0.6, y: 0, scale: 0, rotation: 90, duration: 0.3, ease: 'power2.in', stagger: 0.008 });
     };
     const point = (e) => {
       if (e.pointerType === 'touch') return;
@@ -64,14 +64,14 @@ export function ButtonBloom() {
     return () => {
       Object.entries(events).forEach(([name, run]) => document.removeEventListener(name, run));
       gsap.ticker.remove(follow);
-      gsap.killTweensOf(stars);
+      gsap.killTweensOf(bars);
       setStageHint(0);
     };
   }, []);
 
   return (
     <div ref={layer} className={styles.layer} aria-hidden="true">
-      {Array.from({ length: bloom.count }, (_, i) => <span key={i} className={styles.star} />)}
+      {Array.from({ length: bloom.count }, (_, i) => <span key={i} className={styles.bar} />)}
     </div>
   );
 }

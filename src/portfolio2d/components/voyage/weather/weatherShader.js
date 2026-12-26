@@ -1,5 +1,5 @@
 /** The shapes, by number: see WEATHER.worlds[…].kind. */
-export const KINDS = ['chip', 'row', 'dial', 'cell', 'frame', 'ember', 'dust', 'sand', 'page', 'petal', 'lantern'];
+export const KINDS = ['shard', 'row', 'dial', 'cell', 'frame', 'ember', 'dust', 'sand', 'page', 'petal', 'lamp'];
 
 /** Small things in a room that travels with the visitor; one that leaves on a side comes back on the other. */
 export const weatherVertex = /* glsl */ `
@@ -61,17 +61,17 @@ varying float vFacing;
 
 float box(vec2 p, vec2 b) { vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
 float fill(float d) { float w = fwidth(d) + 1e-4; return 1.0 - smoothstep(-w, w, d); }
-float star(vec2 p) { vec2 a = abs(p); return min(max(a.x, a.y), (a.x + a.y) * 0.7071) - 0.66; }
 
 void main() {
   vec2 p = vAt;
   vec3 c = vColor * (0.62 + 0.5 * abs(vFacing));
   float a = 0.0;
-  if (uKind == 0) { // a chip of zellige
-    float d = star(p);
-    a = fill(d);
-    c *= mix(1.0, 0.55, fill(abs(d + 0.26) - 0.035));
-    c = mix(c, vec3(1.0, 0.95, 0.86), fill(d + 0.34) * 0.8);
+  if (uKind == 0) { // a splinter of agate: its layers run across it
+    vec2 q = abs(p);
+    a = fill(max(q.x * 1.7 + q.y * (0.75 + vSeed * 0.3) - 0.8, p.x * 0.5 - 0.3));
+    float layer = fract(p.y * 2.6 + p.x * 0.9 + vSeed * 3.0);
+    c *= mix(0.62, 1.12, smoothstep(0.35, 0.45, layer));
+    c = mix(c, vec3(1.0, 0.93, 0.78), smoothstep(0.86, 0.93, layer) * 0.85);
   } else if (uKind == 1) { // a row of the ledger, read cell by cell
     vec2 q = vec2(p.x * uStretch, p.y);
     float cell = floor((q.x + uStretch) / 1.5);
@@ -110,15 +110,13 @@ void main() {
     float d = max(length(q - vec2(0.62, 0.0)), length(q + vec2(0.62, 0.0))) - 1.14;
     a = fill(d);
     c *= 0.72 + 0.4 * smoothstep(-0.9, 0.7, p.y) + 0.18 * exp(-abs(p.x) * 22.0);
-  } else { // a lantern, lit
-    float glass = box(p, vec2(0.36 + 0.14 * cos(p.y * 2.4), 0.5));
-    float roof = max(abs(p.x) - (0.78 - p.y) * 1.1, 0.46 - p.y);
-    float glow = exp(-dot(p, p) * 3.2) * (1.0 - smoothstep(0.75, 1.0, length(p)));
-    float bars = fill(abs(abs(p.x) - 0.2) - 0.025) + fill(abs(p.y) - 0.025);
-    float body = fill(glass);
-    a = max(max(body, fill(roof)), glow * 0.6);
-    c = mix(vColor * 0.95, vec3(1.0, 0.96, 0.82), body * exp(-dot(p, p) * 9.0));
-    c = mix(c, vec3(0.17, 0.09, 0.05), clamp(body * bars + fill(roof), 0.0, 1.0) * 0.85);
+  } else { // a paper lamp, lit from inside
+    float d = length(p * vec2(1.0, 1.12));
+    float body = fill(d - 0.5);
+    float ribs = smoothstep(0.42, 0.5, abs(fract(p.y * 5.5) - 0.5));
+    a = max(body, exp(-d * d * 3.4) * (1.0 - smoothstep(0.75, 1.0, d)) * 0.6);
+    c = mix(vColor * 0.95, vec3(1.0, 0.96, 0.82), body * exp(-dot(p, p) * 7.0));
+    c *= 1.0 - ribs * body * 0.16;
   }
   a *= vFade * uFade;
   if (a < 0.004) discard;

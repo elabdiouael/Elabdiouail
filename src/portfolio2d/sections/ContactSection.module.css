@@ -132,14 +132,12 @@
   outline-offset: 6px;
 }
 
-.orbStar {
+.orbPlan {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--p2-brass);
-  opacity: 0.35;
-  animation: orbit 14s linear infinite;
+  opacity: 0.22;
 }
 
 .orbLabel {
@@ -163,7 +161,7 @@
   gap: 14px;
   width: min(1320px, 100%);
   margin: clamp(80px, 12vw, 160px) auto 0;
-  padding: 22px 0 72px; /* clear of the seal of the lost stars in the corner */
+  padding: 22px 0 72px; /* clear of the ring of the lost stars in the corner */
   font-size: 0.82rem;
   color: var(--p2-ink-2);
   border-top: 1px solid var(--p2-line-strong);
@@ -177,21 +175,9 @@
   border-radius: var(--radius-pill);
 }
 
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbStar {
-    animation: none;
   }
 }
 

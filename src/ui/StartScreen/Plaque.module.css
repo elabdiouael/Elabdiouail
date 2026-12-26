@@ -1,4 +1,4 @@
-/* A Moroccan doorway: round arch, plaster ground, brass hairline inside the edge. */
+/* A slab of limestone let into the wall, with a brass hairline inside the edge. */
 .plaque {
   position: relative;
   display: flex;
@@ -8,11 +8,11 @@
   gap: var(--space-6);
   width: min(400px, 88vw);
   min-height: min(560px, 82dvh);
-  padding: 6.2rem var(--space-8) var(--space-8);
+  padding: 4.2rem var(--space-8) var(--space-8);
   text-align: center;
   background: #fbf8f1;
-  border-radius: 200px 200px 14px 14px;
-  box-shadow: 0 0 0 9px #ece5d8, 0 0 0 10px #dcc08c, 0 22px 54px rgba(50, 36, 14, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #fff inset, 0 30px 70px rgba(50, 32, 10, 0.34), 0 4px 14px rgba(50, 32, 10, 0.2);
 }
 
 .plaque::before {
@@ -21,7 +21,7 @@
   content: '';
   pointer-events: none;
   border: 1px solid #d3b98d;
-  border-radius: 190px 190px 8px 8px;
+  border-radius: 2px;
 }
 
 .title {
@@ -125,19 +125,14 @@
   }
 }
 
-/* Phone held sideways: the arch lies down and the content sits in two columns. */
+/* Phone held sideways: the content sits in two columns. */
 @media (max-height: 560px) and (orientation: landscape) {
   .plaque {
     flex-direction: row;
     gap: var(--space-6);
     width: min(680px, 84vw);
     min-height: 0;
-    padding: var(--space-5) var(--space-8) var(--space-5) 3.4rem;
-    border-radius: 150px 14px 14px 150px;
-  }
-
-  .plaque::before {
-    border-radius: 140px 8px 8px 140px;
+    padding: var(--space-6) var(--space-8);
   }
 
   .head,

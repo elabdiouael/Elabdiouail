@@ -3,6 +3,7 @@ import { FURNITURE } from '@/config/furniture.config';
 import { MUSEUM } from '@/config/museum.config';
 import { ROBOT } from '@/config/robot.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { ROOM_FLOORS } from '@/lib/roomFloor';
 import { floorHeightAt } from '@/lib/walkableArea';
 
 const R = ROBOT.follow.clearance;
@@ -33,7 +34,7 @@ const OBSTACLES = buildObstacles();
 
 /** Rooms and doorways a body of radius `r` may have its center in, as [minX, maxX, minZ, maxZ]. */
 const areasFor = (r) => [
-  ...Object.values(MUSEUM.zones).map((z) => [z.x[0] + HALF_WALL + r, z.x[1] - HALF_WALL - r, z.z[0] + HALF_WALL + r, z.z[1] - HALF_WALL - r]),
+  ...Object.values(ROOM_FLOORS).map(({ x, z }) => [x[0] + r, x[1] - r, z[0] + r, z[1] - r]),
   ...[...MUSEUM.doors, ...MUSEUM.passages].map((d) => {
     const wall = MUSEUM.walls.find((w) => w.id === d.wall);
     const across = [wall.at - HALF_WALL - r * 1.5, wall.at + HALF_WALL + r * 1.5];

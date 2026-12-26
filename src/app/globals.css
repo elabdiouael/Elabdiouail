@@ -30,6 +30,10 @@
   --p2-bar: 76px;
   --font-title: var(--font-messiri), var(--font-geist-sans), sans-serif;
   --font-display: var(--font-instrument-serif), 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  /* Zelli's own words: gold foil on night-blue lacquer. */
+  --font-robot: var(--font-bodoni), 'Bodoni 72', Didot, 'Geeza Pro', 'Noto Naskh Arabic', Georgia, serif;
+  --color-foil: #f3dcaa;
+  --lacquer: radial-gradient(120% 160% at 18% 0, #22316f, #121b4a 55%, #0c1336);
 
   --text-xs: 0.72rem;
   --text-sm: 0.84rem;

@@ -1,5 +1,6 @@
 'use client';
 
+import { ROBOT } from '@/config/robot.config';
 import { useGameStore } from '@/store/useGameStore';
 import { useRobotStore } from '@/store/useRobotStore';
 import { GuideBar } from './GuideBar';
@@ -12,6 +13,8 @@ import { useStarLines } from './useStarLines';
 import { useRobotVoice } from './useRobotVoice';
 import { useWelcome } from './useWelcome';
 import { WelcomeBar } from './WelcomeBar';
+
+const { bubble } = ROBOT;
 
 /** Everything the robot companion shows outside the canvas. */
 export function RobotLayer({ isTouch }) {
@@ -28,7 +31,7 @@ export function RobotLayer({ isTouch }) {
   if (phase !== 'explore' && phase !== 'tour') return null;
   return (
     <>
-      <RobotBubble />
+      <RobotBubble top={isTouch ? bubble.touchTop : bubble.margin} />
       {phase === 'explore' && <GuideBar isTouch={isTouch} />}
       {/* On a phone its button sits next to the menu (TouchActions). */}
       {!isTouch && <RobotPill />}

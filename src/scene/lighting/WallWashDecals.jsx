@@ -20,11 +20,11 @@ const LIFT = 0.004;
 
 /** Distance from an exhibit's origin back to the surface its light pool falls on. */
 function surfaceOffset(e) {
-  const { station, cvHeader, timeline } = SCENE_CONFIG;
-  if (e.kind === 'art') return 0;
+  const { station, cvHeader } = SCENE_CONFIG;
+  if (e.kind === 'art' || e.kind === 'timeline') return 0;
   if (e.kind === 'project') return e.slats ? -(station.slats.standoff + station.slats.depth) : 0;
   // The CV pool falls on the dark-stone feature panel, not the wall behind it.
-  return e.kind === 'cvHeader' ? cvHeader.panel.wallGap + cvHeader.panel.depth : timeline.standoff;
+  return cvHeader.panel.wallGap + cvHeader.panel.depth;
 }
 
 function buildDecals() {

@@ -9,7 +9,7 @@ import { stageState } from '@/portfolio2d/components/voyage/stageState';
 import { bodyPlace } from '@/portfolio2d/components/voyage/path';
 import { crossing } from '@/portfolio2d/components/voyage/crossing/crossingState';
 import { showWorld } from '@/portfolio2d/components/voyage/crossing/showWorld';
-import { TileRing } from '@/portfolio2d/components/voyage/TileRing';
+import { ShardRing } from '@/portfolio2d/components/voyage/ShardRing';
 import { touchBall } from '@/portfolio2d/components/voyage/touch';
 import { useWorldMaterial } from '@/portfolio2d/components/voyage/useWorldMaterial';
 
@@ -24,7 +24,7 @@ const color = new THREE.Color();
  * One planet of the voyage. It turns, lights up under the pointer, answers a click with a ring,
  * leans toward a demo's colour and breaks apart when someone presses the button.
  */
-export function World({ body, stop, sun, geometry, tileCount, still }) {
+export function World({ body, stop, sun, geometry, shardCount, still }) {
   const mesh = useRef(null);
   const material = useWorldMaterial(body, sun);
   const own = useRef({ clicks: 0, chaos: 0 });
@@ -76,7 +76,7 @@ export function World({ body, stop, sun, geometry, tileCount, still }) {
   return (
     <>
       <mesh ref={mesh} geometry={geometry} material={material} frustumCulled={false} renderOrder={-stop * 4} visible={false} />
-      {body.ring && <TileRing body={body} stop={stop} sun={sun} count={tileCount} world={material} still={still} />}
+      {body.ring && <ShardRing body={body} stop={stop} sun={sun} count={shardCount} world={material} still={still} />}
     </>
   );
 }

@@ -17,7 +17,7 @@ const point = (i, n, value) => {
 const polygon = (values) => values.map((v, i) => point(i, values.length, v).join(',')).join(' ');
 
 /**
- * Zellige-style radar: an N-gon web with a rotated twin (khatam echo), the
+ * Radar: an N-gon web, the
  * skill polygon morphing between datasets (GSAP), and hoverable vertices
  * that reveal each value. `axes` = [{ label, value }].
  */
@@ -47,7 +47,6 @@ export function RadarChart({ axes, accent, active, onActive }) {
     <svg className={styles.radar} viewBox={`0 0 ${radar.size} ${radar.size}`} role="img" aria-label={axes.map((a) => `${a.label} ${a.value}`).join(', ')} style={{ '--accent': accent }}>
       <g className={styles.web}>
         {rings.map((r) => <polygon key={r} points={polygon(axes.map(() => r))} />)}
-        <polygon className={styles.twin} points={polygon(axes.map(() => 100))} transform={`rotate(${180 / n} ${C} ${C})`} />
         {axes.map((a, i) => {
           const [x, y] = point(i, n, 100);
           return <line key={a.label} x1={C} y1={C} x2={x} y2={y} />;

@@ -1,7 +1,7 @@
 import { publicUrl } from '@/config/site.config';
 /**
  * The 2D Architectural Portfolio (src/portfolio2d): mode routing, mood tokens,
- * motion timings, hover strengths, zellige geometry and the WebGL accents.
+ * motion timings, hover strengths and the WebGL accents.
  * Every tunable lives here so the whole site can be re-tuned from one file.
  */
 export const PORTFOLIO2D_CONFIG = {
@@ -88,7 +88,7 @@ export const PORTFOLIO2D_CONFIG = {
 
   /** Hover strengths. */
   hover: {
-    /** Stars that open around a button: how many, how far out (px), and how far they fly after a tap. */
+    /** Light bars that open around a button: how many, how far out (px), and how far they fly after a tap. */
     bloom: { count: 16, out: 13, burst: 74 },
     magnetStrength: 0.32,
     tiltMaxDeg: 7, tiltPerspective: 1000,
@@ -96,14 +96,8 @@ export const PORTFOLIO2D_CONFIG = {
     previewDelayMs: 140,
   },
 
-  /** Parametric zellige geometry (unit circle, SVG / canvas / extrusion). */
-  zellige: {
-    khatamPoints: 8, sixteenInner: 0.78,
-    friezeTile: 28, sebkaCell: 46, strokeWidth: 1,
-  },
-
-  /** Qaws (horseshoe arch) clip-path: spring height (fraction of height) and segment count. */
-  arch: { spring: 0.42, segments: 28 },
+  /** The doorway that closes over the page on the way to the museum: half its width and height when wide open, in % of the screen. */
+  doorway: { width: 62, height: 62 },
 
   /** Hero telemetry. */
   telemetry: { coords: '34.68°N · 1.91°W', timeZone: 'Africa/Casablanca' },
@@ -122,19 +116,19 @@ export const PORTFOLIO2D_CONFIG = {
 
   /**
    * 3D Lab: models the visitor can orbit, recolor, explode and photograph.
-   * `kind` picks the renderer; GLB paths come from the museum's Poly Haven set.
+   * `kind` picks the renderer; GLB paths come from the museum; `node` = one object of the file.
    */
   lab: {
     models: [
       { id: 'core', label: 'Engineering Core', note: 'Hover a layer: the stack I ship with', kind: 'core' },
-      { id: 'medallion', label: 'Zellige Medallion', note: 'Hand-cut khatam rings, glazed', kind: 'medallion' },
       { id: 'bust', label: 'Marble Bust', note: 'Scanned asset from the museum lobby', kind: 'glb', path: publicUrl('/assets/models/marble_bust_01.glb'), height: 2.2 },
-      { id: 'vase', label: 'Ceramic Vase', note: 'Scanned asset from the museum nook', kind: 'glb', path: publicUrl('/assets/models/ceramic_vase_03.glb'), height: 2 },
+      { id: 'engine', label: 'Billing Engine', note: 'Modelled in Blender for the career wall', kind: 'glb', path: publicUrl('/assets/models/career_objects.glb'), node: 'tl-kyntus', height: 2.2 },
+      { id: 'network', label: 'Neural Network', note: 'Modelled in Blender for the career wall', kind: 'glb', path: publicUrl('/assets/models/career_objects.glb'), node: 'tl-seomaniak', height: 2.1 },
     ],
     swatches: [
       { id: 'original', label: 'Original', color: null },
-      { id: 'red', label: 'Majorelle red', color: '#b3202a' },
-      { id: 'green', label: 'Zellige green', color: '#0a6b3b' },
+      { id: 'red', label: 'Carmine', color: '#b3202a' },
+      { id: 'green', label: 'Emerald', color: '#0a6b3b' },
       { id: 'brass', label: 'Brass', color: '#c39a5a' },
       { id: 'travertine', label: 'Travertine', color: '#e9e1d2' },
       { id: 'ink', label: 'Basalt', color: '#24262b' },
@@ -165,15 +159,11 @@ export const PORTFOLIO2D_CONFIG = {
       ledRedGlow: '#ff3b3f',
       coreSpine: '#b3202a',
       coreSpineGlow: '#e02a30',
-      medallionGlaze: '#b3202a',
-      medallionStone: '#e9e1d2',
-      medallionAccent: '#0a6b3b',
-      medallionBrass: '#c39a5a',
     },
     maxDpr: 1.5,
   },
 
-  /** 2D accents alternate Moroccan red and green unless a project sets its own. */
+  /** 2D accents alternate red and green unless a project sets its own. */
   workAccents: ['#b3202a', '#0a6b3b'],
 
   /** Contact form (mailto fallback — no backend). */

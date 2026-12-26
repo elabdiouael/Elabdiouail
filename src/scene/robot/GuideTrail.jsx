@@ -8,7 +8,7 @@ import { useReducedMotionRef } from '@/hooks/useReducedMotion';
 import { guidePose } from '@/lib/robot/guidePose';
 import { pointAt } from '@/lib/robot/planWalk';
 import { floorHeightAt } from '@/lib/walkableArea';
-import { starPoints } from '@/lib/zellige';
+import { sparkPoints } from '@/lib/spark';
 
 const T = ROBOT.guide.trail;
 const COLORS = T.colors.map((c) => new THREE.Color(c));
@@ -18,9 +18,9 @@ const flat = new THREE.Quaternion();
 const at = new THREE.Vector3();
 const size = new THREE.Vector3();
 
-/** One zellige star lying on the floor, `T.size` meters in radius. */
+/** One little star lying on the floor, `T.size` meters in radius. */
 function starGeometry() {
-  const shape = new THREE.Shape(starPoints().map(([x, y]) => new THREE.Vector2(x, y).multiplyScalar(T.size * 2)));
+  const shape = new THREE.Shape(sparkPoints().map(([x, y]) => new THREE.Vector2(x, y).multiplyScalar(T.size * 2)));
   return new THREE.ShapeGeometry(shape).rotateX(-Math.PI / 2);
 }
 

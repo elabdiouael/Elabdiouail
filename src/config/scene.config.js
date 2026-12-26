@@ -19,6 +19,8 @@ export const SCENE_CONFIG = {
   colors: {
     plaster: '#e4ded3',
     concrete: '#cbbfab',
+    /** Rammed earth: the mean of its own layers, so the texture shows its true colours. */
+    earth: '#c0a98e',
     /** Deep ink plaster of the cinema. */
     charcoal: '#2c2d31',
     floorStone: '#d3c5ab',
@@ -49,10 +51,11 @@ export const SCENE_CONFIG = {
     floor: { tile: 3.2, roughness: 0.3, roughnessRange: [0.16, 0.3], jointRoughness: 0.8, normalScale: 0.12, envMapIntensity: 0.95, joint: [1.2, 1.2], jointWidth: 0.0025, jointDarken: 0.72, tileVariation: 0.035 },
     /** Oiled oak herringbone. */
     parquet: { tile: 2.4, roughness: 0.62, normalScale: 0.55 },
-    /** Smooth gallery plaster: only the scan's relief is used, never its stains. */
-    plaster: { tile: 2.6, roughness: 0.94, normalScale: 0.12, aoMapIntensity: 0.12 },
-    concrete: { tile: 3.2, roughness: 0.86, normalScale: 0.5 },
-    charcoal: { tile: 2.2, roughness: 0.9, normalScale: 0.3, aoMapIntensity: 0.45, envMapIntensity: 0.4 },
+    /** Wall finishes drawn in Blender (scripts/blender/surfaces): the tile is the size they were drawn for. */
+    plaster: { tile: 2.4, roughness: 0.94, normalScale: 0.7, aoMapIntensity: 0.6 },
+    concrete: { tile: 2.4, roughness: 0.92, normalScale: 0.9 },
+    earth: { tile: 4, roughness: 1, normalScale: 1 },
+    charcoal: { tile: 2.4, roughness: 0.9, normalScale: 0.6, aoMapIntensity: 0.45, envMapIntensity: 0.4 },
     /** Cinema textiles and timber. */
     carpet: { tile: 0.42, useAlbedo: false, roughness: 1, normalScale: 1.5, envMapIntensity: 0.15 },
     acoustic: { tile: 0.7, roughness: 1, normalScale: 0.8, envMapIntensity: 0.15 },
@@ -69,7 +72,7 @@ export const SCENE_CONFIG = {
      * Painted ceiling: down-facing normals would sample the HDRI's brown ground,
      * so IBL is damped and a faint emissive stands in for floor bounce light.
      */
-    ceiling: { envMapIntensity: 0.18, normalScale: 0.08, bounce: '#f4ecdf', bounceIntensity: 0.14, bounceDark: '#1c1814' },
+    ceiling: { envMapIntensity: 0.18, normalScale: 0.12, bounce: '#f4ecdf', bounceIntensity: 0.14, bounceDark: '#1c1814' },
     /** Lightweight architectural glass: no transmission pass. */
     glass: {
       color: '#eef5fb',
@@ -111,20 +114,17 @@ export const SCENE_CONFIG = {
     panel: { pad: 0.3, padBottom: 0.62, depth: 0.04, wallGap: 0.02, color: '#9a7656', halo: { color: '#ffc78a', opacity: 0.5, spread: 0.55 } },
     cta: { w: 1.1, h: 0.22, y: -1.32, canvasWidth: 880 },
   },
-  /** Floating framed plaques: 0.03 m off the wall on pin-standoffs, soft drop shadow. */
-  /** `backlight` = faint emissive glow of the printed acrylic (lit mostly by the track heads). */
-  timeline: { backlight: 0.2, w: 1.2, h: 1.64, centerY: 1.62, standoff: 0.03, depth: 0.022, frame: 0.014, spacing: 1.9, canvasWidth: 600 },
   dropShadow: { opacity: 0.38, spread: 0.12, offsetY: -0.05, textureSize: 256 },
   skills: {
     position: [-8, 0, 1.0], w: 2.2, d: 0.95, h: 0.92, topTilt: 0.22, canvasWidth: 1400, capColor: '#cdbd9f',
     /** Angled illuminated skills display on the front half of the travertine plinth. */
     displayDepth: 0.44,
-    /** Glass display vitrine on the back half with a rotating spatial-node artifact. */
+    /** Glass vitrine on the back half: one core sample per pillar of skills, one layer per skill (`tones` = its lowest and highest layer). */
     vitrine: {
       z: -0.23, depth: 0.42, height: 0.5, inset: 0.35, frame: 0.03,
-      frameColor: '#6a5236', glassOpacity: 0.12,
-      artifactRadius: 0.13, latticeColor: '#7fd1b0', coreColor: '#ffd9a8', coreIntensity: 2.4,
-      uplightColor: '#ffc98e', spinSpeed: 0.25,
+      frameColor: '#6a5236', glassOpacity: 0.05,
+      core: { radius: 0.058, height: 0.4, foot: 0.018, gap: 0.004, segments: 40, roughness: 0.12, glow: 0.3, footColor: '#c79a58' },
+      tones: [['#0b1c52', '#3f6fd8'], ['#013826', '#2fa877'], ['#5a2c10', '#dc9a3c'], ['#3c1220', '#c85a4a']],
     },
   },
   reception: {

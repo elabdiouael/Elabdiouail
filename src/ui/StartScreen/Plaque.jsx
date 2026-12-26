@@ -14,8 +14,8 @@ import { LanguageTiles } from './LanguageTiles';
 import { SlowBootHelp } from './SlowBootHelp';
 import styles from './Plaque.module.css';
 
-/** The arched plaque: whose museum it is, the language to speak, how far it has loaded, and the ways in. */
-export function Plaque({ ref, isTouch }) {
+/** The plaque in the middle of the wall: whose museum it is, the language to speak, how far it has loaded, and the ways in. */
+export function Plaque({ isTouch }) {
   const { start } = useText();
   const ready = useGameStore((s) => s.sceneReady);
   const enterExplore = useGameStore((s) => s.enterExplore);
@@ -33,7 +33,7 @@ export function Plaque({ ref, isTouch }) {
   };
 
   return (
-    <div ref={ref} className={styles.plaque}>
+    <div className={styles.plaque}>
       <div className={styles.head}>
         <h1 className={styles.title}>{PROFILE.name}</h1>
         <p className={styles.role}>{PROFILE.title}</p>

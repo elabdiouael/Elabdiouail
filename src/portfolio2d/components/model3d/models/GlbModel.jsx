@@ -6,13 +6,18 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { createObjectMaterial } from '@/scene/materials/objectMaterial';
 import { damp } from '@/portfolio2d/components/model3d/useLabMaterial';
 
 const { finishes, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
 
-/** Scales a clone to `height`, stands it on y = 0 and remembers each mesh's rest position. */
-function prepare(scene, height) {
-  const root = scene.clone(true);
+/**
+ * Scales a clone to `height`, stands it on y = 0 and remembers each mesh's rest position.
+ * `node` takes one object out of the file: one of the career objects, painted on its vertices.
+ */
+function prepare(scene, height, node) {
+  const root = new THREE.Group();
+  root.add((node ? scene.getObjectByName(node) : scene).clone(true));
   const box = new THREE.Box3().setFromObject(root);
   const size = box.getSize(new THREE.Vector3());
   const s = height / Math.max(size.y, 1e-3);
@@ -23,8 +28,9 @@ function prepare(scene, height) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true;
-    o.material = o.material.clone();
-    o.userData.original = { color: o.material.color.clone(), roughness: o.material.roughness, metalness: o.material.metalness };
+    o.userData.original = node ? createObjectMaterial() : o.material.clone();
+    o.userData.plain = new THREE.MeshStandardMaterial();
+    o.material = o.userData.original;
     const centre = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
     o.userData.rest = o.position.clone();
     o.userData.dir = centre.sub(c).normalize();
@@ -33,21 +39,20 @@ function prepare(scene, height) {
   return { root, meshes };
 }
 
-/** A scanned Poly Haven model with the lab's color / finish / wireframe / explode controls. */
-export function GlbModel({ path, height, color, finish, wireframe, explode }) {
+/** A model file with the lab's color / finish / wireframe / explode controls. */
+export function GlbModel({ path, height, node, color, finish, wireframe, explode }) {
   const { scene } = useGLTF(path, ASSETS_CONFIG.dracoDecoderPath);
-  const model = useMemo(() => prepare(scene, height), [scene, height]);
+  const model = useMemo(() => prepare(scene, height, node), [scene, height, node]);
   const amount = useRef(0);
 
-  useEffect(() => () => model.meshes.forEach((m) => m.material.dispose()), [model]);
+  useEffect(() => () => model.meshes.forEach(({ userData: { original, plain } }) => [original, plain].forEach((m) => m.dispose())), [model]);
 
   useEffect(() => {
     const f = finishes[finish] ?? finishes.glaze;
     model.meshes.forEach((m) => {
-      const o = m.userData.original;
-      m.material.color.copy(color ? new THREE.Color(color) : o.color);
-      m.material.roughness = color ? f.roughness : o.roughness;
-      m.material.metalness = color ? f.metalness : o.metalness;
+      const { original, plain } = m.userData;
+      if (color) plain.setValues({ color, roughness: f.roughness, metalness: f.metalness, map: original.map, normalMap: original.normalMap });
+      m.material = color ? plain : original;
       m.material.wireframe = wireframe;
       m.material.needsUpdate = true;
     });

@@ -73,12 +73,12 @@ export const MUSEUM = {
   /**
    * Wall runs. axis 'z' = wall runs along Z at x = `at`; axis 'x' = along X at z = `at`.
    * `finish` is one surface for both faces, or { pos, neg } for the faces looking
-   * toward +axis / -axis. Finishes: plaster (matte white), concrete (warm sand),
+   * toward +axis / -axis. Finishes: plaster (matte white), concrete (cast against boards), earth (rammed layers),
    * charcoal (deep ink plaster for the cinema), none (never seen: no geometry,
    * no lightmap texels).
    */
   walls: [
-    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
+    { id: 'west', axis: 'z', at: -12, from: -7, to: 8, h: WING_H, finish: 'none' }, // behind the career wall (career.config.js)
     { id: 'east', axis: 'z', at: 12, from: -7, to: 8, h: HALL_H, finish: { pos: 'none', neg: 'charcoal' } },
     { id: 'northA', axis: 'x', at: -7, from: -12, to: -4, h: WING_H, finish: { pos: 'plaster', neg: 'none' } },
     { id: 'northB', axis: 'x', at: -7, from: 4, to: 12, h: HALL_H, finish: { pos: 'charcoal', neg: 'none' } },
@@ -96,7 +96,7 @@ export const MUSEUM = {
     { id: 'loungeWest', axis: 'z', at: -4, from: -7, to: 0, h: WING_H, finish: 'plaster' },
     { id: 'loungeEast', axis: 'z', at: 4, from: -7, to: 0, h: HALL_H, finish: { pos: 'charcoal', neg: 'plaster' } },
     {
-      id: 'atriumNorth', axis: 'x', at: 0, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'concrete', neg: 'plaster' },
+      id: 'atriumNorth', axis: 'x', at: 0, from: -4, to: 4, h: ATRIUM_H, finish: { pos: 'earth', neg: 'plaster' },
       openings: [doorOpening(0, 2.2)],
     },
     {
@@ -117,7 +117,7 @@ export const MUSEUM = {
    */
   skylights: [
     { zone: 'atrium', x: [-2.6, 1.4], z: [3.4, 6.6], wellDepth: 0.6, baffles: { along: 'x', pitch: 0.32, depth: 0.34, thickness: 0.025 } },
-    { zone: 'wingA', x: [-11.85, -11.1], z: [-6.4, 7.4], wellDepth: 0.75, baffles: { along: 'z', pitch: 0.92, depth: 0.42, thickness: 0.05 } },
+    { zone: 'wingA', x: [-11.25, -10.5], z: [-6.4, 7.4], wellDepth: 0.75, baffles: { along: 'z', pitch: 0.92, depth: 0.42, thickness: 0.05 } },
   ],
 
   /** Ceiling perimeter shadow gaps + linear ventilation slots (center x/z, length, axis). */

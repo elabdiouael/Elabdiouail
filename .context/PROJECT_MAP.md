@@ -1,13 +1,13 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-26 12:26 · 38 files · ~14,635 tokens_
+_llm_extractor v3.0 · 2026-12-26 16:26 · 37 files · ~14,713 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 390, jsx 282, css 103, md 6, py 5, json 4, yaml 3
+**Files:** js 385, jsx 276, css 103, py 19, md 6, json 4, yaml 3
 **Manifests:**
-- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
+- `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | model:museum=`node scripts/model-museum.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
 ### Front routes
 - pages: `/`
@@ -18,7 +18,11 @@ _llm_extractor v3.0 · 2026-12-26 12:26 · 38 files · ~14,635 tokens_
 Elabdiouail/
   .github/workflows/ (3 files omitted)
   public/ (5 files omitted)
-  scripts/ (16 files omitted)
+  scripts/
+    blender/ (18 files omitted)
+    lib/ (7 files omitted)
+    model-museum.mjs
+    … +6 files omitted
   src/
     app/
       api/
@@ -32,21 +36,23 @@ Elabdiouail/
       globals.css [omitted]
       manifest.js [omitted]
       page.module.css [omitted]
-    baking/ (9 files omitted)
+    baking/ (8 files omitted)
     config/
+      server.config.js
       site.config.js
       stars.config.js
+      strata.config.js
       touch.config.js
       visitor.config.js
       voyage.config.js
       weather.config.js
-      zellige.config.js
-      … +25 files omitted
+      … +24 files omitted
     data/
       robot/
         knowledge/
           index.js
           … +7 files omitted
+        speech/ (4 files omitted)
         services.js
         … +8 files omitted
       ui/
@@ -54,28 +60,28 @@ Elabdiouail/
         ary.js [omitted]
         en.js [omitted]
         fr.js [omitted]
-      … +10 files omitted
+      … +11 files omitted
     hooks/ (11 files omitted)
     lib/
       audio/ (7 files omitted)
-      carpet/ (5 files omitted)
       robot/
         brain/
           index.js [sig]
           … +8 files omitted
-        … +15 files omitted
+        speech/ (5 files omitted)
+        … +14 files omitted
       server/
         guard.js [sig]
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +29 files omitted
+      … +32 files omitted
     portfolio2d/
       components/
-        animation/ (9 files omitted)
+        animation/ (8 files omitted)
         bloom/ (5 files omitted)
         boarding/ (5 files omitted)
-        brand/ (6 files omitted)
+        brand/ (5 files omitted)
         button/ (5 files omitted)
         card/ (6 files omitted)
         chart/ (6 files omitted)
@@ -95,8 +101,6 @@ Elabdiouail/
           models/
             EngineeringCore.jsx [sig]
             GlbModel.jsx [sig]
-            ZelligeMedallion.jsx [sig]
-            tileGeometry.js [sig]
           LabCanvas.jsx [sig]
           ModelLab.jsx [sig]
           useLabMaterial.js [sig]
@@ -112,7 +116,7 @@ Elabdiouail/
           LivingText.module.css [omitted]
         voyage/
           crossing/ (9 files omitted)
-          guide/ (4 files omitted)
+          guide/ (3 files omitted)
           surfaces/
             index.js
             … +11 files omitted
@@ -130,34 +134,25 @@ Elabdiouail/
       Player/
         CameraController.jsx [sig]
         … +8 files omitted
-      architecture/ (23 files omitted)
+      architecture/ (24 files omitted)
       assets/ (6 files omitted)
       atmosphere/ (7 files omitted)
       audio/ (1 files omitted)
-      carpet/ (7 files omitted)
       cinema/ (21 files omitted)
       core/
         ContextGuard.jsx [sig]
         SnapController.jsx [sig]
         … +12 files omitted
-      decor/
-        lantern/ (3 files omitted)
-        tea/
-          TeaService.jsx [sig]
-          steamMaterial.js [omitted]
-          teaGeometry.js [omitted]
-          teaPouring.js [omitted]
-        zellige/ (4 files omitted)
-        … +5 files omitted
-      exhibits/ (26 files omitted)
-      exterior/ (15 files omitted)
+      decor/ (5 files omitted)
+      exhibits/ (31 files omitted)
+      exterior/ (14 files omitted)
       furniture/ (11 files omitted)
       interactions/ (3 files omitted)
       lighting/ (27 files omitted)
-      materials/ (11 files omitted)
+      materials/ (13 files omitted)
       physics/ (3 files omitted)
       postprocessing/ (13 files omitted)
-      robot/ (15 files omitted)
+      robot/ (14 files omitted)
       stars/ (3 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
@@ -169,7 +164,7 @@ Elabdiouail/
       Fallback/ (6 files omitted)
       HUD/ (37 files omitted)
       Inspect/ (13 files omitted)
-      Loading/ (10 files omitted)
+      Loading/ (8 files omitted)
       Robot/
         ServiceDrawing.jsx [sig]
         ServicePicker.jsx [sig]
@@ -203,7 +198,7 @@ A walkable, photoreal contemporary museum built with **Next.js App Router**, **R
 | Zone | Contents |
 |---|---|
 | Atrium | Recessed skylight with sunbeams and dust motes, reception desk with warm LED toe-kick, backlit oak-slat feature wall, sculpture plinths |
-| Wing A — About & Career (white plaster, oak herringbone) | A slot of skylight grazing the career wall, CV header and career plaques as floating frames, skills monolith, reading nook (two armchairs, woven rug, travertine side table, 2700 K lamp) |
+| Wing A — About & Career (rammed earth, oak herringbone) | The career wall: 60 cm of layered earth with one lit niche per step, each holding an object modelled in Blender; a slot of skylight grazing it, the CV header, the skills as glass core samples, reading nook (two armchairs, woven rug, travertine side table, 2700 K lamp) |
 | Wing B, foyer (ink plaster, oak slats, blue carpet) | Project screens under a luminous ceiling, a real 8 mm projector and film camera on plinths, programme board |
 | Wing B, auditorium | 6.4 m screen, stepped rows of velvet recliners you can sit in, fabric panels with LED seams, star ceiling, curtains, projection booth with a dusty beam; the film on screen lights the room |
 | Lounge | Oak-slat soffit with LED reveal, chairs on a rug, glazing onto a zen courtyard |
@@ -219,27 +214,29 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 
 **Focus mode on phones:** turning the phone sideways gives the museum the whole screen; the *Exit* button gives the browser back. Android and iPad use the Fullscreen API. iPhone has none for web pages, so one swipe up tucks Safari's bars away (`FocusGate`, `SwipeUpPage`), and *Share → Add to Home Screen* opens the museum as an app with no bars at all (`src/app/manifest.js`).
 
-**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner, the zellige fountain in the courtyard pool (`src/scene/exterior/fountain`) and the butterflies above it are tuned in `src/config/details.config.js`.
+**Small details:** the mint tea that pours itself when you take a lounge chair, the star lanterns of the reading corner, the fountain in the courtyard pool (`src/scene/exterior/fountain`) and the butterflies above it are tuned in `src/config/details.config.js`.
 
 **Museum map:** a live mini-map (bottom right) shows where you stand and where you look. `N` (or *Museum Map* in the pause menu) opens the full plan: click any exhibit pin to stand in front of it, or jump straight to a room. Tunables live in `src/config/minimap.config.js`.
 
 **Three languages:** the entrance asks for Darija, French or English, and the whole museum interface follows (`src/data/ui`, also in the `Esc` menu). The project texts stay in the language they are written in.
 
-**Zelli welcomes and leads:** at the door the robot asks where to go: order a website, see the museum and the career, or see the projects. Then it flies ahead, waits, and calls you when you stay behind. `H` takes its hand (it walks you there), `J` skips the walk, `G` goes on to the next stop, `X` lets you walk alone. "Take me to..." in the conversation does the same. The routes are in `src/data/robot/routes.js`, what it says at each stop in `stops.js`. With the sound on it also speaks, with a voice of the visitor's own device.
+**Zelli welcomes and leads:** at the door the robot asks where to go: order a website, see the museum and the career, or see the projects. Then it flies ahead, waits, and calls you when you stay behind. `H` takes its hand (it walks you there), `J` skips the walk, `G` goes on to the next stop, `X` lets you walk alone. "Take me to..." in the conversation does the same. The routes are in `src/data/robot/routes.js`, what it says at each stop in `stops.js`. With the sound on it also speaks, in its own robot voice.
 
 **Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, buttons that act (tour, map, light, CV, a room), website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
-**The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
+**The career wall:** the CV as a real museum shows it. Every step of `CAREER` has a niche in a wall of rammed earth, with an object that tells it: the CRT of the first PHP, the travel case of the freelance years, a system built like a building, a kanban board, a neural network in brass, a microphone in front of its room, the billing engine that prints 100 000 lines. Sizes, light and lettering are in `src/config/career.config.js`; a new step gets its niche by itself, and a plain block until its object is modelled.
 
-**Bsat rri7, the flying carpet:** it waits beside the desk in the entrance hall. `E` sits you on it and Zelli steers you for a minute through every room, up under the cinema ceiling and home again; `E` or Space gets you off anywhere. Route, speed, weave and sounds are in `src/config/carpet.config.js` (`src/scene/carpet`). With reduced motion it stands still in one room after the other. On the 2D pages Zelli takes it between some of the worlds.
+**Blender:** the objects, the three wall finishes (earth, board-marked concrete, combed plaster) and the light are all made by the scripts in `scripts/blender`. `npm run model:museum` rebuilds objects and finishes, `npm run bake:lightmaps` the light. One file per object in `scripts/blender/artifacts`; colour, roughness, metal and glow live in the vertices, so the seven objects together are one draw call and 330 KB.
 
-**The lost stars:** Zelli's seal lost its eight stars, four on the 2D pages and four in the museum. What you find is kept on your device and shown as a seal that fills up (`O` in the museum shows the hints). All eight turn Zelli's fez and the carpet gold. Places and hints are in `src/data/stars.js`.
+**The robot's voice:** Zelli does not use the voice of the browser. `src/lib/robot/speech` turns a sentence into sounds (Darija, French, English, Arabic; rules in `src/data/robot/speech`) and synthesises them with a formant voice in Web Audio, so it sounds the same on every device.
 
-**2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
+**The lost stars:** Zelli's seal lost its eight stars, four on the 2D pages and four in the museum. What you find is kept on your device and shown as a seal that fills up (`O` in the museum shows the hints). All eight turn Zelli's fez gold. Places and hints are in `src/data/stars.js`.
+
+**2D portfolio:** a walk between worlds, one per chapter (a planet of layered earth, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of steel gates behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
 
 ## Rendering & performance design
 
-- **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose zellige wall is laid by the real progress.
+- **Fast start:** every device opens the museum from small copies of the assets (`public/assets/boot`, about 4 MB); High and Ultra swap in the full textures after entering. Shaders, uploads and room reflections are prepared in short slices behind the loading page, whose layers of earth rise with the real progress.
 - **Weak machines:** computers and strong phones open on *High*, each with a pixel budget that fits its graphics card; *Ultra* is offered on computers only (`src/lib/deviceProfile.js`, `startScale` in `quality.config.js`); only very old machines start on *Lite*. *Lite* has no post-processing, one-lobe materials and ready-made room reflections. A crash, a lost GPU or a failed download restarts once on Lite, then opens the 2D site with an explanation (`src/lib/recovery.js`).
 - **One shadow caster:** the sun (2048² PCF, tight frustum), rendered for 3 frames after load or a preset change, then frozen (`shadowMap.autoUpdate = false`).
 - **Light is baked, not computed:** with the shipped lightmaps every fixture is path traced offline; at runtime there are no point, spot or area lights and no AO pass on High/Performance. Sculptures get their track spot evaluated in their own shader only. The *Real-Time* lighting mode keeps the old light set as a fallback.
@@ -286,9 +283,47 @@ npm run build
 ```
 ````
 
+### scripts/model-museum.mjs
+```js
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { blenderCommand, findBaker } from './lib/blender.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SCRIPTS = path.join(ROOT, 'scripts', 'blender');
+const OUT = path.join(ROOT, 'public', 'assets', 'models', 'career_objects.glb');
+const COMPRESS = ['--yes', '@gltf-transform/cli@4', 'draco'];
+const PRECISION = ['--quantize-position', '14', '--quantize-normal', '9', '--quantize-texcoord', '10', '--quantize-color', '8'];
+
+function run(cmd, args) {
+  const { status } = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (status !== 0) process.exit(status || 1);
+}
+
+const baker = findBaker();
+if (!baker.blender && !baker.bpy) {
+  console.log('Blender was not found: the committed objects and finishes stay in use (see README, "Blender").');
+  process.exit(0);
+}
+const wanted = process.argv.slice(2);
+const wants = (part) => !wanted.length || wanted.includes(part);
+
+if (wants('surfaces')) run(...blenderCommand(baker, path.join(SCRIPTS, 'make_surfaces.py')));
+if (wants('artifacts')) {
+  const raw = path.join(mkdtempSync(path.join(os.tmpdir(), 'museum-objects-')), 'raw.glb');
+  run(...blenderCommand(baker, path.join(SCRIPTS, 'make_artifacts.py'), [`--out=${raw}`]));
+  run('npx', [...COMPRESS, raw, OUT, ...PRECISION]);
+}
+run(process.execPath, [path.join(ROOT, 'scripts', 'build-boot-assets.mjs')]);
+```
+
 ### src/app/layout.jsx
 ```jsx
-import { El_Messiri, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Bodoni_Moda, El_Messiri, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { OG_CONFIG } from '@/config/og.config';
 import { SITE_URL, publicUrl } from '@/config/site.config';
 import { shareCardAlt } from '@/lib/shareCard';
@@ -318,6 +353,13 @@ const instrumentSerif = Instrument_Serif({
 const messiri = El_Messiri({
   variable: '--font-messiri',
   subsets: ['latin'],
+  display: 'swap',
+});
+
+const bodoni = Bodoni_Moda({
+  variable: '--font-bodoni',
+  subsets: ['latin'],
+  axes: ['opsz'],
   display: 'swap',
 });
 
@@ -369,7 +411,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${messiri.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${messiri.variable} ${bodoni.variable}`}>
       <body>{children}</body>
     </html>
   );
@@ -425,6 +467,31 @@ function toTurns(messages, place, language) { … }
 export async function POST(request) { … }
 ```
 
+### src/config/server.config.js
+```js
+export const SERVER = {
+  claude: {
+    url: 'https://api.anthropic.com/v1/messages',
+    version: '2023-06-01',
+    model: 'claude-opus-5-6',
+    effort: 'low',
+    maxTokens: 1600,
+    timeoutMs: 25000,
+    fallbackBeta: 'server-side-fallback-2026-07-01',
+  },
+  mail: {
+    url: 'https://api.resend.com/emails',
+    from: 'Zelli at the museum <onboarding@resend.dev>',
+    timeoutMs: 12000,
+  },
+  maxBodyBytes: 24000,
+  limits: {
+    ask: { perVisitor: 12, windowMs: 60_000, perDay: 400 },
+    contact: { perVisitor: 4, windowMs: 600_000, perDay: 60 },
+  },
+};
+```
+
 ### src/config/site.config.js
 ```js
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -451,6 +518,33 @@ export const STARS = {
   chime: [0, 4, 7, 12, 16],
   fanfare: [0, 4, 5, 7, 8, 11, 12, 16, 19, 24],
   chimeStep: 0.09,
+};
+```
+
+### src/config/strata.config.js
+```js
+export const STRATA = {
+  swing: 0.011,
+  points: 28,
+
+  museum: {
+    fillTo: 0.9,
+    layers: [
+      [9, '#a98563'], [5, '#c39f79', '#1e3a8a'], [8, '#b8926c'], [4, '#dcc6a4'], [10, '#c9a882'], [3, '#8f9f86', '#047857'],
+      [8, '#d8bf9b'], [6, '#bf9a76'], [9, '#e3d2b5', '#c79a58'], [5, '#cfb08a'], [8, '#ddc8a8'], [4, '#c4a37f'], [9, '#ebdfc9'], [6, '#d9c4a2'], [6, '#f1e8d8'],
+    ],
+    followRate: 3.2,
+    robotRate: 7,
+    robotAt: 0.85,
+    openMs: 1150,
+  },
+
+  night: {
+    layers: [
+      [8, '#101c58'], [5, '#16277a', '#e9b558'], [9, '#0f1a50'], [4, '#1b3a7c'], [10, '#122062'], [3, '#0d5a4a', '#5fe0b0'], [8, '#17297c'], [6, '#0f1b55'],
+      [9, '#1a3088', '#e9b558'], [5, '#112064'], [9, '#1c2f86'], [4, '#0c5548'], [9, '#142570'], [6, '#1b2f84', '#ffd79a'], [8, '#101b52'],
+    ],
+  },
 };
 ```
 
@@ -546,7 +640,7 @@ export const VOYAGE = {
 
   stars: { count: 1200, countTouch: 600, box: [90, 60, 130], size: 1.25, stretch: 0.075, damp: 6, colors: ['#ffffff', '#cfe0ff', '#ffe2b8'] },
 
-  tiles: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
+  shards: { count: 420, countTouch: 220, size: 0.12, burst: 3.4, clear: [-0.1, 0.35] },
 
   touch: { damp: 7, radius: 0.34, waveSpeed: 1.5, waveSeconds: 3 },
   chaosDamp: 3.4,
@@ -557,7 +651,7 @@ export const VOYAGE = {
   worlds: {
     atrium: {
       sky: ['#070c26', '#1c2f86', '#f2b765'], accent: '#ffc46b', sun: [-0.62, 0.62, 0.48],
-      bodies: [{ surface: 'zellige', cells: 1500, colors: ['#1d3fb0', '#0d8a5f', '#f0a93a', '#f2ede0'], place: [9.8, -3.2, -17, 8.6], portrait: [1.6, 4.9, -17, 4.3], spin: 0.028, air: ['#8fb0ff', 1], ring: [1.22, 1.5], tilt: [0.42, 0, -0.32] }],
+      bodies: [{ surface: 'strata', cells: 11, colors: ['#1d3fb0', '#0d8a5f', '#f0a93a', '#f2ede0'], place: [9.8, -3.2, -17, 8.6], portrait: [1.6, 4.9, -17, 4.3], spin: 0.028, air: ['#8fb0ff', 1], ring: [1.22, 1.5], tilt: [0.42, 0, -0.32] }],
     },
     kyntus: {
       sky: ['#03181f', '#0c5560', '#ffcf6b'], accent: '#ffd27a', sun: [0.7, 0.5, 0.3],
@@ -597,9 +691,9 @@ export const VOYAGE = {
     doors: {
       sky: ['#0b0a24', '#3a2c82', '#ff9aa0'], accent: '#ffb0b0', sun: [-0.4, 0.75, 0.5],
       bodies: [
-        { surface: 'zellige', cells: 320, colors: ['#d63c43', '#8c1a28', '#ffb35a', '#ffe9dd'], place: [0.4, 4.6, -22, 1.6], portrait: [-1.9, 3.7, -19, 1.05], spin: 0.09, air: ['#ff8a8a', 0.8] },
-        { surface: 'zellige', cells: 320, colors: ['#149a68', '#0a5a46', '#f0c25a', '#e6f5e8'], place: [5.2, 4.9, -23, 1.6], portrait: [0.1, 4.6, -20, 0.95], spin: -0.08, air: ['#7df0c0', 0.8], ring: [1.35, 1.75], tilt: [0.4, 0, 0.3] },
-        { surface: 'zellige', cells: 320, colors: ['#f0a93a', '#a85a14', '#3c5fd0', '#fff2d6'], place: [9.6, 4.3, -22, 1.7], portrait: [1.95, 3.4, -19, 1.1], spin: 0.07, air: ['#ffd27a', 0.8] },
+        { surface: 'strata', cells: 6, colors: ['#d63c43', '#8c1a28', '#ffb35a', '#ffe9dd'], place: [0.4, 4.6, -22, 1.6], portrait: [-1.9, 3.7, -19, 1.05], spin: 0.09, air: ['#ff8a8a', 0.8] },
+        { surface: 'strata', cells: 6, colors: ['#149a68', '#0a5a46', '#f0c25a', '#e6f5e8'], place: [5.2, 4.9, -23, 1.6], portrait: [0.1, 4.6, -20, 0.95], spin: -0.08, air: ['#7df0c0', 0.8], ring: [1.35, 1.75], tilt: [0.4, 0, 0.3] },
+        { surface: 'strata', cells: 6, colors: ['#f0a93a', '#a85a14', '#3c5fd0', '#fff2d6'], place: [9.6, 4.3, -22, 1.7], portrait: [1.95, 3.4, -19, 1.1], spin: 0.07, air: ['#ffd27a', 0.8] },
       ],
     },
     contact: {
@@ -624,7 +718,7 @@ export const WEATHER = {
   hush: 0.68,
 
   worlds: {
-    atrium: { kind: 'chip', size: 0.17, flow: [0.12, -0.34, 0], tumble: 0.9, sway: 0.3, colors: ['#2d55d8', '#14a06c', '#f7b445', '#fbf3e2'] },
+    atrium: { kind: 'shard', size: 0.17, flow: [0.12, -0.34, 0], tumble: 0.9, sway: 0.3, colors: ['#2d55d8', '#14a06c', '#f7b445', '#fbf3e2'] },
     kyntus: { kind: 'row', size: 0.09, flow: [0, 0.7, 0], tumble: 0, sway: 0, colors: ['#ffd27a', '#39d6a4', '#5fe0d0', '#ff7d6d'] },
     kqualite: { kind: 'dial', size: 0.21, flow: [0.1, 0.16, 0], tumble: 0.35, sway: 0.25, colors: ['#ffab73', '#ffd9a0', '#e8875a', '#ff8f84'] },
     diagblood: { kind: 'cell', size: 0.25, flow: [0.75, 0.12, 0.2], tumble: 0.7, sway: 0.35, colors: ['#e0203c', '#b80f2a', '#ff5a5a', '#c5122e'] },
@@ -634,43 +728,7 @@ export const WEATHER = {
     timeline: { kind: 'sand', size: 0.028, flow: [3.6, -0.16, 0], tumble: 0, sway: 0.18, colors: ['#ffd9a0', '#f0a85a', '#ffbc7d', '#ffe9c9'] },
     exhibits: { kind: 'page', size: 0.21, flow: [0.22, -0.3, 0], tumble: 0.55, sway: 0.6, colors: ['#eaf2ff', '#cfe0ff', '#f6edd9', '#a3d0ff'] },
     doors: { kind: 'petal', size: 0.17, flow: [0.34, -0.42, 0], tumble: 0.85, sway: 0.7, colors: ['#ff8a9a', '#ffc2c4', '#e0566f', '#ffd9d0'] },
-    contact: { kind: 'lantern', size: 0.21, flow: [0.06, 0.34, 0], tumble: 0, sway: 0.28, colors: ['#ffb35a', '#ffd08a', '#ff9a4a', '#ffe0ad'] },
-  },
-};
-```
-
-### src/config/zellige.config.js
-```js
-export const ZELLIGE = {
-  fill: 0.95,
-
-  wall: {
-    colors: { grout: '#ece5d8', ivory: '#fbf8f1', chalk: '#f3ede1', sky: '#c3d1ea', blue: '#92a8d8', sage: '#c2dccf', emerald: '#93c5b0', brass: '#e5cf9f' },
-    rings: ['brass', 'chalk', 'sky', 'chalk', 'sage', 'chalk', 'blue', 'chalk', 'brass', 'chalk', 'emerald', 'chalk'],
-    columns: 17, minCell: 52, maxCell: 92,
-    maxPixelRatio: 1.5,
-    shades: 3, shadeSpread: 0.05,
-    engraving: 'rgba(120, 98, 62, 0.14)',
-    settleSeconds: 0.32, followRate: 3.2,
-    robotRate: 7,
-    openMs: 1150,
-  },
-
-  floor: {
-    zone: 'atrium', host: 'shell_floor_atrium',
-    center: [0, 5.75], radius: 1.45, cell: 0.2,
-    bed: 0.002, height: 0.005, rim: 0.02, rimSegments: 64,
-    colors: { grout: '#d2c6ae', ivory: '#f7efdf', chalk: '#ebe0cb', sky: '#a9bfe0', blue: '#5a78bd', sage: '#a9cbb9', brass: '#cfa765', unglazed: '#d0c0a2' },
-    rings: ['brass', 'chalk', 'blue', 'chalk', 'sky', 'chalk', 'sage', 'chalk'],
-    shadeSpread: 0.1, roughness: 0.24, envMapIntensity: 1,
-    gold: { color: '#f2bd55', roughness: 0.22, metalness: 0.55 },
-    journeyRing: 5.6,
-    ripple: {
-      slots: 4, speed: 1.5, width: 0.17, decay: 1.5, tilt: 7,
-      step: 0.007, star: 0.02, finale: 0.05,
-      finaleWaves: 4, finaleGap: 0.55,
-      goldSeconds: 1.2,
-    },
+    contact: { kind: 'lamp', size: 0.21, flow: [0.06, 0.34, 0], tumble: 0, sway: 0.28, colors: ['#ffb35a', '#ffd08a', '#ff9a4a', '#ffe0ad'] },
   },
 };
 ```
@@ -817,7 +875,6 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
 import { EngineeringCore } from '@/portfolio2d/components/model3d/models/EngineeringCore';
 import { GlbModel } from '@/portfolio2d/components/model3d/models/GlbModel';
-import { ZelligeMedallion } from '@/portfolio2d/components/model3d/models/ZelligeMedallion';
 import styles from '@/portfolio2d/components/model3d/LabCanvas.module.css';
 
 const { lab } = PORTFOLIO2D_CONFIG;
@@ -934,48 +991,14 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { ASSETS_CONFIG } from '@/config/assets.config';
 import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
+import { createObjectMaterial } from '@/scene/materials/objectMaterial';
 import { damp } from '@/portfolio2d/components/model3d/useLabMaterial';
 
 const { finishes, explodeDamp } = PORTFOLIO2D_CONFIG.lab;
 
-function prepare(scene, height) { … }
+function prepare(scene, height, node) { … }
 
-export function GlbModel({ path, height, color, finish, wireframe, explode }) { … }
-```
-
-### src/portfolio2d/components/model3d/models/ZelligeMedallion.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { PORTFOLIO2D_CONFIG } from '@/config/portfolio2d.config';
-import { buildTileGeometries } from '@/portfolio2d/components/model3d/models/tileGeometry';
-import { damp, useLabMaterial } from '@/portfolio2d/components/model3d/useLabMaterial';
-
-const { explodeDamp, modelColors: C } = PORTFOLIO2D_CONFIG.lab;
-
-const RINGS = [
-  { tile: 'star', count: 1, radius: 0, scale: 4.2, mat: 'glaze' },
-  { tile: 'star', count: 8, radius: 1.05, scale: 1.7, mat: 'stone' },
-  { tile: 'square', count: 16, radius: 1.6, scale: 1.2, mat: 'glaze' },
-  { tile: 'star', count: 24, radius: 2.1, scale: 0.95, mat: 'accent' },
-];
-
-export function ZelligeMedallion({ color, finish, wireframe, explode }) { … }
-```
-
-### src/portfolio2d/components/model3d/models/tileGeometry.js · signatures only
-```js
-import * as THREE from 'three';
-
-function starShape(points, inner) { … }
-
-function squareShape() { … }
-
-function extrude(shape, size, depth) { … }
-
-export function buildTileGeometries(size, depth) { … }
+export function GlbModel({ path, height, node, color, finish, wireframe, explode }) { … }
 ```
 
 ### src/portfolio2d/components/type/LivingText.jsx · signatures only
@@ -1005,9 +1028,9 @@ import { home } from './home';
 import { ledger } from './ledger';
 import { moon } from './moon';
 import { star } from './star';
-import { zellige } from './zellige';
+import { strata } from './strata';
 
-export const SURFACES = { archive, bands, blood, dunes, eye, home, ledger, moon, star, zellige };
+export const SURFACES = { archive, bands, blood, dunes, eye, home, ledger, moon, star, strata };
 ```
 
 ### src/scene/Player/CameraController.jsx · signatures only
@@ -1065,31 +1088,6 @@ const IDLE_AFTER = 4;
 export function SnapController() { … }
 ```
 
-### src/scene/decor/tea/TeaService.jsx · signatures only
-```jsx
-'use client';
-
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { DETAILS } from '@/config/details.config';
-import { useReducedMotionRef } from '@/hooks/useReducedMotion';
-import { getSeat } from '@/scene/interactions/seatRegistry';
-import { ZoneGroup } from '@/scene/visibility/ZoneGroup';
-import { useVisitorStore } from '@/store/useVisitorStore';
-import { createSteamMaterial } from './steamMaterial';
-import { buildBands, buildGlasses, buildMint, buildPot, buildTea, buildTray } from './teaGeometry';
-import { createPouring, updatePouring } from './teaPouring';
-
-const T = DETAILS.tea;
-const { colors, glass: G, glasses, tray, steam } = T;
-const noRay = () => null;
-
-function build() { … }
-
-export function TeaService() { … }
-```
-
 ### src/ui/Robot/ServiceDrawing.jsx · signatures only
 ```jsx
 const DRAWINGS = {
@@ -1133,5 +1131,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 755 files — see `[omitted]` in Structure
+- omitted (budget): 759 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)

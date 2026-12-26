@@ -1,8 +1,8 @@
 {
   "status": "baked",
   "version": 2,
-  "shellVersion": 3,
-  "generatedAt": "2026-12-23T12:50:27+00:00",
+  "shellVersion": 4,
+  "generatedAt": "2026-12-26T15:39:25+00:00",
   "blender": "5.3.1",
   "samples": 32,
   "resolution": 2048,
@@ -17,7 +17,7 @@
         },
         {
           "file": "lightmaps/walls_ceilings-b.webp",
-          "encodeScale": 2.21875
+          "encodeScale": 1.9553353786468506
         }
       ]
     },
@@ -29,7 +29,7 @@
         },
         {
           "file": "lightmaps/floors-b.webp",
-          "encodeScale": 2.4012022018432617
+          "encodeScale": 1.4079577922821045
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "file": "lightmaps/architecture_accents-b.webp",
-          "encodeScale": 0.34624218940734863
+          "encodeScale": 0.3471631407737732
         }
       ]
     },
@@ -53,7 +53,7 @@
         },
         {
           "file": "lightmaps/cinema-b.webp",
-          "encodeScale": 0.3521571457386017
+          "encodeScale": 0.352159321308136
         }
       ]
     }
@@ -61,13 +61,18 @@
   "meshes": {
     "shell_walls_plaster": {
       "group": "walls_ceilings",
-      "offset": 1052,
-      "count": 84
+      "offset": 1196,
+      "count": 152
     },
     "shell_walls_concrete": {
       "group": "walls_ceilings",
       "offset": 940,
-      "count": 112
+      "count": 64
+    },
+    "shell_walls_earth": {
+      "group": "walls_ceilings",
+      "offset": 1004,
+      "count": 192
     },
     "shell_walls_charcoal": {
       "group": "cinema",

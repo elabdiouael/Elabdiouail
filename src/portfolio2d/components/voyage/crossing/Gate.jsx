@@ -11,11 +11,11 @@ import { buildGate, buildOpening } from '@/portfolio2d/components/voyage/crossin
 import { gateFragment, gateVertex } from '@/portfolio2d/components/voyage/crossing/gateShader';
 import { frameAt, laneAt } from '@/portfolio2d/components/voyage/crossing/lane';
 
-const { frames, gates, portal, size, tiles } = CROSSING;
+const { frames, gates, portal, size, bars } = CROSSING;
 const aside = new THREE.Vector2();
 
-/** Its colours: two glazes of the world it leaves, the accent and the light of the world it leads to. */
-const glazes = (from) => [STOPS[from].bodies[0].colors[1], STOPS[from + 1].accent, STOPS[from + 1].bodies[0].colors[1], '#fbf3e2'].map((c) => new THREE.Color(c));
+/** Its colours: two of the world it leaves, the accent and the light of the world it leads to. */
+const colorsOf = (from) => [STOPS[from].bodies[0].colors[1], STOPS[from + 1].accent, STOPS[from + 1].bodies[0].colors[1], '#fbf3e2'].map((c) => new THREE.Color(c));
 
 /** The row of frames and stones of one crossing, and the opening through which the next world shows. */
 export function Gate({ from, isTouch, upright }) {
@@ -29,7 +29,7 @@ export function Gate({ from, isTouch, upright }) {
       vertexShader: gateVertex, fragmentShader: gateFragment, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, side: THREE.DoubleSide,
       uniforms: {
         uCenters: { value: Array.from({ length: frames }, () => new THREE.Vector3()) }, uSize: { value: new THREE.Vector2() }, uTwist: { value: twist },
-        uOpen: { value: 0 }, uYield: { value: CROSSING.yield }, uTile: { value: tiles.size }, uTime: { value: 0 }, uFade: { value: 1 }, uColors: { value: glazes(from) },
+        uOpen: { value: 0 }, uYield: { value: CROSSING.yield }, uBar: { value: bars.size }, uTime: { value: 0 }, uFade: { value: 1 }, uColors: { value: colorsOf(from) },
       },
     }),
     opening: new THREE.MeshBasicMaterial({

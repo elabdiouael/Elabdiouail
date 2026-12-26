@@ -1,5 +1,4 @@
 .leaf {
-  --cell: clamp(76px, 11vmin, 116px);
   position: absolute;
   inset: 0 50% 0 0;
   overflow: hidden;
@@ -15,8 +14,40 @@
   transform-origin: 100% 50%;
 }
 
-.leaf + .leaf .wall,
 .leaf + .leaf .shade {
+  transform: scaleX(-1);
+}
+
+.leaf + .leaf .medal {
+  right: auto;
+  left: calc(var(--size) / -2);
+}
+
+.wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.leaf + .leaf .wall {
+  left: -100%;
+}
+
+.wall[data-laid] {
+  clip-path: inset(calc((1 - var(--loaded)) * 100%) 0 0 0);
+}
+
+.seam {
+  fill: none;
+  stroke: #8fa0e6;
+  stroke-width: 1.2;
+  opacity: 0.3;
+  vector-effect: non-scaling-stroke;
+}
+
+.shade {
   transform: scaleX(-1);
 }
 
@@ -53,7 +84,7 @@
   width: var(--size);
   height: var(--size);
   margin-top: calc(var(--size) / -2 - var(--rise, 0px));
-  clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
-  background: radial-gradient(circle, #101a4e 0 52%, #e9b558 52.5% 54%, #101a4e 54.5% 60%, #e9b558 61%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #101a4e 0 63%, #e9b558 63.5% 65%, #101a4e 65.5% 67.5%, #e9b558 68%);
   transition: margin 600ms var(--ease-out-expo);
 }

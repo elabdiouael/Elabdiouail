@@ -13,7 +13,7 @@ import styles from './StarHunt.module.css';
 
 const text = en.stars;
 
-/** The hunt on the 2D pages: from the first star on, Zelli's seal waits in the corner and opens the hints. */
+/** The hunt on the 2D pages: from the first star on, a ring of stars waits in the corner and opens the hints. */
 export function StarHunt() {
   const { notify } = usePortfolio();
   const { found, open, setOpen, hideAgain } = useStarStore();
@@ -25,7 +25,7 @@ export function StarHunt() {
     return useStarStore.subscribe((s, prev) => {
       if (!prev.loaded || s.found.length <= prev.found.length) return;
       const last = hasAllStars(s);
-      notify(last ? text.done : prev.found.length ? `Another star. ${fillIn(text.count, { n: s.found.length })}.` : 'A lost star! Zelli’s seal had eight of them. The corner tells you where to look.');
+      notify(last ? text.done : prev.found.length ? `Another star. ${fillIn(text.count, { n: s.found.length })}.` : 'A lost star! Zelli lost eight of them. The corner tells you where to look.');
       chime(last); // silent while the sound is off
     });
   }, [notify]);

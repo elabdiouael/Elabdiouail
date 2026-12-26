@@ -1,6 +1,6 @@
 import styles from './ZelliMason.module.css';
 
-/** Zelli at work: the robot companion, drawn small, tapping a tile into place. */
+/** Zelli at work: the robot companion, drawn small, pressing the next layer of earth flat. */
 export function ZelliMason() {
   return (
     <svg className={styles.zelli} viewBox="0 0 96 112" aria-hidden="true">

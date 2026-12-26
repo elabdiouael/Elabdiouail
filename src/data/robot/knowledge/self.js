@@ -107,10 +107,10 @@ export const SELF = [
     id: 'howAreYou', next: ['tour', 'joke', 'owner'],
     words: ['how are you', 'how is it going', 'whats up', 'what s up', 'ca va', 'cha va', 'comment vas tu', 'comment allez vous', 'labas', 'la bas', 'kidayr', 'kidayer', 'ki dayr', 'kif dayr', 'kifach dayr', 'cv labas', 'cv bikhir', 'bikhir', 'كيف حالك', 'لاباس', 'كيداير'],
     say: {
-      en: 'Polished and hovering, thank you. And you? If your feet are tired, there is tea in the lounge.',
-      fr: 'Bien poli et en lévitation, merci. Et vous ? Si vos pieds fatiguent, il y a du thé au salon.',
-      ary: 'Labas l 7amdoulillah, mpoli w kantir. W nta, labas 3lik? Ila 3yaw rejlik, kayn atay f salon.',
-      ar: 'بخير والحمد لله، ملمع ومحلق. وأنت؟ إن تعبت قدماك ففي الصالون شاي.',
+      en: 'Polished and hovering, thank you. And you? If your feet are tired, there are chairs in the lounge.',
+      fr: 'Bien poli et en lévitation, merci. Et vous ? Si vos pieds fatiguent, il y a des fauteuils au salon.',
+      ary: 'Labas l 7amdoulillah, mpoli w kantir. W nta, labas 3lik? Ila 3yaw rejlik, kaynin krasa f salon.',
+      ar: 'بخير والحمد لله، ملمع ومحلق. وأنت؟ إن تعبت قدماك ففي الصالون مقاعد.',
     },
   },
   {
@@ -142,16 +142,16 @@ export const SELF = [
     id: 'bored', next: ['joke', 'tour', 'photo'],
     words: ['bored', 'boring', 'what now', 'entertain me', 'je m ennuie', 'ennuyeux', 'on fait quoi', 'mellit', 'memell', 'chno ndiro', 'chno ndir', 'ملل', 'ماذا نفعل'],
     say: {
-      en: 'Then let us do something. Run across the mosaic in the entrance, change the light to night, or sit in the front row and pick a film.',
-      fr: "Alors faisons quelque chose. Courez sur la mosaïque de l'entrée, passez à la nuit, ou asseyez-vous au premier rang et choisissez un film.",
-      ary: 'Iwa ndiro chi 7aja. Jri 3la zellij dyal doukhla, beddel do l lil, wla gles f ssef l lewel w khtar chi film.',
-      ar: 'إذن لنفعل شيئا. اركض فوق زليج المدخل، أو حوّل الضوء إلى الليل، أو اجلس في الصف الأول واختر فيلما.',
+      en: 'Then let us do something. Look for my lost stars, change the light to night, or sit in the front row and pick a film.',
+      fr: "Alors faisons quelque chose. Cherchez mes étoiles perdues, passez à la nuit, ou asseyez-vous au premier rang et choisissez un film.",
+      ary: 'Iwa ndiro chi 7aja. 9elleb 3la njoum dyali, beddel do l lil, wla gles f ssef l lewel w khtar chi film.',
+      ar: 'إذن لنفعل شيئا. ابحث عن نجومي الضائعة، أو حوّل الضوء إلى الليل، أو اجلس في الصف الأول واختر فيلما.',
     },
   },
   {
     id: 'bye', next: ['contact', 'cv'],
     words: ['lah y3awnek', 'lay3awnek', 'lah y3awn', 'allah y3awnek', 'bye', 'goodbye', 'see you', 'good night', 'au revoir', 'a bientot', 'bonne nuit', 'bslama', 'beslama', 'layla sa3ida', 'nmchi', 'tbe9 3la khir', 'وداعا', 'مع السلامه', 'تصبح على خير'],
-    say: { en: 'Bslama! The door stays open, and so does the teapot.', fr: 'Bslama ! La porte reste ouverte, et la théière aussi.', ary: 'Bslama! L bab dima m7loul, w berrad ta howa.', ar: 'مع السلامة! الباب مفتوح دائما، والإبريق كذلك.' },
+    say: { en: 'Bslama! The door stays open, and so do my eyes.', fr: 'Bslama ! La porte reste ouverte, et mes yeux aussi.', ary: 'Bslama! L bab dima m7loul, w 3iniya ta homa.', ar: 'مع السلامة! الباب مفتوح دائما، وعيناي كذلك.' },
   },
   {
     id: 'company', next: ['tour', 'tarbouch', 'joke'],

@@ -22,7 +22,7 @@ const AIRS = PORTFOLIO2D_CONFIG.sections.map(({ id }) => {
 const seeded = (i, k) => { const v = Math.sin(i * 53.7 + k * 171.9 + 1.7) * 43758.5453; return v - Math.floor(v); };
 
 /**
- * The air of the world on screen: tiles, rows of data, blood cells, embers, sand, lanterns… One draw
+ * The air of the world on screen: splinters, rows of data, blood cells, embers, sand, paper lamps… One draw
  * call. It has its own wind, rises as the page is read, and rolls to the side a phone leans to.
  */
 export function Weather({ isTouch }) {

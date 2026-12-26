@@ -1,9 +1,11 @@
+import { CAREER_WALL } from '@/config/career.config';
 import { CINEMA } from '@/config/cinema.config';
 import { FURNITURE } from '@/config/furniture.config';
 import { GI_CONFIG } from '@/config/gi.config';
 import { LIGHTING_CONFIG } from '@/config/lighting.config';
 import { MUSEUM } from '@/config/museum.config';
 import { SCENE_CONFIG } from '@/config/scene.config';
+import { CAREER_FACE, CAREER_NICHES } from '@/data/careerNiches';
 import { PROJECTS } from '@/data/exhibitRegistry';
 import { facingNormal, wallMount } from '@/data/placements';
 import { HALL } from '@/scene/cinema/geometry/buildHallShell';
@@ -44,6 +46,13 @@ function toeKickLeds() {
       strip(`toe-${key}-z${s}`, [x, led.height, z + s * hd], hw * 2, 'x', [0, -0.5, s], led.color, units.toe),
     ]);
   });
+}
+
+/** The LED line of every career niche, shining down and back onto its object. */
+function nicheLeds() {
+  const { led: line, niche, side } = CAREER_WALL;
+  return CAREER_NICHES.map(({ id, z }) =>
+    strip(`niche-${id}`, [CAREER_FACE - side * line.inset, niche.y[1] - line.size[1] - 0.004, z], niche.width - line.margin * 2, 'z', [-0.5 * side, -1, 0], line.color, units.niche));
 }
 
 /** Lounge soffit cove, atrium feature wall coves and the cinema's strips. */
@@ -112,6 +121,7 @@ export function buildBakeLights() {
     point('vignetteLamp', [lamp.pos[0], lamp.height, lamp.pos[2]], lamp.glow, lamp.glowIntensity, 0.08),
     ...toeKickLeds(),
     ...coves(),
+    ...nicheLeds(),
     ...sconces(),
     ...cinema(),
   ];

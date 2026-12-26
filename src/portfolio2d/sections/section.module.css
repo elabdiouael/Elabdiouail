@@ -1,6 +1,6 @@
 /*
  * Shared by every chapter of the 2D portfolio. The letters of a headline arrive as --p2-lay goes from
- * 0 to 1 (LivingText). Panels are cut at the corners like zellige.
+ * 0 to 1 (LivingText). Panels are cut at the corners like dressed stone.
  */
 .section {
   position: relative;

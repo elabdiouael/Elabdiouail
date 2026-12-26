@@ -8,7 +8,7 @@ import styles from '@/portfolio2d/components/feedback/CustomCursor.module.css';
 const { cursorLerp } = PORTFOLIO2D_CONFIG.hover;
 
 /**
- * Precision dot + damped khatam-diamond reticle (fine pointers only). Moves
+ * Precision dot + damped diamond reticle (fine pointers only). Moves
  * via direct DOM transforms in one RAF loop; morphs into a pill label over
  * any element carrying `data-cursor="Open"` etc.
  */

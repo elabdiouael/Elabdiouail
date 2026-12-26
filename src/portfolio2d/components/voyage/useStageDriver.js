@@ -39,7 +39,7 @@ function spinWith(last, touch, ms) {
   stageState.spin.speed = ((dx / window.innerWidth) * FEEL.spin.perScreen * 1000) / Math.max(ms, 8);
 }
 
-/** The pointer, or the finger while it scrolls, lights the tiles of the world; a click or tap on empty space sends a ring over them. */
+/** The pointer, or the finger while it scrolls, lights the layers of the world; a click or tap on empty space sends a ring over them. */
 function followPointer() {
   const last = { x: 0, y: 0, time: 0 };
   const finger = (e) => {

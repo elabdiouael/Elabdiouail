@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { GI_CONFIG } from '@/config/gi.config';
 import { isBakeable, LAYER_B } from '@/baking/bakeRegistry';
-import { withHostLightmapUv } from '@/baking/lightmapGuests';
 import { trackUpgrade } from '@/scene/assets/textureUpgrade';
 import { attachLightmap, LIGHT_LAYERS } from '@/scene/materials/bakedLightChunk';
 
@@ -68,16 +67,15 @@ export function matchShell(scene, manifest) {
 
 /**
  * Lights the shell with its lightmaps. `probeFor(mesh)` returns the room reflection
- * probe of a polished floor (or null). `guests` = [{ mesh, host }] objects lying on a
- * baked floor, which borrow its light. Returns an undo function.
+ * probe of a polished floor (or null). Returns an undo function.
  */
-export function applyBakedLighting(meshes, manifest, assets, probeFor = () => null, guests = []) {
+export function applyBakedLighting(meshes, manifest, assets, probeFor = () => null) {
   const { gain, relief, chroma } = GI_CONFIG.baked;
-  const light = (mesh, name, uv) => {
-    const { group } = manifest.meshes[name];
+  const undo = meshes.map((mesh) => {
+    const { group, offset, count } = manifest.meshes[mesh.name];
     const [a, b] = assets.groups[group];
     const cinema = LAYER_B[group] === 'film';
-    mesh.geometry.setAttribute('uvLm', uv);
+    mesh.geometry.setAttribute('uvLm', new THREE.BufferAttribute(assets.uvs.subarray(offset * 2, (offset + count) * 2), 2, true));
     // Cycles stores E / π; three.js expects irradiance E.
     const detach = attachLightmap(mesh.material, {
       a: a.tex,
@@ -94,12 +92,7 @@ export function applyBakedLighting(meshes, manifest, assets, probeFor = () => nu
       detach();
       mesh.geometry.deleteAttribute('uvLm');
     };
-  };
-  const undo = meshes.map((mesh) => {
-    const { offset, count } = manifest.meshes[mesh.name];
-    return light(mesh, mesh.name, new THREE.BufferAttribute(assets.uvs.subarray(offset * 2, (offset + count) * 2), 2, true));
   });
-  guests.forEach(({ mesh, host }) => undo.push(light(mesh, host.name, withHostLightmapUv(mesh, host))));
   return () => undo.forEach((fn) => fn());
 }
 
