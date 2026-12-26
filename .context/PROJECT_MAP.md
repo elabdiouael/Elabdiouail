@@ -1,11 +1,11 @@
 # Project: Elabdiouail
-_llm_extractor v3.0 · 2026-12-24 23:36 · 38 files · ~14,424 tokens_
+_llm_extractor v3.0 · 2026-12-26 12:26 · 38 files · ~14,635 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, R3F, Zustand, GSAP
-**Files:** js 372, jsx 270, css 97, md 6, py 5, json 4, yaml 3
+**Files:** js 390, jsx 282, css 103, md 6, py 5, json 4, yaml 3
 **Manifests:**
 - `package.json` — scripts: dev=`next dev` | build=`next build` | build:pages=`NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=${NEXT_PUBLIC_BASE_PATH:-/Elabdiouail} next build` | start=`next start` | lint=`eslint` | fetch-assets=`node scripts/fetch-museum-assets.mjs` | assets:boot=`node scripts/build-boot-assets.mjs` | bake:probes=`node scripts/bake-probes.mjs` | bake:lightmaps=`node scripts/run-lightmap-bake.mjs` | export:shell=`node scripts/export-museum-shell.mjs` · deps: @react-three/drei@10.7.9, @react-three/fiber@9.8.2, gsap@3.15.1, lenis@1.3.30, next@16.5.1, react@19.3.1, react-dom@19.3.1, three@0.187.0, zustand@5.1.0 · devDeps: eslint, eslint-config-next
 
@@ -34,14 +34,14 @@ Elabdiouail/
       page.module.css [omitted]
     baking/ (9 files omitted)
     config/
-      server.config.js
       site.config.js
+      stars.config.js
       touch.config.js
       visitor.config.js
       voyage.config.js
       weather.config.js
       zellige.config.js
-      … +23 files omitted
+      … +25 files omitted
     data/
       robot/
         knowledge/
@@ -54,10 +54,11 @@ Elabdiouail/
         ary.js [omitted]
         en.js [omitted]
         fr.js [omitted]
-      … +9 files omitted
+      … +10 files omitted
     hooks/ (11 files omitted)
     lib/
-      audio/ (5 files omitted)
+      audio/ (7 files omitted)
+      carpet/ (5 files omitted)
       robot/
         brain/
           index.js [sig]
@@ -68,7 +69,7 @@ Elabdiouail/
         claude.js [omitted]
         mailer.js [omitted]
         robotPrompt.js [omitted]
-      … +28 files omitted
+      … +29 files omitted
     portfolio2d/
       components/
         animation/ (9 files omitted)
@@ -103,6 +104,7 @@ Elabdiouail/
           ModelLab.module.css [omitted]
         navigation/ (3 files omitted)
         preview/ (4 files omitted)
+        star/ (4 files omitted)
         table/ (2 files omitted)
         type/
           LivingText.jsx [sig]
@@ -110,13 +112,13 @@ Elabdiouail/
           LivingText.module.css [omitted]
         voyage/
           crossing/ (9 files omitted)
-          guide/ (3 files omitted)
+          guide/ (4 files omitted)
           surfaces/
             index.js
             … +11 files omitted
           weather/ (2 files omitted)
           … +19 files omitted
-      feel/ (11 files omitted)
+      feel/ (10 files omitted)
       hooks/ (10 files omitted)
       motion/ (3 files omitted)
       sections/ (16 files omitted)
@@ -132,6 +134,7 @@ Elabdiouail/
       assets/ (6 files omitted)
       atmosphere/ (7 files omitted)
       audio/ (1 files omitted)
+      carpet/ (7 files omitted)
       cinema/ (21 files omitted)
       core/
         ContextGuard.jsx [sig]
@@ -154,13 +157,14 @@ Elabdiouail/
       materials/ (11 files omitted)
       physics/ (3 files omitted)
       postprocessing/ (13 files omitted)
-      robot/ (14 files omitted)
+      robot/ (15 files omitted)
+      stars/ (3 files omitted)
       visibility/ (5 files omitted)
       AtmosphereLayer.jsx [omitted]
       Environment.jsx [omitted]
       Experience.jsx [omitted]
       MuseumScene.jsx [omitted]
-    store/ (13 files omitted)
+    store/ (14 files omitted)
     ui/
       Fallback/ (6 files omitted)
       HUD/ (37 files omitted)
@@ -169,7 +173,8 @@ Elabdiouail/
       Robot/
         ServiceDrawing.jsx [sig]
         ServicePicker.jsx [sig]
-        … +45 files omitted
+        … +46 files omitted
+      Stars/ (8 files omitted)
       StartScreen/ (7 files omitted)
       Touch/ (12 files omitted)
       MuseumStage.jsx [omitted]
@@ -225,6 +230,10 @@ Three **automatic double sliding glass doors** (fluted tinted glass, bronze pull
 **Zelli, the robot companion:** `R` talks to the robot that follows you: questions in four languages, buttons that act (tour, map, light, CV, a room), website orders, and a letter it delivers by email. Optional server keys are described in `PORTFOLIO_SETUP.md` §9.
 
 **The floor mosaic:** the atrium's zellige medallion ripples under each footstep, and one of its stars turns gold for every stop of the visit (`src/scene/decor/zellige`, `src/config/zellige.config.js`).
+
+**Bsat rri7, the flying carpet:** it waits beside the desk in the entrance hall. `E` sits you on it and Zelli steers you for a minute through every room, up under the cinema ceiling and home again; `E` or Space gets you off anywhere. Route, speed, weave and sounds are in `src/config/carpet.config.js` (`src/scene/carpet`). With reduced motion it stands still in one room after the other. On the 2D pages Zelli takes it between some of the worlds.
+
+**The lost stars:** Zelli's seal lost its eight stars, four on the 2D pages and four in the museum. What you find is kept on your device and shown as a seal that fills up (`O` in the museum shows the hints). All eight turn Zelli's fez and the carpet gold. Places and hints are in `src/data/stars.js`.
 
 **2D portfolio:** a walk between worlds, one per chapter (planet of zellige, of ledgers, of books, a star, a moon, home at night). Scrolling walks you through a row of zellige frames behind Zelli; the next world shows through the last one until you step into it, and gives the page its colours. Worlds are set in `src/config/voyage.config.js`, the walk in `src/config/crossing.config.js`, the air of each world in `src/config/weather.config.js`. On a phone the entrance door asks for tilt, sound and vibration: leaning the phone looks around, shaking it breaks a world, a sideways swipe spins it (`src/config/feel.config.js`).
 
@@ -416,31 +425,6 @@ function toTurns(messages, place, language) { … }
 export async function POST(request) { … }
 ```
 
-### src/config/server.config.js
-```js
-export const SERVER = {
-  claude: {
-    url: 'https://api.anthropic.com/v1/messages',
-    version: '2023-06-01',
-    model: 'claude-opus-5-6',
-    effort: 'low',
-    maxTokens: 1600,
-    timeoutMs: 25000,
-    fallbackBeta: 'server-side-fallback-2026-07-01',
-  },
-  mail: {
-    url: 'https://api.resend.com/emails',
-    from: 'Zelli at the museum <onboarding@resend.dev>',
-    timeoutMs: 12000,
-  },
-  maxBodyBytes: 24000,
-  limits: {
-    ask: { perVisitor: 12, windowMs: 60_000, perDay: 400 },
-    contact: { perVisitor: 4, windowMs: 600_000, perDay: 60 },
-  },
-};
-```
-
 ### src/config/site.config.js
 ```js
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -450,6 +434,24 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const publicUrl = (path) => `${BASE_PATH}${path}`;
+```
+
+### src/config/stars.config.js
+```js
+export const STARS = {
+  storageKey: 'lost-stars',
+  size: 0.13,
+  depth: 0.035,
+  colors: { gold: '#e9b44c', glow: '#ffcf7a' },
+  emissive: 0.55,
+  halo: { size: 0.62, opacity: 0.34 },
+  spin: 1.1,
+  bob: { height: 0.05, speed: 1.7 },
+  found: { seconds: 0.9, spin: 14, rise: 0.35, grow: 0.8 },
+  chime: [0, 4, 7, 12, 16],
+  fanfare: [0, 4, 5, 7, 8, 11, 12, 16, 19, 24],
+  chimeStep: 0.09,
+};
 ```
 
 ### src/config/touch.config.js
@@ -1131,5 +1133,5 @@ export function normalizeAndGroundModel(
 ) { … }
 ```
 ## Not included
-- omitted (budget): 719 files — see `[omitted]` in Structure
+- omitted (budget): 755 files — see `[omitted]` in Structure
 - too large: public/draco/draco_decoder.js (500 KB)
