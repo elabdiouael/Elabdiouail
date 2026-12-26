@@ -8,6 +8,7 @@ import { RobotPanel } from './RobotPanel';
 import { RobotPill } from './RobotPill';
 import { useJourney } from './useJourney';
 import { useRobotLines } from './useRobotLines';
+import { useStarLines } from './useStarLines';
 import { useRobotVoice } from './useRobotVoice';
 import { useWelcome } from './useWelcome';
 import { WelcomeBar } from './WelcomeBar';
@@ -21,6 +22,7 @@ export function RobotLayer({ isTouch }) {
   useRobotLines(isTouch);
   useRobotVoice();
   useJourney();
+  useStarLines();
   if (isClassicView) return null;
   if (phase === 'robot') return welcoming ? <WelcomeBar /> : <RobotPanel />;
   if (phase !== 'explore' && phase !== 'tour') return null;

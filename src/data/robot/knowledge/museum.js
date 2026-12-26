@@ -167,6 +167,28 @@ export const MUSEUM_NOTES = [
     },
   },
   {
+    id: 'carpet', action: 'room:lobby', next: ['stars', 'fountain', 'tour'],
+    words: ['carpet', 'flying carpet', 'fly', 'can i fly', 'tapis', 'tapis volant', 'voler', 'bsat', 'bsat rri7', 'bsat rih', 'zerbiya', 'zarbiya', 'ntir', 'tir', 'بساط', 'بساط الريح', 'زربيه', 'اطير'],
+    ask: { en: 'Can I fly on the carpet?', fr: 'Je peux voler sur le tapis ?', ary: 'N9der ntir f l bsat?', ar: 'هل أستطيع أن أطير على البساط؟' },
+    say: {
+      en: 'Yes! It waits in the entrance hall, next to the desk. Look at it and choose to fly: I steer, you look around. One minute through every room, up to the cinema ceiling. You can get off whenever you like.',
+      fr: "Oui ! Il attend dans le hall, près du comptoir. Regardez-le et choisissez de voler : je conduis, vous admirez. Une minute à travers toutes les salles, jusqu'au plafond du cinéma. Vous descendez quand vous voulez.",
+      ary: 'Ah! Rah kaytsenna f doukhla, 7da l comptoir. Chouf fih w khtar "Tir": ana nsou9 w nta tferrej. D9i9a f ga3 l byout, 7ta l s9ef dyal l cinema. Tenzel fo9ach ma bghiti.',
+      ar: 'نعم! ينتظرك في المدخل بجانب المكتب. انظر إليه واختر الطيران: أنا أقود وأنت تتفرج. دقيقة عبر كل القاعات حتى سقف السينما، وتنزل متى شئت.',
+    },
+  },
+  {
+    id: 'stars', next: ['carpet', 'mosaic', 'tour'],
+    words: ['lost stars', 'lost star', 'hidden stars', 'golden star', 'your seal', 'etoiles perdues', 'etoile perdue', 'etoiles cachees', 'njoum li tweddro', 'njoum mkhebbyin', 'nejma', 'njoum', 'النجوم الضائعه', 'نجوم', 'نجمه'],
+    ask: { en: 'What are the lost stars?', fr: "C'est quoi, les étoiles perdues ?", ary: 'Chno hiya njoum li tweddro?', ar: 'ما هي النجوم الضائعة؟' },
+    say: {
+      en: 'My seal had eight stars and the wind took them all. Four hide on the 2D pages, four in this museum, and two of those only the carpet can reach. The hints are in the menu. Find all eight and my fez turns gold.',
+      fr: "Mon sceau avait huit étoiles et le vent les a toutes emportées. Quatre se cachent dans les pages 2D, quatre dans ce musée, dont deux que seul le tapis peut atteindre. Les indices sont dans le menu. Trouvez les huit et mon fez devient doré.",
+      ary: 'L khatem dyali kan fih tmenya d njoum w rri7 ddahom kamlin. Reb3a mkhebbyin f les pages 2D, w reb3a hna, w jouj fihom ma twsel lihom ghir b l bsat. Les indices f l menu. L9ahom b tmenya w tarbouch dyali ywelli dheb.',
+      ar: 'كان في خاتمي ثماني نجوم فأخذتها الريح كلها. أربع مختبئة في الصفحات ثنائية الأبعاد وأربع في هذا المتحف، واثنتان منها لا يصلهما إلا البساط. التلميحات في القائمة. جدها كلها فيصبح طربوشي ذهبيا.',
+    },
+  },
+  {
     id: 'mosaic', action: 'room:lobby', next: ['craft', 'tour'],
     words: ['mosaic', 'zellige', 'zellij', 'zelij', 'floor', 'stars on the floor', 'gold star*', 'mosaique', 'au sol', 'medaillon', 'zelig*', 'l ard', 'njoum', 'فسيفساء', 'زليج', 'الارضيه', 'نجوم'],
     ask: { en: 'What is the mosaic on the floor?', fr: "C'est quoi la mosaïque au sol ?", ary: 'Chno hadak zellij f l ard?', ar: 'ما هذه الفسيفساء؟' },

@@ -30,7 +30,7 @@ export function TouchSeatBar() {
             <button type="button" onClick={() => cycle(1, CINEMA_PROJECTS.length)} aria-label={t.seat.next}>→</button>
           </>
         )}
-        <button type="button" onClick={standUp}>{t.seat.stand}</button>
+        <button type="button" onClick={standUp}>{seat.context === 'carpet' ? t.seat.leave : t.seat.stand}</button>
       </div>
     </>
   );

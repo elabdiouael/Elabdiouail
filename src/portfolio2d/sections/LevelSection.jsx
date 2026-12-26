@@ -9,6 +9,7 @@ import { SkillLevelCard } from '@/portfolio2d/components/card/SkillLevelCard';
 import { ProgressLadder } from '@/portfolio2d/components/chart/ProgressLadder';
 import { RadarChart } from '@/portfolio2d/components/chart/RadarChart';
 import { SkillMatrixTable } from '@/portfolio2d/components/table/SkillMatrixTable';
+import { LostStar } from '@/portfolio2d/components/star/LostStar';
 import { usePortfolio } from '@/portfolio2d/context';
 import { scrollToTarget } from '@/portfolio2d/motion/scrollBus';
 import { useSectionMotion } from '@/portfolio2d/motion/useSectionMotion';
@@ -74,6 +75,7 @@ export function LevelSection() {
           <div className={styles.radarView}>
             <div className={styles.radarBox}>
               <RadarChart axes={axes} accent={accent} active={hot} onActive={setHot} />
+              <LostStar id="radar" className={styles.star} />
             </div>
             <ul className={styles.pillars}>
               {PILLAR_LEVELS.map((p) => (

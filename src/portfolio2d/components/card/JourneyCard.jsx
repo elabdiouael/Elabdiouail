@@ -1,5 +1,6 @@
 'use client';
 
+import { LostStar } from '@/portfolio2d/components/star/LostStar';
 import ui from '@/portfolio2d/sections/section.module.css';
 import styles from '@/portfolio2d/components/card/JourneyCard.module.css';
 
@@ -8,6 +9,7 @@ export function JourneyCard({ entry, index, total, onTeleport }) {
   return (
     <li id={entry.id} className={styles.card} data-journey-card data-kind={entry.kind}>
       <span className={styles.year} aria-hidden="true">{entry.period.slice(0, 4)}</span>
+      {index === 0 && <LostStar id="journey" className={styles.star} />}
       <div className={styles.meta}>
         <span className={styles.kind}>{entry.kind}</span>
         <span className={styles.period}>{entry.period}</span>

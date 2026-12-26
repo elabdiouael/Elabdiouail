@@ -44,5 +44,8 @@ export const CROSSING = {
   ],
 
   /** Zelli walks this far ahead; `waits` = nearest point of the leg where it waits for you, `turned` = how far it looks away from you as it leads. */
+  /** Gates on whose way it takes the flying carpet instead: how high it floats, and the place of its feet on it. */
+  carpet: { gates: [1, 4, 6, 8], bob: 0.09, bobSpeed: 2.1, under: 0.04, back: 0.1, lamp: 1.8 },
+
   guide: { ahead: 6.4, waits: 22, low: 1.25, scale: 1.25, uprightScale: 1.05, leaves: 46, damp: 5, hop: 0.2, still: 0.7, turned: 1.25 },
 };

@@ -1,0 +1,34 @@
+/* --star-gold and --star-line come from the page the seal is on. */
+.seal {
+  flex: none;
+  overflow: visible;
+}
+
+.kite {
+  fill: var(--star-gold, #c79a58);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.kite[data-on] {
+  opacity: 1;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--star-line, currentColor);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.seal[data-whole] {
+  animation: turn 24s linear infinite;
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal[data-whole] { animation: none; }
+}

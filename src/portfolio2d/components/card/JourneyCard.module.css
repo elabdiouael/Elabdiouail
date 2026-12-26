@@ -147,3 +147,15 @@
     min-width: 0;
   }
 }
+
+/* One of the lost stars, on the shoulder of the first year: the row beside it makes room. */
+.star + .meta {
+  padding-right: 40px;
+}
+
+.star {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 2;
+}

@@ -16,5 +16,7 @@ export function useGazeTarget() {
   if (focusedId === ROBOT.id) return { label: prompts.talk, icon: 'talk' };
   const exhibit = getExhibitById(focusedId);
   if (exhibit) return { label: exhibitPrompt(exhibit, prompts), icon: exhibit.kind === 'project' ? 'watch' : 'inspect', accent: exhibit.accentColor };
-  return getSeat(gazeSeatId) ? { label: prompts.seat, icon: 'sit' } : null;
+  const seat = getSeat(gazeSeatId);
+  if (seat?.context === 'carpet') return { label: prompts.carpet, icon: 'fly' };
+  return seat ? { label: prompts.seat, icon: 'sit' } : null;
 }

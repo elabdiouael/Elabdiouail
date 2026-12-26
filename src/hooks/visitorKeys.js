@@ -51,7 +51,9 @@ export function handleVisitorKey(code, store) {
         return 'consume';
       }
     }
-    if (has(move.interact, code) || has(k.standUp, code) || MOVE_KEYS.some((m) => has(move[m], code))) {
+    const steps = MOVE_KEYS.some((m) => has(move[m], code));
+    if (steps && seat?.context === 'carpet') return 'consume'; // nobody steps off in mid-air by accident
+    if (has(move.interact, code) || has(k.standUp, code) || steps) {
       visitor.standUp();
       return 'consume';
     }

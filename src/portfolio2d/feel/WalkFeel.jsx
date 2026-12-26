@@ -9,7 +9,7 @@ import { crossing } from '@/portfolio2d/components/voyage/crossing/crossingState
 import { frameAt } from '@/portfolio2d/components/voyage/crossing/lane';
 import { stageState } from '@/portfolio2d/components/voyage/stageState';
 import { buzz } from '@/portfolio2d/feel/haptics';
-import { pluck, strum } from '@/portfolio2d/feel/pluck';
+import { pluck, strum } from '@/lib/audio/pluck';
 
 const { frames, first, portal, walk } = CROSSING;
 const { tunes, stepGain } = FEEL.music;

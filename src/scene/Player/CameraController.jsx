@@ -98,7 +98,7 @@ export function CameraController({ bodyRef }) {
       speed, strafe, walkSpeed: PLAYER_CONFIG.walkSpeed, grounded, fallSpeed: -vel.y, delta,
       still: seated || phase !== 'explore' || instant, onStep: seated ? null : onStep,
     });
-    s.euler.set(look.pitch.current, look.yaw.current, instant || seated ? 0 : bob.roll, 'YXZ');
+    s.euler.set(look.pitch.current, look.yaw.current, instant ? 0 : seated ? r.seat.roll : bob.roll, 'YXZ');
     camera.quaternion.setFromEuler(s.euler);
     updateLens(camera, { delta, speed, sprinting: !seated && speed > PLAYER_CONFIG.walkSpeed * 1.15 });
     if (seated || !body) return;

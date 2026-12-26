@@ -10,6 +10,7 @@ import { MuseumShell } from '@/scene/architecture/MuseumShell';
 import { OakSlats } from '@/scene/architecture/OakSlats';
 import { ShellDepth } from '@/scene/architecture/ShellDepth';
 import { Skylight } from '@/scene/architecture/Skylight';
+import { FlyingCarpet } from '@/scene/carpet/FlyingCarpet';
 import { Cinema } from '@/scene/cinema/Cinema';
 import { ZelligeFloor } from '@/scene/decor/zellige/ZelligeFloor';
 import { StarLanterns } from '@/scene/decor/lantern/StarLanterns';
@@ -18,6 +19,7 @@ import { WallDecor } from '@/scene/decor/WallDecor';
 import { ExhibitsManager } from '@/scene/exhibits/ExhibitsManager';
 import { FurnitureLayout } from '@/scene/furniture/FurnitureLayout';
 import { StaticMerge } from '@/scene/core/StaticMerge';
+import { LostStars } from '@/scene/stars/LostStars';
 import { ZoneCuller } from '@/scene/visibility/ZoneCuller';
 
 /** Static architecture, exhibits and furniture (everything that owns colliders). */
@@ -45,6 +47,8 @@ export function MuseumScene() {
       <ZelligeFloor />
       <TeaService />
       <StarLanterns />
+      <FlyingCarpet />
+      <LostStars />
       <ZoneCuller />
     </>
   );

@@ -8,10 +8,12 @@ import { useText } from '@/hooks/useText';
 import { requestGalleryPointerLock } from '@/lib/pointerLock';
 import { useGameStore } from '@/store/useGameStore';
 import { useMapStore } from '@/store/useMapStore';
+import { useStarStore } from '@/store/useStarStore';
+import { fillIn } from '@/data/ui';
 import styles from './PauseMenu.module.css';
 
 export function PauseMenu({ isTouch }) {
-  const { menu, controls } = useText();
+  const { menu, controls, stars } = useText();
   const phase = useGameStore((s) => s.phase);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const resume = useGameStore((s) => s.resume);
@@ -23,8 +25,10 @@ export function PauseMenu({ isTouch }) {
   const toggleSound = useGameStore((s) => s.toggleSound);
   const mapOpen = useMapStore((s) => s.open);
   const openMap = useMapStore((s) => s.openMap);
+  const starsOpen = useStarStore((s) => s.open);
+  const starsFound = useStarStore((s) => s.found.length);
 
-  if (phase !== 'paused' || isClassicView || mapOpen) {
+  if (phase !== 'paused' || isClassicView || mapOpen || starsOpen) {
     return null;
   }
 
@@ -76,6 +80,15 @@ export function PauseMenu({ isTouch }) {
             onClick={openMap}
           >
             {menu.map} <kbd>N</kbd>
+          </button>
+
+          <button
+            type="button"
+            id="btn-pause-stars"
+            className={styles.secondaryBtn}
+            onClick={() => useStarStore.getState().setOpen(true)}
+          >
+            {stars.open} ({fillIn(stars.count, { n: starsFound })}) <kbd>O</kbd>
           </button>
 
           <button

@@ -3,19 +3,21 @@
 import { useText } from '@/hooks/useText';
 import { useCursorStore } from '@/store/useCursorStore';
 import { useGameStore } from '@/store/useGameStore';
+import { useVisitorStore } from '@/store/useVisitorStore';
 import styles from './ControlsBar.module.css';
 
 /** Keyboard help (desktop only; phones get TouchControls). */
 export function ControlsBar() {
   const { controls } = useText();
   const phase = useGameStore((s) => s.phase);
+  const seated = useVisitorStore((s) => Boolean(s.seatId)); // the seat has its own hint in the same place
   const isPointerLocked = useGameStore((s) => s.isPointerLocked);
   const cursorFree = useCursorStore((s) => s.free);
   const isClassicView = useGameStore((s) => s.isClassicView);
   const startTour = useGameStore((s) => s.startTour);
   const openClassicView = useGameStore((s) => s.openClassicView);
 
-  if (isClassicView || (phase !== 'explore' && phase !== 'tour')) {
+  if (isClassicView || (seated && phase === 'explore') || (phase !== 'explore' && phase !== 'tour')) {
     return null;
   }
 

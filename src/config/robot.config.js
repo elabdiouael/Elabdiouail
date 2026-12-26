@@ -115,6 +115,8 @@ export const ROBOT = {
     ceramic: '#f1ebdf',
     brass: '#c79a58',
     felt: '#6e101c',
+    /** The fez once all eight lost stars are found. */
+    feltGold: '#d59a2b',
     tassel: '#b98a45',
     visor: '#06080c',
     /** Eyes and accents: calm emerald, never neon. */
